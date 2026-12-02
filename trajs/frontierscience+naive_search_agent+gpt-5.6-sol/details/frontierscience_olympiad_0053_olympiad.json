@@ -1,0 +1,295 @@
+{
+  "task_id": "frontierscience_olympiad_0053",
+  "category": "olympiad",
+  "correct": true,
+  "solved_at": 1,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": true,
+      "final_answer": "The required amount of nitric acid is\n\n\\[\nn_{\\text{total}}=(9.00\\ \\mathrm{mol\\,dm^{-3}})(3.00\\ \\mathrm{dm^3})\n=27.0\\ \\mathrm{mol}.\n\\]\n\nUsing \\(M(\\mathrm{HNO_3})=63.01\\ \\mathrm{g\\,mol^{-1}}\\), the nitric acid concentrations are:\n\n\\[\nC_A=\\frac{(0.550)(1340)}{63.01}=11.6966\\ \\mathrm{mol\\,dm^{-3}},\n\\]\n\n\\[\nC_B=\\frac{(0.200)(1115)}{63.01}=3.53912\\ \\mathrm{mol\\,dm^{-3}}.\n\\]\n\nLet \\(V_A\\) and \\(V_B\\) be the volumes in \\(\\mathrm{dm^3}\\). Since volumes are additive,\n\n\\[\nV_A+V_B=3.00\n\\]\n\nand\n\n\\[\n11.6966V_A+3.53912V_B=27.0.\n\\]\n\nSolving gives\n\n\\[\nV_B=0.99169\\ \\mathrm{dm^3}.\n\\]\n\nThus, the amount of nitric acid originating from Solution B is\n\n\\[\nn_B=(3.53912)(0.99169)=3.50972\\ \\mathrm{mol}.\n\\]\n\nEach nitric acid molecule contains one hydrogen atom. At a deuterium abundance of \\(150\\) ppm, the amount of deuterium is\n\n\\[\nn_D=(3.50972)(150\\times10^{-6})\n=5.26458\\times10^{-4}\\ \\mathrm{mol}.\n\\]\n\nUsing \\(M(D)=2.014\\ \\mathrm{g\\,mol^{-1}}\\),\n\n\\[\nm_D=(5.26458\\times10^{-4})(2.014)(1000)\n=1.0603\\ \\mathrm{mg}.\n\\]\n\nFINAL ANSWER: \\(\\boxed{1.06\\ \\text{mg}}\\)",
+      "ground_truth": "1.06 mg",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "The required amount of nitric acid is\n\n\\[\nn_{\\text{total}}=(9.00\\ \\mathrm{mol\\,dm^{-3}})(3.00\\ \\mathrm{dm^3})\n=27.0\\ \\mathrm{mol}.\n\\]\n\nUsing \\(M(\\mathrm{HNO_3})=63.01\\ \\mathrm{g\\,mol^{-1}}\\), the nitric acid concentrations are:\n\n\\[\nC_A=\\frac{(0.550)(1340)}{63.01}=11.6966\\ \\mathrm{mol\\,dm^{-3}},\n\\]\n\n\\[\nC_B=\\frac{(0.200)(1115)}{63.01}=3.53912\\ \\mathrm{mol\\,dm^{-3}}.\n\\]\n\nLet \\(V_A\\) and \\(V_B\\) be the volumes in \\(\\mathrm{dm^3}\\). Since volumes are additive,\n\n\\[\nV_A+V_B=3.00\n\\]\n\nand\n\n\\[\n11.6966V_A+3.53912V_B=27.0.\n\\]\n\nSolving gives\n\n\\[\nV_B=0.99169\\ \\mathrm{dm^3}.\n\\]\n\nThus, the amount of nitric acid originating from Solution B is\n\n\\[\nn_B=(3.53912)(0.99169)=3.50972\\ \\mathrm{mol}.\n\\]\n\nEach nitric acid molecule contains one hydrogen atom. At a deuterium abundance of \\(150\\) ppm, the amount of deuterium is\n\n\\[\nn_D=(3.50972)(150\\times10^{-6})\n=5.26458\\times10^{-4}\\ \\mathrm{mol}.\n\\]\n\nUsing \\(M(D)=2.014\\ \\mathrm{g\\,mol^{-1}}\\),\n\n\\[\nm_D=(5.26458\\times10^{-4})(2.014)(1000)\n=1.0603\\ \\mathrm{mg}.\n\\]\n\nFINAL ANSWER: \\(\\boxed{1.06\\ \\text{mg}}\\)",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 20495.664779038634,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "Solution A, a 55.0% by mass `\\( HNO_3 \\)` solution (density = 1.340 g/cm³), is mixed with Solution B, which is a partially deuterated (hydrogen atoms have a deuterium abundance of 150 ppm), 20.0% by mass `\\( HNO_3 \\)` solution (density = 1.115 g/cm³), to prepare 3.00 dm³ of a 9.00 M `\\( HNO_3 \\)` solution. Determine the number of milligrams (mg) of deuterium present in the final solution`, assuming that deuterium can only originate from the nitric acid in Solution B and the volumes are additive.` Round your answer to two decimal places.\n\nThink step by step and solve the problem below. At the end of your response, write your final answer on a new line starting with “FINAL ANSWER”. It should be an answer to the question such as providing a number, mathematical expression, formula, or entity name, without any extra commentary or providing multiple answer attempts.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 15:48:51.634070+08:00",
+            "finished_at": "2026-08-17 15:49:12.172488+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 15:48:51.634070+08:00",
+        "finished_at": "2026-08-17 15:49:12.172488+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_olympiad_judge",
+          "correct": true,
+          "reason": "Computed moles of HNO3 from solution B and applied 150 ppm deuterium per hydrogen atom; result 1.06 mg matches the reference."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 1,
+            "total_tool_calls": 0,
+            "avg_tool_calls_per_step": 0.0,
+            "unique_tool_count": 0,
+            "tool_names": [],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 1,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 1,
+            "mean_ms": 20495.7,
+            "p50_ms": 20495.7,
+            "p90_ms": 20495.7,
+            "p95_ms": 20495.7,
+            "max_ms": 20495.7
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {},
+          "error": "no env_action_ms data in trajectory"
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 15:48:51.634070+08:00",
+            "finished_at": "2026-08-17 15:49:12.172488+08:00",
+            "duration_seconds": 20.54,
+            "total_steps": 1
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 0,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_tools": 0,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 0,
+            "total_steps": 1
+          },
+          "score": 0
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

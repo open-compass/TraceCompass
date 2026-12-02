@@ -1,0 +1,295 @@
+{
+  "task_id": "frontierscience_olympiad_0046",
+  "category": "olympiad",
+  "correct": true,
+  "solved_at": 1,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": true,
+      "final_answer": "Let the masses of the large and small balls be\n\\[\nM=\\frac{4\\pi}{3}\\rho_M R_0^3,\n\\qquad\nm=\\frac{4\\pi}{3}\\rho r^3.\n\\]\n\nThe centers of the inner and outer small balls are respectively at\n\\[\nR_-=R-r,\\qquad R_+=R+r.\n\\]\n\nTheir mutual gravitational attraction is\n\\[\nF=\\frac{Gm^2}{(2r)^2}=\\frac{Gm^2}{4r^2}.\n\\]\n\nAt the critical distance, the contact force between the balls vanishes. Since both balls still rotate with the same angular velocity \\(\\omega\\), their equations of motion are\n\\[\n\\omega^2=\\frac{GM}{(R-r)^3}-\\frac{Gm}{4r^2(R-r)}\n\\]\nfor the inner ball, and\n\\[\n\\omega^2=\\frac{GM}{(R+r)^3}+\\frac{Gm}{4r^2(R+r)}\n\\]\nfor the outer ball.\n\nEquating these expressions gives\n\\[\nGM\\left[\\frac{1}{(R-r)^3}-\\frac{1}{(R+r)^3}\\right]\n=\n\\frac{Gm}{4r^2}\n\\left[\\frac{1}{R-r}+\\frac{1}{R+r}\\right].\n\\]\n\nUsing \\(R\\gg r\\),\n\\[\n\\frac{1}{(R-r)^3}-\\frac{1}{(R+r)^3}\n\\simeq \\frac{6r}{R^4},\n\\]\nand\n\\[\n\\frac{1}{R-r}+\\frac{1}{R+r}\\simeq \\frac{2}{R}.\n\\]\n\nHence\n\\[\n\\frac{6Mr}{R^4}=\\frac{m}{2r^2R},\n\\]\nso\n\\[\nR_C^3=12\\frac{M}{m}r^3.\n\\]\n\nSubstituting the masses,\n\\[\n\\frac{M}{m}=\\frac{\\rho_M R_0^3}{\\rho r^3},\n\\]\nyields\n\\[\nR_C^3=12\\frac{\\rho_M}{\\rho}R_0^3.\n\\]\n\nThe balls remain in contact for \\(R\\ge R_C\\); for \\(R<R_C\\), the tidal differential exceeds their mutual attraction.\n\n\\[\n\\boxed{\\text{FINAL ANSWER }\\;R_C=R_0\\left(\\frac{12\\rho_M}{\\rho}\\right)^{1/3}}\n\\]",
+      "ground_truth": "`\\(R_C=R_0 \\left(\\frac{12 \\ρ_M}{\\ρ} \\right)^{1/3}\\)`",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "Let the masses of the large and small balls be\n\\[\nM=\\frac{4\\pi}{3}\\rho_M R_0^3,\n\\qquad\nm=\\frac{4\\pi}{3}\\rho r^3.\n\\]\n\nThe centers of the inner and outer small balls are respectively at\n\\[\nR_-=R-r,\\qquad R_+=R+r.\n\\]\n\nTheir mutual gravitational attraction is\n\\[\nF=\\frac{Gm^2}{(2r)^2}=\\frac{Gm^2}{4r^2}.\n\\]\n\nAt the critical distance, the contact force between the balls vanishes. Since both balls still rotate with the same angular velocity \\(\\omega\\), their equations of motion are\n\\[\n\\omega^2=\\frac{GM}{(R-r)^3}-\\frac{Gm}{4r^2(R-r)}\n\\]\nfor the inner ball, and\n\\[\n\\omega^2=\\frac{GM}{(R+r)^3}+\\frac{Gm}{4r^2(R+r)}\n\\]\nfor the outer ball.\n\nEquating these expressions gives\n\\[\nGM\\left[\\frac{1}{(R-r)^3}-\\frac{1}{(R+r)^3}\\right]\n=\n\\frac{Gm}{4r^2}\n\\left[\\frac{1}{R-r}+\\frac{1}{R+r}\\right].\n\\]\n\nUsing \\(R\\gg r\\),\n\\[\n\\frac{1}{(R-r)^3}-\\frac{1}{(R+r)^3}\n\\simeq \\frac{6r}{R^4},\n\\]\nand\n\\[\n\\frac{1}{R-r}+\\frac{1}{R+r}\\simeq \\frac{2}{R}.\n\\]\n\nHence\n\\[\n\\frac{6Mr}{R^4}=\\frac{m}{2r^2R},\n\\]\nso\n\\[\nR_C^3=12\\frac{M}{m}r^3.\n\\]\n\nSubstituting the masses,\n\\[\n\\frac{M}{m}=\\frac{\\rho_M R_0^3}{\\rho r^3},\n\\]\nyields\n\\[\nR_C^3=12\\frac{\\rho_M}{\\rho}R_0^3.\n\\]\n\nThe balls remain in contact for \\(R\\ge R_C\\); for \\(R<R_C\\), the tidal differential exceeds their mutual attraction.\n\n\\[\n\\boxed{\\text{FINAL ANSWER }\\;R_C=R_0\\left(\\frac{12\\rho_M}{\\rho}\\right)^{1/3}}\n\\]",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 35379.04964899644,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "Two uniform balls of radius `\\(r\\)` and density `\\(ρ\\)` are in contact with each other, and they revolve around a uniform ball of radius `\\(R_0\\)` and density `\\(ρ_M\\)` with the same angular velocity. The centers of the three balls remain collinear, and the orbit of the revolution is circular. Suppose `\\(ρ_M R_0^3≫ρr^3\\)` and the distance between the point of contact of the two small spheres and the center of the large sphere `\\(R \\gg r\\)`. We can assume that the large ball is not moving at all due to its huge mass. The only force of interaction between the bodies that we consider here is gravity. Find the critical value for `\\( R \\)` denoted as `\\( R_C \\)` such that the two small balls keep in touch. Express your answer in terms of the constants defined above.\n\nThink step by step and solve the problem below. At the end of your response, write your final answer on a new line starting with “FINAL ANSWER”. It should be an answer to the question such as providing a number, mathematical expression, formula, or entity name, without any extra commentary or providing multiple answer attempts.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 15:47:08.263340+08:00",
+            "finished_at": "2026-08-17 15:47:43.686017+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 15:47:08.263340+08:00",
+        "finished_at": "2026-08-17 15:47:43.686017+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_olympiad_judge",
+          "correct": true,
+          "reason": "Candidate’s final expression R_C = R_0 (12 ρ_M/ρ)^{1/3} matches the reference answer exactly."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 1,
+            "total_tool_calls": 0,
+            "avg_tool_calls_per_step": 0.0,
+            "unique_tool_count": 0,
+            "tool_names": [],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 1,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 1,
+            "mean_ms": 35379.0,
+            "p50_ms": 35379.0,
+            "p90_ms": 35379.0,
+            "p95_ms": 35379.0,
+            "max_ms": 35379.0
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {},
+          "error": "no env_action_ms data in trajectory"
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 15:47:08.263340+08:00",
+            "finished_at": "2026-08-17 15:47:43.686017+08:00",
+            "duration_seconds": 35.42,
+            "total_steps": 1
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 0,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_tools": 0,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 0,
+            "total_steps": 1
+          },
+          "score": 0
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

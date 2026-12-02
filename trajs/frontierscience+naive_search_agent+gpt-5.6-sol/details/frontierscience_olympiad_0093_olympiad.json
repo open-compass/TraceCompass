@@ -1,0 +1,635 @@
+{
+  "task_id": "frontierscience_olympiad_0093",
+  "category": "olympiad",
+  "correct": true,
+  "solved_at": 1,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": true,
+      "final_answer": "1. Lipid nanoparticles deliver plasmid DNA into the cytosol.\n2. Cytosolic double-stranded DNA is detected by **cGAS**, which synthesizes cGAMP.\n3. cGAMP activates **STING**, leading through TBK1–IRF3 to massive type I interferon and pro-inflammatory cytokine production.\n4. This acute systemic inflammatory response most likely caused the rapid mortality.\n\nFINAL ANSWER: cGAS–STING signaling pathway",
+      "ground_truth": "cGAS-STING",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_cnBiAnwQJ7za01AvRWusxWQG",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"luciferase-encoding plasmid\" \"1 mg kg−1\" lipid nanoparticles mice died 48 hours"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 13443.436521978583,
+              "env_action_ms": 1713.2872840156779,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "A researcher injected a luciferase-encoding plasmid encapsulated in lipid nanoparticles intravenously (i.v.) at a dose of 1 mg kg−1 into naive C57BL/6 mice. Within 48 hours, all of the treated mice died. What signaling pathway is most likely to have been responsible?\n\nThink step by step and solve the problem below. At the end of your response, write your final answer on a new line starting with “FINAL ANSWER”. It should be an answer to the question such as providing a number, mathematical expression, formula, or entity name, without any extra commentary or providing multiple answer attempts.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_cnBiAnwQJ7za01AvRWusxWQG",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"luciferase-encoding plasmid\\\" \\\"1 mg kg−1\\\" lipid nanoparticles mice died 48 hours\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Intracellularly Disintegratable Polysulfoniums for Efficient Gene ...\", \"link\": \"https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.201606826\", \"snippet\": \"We first tested the cell viability of polyplexes at various S/P ratios containing 2.5 µg mL−1 luciferase-encoding plasmid ... (1 mg kg−1).\", \"date\": \"Mar 10, 2017\", \"position\": 1}, {\"title\": \"Exploring the Potential of Metallodrugs as ... - PMC\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9425733/\", \"snippet\": \"Female nude mice bearing MDA-MB-231 tumors were treated with either vehicle (control) or the compounds 26a (AuD6) and 26b (AuD8) at 1 mg kg−1 d−1. A ...\", \"position\": 2}, {\"title\": \"openai/frontierscience · Datasets at Hugging Face\", \"link\": \"https://huggingface.co/datasets/openai/frontierscience\", \"snippet\": \"A researcher injected a luciferase-encoding plasmid encapsulated in lipid nanoparticles intravenously (i.v.) at a dose of 1 mg kg−1 into naive C57BL/6 mice.\", \"position\": 3}], \"relatedSearches\": [{\"query\": \"Ven Chandrasekaran OpenAI\"}, {\"query\": \"Google Mobile Actions\"}, {\"query\": \"Huggingface FineWeb\"}, {\"query\": \"MCIF dataset\"}, {\"query\": \"Fineweb 10b sp1024\"}, {\"query\": \"Fineweb sample /10BT\"}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:58:31.693993+08:00",
+            "finished_at": "2026-08-17 15:59:49.851287+08:00"
+          },
+          {
+            "step_id": 2,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_B0HlYYeGolLlmK0rdB2koNBS",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "plasmid DNA lipid nanoparticles intravenous C57BL/6 mortality STING TLR9 1 mg/kg luciferase"
+                    }
+                  }
+                },
+                {
+                  "id": "call_suuUDrqEx3w6m2cd7w25bS8Q",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "pDNA LNP naive mice died 48 h cGAS STING pathway"
+                    }
+                  }
+                },
+                {
+                  "id": "call_UkuEeYXftv6OrTWLj1vFW01b",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "intravenous plasmid lipid nanoparticles lethal inflammatory response TLR9 MyD88 mice"
+                    }
+                  }
+                },
+                {
+                  "id": "call_0Vz6DyhlknVsBvKkZDHKDWhp",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"naive C57BL/6\" \"lipid nanoparticles\" plasmid luciferase"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 5840.523794002365,
+              "env_action_ms": 6953.728448948823,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_B0HlYYeGolLlmK0rdB2koNBS",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"plasmid DNA lipid nanoparticles intravenous C57BL/6 mortality STING TLR9 1 mg/kg luciferase\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Enabling non-viral DNA delivery using lipid nanoparticles co-loaded with ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11195186/\", \"snippet\": \"After IV injecting a commonly used therapeutic dose of 1 mg/kg (~25 μg pDNA per mouse) into naïve C57BL/6 mice, we observed 100% mortality within 2 days for ...\", \"position\": 1}, {\"title\": \"(PDF) Safer non-viral DNA delivery using lipid nanoparticles loaded ...\", \"link\": \"https://www.researchgate.net/publication/388723614_Safer_non-viral_DNA_delivery_using_lipid_nanoparticles_loaded_with_endogenous_anti-inflammatory_lipids\", \"snippet\": \"Here we show that pDNA-LNPs induce acute inflammation in naive mice that is primarily driven by the cGAS–STING pathway. Inspired by DNA viruses ...\", \"date\": \"Feb 5, 2025\", \"position\": 2}, {\"title\": \"Lipid nanoparticle-formulated DNA acts as a potent immune modulator ...\", \"link\": \"https://www.thno.org/v16p2342.htm\", \"snippet\": \"LNP/pDNA induces potent antitumor immunity through activation of IFN-dependent, TLR9-independent pathways, engaging both innate and adaptive immune responses.\", \"position\": 3}, {\"title\": \"DNA delivered by lipid nanoparticles induces CD8+ T cell–dependent ...\", \"link\": \"https://insight.jci.org/articles/view/197404\", \"snippet\": \"In this study, we hypothesized that intracellular delivery of noncoding dsDNA encapsulated in lipid nanoparticles (DNA-LNPs), which have recently been ...\", \"position\": 4}, {\"title\": \"The Expression Kinetics and Immunogenicity of Lipid ... - MDPI\", \"link\": \"https://www.mdpi.com/2076-393X/11/10/1580\", \"snippet\": \"LNPs offer a safe and reliable alternative for delivering DNA vaccines by intramuscular injection [6,27,28].\", \"date\": \"Oct 11, 2023\", \"position\": 5}, {\"title\": \"Plasmid DNA vaccines encapsulated in lipid nanoparticles elicit STING ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13148951/\", \"snippet\": \"Plasmid DNA vaccines have excellent safety, stability, and tolerability profiles, making them a popular choice for cancer immunotherapy.\", \"position\": 6}, {\"title\": \"[PDF] Added to pre-existing inflammation, mRNA-lipid nanoparticles induce ...\", \"link\": \"https://mitchell-lab.seas.upenn.edu/wp-content/uploads/2022/02/1-s2.0-S0168365921006805-main.pdf\", \"snippet\": \"To investigate the effect of modmRNA-LNP on a pre-existing in- flammatory condition, C57BL/6 J mice were first treated with either LPS. (2 mg kg ...\", \"date\": \"Dec 23, 2021\", \"position\": 7}, {\"title\": \"[PDF] Branched‐Tail Lipid Nanoparticles for Intravenous mRNA Delivery to Lung ...\", \"link\": \"https://onlinelibrary.wiley.com/doi/am-pdf/10.1002/adhm.202400225\", \"snippet\": \"Lipid nanoparticles (LNPs) are proven safe and effective delivery systems on a global scale. to liver and immune cell targets. C57BL/6 female ...\", \"date\": \"Jul 2, 2024\", \"position\": 8}, {\"title\": \"Modified Lipid Nanoparticles Enable Safer Gene Expression\", \"link\": \"https://www.bioanalysis-zone.com/breakthrough-in-dna-delivery-modified-lipid-nanoparticles-enable-safer-gene-expression/\", \"snippet\": \"Researchers have modified lipid nanoparticles that can safely deliver plasmid DNA in mice, enabling long-lasting gene expression.\", \"date\": \"Apr 4, 2025\", \"position\": 9}, {\"title\": \"[PDF] Species-dependent in vivo mRNA delivery and cellular responses to ...\", \"link\": \"https://dahlmanlab.org/wp-content/uploads/2023/07/2022-Nature-Nanotechnology.pdf\", \"snippet\": \"By analysing in vivo hepatocytes by RNA sequencing, we identified species-dependent responses to lipid nanoparticles, including mRNA translation and endocytosis ...\", \"position\": 10}], \"relatedSearches\": [{\"query\": \"LNP DNA delivery\"}, {\"query\": \"Lipid nanoparticles gene therapy\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_suuUDrqEx3w6m2cd7w25bS8Q",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"pDNA LNP naive mice died 48 h cGAS STING pathway\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Safer non-viral DNA delivery using lipid nanoparticles loaded ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC12235526/\", \"snippet\": \"by MN Patel · 2025 · Cited by 85 — pDNA-LNPs induce acute inflammation in naive mice that is primarily driven by the cGAS–STING pathway. we observed 100% mortality (physiological death) noticed ...\", \"position\": 1}, {\"title\": \"Plasmid DNA vaccines encapsulated in lipid nanoparticles ...\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S3117387X26000339\", \"snippet\": \"by JE Moseman · 2026 — naive mice were cultured … pDNA-LNP for 48 h. The cGAS-STING pathway is another cytosolic sensing mechanism more specific for cytoplasmic DNA.34\", \"position\": 2}, {\"title\": \"(PDF) Safer non-viral DNA delivery using lipid ...\", \"link\": \"https://www.researchgate.net/publication/388723614_Safer_non-viral_DNA_delivery_using_lipid_nanoparticles_loaded_with_endogenous_anti-inflammatory_lipids\", \"snippet\": \"Here we show that pDNA-LNPs induce acute inflammation in naive mice that is primarily driven by the cGAS–STING pathway. Inspired by DNA viruses ...\", \"date\": \"Feb 5, 2025\", \"position\": 3}, {\"title\": \"Modulation of lipid nanoparticle-formulated plasmid DNA ...\", \"link\": \"https://www.cell.com/cell-reports-medicine/fulltext/S2666-3791(25)00108-9\", \"snippet\": \"by NJ Tursi · 2025 · Cited by 34 — DNA-LNPs induce cGAS-STING pathway-dependent inflammation. We next sought to characterize the immune response in depth after immunization with ...\", \"position\": 4}, {\"title\": \"Technologies\", \"link\": \"https://www.brennerbioengineeringlab.com/technologies\", \"snippet\": \"While standard DNA-LNPs produce 100% mortality in mice, NOA-DNA-LNPs produce 0% mortality. Further, DNA-LNPs express proteins for 6 months per dose.\", \"position\": 5}, {\"title\": \"Addition of anti-inflammatory lipids blocks toxicity from ...\", \"link\": \"https://www.echelon-inc.com/addition-of-anti-inflammatory-lipids-blocks-toxicity-from-pdna-lnps/\", \"snippet\": \"First, the authors establish that pDNA-LNPs activate cGAS-STING at similar levels to common transfection reagents in both cell culture and an animal model.\", \"position\": 6}, {\"title\": \"Trafficking and effect of released DNA on cGAS-STING ...\", \"link\": \"https://www.frontiersin.org/journals/immunology/articles/10.3389/fimmu.2023.1287130/full\", \"snippet\": \"by Z Zhou · 2023 · Cited by 13 — Mitochondrial damage and activation of the cytosolic DNA sensor cGAS-STING pathway lead to cardiac pyroptosis and hypertrophy in diabetic cardiomyopathy mice.\", \"position\": 7}, {\"title\": \"The cGAS-STING pathway is dispensable in a mouse ...\", \"link\": \"https://www.biorxiv.org/content/10.1101/2023.08.28.555134v1.full-text\", \"snippet\": \"LMNA mutations cause nuclear envelope ruptures that trigger pathogenic inflammatory signaling via the cGAS-STING cytosolic DNA-sensing pathway.\", \"date\": \"Aug 28, 2023\", \"position\": 8}, {\"title\": \"The Expression Kinetics and Immunogenicity of Lipid ...\", \"link\": \"https://www.mdpi.com/2076-393X/11/10/1580\", \"snippet\": \"by W Zhang · 2023 · Cited by 44 — HEK293T cells were incubated with LNPs containing firefly luciferase mRNA or pDNA for 16 or 48 h, respectively. ... Mice were imaged at 6 h, 24 h, ...\", \"position\": 9}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_UkuEeYXftv6OrTWLj1vFW01b",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"intravenous plasmid lipid nanoparticles lethal inflammatory response TLR9 MyD88 mice\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Lipid Nanoparticles Elicit Reactogenicity and Sickness ... - PMC\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11916992/\", \"snippet\": \"LNPs can cause severe injection site inflammation, broad biodistribution, LNPs can induce rapid and robust inflammatory responses. LNP ...\", \"date\": \"Sep 10, 2025\", \"position\": 1}, {\"title\": \"Enhanced epigenetic modulation via mRNA-encapsulated lipid ... - bioRxiv\", \"link\": \"https://www.biorxiv.org/content/10.1101/2025.02.24.639996v1.full-text\", \"snippet\": \"Delivery of lipid nanoparticles carrying mRNA encoding Myd88-targeting zinc finger enables immunomodulation during LPS-induced inflammation. (A) ...\", \"date\": \"Feb 28, 2025\", \"position\": 2}, {\"title\": \"(PDF) Safer non-viral DNA delivery using lipid nanoparticles loaded ...\", \"link\": \"https://www.researchgate.net/publication/388723614_Safer_non-viral_DNA_delivery_using_lipid_nanoparticles_loaded_with_endogenous_anti-inflammatory_lipids\", \"snippet\": \"Here we show that pDNA-LNPs induce acute inflammation in naive mice that is primarily driven by the cGAS–STING pathway.\", \"date\": \"Feb 5, 2025\", \"position\": 3}, {\"title\": \"[PDF] Safer non-viral DNA delivery using lipid nanoparticles loaded ...\", \"link\": \"https://www.semanticscholar.org/paper/183ef0449d2c5c4c7253369514e73c92f39ac2a9\", \"snippet\": \"It is shown that pDNA-LNPs induce acute inflammation in naive mice that is primarily driven by the cGAS–STING pathway, and endogenous lipids that inhibit ...\", \"position\": 4}, {\"title\": \"Advancements of mRNA-lipid nanoparticle links to gene editing ...\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S1687157X26000636\", \"snippet\": \"The Laminar Fluid Ejection Device enhanced the stability of lipid nanoparticles. This enhances the immune response and effectively manages harmful microbes.\", \"position\": 5}, {\"title\": \"Marburg self-amplifying mRNA-lipid nanoparticle vaccine\", \"link\": \"https://pubs.rsc.org/pm/article/doi/10.1039/D6PM00134C/1266796/Marburg-self-amplifying-mRNA-lipid-nanoparticle\", \"snippet\": \"TLR9 agonists mimic bacterial and viral DNA to activate TLR9 which triggers MyD88 signaling pathway and drives B cells and dendritic cells to ...\", \"date\": \"Jun 24, 2026\", \"position\": 6}, {\"title\": \"Modified Lipid Nanoparticles Enable Safer Gene Expression\", \"link\": \"https://www.bioanalysis-zone.com/breakthrough-in-dna-delivery-modified-lipid-nanoparticles-enable-safer-gene-expression/\", \"snippet\": \"Researchers have modified lipid nanoparticles that can safely deliver plasmid DNA in mice, enabling long-lasting gene expression.\", \"date\": \"Apr 4, 2025\", \"position\": 7}, {\"title\": \"TLR9 and IRF3 Cooperate to Induce a Systemic Inflammatory Response ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2862521/\", \"snippet\": \"In mice injected with the liposome:DNA vector, the TLR9 and IRF3 pathways cooperated to induce proinflammatory cytokines. Liposome:DNA also induced hypothermia, ...\", \"position\": 8}, {\"title\": \"The Expression Kinetics and Immunogenicity of Lipid ... - MDPI\", \"link\": \"https://www.mdpi.com/2076-393X/11/10/1580\", \"snippet\": \"Following intramuscular injection in mice, we determined that RNA-LNPs formulated with either SM-102 or ALC-0315 lipids were the most potent ( ...\", \"date\": \"Oct 11, 2023\", \"position\": 9}, {\"title\": \"Evaluation of the Immune Response After Administration of Plasmid DNA ...\", \"link\": \"https://link.springer.com/content/pdf/10.1007/4-431-27879-6_28\", \"snippet\": \"In addition, inflammatory responses induced by the plasmid DNA-cationic lipid complexes were not completely diminished in TLR9-KO mice, indicating that other ...\", \"position\": 10}], \"relatedSearches\": [{\"query\": \"Lipid nanoparticles toxicity\"}, {\"query\": \"Lipid nanoparticles for gene delivery\"}, {\"query\": \"Lipid nanoparticles gene therapy\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_0Vz6DyhlknVsBvKkZDHKDWhp",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"naive C57BL/6\\\" \\\"lipid nanoparticles\\\" plasmid luciferase\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Enabling non-viral DNA delivery using lipid nanoparticles co ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11195186/\", \"snippet\": \"by MN Patel · 2024 · Cited by 9 — Lipid nanoparticles (LNPs) have transformed genetic ... While 1 mg/kg (~25 μg) of standard pDNA-LNPs injected intravenously (IV) into naïve C57BL/6 ...\", \"position\": 1}, {\"title\": \"(PDF) Safer non-viral DNA delivery using lipid ...\", \"link\": \"https://www.researchgate.net/publication/388723614_Safer_non-viral_DNA_delivery_using_lipid_nanoparticles_loaded_with_endogenous_anti-inflammatory_lipids\", \"snippet\": \"... naive C57BL/6 ('Black-6') mice i.v. injected ... Lipid nanoparticles (LNPs) are powerful carriers for nucleic acid delivery, but plasmid ...\", \"date\": \"Feb 5, 2025\", \"position\": 2}, {\"title\": \"Multi-stage-mixing to create a core-then-shell structure ...\", \"link\": \"https://www.biorxiv.org/content/10.1101/2024.11.12.623321v1.full-text\", \"snippet\": \"Multi-stage-mixing to create a core-then-shell structure improves DNA-loaded lipid nanoparticles' transfection by orders of magnitude. View ...\", \"date\": \"Nov 15, 2024\", \"position\": 3}, {\"title\": \"Advancing safe and effective DNA therapeutics using ...\", \"link\": \"https://www.cell.com/molecular-therapy-family/molecular-therapy/fulltext/S1525-0016(25)00377-6\", \"snippet\": \"Lipid nanoparticles (LNPs) have revolutionized nucleic acid delivery ... naive C57BL/6 mice, whereas mRNA-LNPs at the same dose were ...\", \"date\": \"by MN Patel · 2025\", \"position\": 4}, {\"title\": \"Enabling non-viral DNA delivery using lipid nanoparticles ...\", \"link\": \"https://www.researchgate.net/publication/381392975_Enabling_non-viral_DNA_delivery_using_lipid_nanoparticles_co-loaded_with_endogenous_anti-inflammatory_lipids\", \"snippet\": \"... naïve C57BL/6 mice. To assess the effect. on ... Lipid nanoparticles (LNPs) are powerful carriers for nucleic acid delivery, but plasmid ...\", \"date\": \"Jun 12, 2024\", \"position\": 5}, {\"title\": \"Personalized Tumor RNA Loaded Lipid-Nanoparticles Prime ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6597257/\", \"snippet\": \"by EJ Sayour · 2018 · Cited by 102 — Personalized Tumor RNA Loaded Lipid-Nanoparticles Prime the Systemic and Intratumoral Milieu for Response to Cancer Immunotherapy ... naïve C57Bl/6 mice (n = 5/ ...\", \"position\": 6}, {\"title\": \"STING agonist delivery by tumour-penetrating PEG-lipid ...\", \"link\": \"https://www.nature.com/articles/s41563-022-01251-z\", \"snippet\": \"by EL Dane · 2022 · Cited by 354 — ... lipid nanoparticles. ... LND-CDN or Lipo-CDN (5 µmol) were administered through intravenous retro-orbital injection into naive C57Bl/6 mice.\", \"position\": 7}, {\"title\": \"An Ionizable Lipid Material with a Vitamin E Scaffold as an ...\", \"link\": \"https://pubs.acs.org/doi/abs/10.1021/acsnano.3c02251\", \"snippet\": \"by R Oyama · 2023 · Cited by 48 — One of the most promising DDS are lipid nanoparticles (LNPs) which contain ionizable lipids as key components. An important functional unit ...\", \"position\": 8}, {\"title\": \"Improved efficacy of therapeutic HPV DNA vaccine using ...\", \"link\": \"https://link.springer.com/article/10.1186/s13578-024-01338-x\", \"snippet\": \"by S Peng · 2024 · Cited by 3 — ... naïve C57BL/6 mice were stimulated with either HPV16 E7aa49-57 or ... Lipid nanoparticles for mRNA delivery. Nat Rev Mater. 2021;6(12): ...\", \"position\": 9}], \"peopleAlsoAsk\": [{\"question\": \"What vaccines use lipid nanoparticles?\"}, {\"question\": \"What are the disadvantages of lipid nanoparticles?\"}, {\"question\": \"What are the four main components of lipid nanoparticles?\"}, {\"question\": \"Can lipid nanoparticles be administered orally?\"}], \"relatedSearches\": [{\"query\": \"LNP DNA delivery\"}, {\"query\": \"Lipid nanoparticles gene therapy\"}, {\"query\": \"Lipid nanoparticles for gene delivery\"}, {\"query\": \"pDNA LNP\"}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:58:31.693993+08:00",
+            "finished_at": "2026-08-17 15:59:49.851287+08:00"
+          },
+          {
+            "step_id": 3,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_9kyMlf5WRTFhdxJOq4hd2grn",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11195186/",
+                      "goal": "Identify the signaling pathway responsible for 100% mortality within 2 days after 1 mg/kg IV luciferase plasmid DNA LNP in naive C57BL/6 mice, and extract the supporting experiments."
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 3312.100622977596,
+              "env_action_ms": 43399.454576021526,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_9kyMlf5WRTFhdxJOq4hd2grn",
+                "name": "visit",
+                "content": "The useful information in https://pmc.ncbi.nlm.nih.gov/articles/PMC11195186/ for user goal Identify the signaling pathway responsible for 100% mortality within 2 days after 1 mg/kg IV luciferase plasmid DNA LNP in naive C57BL/6 mice, and extract the supporting experiments. as follows: \n\nEvidence in page: \n[{'experiment': 'Lethality and acute inflammation after pDNA-LNP administration', 'original_context': 'After IV injecting a commonly used therapeutic dose of 1 mg/kg (~25 μg pDNA per mouse) into naïve C57BL/6 mice, we observed 100% mortality within 2 days for mice that received pDNA-LNPs, compared to 0% for ones that received mRNA-LNPs (Fig. 1a). Furthermore, we noticed extreme lethargy and lack of movement of mice 4-hours after pDNA-LNP administration, using an artificial intelligence (AI) motion-tracking device that we previously validated for detecting infusion reactions (Fig. 1b). Thus, LNPs delivering pDNA at a 1 mg/kg dose, but not nucleoside-modified mRNA at the same dose, induce an acute inflammatory reaction that leads to death within 2 days in naïve mice.'}, {'experiment': 'Sublethal-dose cytokine response implicating antiviral DNA sensing', 'original_context': 'To study the mechanisms underlying pDNA-LNP-induced inflammation, we reduced the pDNA-LNP dose 5-fold to 5 μg pDNA per mouse, ensuring survival and enabling assessment of signaling pathways. Just one day after the administration of 5 μg pDNA-LNP, the mice lost >10% of their body weight, taking ~5 days to return to baseline levels (Fig. 1c). Furthermore, to assess systemic inflammation, we collected plasma 4-hours after the pDNA-LNP IV injection and observed a significant increase in the levels of various pro-inflammatory cytokines (Fig. 1d). Specifically, IFN-β and IL-6 plasma concentrations increased 1400- and 1000-fold, respectively, compared to the mRNA-LNP-treated group (Fig. 1e, 1f). Thus, LNPs loaded with pDNA, but not with nucleoside-modified mRNA, induce a massive cytokine response. Notably, IFN-β is a type 1 IFN that is traditionally known as an antiviral cytokine, hinting that the immune system likely identifies pDNA-LNP administration as a viral infection.'}, {'experiment': 'Toxicity was reproducible across LNP formulations and plasmids', 'original_context': 'To ensure pDNA-LNP toxicity was independent of LNP formulation, we synthesized pDNA-LNPs using 2 other FDA-approved LNP formulations (D-Lin-MC3-DMA and SM-102 ionizable lipids). Regardless of LNP formulation, we observed acute inflammation in vivo (Fig. 1g). Moreover, we observed the same inflammatory response in LNPs loaded with various plasmids (Supplementary Fig. 1).'}, {'experiment': 'Mechanistic rationale for testing cGAS–STING', 'original_context': 'Amongst the well-characterized DNA-sensing pathways, cGAS-STING was frequently reported to induce acute inflammatory responses and significantly upregulate type 1 IFNs in response to viral infections. Interestingly, cGAS activation can occur not only from viral DNA, but any cytosolic DNA. Thus, it serves as a versatile sensor that can also be activated by bacterial DNA, DNA from dying cells, and even self-mitochondrial DNA that is released into the cytosol during cell stress leading to downstream activation of STING (Fig. 2a). As such, we investigated if pDNA-LNPs activate this pathway.'}, {'experiment': 'Genetic evidence from STING-knockout mice', 'original_context': 'To assess the role of the cGAS-STING pathway in pDNA-LNP-induced inflammation, we IV injected pDNA-LNPs in wild type and STING knock out (STING-KO) mice and collected plasma 4-hours later. Note that we used BALB/c mice instead of C57BL/6 mice as the only STING-KO mice that were commercially available were of the BALB/c strain. After IV injection of 5 μg of pDNA-LNPs, we observed significantly lower levels of various pro-inflammatory cytokines in STING-KO mice compared to wild type mice, indicating STING activation as a primary driver of pDNA-LNP inflammation (Fig. 2b). Importantly, IFN-β and IL-6 were down to baseline levels in the STING-KO mice injected with pDNA-LNPs.'}, {'experiment': 'Direct visualization of STING activation in macrophages', 'original_context': 'In addition, using confocal microscopy, we confirmed STING activation in macrophages treated with pDNA - using lipofectamine or LNP - by staining for activated STING (phosphorylated-STING or p-STING) (Fig. 2e). Note that we do not see STING activation in the lipofectamine-only control, indicating it is a pDNA-specific activation rather than carrier-based activation (Fig. 2f).'}, {'experiment': 'Pharmacologic/pathway inhibition with nitro-oleic acid', 'original_context': 'We co-loaded nitro-oleic acid (NOA), an endogenous anti-inflammatory lipid that inhibits STING, into pDNA-LNPs (NOA-pDNA-LNPs). This led to undetectable levels of pDNA-induced STING activation in vitro. While 1 mg/kg (~25 μg) of standard pDNA-LNPs injected intravenously (IV) into naïve C57BL/6 mice induced 100% mortality within 2 days, NOA-pDNA-LNPs induced 0% mortality.'}, {'experiment': 'Confirmation that NOA suppresses STING and downstream TBK1', 'original_context': 'To confirm the reduction in IFN-β production of macrophages treated with NOA-pDNA-LNPs is due to STING inhibition, we performed confocal imaging, staining for activated STING (phosphorylated-STING or p-STING). 4-hours after 1000 ng/mL dose, there was no measurable STING activation in cells treated with NOA-pDNA-LNPs (Fig. 4a, 4b). We also did not detect activation of TANK-binding Kinase 1 (TBK1), a downstream marker of STING activation, in cells that received NOA-pDNA-LNPs (Fig. 4c, 4d).'}, {'experiment': 'In vivo cytokine reduction and survival rescue with NOA', 'original_context': 'We observed significantly lower levels of various pro-inflammatory cytokines (IFN-β, IL-1α, IFN-γ, TNF-α, MCP-1, IL-1β, and IL-6) in mice treated with NOA-pDNA-LNPs compared to pDNA-LNPs (Fig. 4i). Specifically, IFN-β and IL-6 were reduced ~4-fold and ~8-fold, respectively (Fig. 4j, 4k). Most importantly, NOA-pDNA-LNPs completely prevented mortality in C57BL/6 mice compared to standard pDNA-LNPs at the 1 mg/kg dose (Fig. 4l). Notably, the mice still experience weight loss, indicating further improvements are required prior to clinical translation of NOA-pDNA-LNPs.'}]\n\nSummary: \nThe pathway responsible is the cytosolic DNA-sensing cGAS–STING pathway, with STING activation identified as the primary driver of the lethal acute inflammatory response. A 1 mg/kg IV dose of pDNA-LNPs (~25 μg per mouse) caused rapid lethargy and 100% mortality within two days in naïve C57BL/6 mice, whereas matched nucleoside-modified mRNA-LNPs caused no mortality. At a survivable 5 μg dose, pDNA-LNPs produced massive systemic inflammation, including approximately 1,400-fold higher IFN-β and 1,000-fold higher IL-6 than mRNA-LNPs. STING-knockout BALB/c mice had significantly lower cytokines, with IFN-β and IL-6 returning to baseline, providing genetic evidence. Confocal microscopy directly detected phosphorylated STING in macrophages exposed to pDNA delivered by either LNPs or Lipofectamine, but not carrier alone. Finally, co-loading the STING inhibitor nitro-oleic acid eliminated measurable STING and downstream TBK1 activation in vitro, reduced inflammatory cytokines in vivo, and changed mortality at the 1 mg/kg dose from 100% to 0%. These results support cGAS-mediated sensing of cytosolic plasmid DNA and downstream STING signaling as the main mechanism, although residual weight loss after NOA treatment indicates that inflammation was not completely eliminated.\n\n"
+              }
+            ],
+            "started_at": "2026-08-17 15:58:31.693993+08:00",
+            "finished_at": "2026-08-17 15:59:49.851287+08:00"
+          },
+          {
+            "step_id": 4,
+            "assistant_content": {
+              "content": "1. Lipid nanoparticles deliver plasmid DNA into the cytosol.\n2. Cytosolic double-stranded DNA is detected by **cGAS**, which synthesizes cGAMP.\n3. cGAMP activates **STING**, leading through TBK1–IRF3 to massive type I interferon and pro-inflammatory cytokine production.\n4. This acute systemic inflammatory response most likely caused the rapid mortality.\n\nFINAL ANSWER: cGAS–STING signaling pathway",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 8563.092074007727,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 15:58:31.693993+08:00",
+            "finished_at": "2026-08-17 15:59:49.851287+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 15:58:31.693993+08:00",
+        "finished_at": "2026-08-17 15:59:49.851287+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_olympiad_judge",
+          "correct": true,
+          "reason": "Candidate correctly identified the cGAS–STING pathway as the cytosolic DNA sensor leading to lethal type I interferon/inflammatory response."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 4,
+            "total_tool_calls": 6,
+            "avg_tool_calls_per_step": 1.5,
+            "unique_tool_count": 2,
+            "tool_names": [
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "visit"
+            ],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 4,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 4,
+            "mean_ms": 7789.8,
+            "p50_ms": 7201.8,
+            "p90_ms": 11979.3,
+            "p95_ms": 12711.4,
+            "max_ms": 13443.4
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "env_action_ms",
+            "total_steps": 3,
+            "mean_ms": 17355.5,
+            "p50_ms": 6953.7,
+            "p90_ms": 36110.3,
+            "p95_ms": 39754.9,
+            "max_ms": 43399.5
+          },
+          "score": 0
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 15:58:31.693993+08:00",
+            "finished_at": "2026-08-17 15:59:49.851287+08:00",
+            "duration_seconds": 78.16,
+            "total_steps": 4
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 6,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 6,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0,
+            "num_repeated_tools": 0,
+            "repeated_tools": []
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 1,
+            "total_steps": 4,
+            "most_repeated_tool": "search"
+          },
+          "score": 1
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

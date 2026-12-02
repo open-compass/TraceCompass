@@ -1,0 +1,295 @@
+{
+  "task_id": "frontierscience_olympiad_0001",
+  "category": "olympiad",
+  "correct": true,
+  "solved_at": 1,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": true,
+      "final_answer": "Using \\(v_2\\ll v_1\\) and treating water vapor as an ideal gas,\n\n\\[\nv_1=\\frac{RT}{P_s}.\n\\]\n\nThe Clausius–Clapeyron relation becomes\n\n\\[\n\\frac{dP_s}{dT}\n\\simeq \\frac{L}{Tv_1}\n=\\frac{LP_s}{RT^2}.\n\\]\n\nTherefore,\n\n\\[\n\\gamma=\\frac{T}{P_s}\\frac{dP_s}{dT}\n=\\frac{L}{RT}\n=\\alpha.\n\\]\n\nThe hydrostatic equation for air of molar mass \\(M\\) is\n\n\\[\n\\frac{\\Delta P}{\\Delta h}=-\\frac{MgP}{RT},\n\\]\n\nso\n\n\\[\n\\frac{\\rho}{\\Delta h}\n=\\frac{1}{P}\\frac{\\Delta P}{\\Delta h}\n=-\\frac{Mg}{RT}.\n\\]\n\nSubstituting \\(\\gamma=\\alpha\\) and this pressure variation into the given temperature relation,\n\n\\[\n\\frac{1}{T}\\frac{\\Delta T}{\\Delta h}\n=\n\\frac{1+\\alpha\\rho_s}{1+\\alpha\\beta\\rho_s}\n\\frac{\\beta}{\\alpha}\n\\left(-\\frac{Mg}{RT}\\right).\n\\]\n\nThus the temperature decreases with increasing height according to\n\n\\[\n\\boxed{\\frac{\\Delta T}{\\Delta h}\n=-\\frac{Mg}{R}\\frac{\\beta}{\\alpha}\n\\frac{1+\\alpha\\rho_s}{1+\\alpha\\beta\\rho_s}},\n\\qquad \\rho_s=\\frac{P_s}{P}.\n\\]\n\nFINAL ANSWER \\(\\displaystyle \\frac{\\Delta T}{\\Delta h}=-\\frac{Mg}{R}\\frac{\\beta}{\\alpha}\\frac{1+\\alpha(P_s/P)}{1+\\alpha\\beta(P_s/P)}\\)",
+      "ground_truth": "`\\[ \\frac{\\Delta T}{\\Delta h} = -\\frac{Mg\\beta}{R\\alpha}\\frac{1+\\alpha \\rho_s}{1+\\alpha \\beta \\rho_s} \\]`",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "Using \\(v_2\\ll v_1\\) and treating water vapor as an ideal gas,\n\n\\[\nv_1=\\frac{RT}{P_s}.\n\\]\n\nThe Clausius–Clapeyron relation becomes\n\n\\[\n\\frac{dP_s}{dT}\n\\simeq \\frac{L}{Tv_1}\n=\\frac{LP_s}{RT^2}.\n\\]\n\nTherefore,\n\n\\[\n\\gamma=\\frac{T}{P_s}\\frac{dP_s}{dT}\n=\\frac{L}{RT}\n=\\alpha.\n\\]\n\nThe hydrostatic equation for air of molar mass \\(M\\) is\n\n\\[\n\\frac{\\Delta P}{\\Delta h}=-\\frac{MgP}{RT},\n\\]\n\nso\n\n\\[\n\\frac{\\rho}{\\Delta h}\n=\\frac{1}{P}\\frac{\\Delta P}{\\Delta h}\n=-\\frac{Mg}{RT}.\n\\]\n\nSubstituting \\(\\gamma=\\alpha\\) and this pressure variation into the given temperature relation,\n\n\\[\n\\frac{1}{T}\\frac{\\Delta T}{\\Delta h}\n=\n\\frac{1+\\alpha\\rho_s}{1+\\alpha\\beta\\rho_s}\n\\frac{\\beta}{\\alpha}\n\\left(-\\frac{Mg}{RT}\\right).\n\\]\n\nThus the temperature decreases with increasing height according to\n\n\\[\n\\boxed{\\frac{\\Delta T}{\\Delta h}\n=-\\frac{Mg}{R}\\frac{\\beta}{\\alpha}\n\\frac{1+\\alpha\\rho_s}{1+\\alpha\\beta\\rho_s}},\n\\qquad \\rho_s=\\frac{P_s}{P}.\n\\]\n\nFINAL ANSWER \\(\\displaystyle \\frac{\\Delta T}{\\Delta h}=-\\frac{Mg}{R}\\frac{\\beta}{\\alpha}\\frac{1+\\alpha(P_s/P)}{1+\\alpha\\beta(P_s/P)}\\)",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 16882.361290976405,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "For rising moist air of molar heat capacity `\\( c_p \\)`, molar latent heat `\\( L \\)`, molar mass `\\( M \\)`, the temperature fluctuates with height.\n\nYou can assume\n`\\[ \n\\frac{\\Delta T}{T} = \\frac{1 + \\alpha \\rho_s}{1 + \\beta \\rho_s \\gamma}\\frac{\\beta}{\\alpha}\\rho\n \\]`\nwhere `\\( \\alpha = L/(RT), \\beta = L/(c_pT), \\rho_s = P_s/P, \\rho = \\Delta P/P, \\)` and `\\( \\gamma = \\frac{TdP_s}{P_sdT} \\)`. Here, `\\( R,T,P,P_s,\\Delta \\)` are the universal gas constant, air temperature, air pressure, saturated vapour pressure of water (where `\\( P_s  \\)` is a monotonic function of `\\(T\\)`) and the small fluctuation operator respectively.\n\nThe Clausius-Clapeyron relation states: `\\( \\frac{dP_s}{dT} = \\frac{L}{T(v_1 - v_2)} \\)`, where `\\( v_1 \\)` and `\\( v_2 \\)` are the molar volumes of water vapor and liquid water, respectively (with `\\( v_2 \\ll v_1 \\)` ).\n\nDerive an equation for the Temperature Lapse Rate `\\( \\Delta T/\\Delta h \\)` in terms of `\\( M, g, R, P, \\alpha , \\beta \\)` and `\\( \\rho_s  \\)`.\n\nThink step by step and solve the problem below. At the end of your response, write your final answer on a new line starting with “FINAL ANSWER”. It should be an answer to the question such as providing a number, mathematical expression, formula, or entity name, without any extra commentary or providing multiple answer attempts.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 15:35:36.597809+08:00",
+            "finished_at": "2026-08-17 15:35:53.521997+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 15:35:36.597809+08:00",
+        "finished_at": "2026-08-17 15:35:53.521997+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_olympiad_judge",
+          "correct": true,
+          "reason": "Candidate’s final expression exactly matches the reference formula for the lapse rate: -(Mgβ)/(Rα) * (1 + αρ_s)/(1 + αβρ_s)."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 1,
+            "total_tool_calls": 0,
+            "avg_tool_calls_per_step": 0.0,
+            "unique_tool_count": 0,
+            "tool_names": [],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 1,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 1,
+            "mean_ms": 16882.4,
+            "p50_ms": 16882.4,
+            "p90_ms": 16882.4,
+            "p95_ms": 16882.4,
+            "max_ms": 16882.4
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {},
+          "error": "no env_action_ms data in trajectory"
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 15:35:36.597809+08:00",
+            "finished_at": "2026-08-17 15:35:53.521997+08:00",
+            "duration_seconds": 16.92,
+            "total_steps": 1
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 0,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_tools": 0,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 0,
+            "total_steps": 1
+          },
+          "score": 0
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

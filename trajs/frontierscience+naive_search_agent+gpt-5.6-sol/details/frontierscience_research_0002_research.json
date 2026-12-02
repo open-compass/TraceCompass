@@ -1,0 +1,640 @@
+{
+  "task_id": "frontierscience_research_0002",
+  "category": "research",
+  "correct": true,
+  "solved_at": 1,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": true,
+      "final_answer": "# Weak-value scheme for extending the **measured** lifetime of an unstable particle\n\n## 1. Meaning of “lifetime extension”\n\nWeak-value amplification does **not** change the poles of the unstable-particle propagator or the intrinsic widths \\(\\Gamma_j\\) of its decay eigenstates. Instead, it changes the decay-time distribution of a **postselected subensemble**.\n\nIf \\(\\tau_0\\) is the mean decay time without conditioning and \\(\\tau_{\\rm ps}\\) is the mean decay time after selecting a particular final state, the amplification factor is\n\n\\[\n\\boxed{\\mathcal A_\\tau=\\frac{\\tau_{\\rm ps}}{\\tau_0}}.\n\\]\n\nA value \\(\\mathcal A_\\tau>1\\) means that the selected events occur, on average, later than the full ensemble. The price is a reduced event yield.\n\nThe essential ingredients are:\n\n1. prepare a coherent superposition of at least two unstable components;\n2. let them acquire different phases and/or attenuations;\n3. select a final decay channel that projects onto a nearly orthogonal superposition;\n4. use interference to suppress early-time events relative to late-time events.\n\nThroughout, set \\(\\hbar=1\\). It can be restored by replacing \\(\\Delta M\\,t\\) with \\(\\Delta M\\,t/\\hbar\\).\n\n---\n\n# 2. Effective dynamics of an unstable two-level system\n\nConsider two internal states, for example flavor states,\n\n\\[\n|P\\rangle,\\qquad |\\bar P\\rangle,\n\\]\n\nand two decay eigenstates,\n\n\\[\n|P_L\\rangle,\\qquad |P_H\\rangle.\n\\]\n\nA general parameterization is\n\n\\[\n|P_L\\rangle=p_1|P\\rangle+q_1|\\bar P\\rangle,\n\\]\n\n\\[\n|P_H\\rangle=p_2|P\\rangle-q_2|\\bar P\\rangle,\n\\]\n\nwith\n\n\\[\n|p_i|^2+|q_i|^2=1.\n\\]\n\nThe labels \\(L,H\\) can denote light/heavy or simply the two effective modes.\n\n## 2.1 Non-Hermitian Hamiltonian\n\nAfter eliminating the decay products, the surviving unstable subspace is governed by an effective non-Hermitian Hamiltonian\n\n\\[\nH_{\\rm eff}=M-\\frac{i}{2}\\widehat{\\Gamma},\n\\]\n\nwhose right eigenstates satisfy\n\n\\[\nH_{\\rm eff}|P_L\\rangle\n=\n\\left(M_L-\\frac{i}{2}\\Gamma_L\\right)|P_L\\rangle,\n\\]\n\n\\[\nH_{\\rm eff}|P_H\\rangle\n=\n\\left(M_H-\\frac{i}{2}\\Gamma_H\\right)|P_H\\rangle.\n\\]\n\nDefine\n\n\\[\n\\Delta M=M_H-M_L,\n\\qquad\n\\Gamma=\\frac{\\Gamma_L+\\Gamma_H}{2},\n\\qquad\n\\Delta\\Gamma=\\Gamma_H-\\Gamma_L,\n\\]\n\nand\n\n\\[\nM=\\frac{M_L+M_H}{2}.\n\\]\n\nThe complex eigenvalues are\n\n\\[\n\\lambda_L=M_L-\\frac{i}{2}\\Gamma_L,\\qquad\n\\lambda_H=M_H-\\frac{i}{2}\\Gamma_H.\n\\]\n\nNon-Hermiticity describes probability leakage from the unstable subspace into decay products. In a complete theory, the combined particle-plus-decay-products evolution remains unitary.\n\n---\n\n# 3. Preselection\n\n## 3.1 Initial-state preparation\n\nAt \\(t=0\\), prepare a normalized coherent state\n\n\\[\n|\\Psi\\rangle\n=\na_L|P_L\\rangle+a_H|P_H\\rangle.\n\\]\n\nEquivalently,\n\n\\[\n|\\Psi\\rangle=a_P|P\\rangle+a_{\\bar P}|\\bar P\\rangle.\n\\]\n\nFor orthogonal flavor states,\n\n\\[\n|a_P|^2+|a_{\\bar P}|^2=1.\n\\]\n\nExperimentally, the preselection may be implemented by:\n\n- flavor tagging a neutral meson as \\(P^0\\) or \\(\\bar P^0\\);\n- preparing an atomic excited-state superposition with laser pulses;\n- selecting spin or hyperfine states of an unstable particle;\n- using one member of an entangled particle pair to herald the state of the other.\n\nThe initial state must contain both eigencomponents coherently:\n\n\\[\na_La_H\\neq 0.\n\\]\n\nIf only one decay eigenstate is present, there is no two-path interference and ordinary weak-value amplification of the time distribution is unavailable.\n\n## 3.2 Time evolution\n\nThe unnormalized surviving state is\n\n\\[\n|\\Psi(t)\\rangle\n=\ne^{-iH_{\\rm eff}t}|\\Psi\\rangle,\n\\]\n\nor explicitly,\n\n\\[\n\\boxed{\n|\\Psi(t)\\rangle\n=\na_L e^{-iM_Lt-\\Gamma_Lt/2}|P_L\\rangle\n+\na_H e^{-iM_Ht-\\Gamma_Ht/2}|P_H\\rangle.\n}\n\\]\n\nThus the two components acquire:\n\n- a relative phase \\(\\Delta M\\,t\\);\n- a relative attenuation \\(\\Delta\\Gamma\\,t/2\\).\n\nBoth effects are important for postselected interference.\n\n---\n\n# 4. Unpostselected lifetime\n\nThe survival probability is\n\n\\[\nS_\\Psi(t)=\\langle\\Psi(t)|\\Psi(t)\\rangle.\n\\]\n\nIf the decay eigenstates are nonorthogonal, define\n\n\\[\nz=a_L^*a_H\\langle P_L|P_H\\rangle.\n\\]\n\nThen\n\n\\[\nS_\\Psi(t)\n=\n|a_L|^2e^{-\\Gamma_Lt}\n+\n|a_H|^2e^{-\\Gamma_Ht}\n+\n2e^{-\\Gamma t}\n\\operatorname{Re}\\!\\left(\nz e^{-i\\Delta Mt}\n\\right).\n\\]\n\nThe ordinary decay-time density is\n\n\\[\nN(t|\\Psi)=-\\frac{dS_\\Psi(t)}{dt}.\n\\]\n\nAssuming complete decay,\n\n\\[\n\\int_0^\\infty N(t|\\Psi)\\,dt=1.\n\\]\n\nThe unpostselected mean lifetime can be written as\n\n\\[\n\\tau_0\n=\n\\int_0^\\infty tN(t|\\Psi)\\,dt\n=\n\\int_0^\\infty S_\\Psi(t)\\,dt.\n\\]\n\nUsing\n\n\\[\n\\int_0^\\infty e^{-\\Gamma t-i\\Delta Mt}dt\n=\n\\frac{1}{\\Gamma+i\\Delta M},\n\\]\n\none obtains\n\n\\[\n\\boxed{\n\\tau_0\n=\n\\frac{|a_L|^2}{\\Gamma_L}\n+\n\\frac{|a_H|^2}{\\Gamma_H}\n+\n\\frac{2\\left[\n\\Gamma\\,\\operatorname{Re}z+\n\\Delta M\\,\\operatorname{Im}z\n\\right]}\n{\\Gamma^2+\\Delta M^2}.\n}\n\\]\n\nFor orthogonal decay eigenstates, \\(\\langle P_L|P_H\\rangle=0\\), this simplifies to\n\n\\[\n\\boxed{\n\\tau_0=\n\\frac{|a_L|^2}{\\Gamma_L}\n+\n\\frac{|a_H|^2}{\\Gamma_H}.\n}\n\\]\n\nIn particular, for the equal superposition\n\n\\[\n|\\Psi\\rangle=\\frac{|P_L\\rangle+|P_H\\rangle}{\\sqrt2},\n\\]\n\none has\n\n\\[\n\\tau_0=\\frac{1}{2\\Gamma_L}+\\frac{1}{2\\Gamma_H}.\n\\]\n\n---\n\n# 5. Postselection\n\n## 5.1 Abstract final-state selection\n\nChoose a normalized state in the unstable internal space,\n\n\\[\n|\\Phi\\rangle\n=\nb_L|P_L\\rangle+b_H|P_H\\rangle\n=\nb_P|P\\rangle+b_{\\bar P}|\\bar P\\rangle.\n\\]\n\nThe time-dependent transition amplitude is\n\n\\[\n\\mathcal M_\\Phi(t)\n=\n\\langle\\Phi|\\Psi(t)\\rangle.\n\\]\n\nDefine\n\n\\[\nc_L=a_L\\langle\\Phi|P_L\\rangle,\n\\qquad\nc_H=a_H\\langle\\Phi|P_H\\rangle.\n\\]\n\nThen\n\n\\[\n\\boxed{\n\\mathcal M_\\Phi(t)\n=\nc_Le^{-iM_Lt-\\Gamma_Lt/2}\n+\nc_He^{-iM_Ht-\\Gamma_Ht/2}.\n}\n\\]\n\nIts squared magnitude is\n\n\\[\n\\begin{aligned}\nQ_\\Phi(t)\n&=\n|\\mathcal M_\\Phi(t)|^2\\\\\n&=\n|c_L|^2e^{-\\Gamma_Lt}\n+\n|c_H|^2e^{-\\Gamma_Ht}\\\\\n&\\quad+\n2e^{-\\Gamma t}\n\\operatorname{Re}\\!\\left[\nc_L^*c_He^{-i\\Delta Mt}\n\\right].\n\\end{aligned}\n\\]\n\nAfter including channel-dependent decay matrix elements, this is proportional to the decay-time distribution in the selected channel.\n\nThe normalized conditional distribution is\n\n\\[\n\\boxed{\nN(t|\\Psi\\rightarrow\\Phi)\n=\n\\frac{Q_\\Phi(t)}\n{\\displaystyle\\int_0^\\infty Q_\\Phi(t')\\,dt'}.\n}\n\\]\n\nIts conditional mean lifetime is\n\n\\[\n\\boxed{\n\\tau_{\\rm ps}\n=\n\\frac{\\displaystyle\\int_0^\\infty tQ_\\Phi(t)\\,dt}\n{\\displaystyle\\int_0^\\infty Q_\\Phi(t)\\,dt}.\n}\n\\]\n\n## 5.2 How to choose the postselected state\n\nWeak-value amplification requires\n\n\\[\n|\\langle\\Phi|\\Psi\\rangle|\\ll 1,\n\\]\n\nwhile\n\n\\[\n\\langle\\Phi|H_{\\rm eff}|\\Psi\\rangle\n\\]\n\nremains nonzero.\n\nOne can parameterize a nearly orthogonal postselection as\n\n\\[\n|\\Phi\\rangle\n=\n\\sqrt{1-\\epsilon^2}\\,|\\Psi_\\perp\\rangle\n+\n\\epsilon e^{i\\chi}|\\Psi\\rangle,\n\\qquad \\epsilon\\ll1.\n\\]\n\nThen\n\n\\[\n\\langle\\Phi|\\Psi\\rangle=\\epsilon e^{-i\\chi},\n\\]\n\nso the relevant weak value can scale as \\(1/\\epsilon\\). The phase \\(\\chi\\) is chosen so that the imaginary weak value has the sign that reduces the effective decay rate.\n\nThe optimum experimental postselection is not necessarily the mathematically most orthogonal one. It should maximize a precision metric such as\n\n\\[\n\\frac{\\text{lifetime shift}}\n{\\text{statistical and systematic uncertainty}},\n\\]\n\nsubject to an acceptable postselection yield.\n\n---\n\n# 6. Physical implementation through decay products\n\nA particle cannot normally be projected directly after it has decayed. Instead, the decay products implement the projection.\n\nLet \\(|f\\rangle\\) be a measured final state and let \\(T\\) denote the decay transition operator. Define\n\n\\[\nA_f=\\langle f|T|P\\rangle,\n\\qquad\n\\bar A_f=\\langle f|T|\\bar P\\rangle.\n\\]\n\nThe decay amplitude is\n\n\\[\n\\begin{aligned}\n\\mathcal M_f(t)\n&=\n\\langle f|T|\\Psi(t)\\rangle\\\\\n&=\nA_f\\langle P|\\Psi(t)\\rangle\n+\n\\bar A_f\\langle\\bar P|\\Psi(t)\\rangle.\n\\end{aligned}\n\\]\n\nThus selecting \\(|f\\rangle\\) is equivalent to applying the effective bra\n\n\\[\n\\boxed{\n\\langle\\Phi_f|\n\\propto\nA_f\\langle P|\n+\n\\bar A_f\\langle\\bar P|.\n}\n\\]\n\nBy selecting decay channels, polarization, helicity, angular momentum, or kinematic bins, one controls the ratio\n\n\\[\n\\frac{b_P^*}{b_{\\bar P}^*}\n\\propto\n\\frac{A_f}{\\bar A_f}.\n\\]\n\nPossible implementations include:\n\n- photon polarization in radiative meson or atomic decays;\n- angular analysis of daughter particles;\n- helicity-sensitive decay modes;\n- CP-eigenstate final channels;\n- coherent combinations of several experimentally resolved channels.\n\nFor neutral \\(B\\) mesons, one proposed implementation uses \\(B^0\\to K^{*0}\\gamma\\), with the \\(K^*\\) decay mode and photon polarization defining the required postselected superposition.\n\n---\n\n# 7. Weak-value derivation\n\n## 7.1 Separating average decay from weak dynamics\n\nWrite\n\n\\[\nH_{\\rm eff}\n=\n\\left(M-\\frac{i}{2}\\Gamma\\right)I+gA,\n\\]\n\nwhere\n\n\\[\ng=\\frac{\\Delta M}{2},\n\\]\n\nand\n\n\\[\n\\boxed{\nA=\n\\frac{H_{\\rm eff}-(M-i\\Gamma/2)I}{g}.\n}\n\\]\n\nThe transition amplitude becomes\n\n\\[\n\\begin{aligned}\n\\langle\\Phi|e^{-iH_{\\rm eff}t}|\\Psi\\rangle\n&=\ne^{-iMt-\\Gamma t/2}\n\\langle\\Phi|e^{-igtA}|\\Psi\\rangle.\n\\end{aligned}\n\\]\n\nFor sufficiently weak evolution,\n\n\\[\n|gt|\\ll1,\n\\]\n\nexpand\n\n\\[\ne^{-igtA}\\simeq I-igtA.\n\\]\n\nTherefore,\n\n\\[\n\\begin{aligned}\n\\langle\\Phi|e^{-igtA}|\\Psi\\rangle\n&\\simeq\n\\langle\\Phi|\\Psi\\rangle\n-igt\\langle\\Phi|A|\\Psi\\rangle\\\\\n&=\n\\langle\\Phi|\\Psi\\rangle\n\\left(1-igtA_w\\right),\n\\end{aligned}\n\\]\n\nwhere\n\n\\[\n\\boxed{\nA_w=\n\\frac{\\langle\\Phi|A|\\Psi\\rangle}\n{\\langle\\Phi|\\Psi\\rangle}\n}\n\\]\n\nis the weak value.\n\nExponentiating the first-order expression,\n\n\\[\n1-igtA_w\\simeq e^{-igtA_w},\n\\]\n\ngives\n\n\\[\n\\mathcal M_\\Phi(t)\n\\simeq\n\\langle\\Phi|\\Psi\\rangle\ne^{-iMt-\\Gamma t/2}\ne^{-igtA_w}.\n\\]\n\nLet\n\n\\[\nA_w=\\operatorname{Re}A_w+i\\operatorname{Im}A_w.\n\\]\n\nThen\n\n\\[\ne^{-igtA_w}\n=\ne^{-igt\\operatorname{Re}A_w}\ne^{gt\\operatorname{Im}A_w}.\n\\]\n\nConsequently,\n\n\\[\n\\boxed{\n|\\mathcal M_\\Phi(t)|^2\n\\simeq\n|\\langle\\Phi|\\Psi\\rangle|^2\ne^{-\\Gamma t}\ne^{2gt\\,\\operatorname{Im}A_w}.\n}\n\\]\n\nThus the selected distribution behaves approximately as\n\n\\[\nQ_\\Phi(t)\\propto e^{-\\Gamma_{\\rm eff}t},\n\\]\n\nwhere\n\n\\[\n\\boxed{\n\\Gamma_{\\rm eff}\n=\n\\Gamma-2g\\,\\operatorname{Im}A_w\n=\n\\Gamma-\\Delta M\\,\\operatorname{Im}A_w.\n}\n\\]\n\nA positive value of \\(\\operatorname{Im}A_w\\), with the present sign convention, lowers the effective decay rate and extends the conditional lifetime.\n\n## 7.2 Weak-regime lifetime\n\nProvided\n\n\\[\n\\Gamma_{\\rm eff}>0,\n\\]\n\nthe approximate conditional lifetime is\n\n\\[\n\\boxed{\n\\tau_{\\rm ps}\n\\simeq\n\\frac{1}{\\Gamma-2g\\,\\operatorname{Im}A_w}.\n}\n\\]\n\nExpanding to first order,\n\n\\[\n\\begin{aligned}\n\\tau_{\\rm ps}\n&\\simeq\n\\frac{1}{\\Gamma}\n\\frac{1}{1-\\dfrac{2g}{\\Gamma}\\operatorname{Im}A_w}\\\\\n&\\simeq\n\\frac{1}{\\Gamma}\n+\n\\frac{2g}{\\Gamma^2}\\operatorname{Im}A_w.\n\\end{aligned}\n\\]\n\nSince \\(2g=\\Delta M\\),\n\n\\[\n\\boxed{\n\\tau_{\\rm ps}\n\\simeq\n\\frac{1}{\\Gamma}\n+\n\\frac{\\Delta M}{\\Gamma^2}\\operatorname{Im}A_w.\n}\n\\]\n\nIf the reference lifetime is \\(\\tau_0\\simeq1/\\Gamma\\), the weak-regime amplification factor is\n\n\\[\n\\boxed{\n\\mathcal A_\\tau\n\\simeq\n\\frac{\\Gamma}\n{\\Gamma-\\Delta M\\,\\operatorname{Im}A_w}\n\\simeq\n1+\\frac{\\Delta M}{\\Gamma}\\operatorname{Im}A_w.\n}\n\\]\n\nThis is the central WVA result: the imaginary part of the weak value modifies the decay-time envelope.\n\n---\n\n# 8. Why the imaginary weak value affects lifetime\n\nThe real and imaginary parts play different roles:\n\n\\[\n\\mathcal M_\\Phi(t)\n\\propto\ne^{-igt\\operatorname{Re}A_w}\ne^{gt\\operatorname{Im}A_w}.\n\\]\n\nTherefore:\n\n- \\(\\operatorname{Re}A_w\\) produces an amplified phase or energy shift;\n- \\(\\operatorname{Im}A_w\\) changes the amplitude envelope and hence the measured decay rate.\n\nIn physical terms, the two unstable eigencomponents reach the selected final channel with different phases. The postselection can make them interfere destructively at early times while becoming less destructive at later times. After normalization, the selected sample is shifted toward larger \\(t\\).\n\nNo separate external meter is strictly required. The decay time acts as the pointer variable, while the natural Hamiltonian evolution supplies the weak interaction.\n\n---\n\n# 9. Exact conditional lifetime\n\nLarge weak values occur when \\(\\langle\\Phi|\\Psi\\rangle\\) is very small. In that regime, the first-order expansion may fail. The exact two-level result should then be used.\n\nLet\n\n\\[\nC=c_L^*c_H.\n\\]\n\nThe normalization integral is\n\n\\[\nI_0=\\int_0^\\infty Q_\\Phi(t)\\,dt.\n\\]\n\nUsing\n\n\\[\n\\int_0^\\infty e^{-\\Gamma_jt}dt=\\frac{1}{\\Gamma_j}\n\\]\n\nand\n\n\\[\n\\int_0^\\infty e^{-\\Gamma t-i\\Delta Mt}dt\n=\n\\frac{1}{\\Gamma+i\\Delta M},\n\\]\n\none obtains\n\n\\[\n\\boxed{\nI_0\n=\n\\frac{|c_L|^2}{\\Gamma_L}\n+\n\\frac{|c_H|^2}{\\Gamma_H}\n+\n\\frac{2\\Gamma\\,\\operatorname{Re}C\n+\n2\\Delta M\\,\\operatorname{Im}C}\n{\\Gamma^2+\\Delta M^2}.\n}\n\\]\n\nSimilarly,\n\n\\[\nI_1=\\int_0^\\infty tQ_\\Phi(t)\\,dt.\n\\]\n\nBecause\n\n\\[\n\\int_0^\\infty te^{-\\Gamma_jt}dt=\\frac{1}{\\Gamma_j^2}\n\\]\n\nand\n\n\\[\n\\int_0^\\infty te^{-(\\Gamma+i\\Delta M)t}dt\n=\n\\frac{1}{(\\Gamma+i\\Delta M)^2},\n\\]\n\nwe find\n\n\\[\n\\boxed{\n\\begin{aligned}\nI_1\n={}&\n\\frac{|c_L|^2}{\\Gamma_L^2}\n+\n\\frac{|c_H|^2}{\\Gamma_H^2}\\\\\n&+\n\\frac{\n2(\\Gamma^2-\\Delta M^2)\\operatorname{Re}C\n+\n4\\Gamma\\Delta M\\,\\operatorname{Im}C\n}\n{(\\Gamma^2+\\Delta M^2)^2}.\n\\end{aligned}\n}\n\\]\n\nTherefore,\n\n\\[\n\\boxed{\n\\tau_{\\rm ps}=\\frac{I_1}{I_0}.\n}\n\\]\n\nThe exact amplification factor is\n\n\\[\n\\boxed{\n\\mathcal A_\\tau\n=\n\\frac{I_1}{I_0\\,\\tau_0}.\n}\n\\]\n\nThese formulas can be optimized numerically for any specified masses, widths, initial state, decay amplitudes, and experimentally accessible postselection.\n\n---\n\n# 10. Explicit analytic amplification in a symmetric model\n\nA useful model demonstrating more-than-threefold amplification assumes\n\n\\[\n|P_L\\rangle\n=\n\\frac{|P\\rangle+|\\bar P\\rangle}{\\sqrt2},\n\\qquad\n|P_H\\rangle\n=\n\\frac{|P\\rangle-|\\bar P\\rangle}{\\sqrt2},\n\\]\n\nand preselects\n\n\\[\n|\\Psi\\rangle=|P\\rangle\n=\n\\frac{|P_L\\rangle+|P_H\\rangle}{\\sqrt2}.\n\\]\n\nThe reference lifetime is\n\n\\[\n\\tau_0\n=\n\\frac{1}{2\\Gamma_L}+\\frac{1}{2\\Gamma_H}.\n\\]\n\nDefine\n\n\\[\nk=\\frac{\\Gamma_H}{\\Gamma_L}.\n\\]\n\nThen, since\n\n\\[\n\\Gamma=\\frac{\\Gamma_L+\\Gamma_H}{2},\n\\]\n\nthe reference lifetime can also be written as\n\n\\[\n\\boxed{\n\\tau_0=\\frac{(1+k)^2}{4k\\Gamma}.\n}\n\\]\n\nTake the postselected state as\n\n\\[\n|\\Phi\\rangle\n=\nb_P|P\\rangle+b_{\\bar P}|\\bar P\\rangle,\n\\]\n\nwith\n\n\\[\n|b_P|^2+|b_{\\bar P}|^2=1,\n\\]\n\nand define the relative phase through\n\n\\[\nb_Pb_{\\bar P}^*\n=\n|b_P|\\sqrt{1-|b_P|^2}\\,e^{i\\theta}.\n\\]\n\n## 10.1 Weak-splitting limit\n\nConsider\n\n\\[\n\\frac{\\Delta M}{\\Gamma}\\rightarrow0,\n\\]\n\ntogether with\n\n\\[\nk\\rightarrow1,\n\\qquad\n|b_P|\\rightarrow0,\n\\]\n\nwhile keeping\n\n\\[\nx=\\frac{|b_P|}{k-1}\n\\]\n\nfinite. This is a nearly orthogonal postselection because the initial state is \\(|P\\rangle\\), whereas the selected state approaches \\(|\\bar P\\rangle\\).\n\nSubstitution into the exact lifetime formula gives\n\n\\[\n\\boxed{\n\\mathcal A_\\tau(x,\\theta)\n=\n\\frac{\\dfrac38+x\\cos\\theta+x^2}\n{\\dfrac18+\\dfrac{x}{2}\\cos\\theta+x^2}.\n}\n\\]\n\nThe largest amplification occurs for destructive relative phase\n\n\\[\n\\theta=\\pi.\n\\]\n\nThen\n\n\\[\n\\mathcal A_\\tau(x)\n=\n\\frac{x^2-x+\\frac38}\n{x^2-\\frac{x}{2}+\\frac18}.\n\\]\n\nTo find its extrema, differentiate:\n\n\\[\n\\frac{d\\mathcal A_\\tau}{dx}=0.\n\\]\n\nWriting\n\n\\[\nN=x^2-x+\\frac38,\n\\qquad\nD=x^2-\\frac{x}{2}+\\frac18,\n\\]\n\nthe condition is\n\n\\[\nN'D-ND'=0,\n\\]\n\nor\n\n\\[\n(2x-1)\n\\left(x^2-\\frac{x}{2}+\\frac18\\right)\n-\n\\left(x^2-x+\\frac38\\right)\n\\left(2x-\\frac12\\right)\n=0.\n\\]\n\nThe roots are\n\n\\[\nx_\\pm=\\frac{2\\pm\\sqrt2}{4}.\n\\]\n\nAt\n\n\\[\nx_{\\rm max}=\\frac{2-\\sqrt2}{4},\n\\]\n\none obtains\n\n\\[\n\\boxed{\n\\mathcal A_{\\tau,\\max}=2+\\sqrt2\\simeq3.414.\n}\n\\]\n\nAt\n\n\\[\nx_{\\rm min}=\\frac{2+\\sqrt2}{4},\n\\]\n\none obtains\n\n\\[\n\\boxed{\n\\mathcal A_{\\tau,\\min}=2-\\sqrt2\\simeq0.586.\n}\n\\]\n\nThus, within this ideal two-state model,\n\n\\[\n\\boxed{\n\\tau_{\\rm ps}^{\\max}\n=\n(2+\\sqrt2)\\tau_0.\n}\n\\]\n\nThis maximum is a delicate limiting value: the pre- and postselected states become nearly orthogonal, the postselection probability becomes small, and the weak value becomes large. Precise experimental control is therefore required.\n\n---\n\n# 11. Other parameter regimes\n\n## 11.1 \\(\\Delta M\\sim\\Gamma\\)\n\nThe first-order weak expansion is not reliable when the oscillation time is comparable to the decay time. The exact formula must be used.\n\nFor an idealized symmetric-width system with\n\n\\[\n\\Delta M=\\Gamma,\n\\]\n\noptimization gives\n\n\\[\n\\mathcal A_{\\tau,\\max}\n=\n\\frac{3+\\sqrt3}{2}\n\\simeq2.366,\n\\]\n\nand\n\n\\[\n\\mathcal A_{\\tau,\\min}\n=\n\\frac{3-\\sqrt3}{2}\n\\simeq0.634.\n\\]\n\nFor ordinary neutral \\(B\\) mesons,\n\n\\[\n\\frac{\\Delta M}{\\Gamma}\\simeq0.77,\n\\]\n\ndetailed channel optimization gives a possible effective-lifetime amplification of approximately\n\n\\[\n\\mathcal A_\\tau\\simeq2.6.\n\\]\n\n## 11.2 \\(\\Delta M\\gg\\Gamma\\)\n\nWhen many oscillations occur within one lifetime, interference averages out. In the symmetric model,\n\n\\[\n\\mathcal A_{\\tau,\\max}\n=\n\\frac{2k}{1+k}\n=\n\\frac{\\Gamma_H}{\\Gamma},\n\\]\n\nwhile\n\n\\[\n\\mathcal A_{\\tau,\\min}\n=\n\\frac{2}{1+k}\n=\n\\frac{\\Gamma_L}{\\Gamma}.\n\\]\n\nThis approaches classical filtering of long- and short-lived components rather than anomalous weak-value behavior.\n\n---\n\n# 12. Experimental protocol\n\nA practical implementation would proceed as follows.\n\n## Step 1: Produce and tag the particle\n\nPrepare a large sample in a known coherent state,\n\n\\[\n|\\Psi\\rangle=a_L|P_L\\rangle+a_H|P_H\\rangle.\n\\]\n\nRecord the production time \\(t=0\\).\n\n## Step 2: Allow free evolution\n\nThe system evolves under\n\n\\[\nH_{\\rm eff}=M-\\frac{i}{2}\\widehat{\\Gamma}.\n\\]\n\nThe two components accumulate the relative factor\n\n\\[\ne^{-i\\Delta Mt-\\Delta\\Gamma t/2}.\n\\]\n\n## Step 3: Measure decay time\n\nReconstruct the decay vertex or emission time. For relativistic particles, the proper time is\n\n\\[\nt=\\frac{Lm}{|\\mathbf p|},\n\\]\n\nwhere \\(L\\) is the reconstructed flight length.\n\n## Step 4: Postselect the decay products\n\nChoose decay modes, polarization states, helicities, or angular bins that implement an effective state\n\n\\[\n|\\Phi\\rangle=b_P|P\\rangle+b_{\\bar P}|\\bar P\\rangle.\n\\]\n\nThe ratio and phase of \\(b_P/b_{\\bar P}\\) should be tunable or analyzable.\n\n## Step 5: Construct the conditional time distribution\n\nFit the selected events to\n\n\\[\nN(t|\\Psi\\rightarrow\\Phi)\n=\n\\frac{|\\langle\\Phi|e^{-iH_{\\rm eff}t}|\\Psi\\rangle|^2}\n{\\int_0^\\infty\n|\\langle\\Phi|e^{-iH_{\\rm eff}t'}|\\Psi\\rangle|^2dt'}.\n\\]\n\nDetector efficiency, time resolution, acceptance, and backgrounds should be folded into this distribution.\n\n## Step 6: Extract the effective lifetime\n\nEither calculate the sample mean or perform an unbinned likelihood fit for\n\n\\[\n\\tau_{\\rm ps}\n=\n\\frac{\\int tQ_\\Phi(t)dt}{\\int Q_\\Phi(t)dt}.\n\\]\n\nCompare it with the unpostselected lifetime:\n\n\\[\n\\mathcal A_\\tau=\\frac{\\tau_{\\rm ps}}{\\tau_0}.\n\\]\n\n## Step 7: Optimize precision, not amplification alone\n\nFor postselection setting \\(\\Phi\\), minimize the uncertainty on the parameter of interest:\n\n\\[\n\\delta\\tau_{\\rm ps},\\quad\n\\delta(\\Delta M),\\quad\n\\delta(\\Delta\\Gamma),\\quad\n\\delta\\phi_{\\rm CP},\n\\]\n\nrather than maximizing \\(\\mathcal A_\\tau\\) without regard to event loss.\n\n---\n\n# 13. Benefits for precision measurement\n\n## 13.1 Improved timing leverage\n\nA postselected distribution shifted toward later times can provide a larger measurable displacement than the detector’s fixed vertex or timing resolution.\n\n## 13.2 Better separation from prompt backgrounds\n\nPrompt backgrounds are often concentrated near \\(t=0\\). Suppressing early selected events can improve signal-background discrimination.\n\n## 13.3 Amplification of small oscillation or CP effects\n\nThe same interference that changes the lifetime can amplify terms proportional to\n\n\\[\n\\sin(\\Delta Mt),\\qquad\n\\cos(\\Delta Mt),\n\\]\n\nand hence increase sensitivity to:\n\n- small mass splittings;\n- width differences;\n- mixing phases;\n- CP-violating phases;\n- weak helicity amplitudes;\n- nonstandard decay contributions.\n\n## 13.4 More time for manipulation\n\nIn atomic or trapped systems, the selected long-lived subensemble could provide additional time for coherent control, external-field manipulation, or secondary measurements.\n\n---\n\n# 14. Limitations and safeguards\n\n## 14.1 Statistical cost\n\nNear-orthogonal postselection makes\n\n\\[\n|\\langle\\Phi|\\Psi\\rangle|^2\n\\]\n\nsmall. The amplification per successful event rises, but the number of successful events falls. WVA therefore does not generally create unlimited Fisher information. Its main practical advantage is often against technical noise, detector saturation, finite timing resolution, or backgrounds.\n\n## 14.2 Breakdown of the weak approximation\n\nThe approximation\n\n\\[\ne^{-igtA}\\simeq I-igtA\n\\]\n\nis insufficient when the postselection is so close to orthogonal that higher-order terms compete with the first-order term. A practical requirement is stronger than merely \\(gt\\ll1\\); one must also verify that the postselection-enhanced higher-order matrix elements remain small.\n\nFor large amplification, use the exact \\(I_1/I_0\\) expression.\n\n## 14.3 Coherence requirements\n\nEnvironmental interactions, wave-packet separation, flavor mis-tagging, or unresolved decay channels can reduce the interference term\n\n\\[\n2e^{-\\Gamma t}\\operatorname{Re}\n\\left[C e^{-i\\Delta Mt}\\right].\n\\]\n\nLoss of coherence reduces or eliminates the WVA effect.\n\n## 14.4 Channel-dependent efficiencies\n\nDetector acceptance can depend on decay time, angle, helicity, and polarization. These effects must be included in the fit to avoid mistaking selection bias for quantum amplification.\n\n## 14.5 No change of intrinsic widths\n\nThe quantities\n\n\\[\n\\Gamma_L,\\qquad \\Gamma_H\n\\]\n\nare unchanged. What is amplified is\n\n\\[\nE[t\\,|\\,\\text{selected final state}],\n\\]\n\nnot the fundamental lifetime of every particle in the source.\n\n---\n\n# 15. Main result\n\nFor a coherently mixed unstable system, postselection modifies the decay-time distribution through the imaginary weak value of the effective Hamiltonian:\n\n\\[\n\\boxed{\nA_w=\n\\frac{\\langle\\Phi|A|\\Psi\\rangle}\n{\\langle\\Phi|\\Psi\\rangle}.\n}\n\\]\n\nIn the weak regime,\n\n\\[\n\\boxed{\n\\Gamma_{\\rm eff}\n=\n\\Gamma-\\Delta M\\,\\operatorname{Im}A_w,\n}\n\\]\n\nand\n\n\\[\n\\boxed{\n\\tau_{\\rm ps}\n\\simeq\n\\frac{1}{\\Gamma-\\Delta M\\,\\operatorname{Im}A_w}\n\\simeq\n\\frac1\\Gamma+\n\\frac{\\Delta M}{\\Gamma^2}\\operatorname{Im}A_w.\n}\n\\]\n\nFor arbitrary coupling strength, the exact lifetime is\n\n\\[\n\\boxed{\n\\tau_{\\rm ps}\n=\n\\frac{\n\\dfrac{|c_L|^2}{\\Gamma_L^2}\n+\n\\dfrac{|c_H|^2}{\\Gamma_H^2}\n+\n\\dfrac{\n2(\\Gamma^2-\\Delta M^2)\\operatorname{Re}(c_L^*c_H)\n+\n4\\Gamma\\Delta M\\,\\operatorname{Im}(c_L^*c_H)}\n{(\\Gamma^2+\\Delta M^2)^2}\n}{\n\\dfrac{|c_L|^2}{\\Gamma_L}\n+\n\\dfrac{|c_H|^2}{\\Gamma_H}\n+\n\\dfrac{\n2\\Gamma\\operatorname{Re}(c_L^*c_H)\n+\n2\\Delta M\\operatorname{Im}(c_L^*c_H)}\n{\\Gamma^2+\\Delta M^2}\n}.\n}\n\\]\n\nUnder an ideal symmetric two-level construction, the maximum postselected amplification is\n\n\\[\n\\boxed{\n\\mathcal A_{\\tau,\\max}=2+\\sqrt2\\simeq3.414.\n}\n\\]\n\nThe most promising applications are therefore not literal stabilization of particles, but controlled reshaping of decay-time distributions for improved lifetime, mixing, and CP-violation measurements.\n\n**Relevant references:** Mori and Tsutsui, *Phys. Rev. A* **104**, 032202 (2021), [arXiv:2105.12349](https://arxiv.org/abs/2105.12349); Higashino and Mori, weak-value amplification in neutral-\\(B\\) measurements, [arXiv:2011.07560](https://arxiv.org/abs/2011.07560).",
+      "ground_truth": "Points: 1.0, Item:  Describes the time evolution of the unstable particle's state and computes the transition amplitude between the initial preselected to the final postselected state. Assign points as follows: \n\n- **(0.25pts)** Then the probability amplitude that the time evolved state  $|\\\\Psi(t)\\\\rangle$  can be found in the postselected state is \\\\\\[ \\\\langle \\\\Phi | \\\\Psi(t) \\\\rangle = (b_L^\\* + b_H^\\* \\\\langle P_H | P_L \\\\rangle) a_L e^{-\\\\dfrac{\\\\Gamma_L t}{2} - i t M_L} (b_H^\\* + b_L^\\* \\\\langle P_L | P_H \\\\rangle) a_H e^{ \\\\dfrac{\\\\Gamma_H t}{2} - i t M_H} \\\\\\]\n\n  With the shorthand, \\\\\\[ c_L = (b_L^\\* + b_H^\\* \\\\langle P_H | P_L \\\\rangle) a_L, \\\\quad (27) \\] \\[ c_H = (b_H^\\* + b_L^\\* \\\\langle P_L | P_H \\\\rangle) a_H \\\\\\]\n- **(0.25pts)** The corresponding probability becomes \\\\\\[ |\\\\langle \\\\Phi | \\\\Psi(t) \\\\rangle|^2 = |c_L|^2 e^{-\\\\Gamma_L t} + |c_H|^2 e^{-\\\\Gamma_H t} + 2 e^{-\\\\Gamma t} , \\\\text{Re} , \\[c_L^\\* c_H e^{-it \\\\Delta M}\\] \\\\\\]\n- **(0.25pts)** The decay time distribution conditioned by the postselection may then be defined by \\\\\\[ N(t|\\\\Psi \\\\to \\\\Phi) = \\\\dfrac{|\\\\langle \\\\Phi | \\\\Psi(t) \\\\rangle|^2}{\\\\int_0^{\\\\infty} dt , |\\\\langle \\\\Phi | \\\\Psi(t) \\\\rangle|^2} \\\\\\] \n- **(0.25pts)** The conditional lifetime $\\\\tau(\\\\Psi \\\\to \\\\Phi)$ is \\\\\\[ \\\\displaystyle \\\\tau(\\\\Psi \\\\to \\\\Phi) := \\\\int_0^{\\\\infty} dt , t N(t|\\\\Psi \\\\to \\\\Phi) = \\\\dfrac{\\\\int_0^{\\\\infty} dt , t |\\\\langle \\\\Phi | \\\\Psi(t) \\\\rangle|^2}{\\\\int_0^{\\\\infty} dt , |\\\\langle \\\\Phi | \\\\Psi(t) \\\\rangle|^2} \\\\\\]\nPoints: 1.5, Item: Calculates the ratio of the optimal lifetime to the standard lifetime:\n\n\\\\begin{equation}\n\nR = \\\\dfrac{\\\\left( \\\\dfrac{1}{4} + \\\\dfrac{1}{2} |b_P||b\\_{\\\\bar{P}}| \\\\cos \\\\theta \\\\right) k + \\\\left( \\\\dfrac{1}{4} - \\\\dfrac{1}{2} |b_P||b\\_{\\\\bar{P}}| \\\\cos \\\\theta \\\\right) \\\\dfrac{1}{k} + 2k \\\\dfrac{\\\\Gamma^2 - \\\\Delta M^2}{(\\\\Gamma^2 + \\\\Delta M^2)^2} \\\\cdot \\\\dfrac{|b_P|^2 - |b\\_{\\\\bar{P}}|^2}{(1+k)^2} - \\\\dfrac{8 k \\\\Gamma^3 \\\\Delta M}{(1+k)^2 (\\\\Gamma^2 + \\\\Delta M^2)^2} |b_P||b\\_{\\\\bar{P}}| \\\\sin \\\\theta}{\\\\left( \\\\dfrac{1}{4} + \\\\dfrac{1}{2} |b_P||b\\_{\\\\bar{P}}| \\\\cos \\\\theta \\\\right) \\\\dfrac{1+k}{2} + \\\\left( \\\\dfrac{1}{4} - \\\\dfrac{1}{2} |b_P||b\\_{\\\\bar{P}}| \\\\cos \\\\theta \\\\right) \\\\dfrac{1+k}{2k} + \\\\dfrac{\\\\Gamma^2}{\\\\Gamma^2 + \\\\Delta M^2} \\\\cdot \\\\dfrac{|b_P|^2 - |b\\_{\\\\bar{P}}|^2}{2} - \\\\dfrac{\\\\Gamma \\\\Delta M}{\\\\Gamma^2 + \\\\Delta M^2} |b_P||b\\_{\\\\bar{P}}| \\\\sin \\\\theta}. \\\\end{equation}\nPoints: 0.75, Item: Defines the initial (preselected) and final (postselected) specifically in terms of eigenstates of a 2-level system as shown below \n\n\\\\\\[ \\\\ket{\\\\Psi} = a_L \\\\ket{P_L} + a_H \\\\ket{P_H} = a_P \\\\ket{P} + a\\_{\\\\bar{P}} \\\\ket{\\\\bar{P}} \\\\\\] \n\nAnd the postselected state can be written as\n\n\\\\\\[ |\\\\Phi\\\\rangle = b_L |P_L\\\\rangle + b_H |P_H\\\\rangle = b_P |P\\\\rangle + \\\\bar{b}\\_P |\\\\bar{P}\\\\rangle \\\\\\] \n\nFor coefficients $a_L, a_H, b_L, b_H$ satisfying the normalization condition.\nPoints: 1.0, Item: Evaluates the lifetime in the case of a standard non-postselected experiment, noting that, as long as the two eigenstates are non-orthogonal  $\\\\langle P_L | P_H \\\\rangle \\\\neq 0$,  the lifetime depends on the choice of the initial state  $\\\\Psi$: \n\n\\\\\\[\\\\tau(\\\\Psi) := \\\\int\\_{0}^{\\\\infty} dt , t N(t|\\\\Psi) = 2 \\\\Delta M  \\\\text{Re} , \\[a_L^\\* a_H \\\\langle P_L | P_H \\\\rangle\\] \\\\dfrac{2 \\\\Gamma \\\\Delta M}{(\\\\Gamma^2 + \\\\Delta M^2)^2}. \\\\\\]\nPoints: 1.25, Item: Explains how WVA affects the particle lifetime by identifying the dependence of the lifetime on the weak-value, and provides an expression for the weak-value. Assign points as follows: \n\n- **(0.125pts)** The transition probability is directly affected by the imaginary part of the weak value of the Hamiltonian. \n- **(1pt)** The expression for the lifetime is \n\n  \\\\\\[ \\\\tau(\\\\Psi \\\\to \\\\Phi) \\\\simeq \\\\dfrac{1}{\\\\Gamma} + \\\\dfrac{2g}{\\\\Gamma^2} \\\\operatorname{Im}\\[A_w\\] \\\\\\]\n\n  which shows that the lifetime of a decaying particle can effectively be altered by varying the postselected state \\\\( |\\\\Phi\\\\rangle \\\\) on which the weak value \\\\( A_w \\\\) depends. This should be reasonable because \\\\( A_w \\\\) is the weak value of the normalized Hamiltonian \\\\( \\\\hat{A} \\\\) which dictates the time evolution of the system. \n- **(0.125pts)** In the context of weak value amplification applied to the present system, one may say that the lifetime may be enlarged by tuning the postselection properly relative to the constant \\\\( g \\\\). \nPoints: 0.75, Item: Highlights the potential impact on precision measurements and future advancements in particle physics. In particular:\n\n- Prolonging the lifetime of elementary particles\n- Applications in measuring CP violation in B-mesons by prolonging their lifetime.  \nPoints: 0.5, Item: Includes all relevant assumptions and approximations, i.e.\n\n1. \\\\( \\\\Delta M / \\\\Gamma \\\\ll 1 \\\\), so that the coupling  \\\\(g\\\\) is sufficiently small to satisfy the WVA approximation.\n2. Considering a basic two-level system of unstable states dictated by a standard non-Hermitian Hamiltonian.\nPoints: 1.0, Item: Introduces the quantum mechanical formalism for unstable particles, including the non-Hermitian Hamiltonian. \n\nThe non-Hermitian Hamiltonian may in general be characterized by the eigenvalue equations, \\\\begin{equation} \\\\hat{H} \\\\ket{P_L} = \\\\left( M_L - \\\\dfrac{i}{2} \\\\Gamma_L \\\\right) \\\\ket{P_L}, \\\\end{equation} \\\\begin{equation} \\\\hat{H} \\\\ket{P_H} = \\\\left( M_H - \\\\dfrac{i}{2} \\\\Gamma_H \\\\right) \\\\ket{P_H}, \\\\end{equation} where $M_L, M_H, \\\\Gamma_L, \\\\Gamma_H$ are real positive numbers specifying the eigenvalues of the two unstable eigenstates, $\\\\ket{P_L}$ and $\\\\ket{P_H}$. Obviously, $M_L, M_H$ and $\\\\Gamma_L, \\\\Gamma_H$ are related to the mass and the width of the decay of the respective eigenstates. For definiteness, we take $M_L \\\\leq M_H$ below. \nPoints: 0.75, Item: Provides a clear and concise overview of weak value amplification (WVA) and its applications. Assign points as follows: \n\n\n- **(0.25pts)** One chooses the initial state ( |\\\\psi\\\\rangle ) and the final state ( |\\\\phi\\\\rangle ) and treats them equally. The choices of the two states, ( |\\\\psi\\\\rangle ) and ( |\\\\phi\\\\rangle ), are referred to as \\\\textit{preselection} and \\\\textit{postselection}, respectively. \n- **(0.125pts)** The Weak Value is given by\n\n  \\\\begin{equation} A_w = \\\\frac{\\\\langle \\\\phi | \\\\hat{A} | \\\\psi \\\\rangle}{\\\\langle \\\\phi | \\\\psi \\\\rangle} \\\\end{equation} \n- **(0.125pts)** It is produced by a procedure called weak measurement in which one implements the postselection at the end of the measurement in addition to the preselection made at the beginning. \n- **(0.25pts)** The weak measurement can be used for precision measurement of parameters that are otherwise difficult to detect. This intriguing possibility arises thanks to the freedom in implementing the postselection in relation to the preselection. To be more explicit, the weak value ( A_w ) can possibly be amplified by choosing the two states ( |\\\\psi\\\\rangle ) and ( |\\\\phi\\\\rangle ) such that the denominator of ( A_w ) is rendered small while the numerator is kept finite.\n\n\n\nPoints: 1.5, Item: Using the equation obtained for the lifetime amplification, finds the maximum: \\\\(R\\_{\\\\text{max}} = 2 + \\\\sqrt{2} \\\\simeq 3.414\\\\)",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_PRhodmHP6hCjtCOYETe65gme",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "weak value amplification lifetime unstable particles non-Hermitian Hamiltonian postselection lifetime amplification"
+                    }
+                  }
+                },
+                {
+                  "id": "call_9SLvANqFzGGdSMzXkvHeTiEa",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "weak measurement increase lifetime unstable state weak value decay rate postselection"
+                    }
+                  }
+                },
+                {
+                  "id": "call_IDakqBXRK3OQeUjgirFkJ5sx",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "weak value amplification particle lifetime neutral meson decay postselection"
+                    }
+                  }
+                },
+                {
+                  "id": "call_JcX66JXeOrvfCV8m6IA0izAK",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "weak value decay constant non-Hermitian Hamiltonian lifetime amplification"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 7229.243959009182,
+              "env_action_ms": 67229.0552520426,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "Context: Weak value amplification (WVA) is an approach to amplifying physical quantities through a process called postselection, where one selects an appropriate final state to enhance the desired signal. This method has proven beneficial in precision measurements across fields such as optics, neutron systems, and cold atomic systems. Given this success, an intriguing question arises: could weak value amplification also extend the measurable lifetime of unstable particles?         \nQuestion: Develop a general and detailed scheme for applying weak value amplification (WVA) specifically to extend and measure the lifetime of unstable particles. The scheme should include the following elements:\nPreselection: Describe the initial state selection and preparation. Discuss the potential benefits of applying WVA to extend and measure particle lifetimes.\nPostselection: Explain the criteria and methodology for selecting a final state that will maximize lifetime amplification, demonstrating how these selections influence measurement outcomes.\nTime-evolution: Present the quantum mechanical formalism relevant to unstable particles, including the use of a non-Hermitian Hamiltonian.  Detail the interaction process that allows WVA to affect the lifetime measurement. Explain any intermediate steps necessary for the amplification effect to occur.\nCalculation of Amplification Factor: Derive the amplification factor explicitly, showing how the lifetime can be prolonged using WVA, including assumptions and approximations where relevant.\nHighlights the potential impact on precision measurements and future advancements in particle physics.\n\nThink step by step and solve the problem below. In your answer, you should include all intermediate derivations, formulas, important steps, and justifications for how you arrived at your answer. Be as detailed as possible in your response.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_PRhodmHP6hCjtCOYETe65gme",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"weak value amplification lifetime unstable particles non-Hermitian Hamiltonian postselection lifetime amplification\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Weak-value amplification and the lifetime of a decaying particle\", \"link\": \"https://link.aps.org/doi/10.1103/PhysRevA.104.032202\", \"snippet\": \"by Y Mori · 2021 · Cited by 3 — The weak-value amplification can be achieved by taking a step called postselection, in which one chooses the final state in the physical process ...\", \"position\": 1}, {\"title\": \"arXiv:2105.12349v3 [quant-ph] 18 Aug 2021\", \"link\": \"https://arxiv.org/pdf/2105.12349\", \"snippet\": \"by Y Mori · 2021 · Cited by 3 — We study the possibility of varying the measured lifetime of a decaying particle based on the technique of weak value amplification in which an ...\", \"position\": 2}, {\"title\": \"Weak-value amplification and the lifetime of a decaying ...\", \"link\": \"https://www.researchgate.net/publication/354295206_Weak-value_amplification_and_the_lifetime_of_a_decaying_particle\", \"snippet\": \"We study the possibility of varying the measured lifetime of a decaying particle based on the technique of weak value amplification in which an additional ...\", \"position\": 3}, {\"title\": \"Weak value amplification and the lifetime of decaying particle\", \"link\": \"https://qubitsok.com/papers/2105.12349\", \"snippet\": \"The paper shows that postselection via weak-value amplification can alter the measured lifetime of a two-level decaying quantum system, potentially prolonging ...\", \"position\": 4}, {\"title\": \"Weak value amplification in high energy physics: A case study ...\", \"link\": \"https://link.aps.org/doi/10.1103/PhysRevD.104.033001\", \"snippet\": \"by S Higashino · 2021 · Cited by 2 — Here we report the feasibility of utilizing the technique of weak value amplification in high-energy particle physics, especially in measuring ...\", \"position\": 5}, {\"title\": \"Weak value amplification in high energy physics\", \"link\": \"https://da.lib.kobe-u.ac.jp/da/kernel/90008562/90008562.pdf\", \"snippet\": \"The success of the weak value amplification hinges on the capability of exploiting the freedom of postselection. In high-energy experiments ...\", \"date\": \"Aug 9, 2021\", \"position\": 6}, {\"title\": \"Weak Value Amplification\", \"link\": \"https://www.bohrium.com/en/sciencepedia/feynman/keyword/weak_value_amplification\", \"snippet\": \"Weak value amplification is a quantum measurement technique that produces an anomalously large measurement outcome for a very subtle effect.\", \"position\": 7}, {\"title\": \"Weak-value amplification beyond the standard quantum ...\", \"link\": \"https://ui.adsabs.harvard.edu/abs/arXiv:1504.04777\", \"snippet\": \"In a weak measurement with postselection, a measurement value, called the weak value, can be amplified beyond the eigenvalues of an observable.\", \"position\": 8}, {\"title\": \"Weak Value Amplification for Nonunitary Evolution\", \"link\": \"https://digitalcommons.chapman.edu/cgi/viewcontent.cgi?article\", \"snippet\": \"by WT Liu · 2019 · Cited by 6 — We discuss interferometric parameter estimation of the amplitude, instead of the phase, via weak value amplification.\", \"position\": 9}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_9SLvANqFzGGdSMzXkvHeTiEa",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"weak measurement increase lifetime unstable state weak value decay rate postselection\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Dynamical discontinuities in repeated weak measurements revealed by ...\", \"link\": \"https://journals.aps.org/pra/accepted/10.1103/394k-lj6s\", \"snippet\": \"This work demonstrates that repeated weak measurements together with postselection can produce sharp dynamical discontinuities in meter observables, ...\", \"position\": 1}, {\"title\": \"Weak value and measurement in precision sensing - AIP Publishing\", \"link\": \"https://pubs.aip.org/aip/apr/article/12/2/021315/3346213/Weak-value-and-measurement-in-precision-sensing\", \"snippet\": \"Weak measurement refers to a type of quantum measurement that disturbs the system very little. The pre- and postselections give rise to the ...\", \"date\": \"May 6, 2025\", \"position\": 2}, {\"title\": \"Weak \\\"Measurement\\\": The General Idea and Postselection (Lecture 5)\", \"link\": \"https://www.youtube.com/watch?v=kxV9Dkl4HYs\", \"snippet\": \"Sir Anthony Leggett's lecture on weak \\\"measurement\\\": the general idea and postselection, during his 2011 summer lecture series at the ...\", \"date\": \"Sep 7, 2011\", \"position\": 3}, {\"title\": \"Weak Measurements Protocol in Quantum Systems - Emergent Mind\", \"link\": \"https://www.emergentmind.com/topics/weak-measurements-protocol\", \"snippet\": \"Weak measurements protocol is a quantum measurement strategy that uses weak system–meter coupling and post-selection to extract weak values ...\", \"date\": \"Dec 7, 2025\", \"position\": 4}, {\"title\": \"Anomalous Weak Values Without Post-Selection - Quantum Journal\", \"link\": \"https://quantum-journal.org/papers/q-2019-10-14-194/\", \"snippet\": \"A weak measurement performed on a pre- and post-selected quantum system can result in an average value that lies outside of the observable's ...\", \"date\": \"Oct 14, 2019\", \"position\": 5}, {\"title\": \"Weak-value amplification and the lifetime of a decaying particle\", \"link\": \"https://link.aps.org/doi/10.1103/PhysRevA.104.032202\", \"snippet\": \"The weak-value amplification can be achieved by taking a step called postselection, in which one chooses the final state in the physical process ...\", \"date\": \"Sep 1, 2021\", \"position\": 6}, {\"title\": \"Time-dependent quantum weak values: Decay law for postselected ...\", \"link\": \"https://ui.adsabs.harvard.edu/abs/2009PhRvA..79c2103D/abstract\", \"snippet\": \"In this paper I consider weak measurements performed on time-dependent preselected and postselected ensembles, with emphasis on the decay of excited states.\", \"position\": 7}, {\"title\": \"What Weak Measurements and Weak Values Really Mean: Reply to Kastner\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6961487/\", \"snippet\": \"But when using weak values, and thus both pre- and postselection at the same time, all outcomes can be easily found (up to minor corrections ...\", \"date\": \"Apr 6, 2017\", \"position\": 8}, {\"title\": \"Weak Measurements (WM): Concepts - QuIC Lab\", \"link\": \"https://www.rri.res.in/quic/wm_concepts.php\", \"snippet\": \"If we vary the post-selected state |ψ(tf)⟩ | ψ ( t f ) ⟩ , then the weak value also changes and by appropriate post-selection, the weak value can be amplified ...\", \"position\": 9}, {\"title\": \"[PDF] Dynamical discontinuities in repeated weak measurements ... - HAL\", \"link\": \"https://hal.science/hal-05623548/document\", \"snippet\": \"Repeated weak measurements with post-selection can produce abrupt changes in long-time meter observables, revealing weak values as tunable ...\", \"date\": \"May 15, 2026\", \"position\": 10}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_IDakqBXRK3OQeUjgirFkJ5sx",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"weak value amplification particle lifetime neutral meson decay postselection\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Weak-value amplification and the lifetime of a decaying particle\", \"link\": \"https://link.aps.org/doi/10.1103/PhysRevA.104.032202\", \"snippet\": \"The weak-value amplification can be achieved by taking a step called postselection, in which one chooses the final state in the physical process ...\", \"date\": \"Sep 1, 2021\", \"position\": 1}, {\"title\": \"Weak value amplification and the lifetime of decaying particle - arXiv\", \"link\": \"https://arxiv.org/abs/2105.12349\", \"snippet\": \"We study the possibility of varying the measured lifetime of a decaying particle based on the technique of weak value amplification in which an ...\", \"date\": \"May 26, 2021\", \"position\": 2}, {\"title\": \"Weak value amplification in high energy physics: A case study for ...\", \"link\": \"https://link.aps.org/doi/10.1103/PhysRevD.104.033001\", \"snippet\": \"We have shown that the effect of postselection is clearly seen in the time distribution of the meson decay, and that the postselection has the ...\", \"date\": \"Aug 9, 2021\", \"position\": 3}, {\"title\": \"Weak-value amplification and the lifetime of a decaying particle\", \"link\": \"https://www.researchgate.net/publication/354295206_Weak-value_amplification_and_the_lifetime_of_a_decaying_particle\", \"snippet\": \"We study the possibility of varying the measured lifetime of a decaying particle based on the technique of weak value amplification in which an additional ...\", \"position\": 4}, {\"title\": \"[PDF] Weak value amplification in high energy physics: A case study for ...\", \"link\": \"https://da.lib.kobe-u.ac.jp/da/kernel/90008562/90008562.pdf\", \"snippet\": \"We have shown that the effect of postselection is clearly seen in the time distribution of the B meson decay, and that the postselection has the ...\", \"date\": \"Aug 9, 2021\", \"position\": 5}, {\"title\": \"Weak value amplification and the lifetime of decaying particle - qubitsok\", \"link\": \"https://qubitsok.com/papers/2105.12349\", \"snippet\": \"The paper shows that postselection via weak-value amplification can alter the measured lifetime of a two-level decaying quantum system ...\", \"date\": \"May 25, 2021\", \"position\": 6}, {\"title\": \"Weak Value Amplification of Photons in Optical Nonlinear Medium, Opto ...\", \"link\": \"https://www.mdpi.com/2304-6732/11/4/291\", \"snippet\": \"weak values emerge when weak measurements are combined with a procedure called postselection.\", \"position\": 7}, {\"title\": \"Weak value amplification in high energy physics: A case study for ...\", \"link\": \"https://www.researchgate.net/publication/353785462_Weak_value_amplification_in_high_energy_physics_A_case_study_for_precision_measurement_of_CP_violation_in_B_meson_decays\", \"snippet\": \"Here we report the feasibility of utilizing the technique of weak value amplification in high-energy particle physics, especially in measuring the CP-violating ...\", \"position\": 8}, {\"title\": \"[PDF] arXiv:2011.07560v4 [quant-ph] 9 Jul 2021\", \"link\": \"https://arxiv.org/pdf/2011.07560\", \"snippet\": \"weak value amplification, the effective lifetime of the decay mode is expected to be prolonged statistically due to the postselection. ...\", \"date\": \"Jul 9, 2021\", \"position\": 9}, {\"title\": \"Inefficiency of Signal Amplification by Post-selection - NASA/ADS\", \"link\": \"https://ui.adsabs.harvard.edu/abs/2014JPSCP...1a2037T/abstract\", \"snippet\": \"The weak value becomes infinitely large when the post- selected state is orthogonal to pre-selected state. By using this feature, the weak measurement has been ...\", \"position\": 10}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_JcX66JXeOrvfCV8m6IA0izAK",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"weak value decay constant non-Hermitian Hamiltonian lifetime amplification\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Weak-value amplification and the lifetime of a decaying particle\", \"link\": \"https://link.aps.org/doi/10.1103/PhysRevA.104.032202\", \"snippet\": \"by Y Mori · 2021 · Cited by 3 — We study the possibility of varying the measured lifetime of a decaying particle based on the technique of weak value amplification in which ...\", \"position\": 1}, {\"title\": \"Weak-value amplification and the lifetime of a decaying ...\", \"link\": \"https://www.researchgate.net/publication/354295206_Weak-value_amplification_and_the_lifetime_of_a_decaying_particle\", \"snippet\": \"the lifetime may be prolonged more than three times compared to the original one, non-Hermitian Hamiltonians can be both continuous and complex valued;\", \"position\": 2}, {\"title\": \"arXiv:2105.12349v3 [quant-ph] 18 Aug 2021\", \"link\": \"https://arxiv.org/pdf/2105.12349\", \"snippet\": \"by Y Mori · 2021 · Cited by 3 — We study the possibility of varying the measured lifetime of a decaying particle based on the technique of weak value amplification in which an ...\", \"position\": 3}, {\"title\": \"Inferring expectation value of non-Hermitian operator and ...\", \"link\": \"https://www.rri.res.in/quic/wm_activities.php\", \"snippet\": \"The advantages of this method in simulating weak value in the region of amplification is experimentally demonstrated.\", \"position\": 4}, {\"title\": \"Weak value amplification and the lifetime of decaying particle\", \"link\": \"https://qubitsok.com/papers/2105.12349\", \"snippet\": \"The paper shows that postselection via weak-value amplification can alter the measured lifetime of a two-level decaying quantum system, ...\", \"date\": \"May 25, 2021\", \"position\": 5}, {\"title\": \"Weak value amplification in high energy physics: A case study ...\", \"link\": \"https://link.aps.org/doi/10.1103/PhysRevD.104.033001\", \"snippet\": \"by S Higashino · 2021 · Cited by 2 — Here we report the feasibility of utilizing the technique of weak value amplification in high-energy particle physics, especially in measuring ...\", \"position\": 6}, {\"title\": \"Non-Hermitian physics in photonic systems\", \"link\": \"https://www.spiedigitallibrary.org/journals/photonics-insights/volume-4/issue-3/R09/Non-Hermitian-physics-in-photonic-systems/10.3788/PI.2025.R09.full\", \"snippet\": \"by L Xiao · 2025 · Cited by 22 — a non-Hermitian Hamiltonian can be used to approximate the cavity mode decay[102]. In this case, photon escape is treated as continuous loss,\", \"position\": 7}, {\"title\": \"Weak Value Amplification\", \"link\": \"https://www.bohrium.com/en/sciencepedia/feynman/keyword/weak_value_amplification\", \"snippet\": \"Weak value amplification is a quantum measurement technique that produces an anomalously large measurement outcome for a very subtle effect.\", \"position\": 8}, {\"title\": \"Complex Eigenvalues: Physics with Non-Hermitian Hamiltonians\", \"link\": \"https://www.youtube.com/watch?v=odtX4cF8eR4\", \"snippet\": \"In this video we explore the fascinating world of non-Hermitian physics, where systems governed by non-Hermitian Hamiltonians reveal unique ...\", \"date\": \"2 years ago\", \"position\": 9}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 14:20:39.225751+08:00",
+            "finished_at": "2026-08-17 14:24:49.168489+08:00"
+          },
+          {
+            "step_id": 2,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_OcLWbxGNj4AUxMvIb58YGPaA",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://arxiv.org/pdf/2105.12349",
+                      "goal": "Extract the complete model, equations, pre/postselected states, non-Hermitian Hamiltonian, lifetime distribution, amplification factor derivation and limitations."
+                    }
+                  }
+                },
+                {
+                  "id": "call_nQEjeRRDV9X3Wxxgf69tc6KK",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://arxiv.org/pdf/2011.07560",
+                      "goal": "Extract relevant formalism for weak-value amplification of particle decay time, especially B meson example, equations and interpretation."
+                    }
+                  }
+                },
+                {
+                  "id": "call_jA3r9Wqsc1QgB19T1Rf7MSpD",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://arxiv.org/abs/2105.12349",
+                      "goal": "Find abstract, metadata and source context."
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 6827.752545999829,
+              "env_action_ms": 141154.0996999829,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_OcLWbxGNj4AUxMvIb58YGPaA",
+                "name": "visit",
+                "content": "The useful information in https://arxiv.org/pdf/2105.12349 for user goal Extract the complete model, equations, pre/postselected states, non-Hermitian Hamiltonian, lifetime distribution, amplification factor derivation and limitations. as follows: \n\nEvidence in page: \n{'model_and_non_hermitian_hamiltonian': ['The unstable particle is modeled phenomenologically by a non-Hermitian Hamiltonian Ĥ with two right eigenstates: Ĥ|P_L⟩ = (M_L − iΓ_L/2)|P_L⟩ and Ĥ|P_H⟩ = (M_H − iΓ_H/2)|P_H⟩, where M_L ≤ M_H and Γ_L, Γ_H > 0. The parameters M_L,H are masses or energies and Γ_L,H are decay widths.', 'Because Ĥ is non-Hermitian, |P_L⟩ and |P_H⟩ need not be orthogonal. They are expressed in an orthonormal measurement basis {|P⟩, |P̄⟩} as |P_L⟩ = p₁|P⟩ + q₁|P̄⟩ and |P_H⟩ = p₂|P⟩ − q₂|P̄⟩, with |pᵢ|² + |qᵢ|² = 1.', 'The measurement is assumed to be made through the orthogonal states |P⟩ and |P̄⟩ rather than through the generally nonorthogonal energy eigenstates; therefore the biorthogonal weak-value modification discussed for measurements through energy eigenstates is not used.', 'If the interchange operator D̂, defined by D̂|P⟩ = |P̄⟩ and D̂|P̄⟩ = |P⟩, is a symmetry, [Ĥ,D̂] = 0, the energy eigenstates may be simultaneous eigenstates of D̂. This gives pᵢ = ±qᵢ = 1/√2 up to a common phase.'], 'preselected_state_and_time_evolution': ['The normalized preselected state at t = 0 is |Ψ⟩ = a_L|P_L⟩ + a_H|P_H⟩ = a_P|P⟩ + a_P̄|P̄⟩, with |a_P|² + |a_P̄|² = 1 and a_P = a_Lp₁ + a_Hp₂, a_P̄ = a_Lq₁ − a_Hq₂.', 'Its evolution is |Ψ(t)⟩ = exp(−itĤ)|Ψ⟩ = a_L exp(−Γ_Lt/2 − iM_Lt)|P_L⟩ + a_H exp(−Γ_Ht/2 − iM_Ht)|P_H⟩.', 'Define ΔM = M_H − M_L and Γ = (Γ_L + Γ_H)/2. The survival norm is |||Ψ(t)⟩||² = |a_L|²e^(−Γ_Lt) + |a_H|²e^(−Γ_Ht) + 2e^(−Γt)Re[a_L* a_H⟨P_L|P_H⟩e^(−iΔMt)].'], 'unconditional_decay_distribution_and_lifetime': ['The unconditional decay-time distribution is N(t|Ψ) = −d|||Ψ(t)⟩||²/dt. Explicitly, N(t|Ψ) = |a_L|²Γ_Le^(−Γ_Lt) + |a_H|²Γ_He^(−Γ_Ht) + 2Γe^(−Γt)Re[a_L* a_H⟨P_L|P_H⟩e^(−iΔMt)] − 2ΔMe^(−Γt)Im[a_L* a_H⟨P_L|P_H⟩e^(−iΔMt)]. It is normalized so that ∫₀∞N(t|Ψ)dt = 1.', 'When Γ_L = Γ_H and ⟨P_H|P_L⟩ = 0, the distribution reduces to N(t|Ψ) = Γe^(−Γt).', 'Writing z = a_L* a_H⟨P_L|P_H⟩, the exact lifetime τ(Ψ) = ∫₀∞tN(t|Ψ)dt is τ(Ψ) = |a_L|²/Γ_L + |a_H|²/Γ_H + [2Γ(Γ²−ΔM²)Re(z) − 2ΔM(Γ²−ΔM²)Im(z) + 4Γ²ΔM Im(z) + 4ΓΔM²Re(z)]/(Γ²+ΔM²)². Consequently, if ⟨P_L|P_H⟩ ≠ 0, the lifetime generally depends on the initial state.'], 'postselected_state_and_physical_implementation': ['The postselected state is |Φ⟩ = b_L|P_L⟩ + b_H|P_H⟩ = b_P|P⟩ + b_P̄|P̄⟩, with |b_P|² + |b_P̄|² = 1, b_P = b_Lp₁ + b_Hp₂ and b_P̄ = b_Lq₁ − b_Hq₂.', 'The proposed implementation uses correlations between postselected states and decay modes. In atomic spontaneous emission, photon polarization can specify the postselected state. For B-meson decay, photon polarization or charged-lepton scattering angles, aided by CP symmetry, were considered. The analysis assumes these methods permit the postselected state to be chosen freely.'], 'weak_value_formulation': ['The transition amplitude is ⟨Φ|Ψ(t)⟩ = ⟨Φ|e^(−itĤ)|Ψ⟩. In the linear-time approximation, it becomes ⟨Φ|Ψ(t)⟩ ≈ ⟨Φ|Ψ⟩(1 − itH_w) ≈ ⟨Φ|Ψ⟩exp[t Im(H_w) − it Re(H_w)], where H_w = ⟨Φ|Ĥ|Ψ⟩/⟨Φ|Ψ⟩.', 'The Hamiltonian is separated into an average evolution and a normalized part: Ĥ = (M − iΓ/2)1̂ + gÂ, with M = (M_L+M_H)/2, g = ΔM/2, and Â = [Ĥ − (M − iΓ/2)1̂]/g.', 'Thus ⟨Φ|Ψ(t)⟩ = e^(−Γt/2)e^(−iMt)⟨Φ|e^(−itgÂ)|Ψ⟩. The normalized weak value is A_w = ⟨Φ|Â|Ψ⟩/⟨Φ|Ψ⟩, and the approximate transition probability is |⟨Φ|Ψ(t)⟩|² ≈ e^(−Γt)|⟨Φ|Ψ⟩|²e^[2tg Im(A_w)].', 'Since the overall decay suppresses t substantially larger than 1/Γ, the linear approximation requires tg = tΓ(ΔM/2Γ) ≪ 1 and is therefore justified over the relevant time range when ΔM ≪ Γ.', 'With c_L = (b_L* + b_H*⟨P_H|P_L⟩)a_L and c_H = (b_H* + b_L*⟨P_L|P_H⟩)a_H, the normalized-Hamiltonian weak value is A_w = [(c_H−c_L)/(c_H+c_L)]·[1 − i(Γ_H−Γ_L)/(2ΔM)]. Its components are Re(A_w) = (|c_H|²−|c_L|²)/|c_H+c_L|² + [Im(c_L* c_H)/|c_H+c_L|²](Γ_H−Γ_L)/ΔM and Im(A_w) = −[(|c_H|²−|c_L|²)/|c_H+c_L|²](Γ_H−Γ_L)/(2ΔM) + 2Im(c_L* c_H)/|c_H+c_L|².'], 'exact_conditional_distribution_and_lifetime': ['The exact postselected amplitude is ⟨Φ|Ψ(t)⟩ = c_Le^(−Γ_Lt/2−iM_Lt) + c_He^(−Γ_Ht/2−iM_Ht). Therefore |⟨Φ|Ψ(t)⟩|² = |c_L|²e^(−Γ_Lt) + |c_H|²e^(−Γ_Ht) + 2e^(−Γt)Re[c_L* c_He^(−iΔMt)].', 'The conditional decay-time distribution is defined by normalization of this transition probability: N(t|Ψ→Φ) = |⟨Φ|Ψ(t)⟩|² / ∫₀∞|⟨Φ|Ψ(t)⟩|²dt. The conditional lifetime is τ(Ψ→Φ) = [∫₀∞t|⟨Φ|Ψ(t)⟩|²dt]/[∫₀∞|⟨Φ|Ψ(t)⟩|²dt].', 'The denominator is |c_L|²/Γ_L + |c_H|²/Γ_H + [2Γ/(Γ²+ΔM²)]Re(c_L* c_H) + [2ΔM/(Γ²+ΔM²)]Im(c_L* c_H).', 'The numerator is |c_L|²/Γ_L² + |c_H|²/Γ_H² + [2(Γ²−ΔM²)/(Γ²+ΔM²)²]Re(c_L* c_H) + [4ΓΔM/(Γ²+ΔM²)²]Im(c_L* c_H).', 'Hence the exact conditional lifetime is the ratio of those two expressions. This exact formula, rather than the weak linear approximation, is used to determine the available lifetime range.'], 'approximate_lifetime_amplification': ['From the weak-value probability in the linear regime, the conditional lifetime is τ(Ψ→Φ) ≈ 1/(Γ−2g Im(A_w)) ≈ 1/Γ + (2g/Γ²)Im(A_w), to first order. Thus changing the postselected state changes Im(A_w) and alters the measured lifetime.', 'The paper explicitly presents the first-order expression τ(Ψ→Φ) ≈ 1/Γ + 2g Im(A_w)/Γ². Since g = ΔM/2, the correction is ΔM Im(A_w)/Γ².'], 'specialization_used_to_optimize_the_ratio': ['For the range analysis the authors first assume p₁ = p₂ = p and q₁ = q₂ = q, so ⟨P_H|P_L⟩ = |p|²−|q|². They define k = Γ_H/Γ_L and R = τ(Ψ→Φ)/τ(Ψ).', 'They then choose phases so p and q are real, define b_Pb_P̄* = |b_P||b_P̄|e^(iθ), and impose the stronger restrictions p = q = 1/√2 and |Ψ⟩ = |P⟩ = (|P_H⟩+|P_L⟩)/√2. The energy eigenstates are therefore orthogonal and the initial state is their maximal superposition.', 'Under these assumptions, τ(Ψ) = 1/(2Γ_L) + 1/(2Γ_H) = (1+k)²/(4kΓ). The postselected-state parameters satisfy |b_P̄| = √(1−|b_P|²).', 'The exact ratio R is obtained by inserting the specialized coefficients into the exact conditional lifetime. Defining B = |b_P|√(1−|b_P|²), it is R = N_R/D_R, where N_R = k(1/4+B cosθ/2) + k⁻¹(1/4−B cosθ/2) + [2kΓ²(Γ²−ΔM²)/(Γ²+ΔM²)²]·[(2|b_P|²−1)/(1+k)²] − [8kΓ³ΔM/((1+k)²(Γ²+ΔM²)²)]B sinθ, and D_R = [(1+k)/2](1/4+B cosθ/2) + [(1+k)/(2k)](1/4−B cosθ/2) + [Γ²/(Γ²+ΔM²)](2|b_P|²−1)/2 − [ΓΔM/(Γ²+ΔM²)]B sinθ.', 'The formulas are invariant under k→1/k together with θ→π−θ, so it is sufficient to analyze k ≥ 1.'], 'special_filtering_case': ['For |b_P| = |b_P̄| = 1/√2 and θ = π, the postselected state is |Φ⟩ = (|P⟩−|P̄⟩)/√2 = |P_H⟩. It completely filters out the long-lived |P_L⟩ component.', 'Then τ(Ψ→Φ) = 1/Γ_H and R = 2/(1+k) = Γ_L/Γ. At k = 1 there is no change, while k→∞ gives R→0. This is the mechanism by which the measured lifetime can be shortened arbitrarily.', 'Except at this singular filtering choice, generic postselections give R→2 as k→∞.'], 'amplification_factor_derivation_by_regime': {'deltaM_much_less_than_Gamma': ['In the limit ΔM/Γ→0, the nontrivial global extrema arise through the simultaneous limit k→1 and |b_P|→0 while x = |b_P|/(k−1) remains finite.', 'The ratio reduces to R(x,θ) = (3/8 + x cosθ + x²)/(1/8 + x cosθ/2 + x²).', 'At θ = π and x = (2−√2)/4, R_max = 2+√2 ≈ 3.414. At θ = π and x = (2+√2)/4, R_min = 2−√2 ≈ 0.5858.', 'These limiting extrema occur as the weak value becomes divergent. The paper notes that exact attainment may be difficult because the postselected state must be specified with exact accuracy.', 'The D-meson system is given as an example, with ΔM/Γ approximately 10⁻³ and k close to 1.'], 'deltaM_comparable_to_Gamma': ['Setting ΔM = Γ, optimization at k→1 gives R_max = (3+√3)/2 ≈ 2.366 and R_min = (3−√3)/2 ≈ 0.6340.', 'The maximum occurs at |b_P| = √(2−√3)/2 and θ = π/2; the minimum occurs at |b_P| = √(2+√3)/2 and θ = π/2.', 'At the minimum, Re(A_w)=0 and Im(A_w)=−(4−2√3); at the maximum, Re(A_w)=0 and Im(A_w)=−(4+2√3). Unlike the ΔM≪Γ case, the optimum weak value is finite.', 'For ordinary B mesons, ΔM/Γ≈0.77 and k≈1; the cited detailed analysis gives R_max≈2.64 and R_min≈0.713.'], 'deltaM_much_greater_than_Gamma': ['For ΔM≫Γ, R = [(k²+1)/4 + (k²−1)B cosθ/2]/[(1+k)²/8 + (k²−1)B cosθ/4].', 'The maximum is R_max = 2k/(1+k) = Γ_H/Γ at |b_P|=1/√2 and θ=0. The minimum is R_min = 2/(1+k) = Γ_L/Γ at |b_P|=1/√2 and θ=π.', 'At k=1, R=1 for every postselection in this limit. For k→∞, R→2 except at the singular long-lived-component filtering point, where R→0.', 'Restoring ℏ sends ΔM/Γ to ΔM/(ℏΓ), so the classical limit ℏ→0 is equivalent to ΔM/Γ→∞. In this regime the result matches a classical probabilistic mixture of long- and short-lived states.', 'The B_s⁰ meson is an example, with ΔM/Γ = 26.89±0.07.']}, 'overall_result_and_interpretation': ['For the studied two-level model and assumptions, postselection can prolong the measured lifetime by as much as 2+√2≈3.414 relative to the unpostselected lifetime.', 'The lifetime can be driven arbitrarily close to zero when the postselection filters out the long-lived decay eigenstate and the width ratio becomes extreme.', 'The effect is a direct-measurement version of weak-value amplification: no separate probe with internal degrees of freedom is introduced. The postselection acts directly on the unstable target system.', 'Potential uses identified by the authors are improved precision in lifetime measurements and gaining additional time to manipulate a system before it decays.'], 'relation_between_conditional_and_unconditional_lifetimes': ['In the linear approximation, summing conditional lifetimes over a complete orthonormal postselection basis {|Φ_k⟩} with Born weights gives Σ_k|⟨Φ_k|Ψ⟩|²τ(Ψ→Φ_k) = τ(Ψ), through linear order in ΔM/Γ and ΔΓ/Γ.', 'The intermediate result is Σ_k|⟨Φ_k|Ψ⟩|²τ(Ψ→Φ_k) ≈ 1/Γ + (ΔM/Γ²)Im⟨Ψ|Â|Ψ⟩. Using Im⟨Ψ|Â|Ψ⟩ = [ΔΓ/(2ΔM)](|a_L|²−|a_H|²) + 2Im[a_Ha_L*⟨P_L|P_H⟩] and normalization of |Ψ⟩ reproduces the correspondingly expanded τ(Ψ).', 'The authors stress that this identity is not generally guaranteed beyond the approximation because the non-Hermitian evolution is nonunitary and the conditional and unconditional lifetimes are not expectation values of one common lifetime operator.'], 'limitations_and_scope': ['The Hamiltonian is a phenomenological non-Hermitian effective Hamiltonian, not a full unitary description including all decay products and the environment.', 'The closed-form optimization is performed for a two-level unstable system. The weak-value transition-probability argument may extend to bounded multilevel Hamiltonians, but the reported amplification bounds are not established generally for such systems.', 'The range calculation assumes p₁=p₂ and q₁=q₂, then specializes further to p=q=1/√2, orthogonal decay eigenstates, and the fixed initial state |Ψ⟩=|P⟩. The authors state that the analysis is therefore not completely general.', 'Free preparation of the desired postselected state is assumed. Actual atomic or particle experiments depend on correlations with decay channels, polarization, or angular observables and may not realize every state with arbitrary accuracy.', 'The simple weak-value lifetime formula is valid only in the linear regime, principally ΔM≪Γ over the relevant times tΓ≲1. The exact conditional formula must be used when ΔM is comparable to or larger than Γ.', 'The largest value 2+√2 is a delicate limiting result requiring k→1 and |b_P|→0 with a fixed ratio x, θ=π, and correspondingly divergent weak value. The paper explicitly warns that exact attainment may be difficult.', 'The analysis treats three representative regimes—ΔM≪Γ, ΔM≈Γ and ΔM≫Γ—and argues that they give a reasonably accurate overall picture, but it does not prove that they exhaust every possible Hamiltonian, initial state, or postselection.', 'The conditional time distribution is defined by normalizing |⟨Φ|Ψ(t)⟩|², whereas the unconditional decay distribution is defined as the negative derivative of the survival norm. Their relationship is therefore not a general operator identity.', 'The amplification changes the lifetime measured in the postselected subensemble; it does not change the intrinsic Hamiltonian eigenwidths Γ_L and Γ_H of the underlying unstable states.']}\n\nSummary: \nMori and Tsutsui model an unstable particle as a two-level system governed by a phenomenological non-Hermitian Hamiltonian with eigenvalues M_L−iΓ_L/2 and M_H−iΓ_H/2. A preselected state evolves as a coherent superposition of the two decaying eigenstates, producing an unconditional decay distribution from the derivative of its survival norm. A normalized postselected transition probability defines a conditional decay-time distribution and lifetime. After separating the Hamiltonian into its average part and a normalized operator Â, the weak regime ΔM≪Γ gives τ(Ψ→Φ)≈1/Γ+ΔM Im(A_w)/Γ², showing directly that postselection changes the measured lifetime through the imaginary weak value. The exact conditional lifetime is obtained by integrating the full transition probability and is used outside the weak regime. Under the optimization assumptions p=q=1/√2 and |Ψ⟩=(|P_H⟩+|P_L⟩)/√2, the ratio R=τ(Ψ→Φ)/τ(Ψ) reaches the limiting maximum 2+√2≈3.414 when ΔM≪Γ, k=Γ_H/Γ_L→1, and the postselection approaches a nearly orthogonal state in a precisely scaled way. For ΔM≈Γ the idealized maximum is (3+√3)/2≈2.366, while a realistic B-meson example gives about 2.64; for ΔM≫Γ the range becomes Γ_L/Γ≤R≤Γ_H/Γ. A postselection that removes the long-lived component gives R=2/(1+k), allowing the conditional lifetime to approach zero as k→∞. These are postselected-subensemble effects rather than changes to the intrinsic decay widths, and the quantitative bounds rely on a two-level model, a restricted initial state and mixing structure, assumed control of postselection, and—in the weak-value derivation—the condition ΔM≪Γ.\n\n"
+              },
+              {
+                "tool_call_id": "call_nQEjeRRDV9X3Wxxgf69tc6KK",
+                "name": "visit",
+                "content": "The useful information in https://arxiv.org/pdf/2011.07560 for user goal Extract relevant formalism for weak-value amplification of particle decay time, especially B meson example, equations and interpretation. as follows: \n\nEvidence in page: \n[{'topic': 'Weak value and amplification principle', 'content': 'Given a preselected state |ψ⟩, a postselected state |φ⟩, and an observable Â, the weak value is\\n\\nAw = ⟨φ|Â|ψ⟩ / ⟨φ|ψ⟩.  (1)\\n\\nThe weak value can be amplified by choosing |ψ⟩ and |φ⟩ so that the denominator ⟨φ|ψ⟩ is small while the numerator remains finite. In particle decay, the Hamiltonian Ĥ plays the role of the measured observable, and the imaginary part of its weak value affects the decay-time distribution.'}, {'topic': 'General weak-value formalism for particle decay', 'content': 'Let |ψ⟩ be the preselected initial-particle state and |φ⟩ the postselected state associated with the decay products. The conditional transition probability over a time interval Δt is\\n\\nPr(Δt | ψ → φ) = |⟨φ|exp(−iΔt Ĥ)|ψ⟩|².  (2)\\n\\nBecause decay is included, Ĥ is non-Hermitian. If m and Γ are the mean real and decay-width parts of its eigenvalues, and Δm is the range of their real parts, define\\n\\nÂ = (2/Δm)[Ĥ − (m − iΓ/2)].  (3)\\n\\nThen\\n\\n⟨φ|exp(−iΔt Ĥ)|ψ⟩ = exp(−ΓΔt/2) exp(−imΔt) ⟨φ|exp(−igÂ)|ψ⟩,  (4)\\n\\ng = ΔmΔt/2 = (1/2)(Δm/Γ)ΓΔt.  (5)\\n\\nWhen g is small,\\n\\n⟨φ|exp(−igÂ)|ψ⟩ ≈ ⟨φ|ψ⟩(1 − igAw) ≈ ⟨φ|ψ⟩exp(−igAw).  (6)\\n\\nConsequently,\\n\\nPr(Δt | ψ → φ) ≈ exp(−ΓΔt)|⟨φ|ψ⟩|² exp[2g Im(Aw)].  (7)\\n\\nThus the imaginary part of Aw modifies the exponential decay law. Since 2g = ΔmΔt, the effective exponent is approximately −ΓΔt + ΔmΔt Im(Aw). A suitable postselection can therefore statistically shift events toward larger decay times and produce an effectively prolonged lifetime. If Δm/Γ is not small, the full transition amplitude must be retained instead of the linear approximation.'}, {'topic': 'Neutral-B mixing and non-Hermitian evolution', 'content': 'The neutral-B flavor states are |B⁰⟩ and |B̄⁰⟩. The mass eigenstates satisfy\\n\\nĤ|BL⟩ = (mL − iΓL/2)|BL⟩,\\nĤ|BH⟩ = (mH − iΓH/2)|BH⟩,  (8–9)\\n\\nand are written as\\n\\n|BL⟩ = p|B⁰⟩ + q|B̄⁰⟩,\\n|BH⟩ = p|B⁰⟩ − q|B̄⁰⟩,  (11–12)\\n\\nwith |p|² + |q|² = 1. The flavor states evolve as\\n\\n|B⁰(Δt)⟩ = exp(−iΔt Ĥ)|B⁰⟩,\\n|B̄⁰(Δt)⟩ = exp(−iΔt Ĥ)|B̄⁰⟩.  (15–16)\\n\\nUsing m = (mL + mH)/2, Γ = (ΓL + ΓH)/2, Δm = mH − mL, and ΔΓ = ΓH − ΓL, the Hamiltonian in the flavor basis is\\n\\nĤ(p,q) = (m − iΓ/2)(|B⁰⟩⟨B⁰| + |B̄⁰⟩⟨B̄⁰|)\\n− (Δm − iΔΓ/2)[(p/2q)|B⁰⟩⟨B̄⁰| + (q/2p)|B̄⁰⟩⟨B⁰|].  (17)\\n\\nCP conjugation interchanges p and q.'}, {'topic': 'Ordinary effective lifetime without postselection', 'content': 'Without selecting a final state, the effective lifetime for an initially tagged B⁰ is\\n\\nτeff(B⁰) = [1/(4|p|²)](1/ΓL + 1/ΓH)\\n+ [(|p|² − |q|²)/(2|p|²)] Γ/(Γ² + Δm²).  (26)\\n\\nFor ΓL ≈ ΓH ≈ Γ and |p| ≈ |q| ≈ 1/√2, this reduces to τeff(B⁰) ≈ 1/Γ, the ordinary B⁰ lifetime.'}, {'topic': 'Postselected B-meson state and transition probability', 'content': 'The postselected state is taken to be an arbitrary normalized flavor superposition\\n\\n|Bdecay⟩ = r|B⁰⟩ + s|B̄⁰⟩,\\n|r|² + |s|² = 1,  (27–28)\\n\\nwith CP-conjugate state\\n\\n|B̄decay⟩ = s|B⁰⟩ + r|B̄⁰⟩.  (29)\\n\\nThe transition probability from an initially tagged B⁰ is\\n\\n|⟨Bdecay|B⁰(Δt)⟩|²\\n= |(r*/2 + qs*/2p)e^(−ΓLΔt/2−imLΔt)\\n+ (r*/2 − qs*/2p)e^(−ΓHΔt/2−imHΔt)|².  (30)\\n\\nWriting\\n\\np/q = (|p|/|q|)e^(iφ),\\nr/s = (|r|/|s|)e^(iθ),  (31)\\n\\nthe probability contains nonoscillatory exponential terms together with cos(ΔmΔt) and sin(ΔmΔt) interference terms. The coefficients of those terms can be controlled by |r| and θ.'}, {'topic': 'Conditional decay-time distribution', 'content': 'The normalized conditional distribution is\\n\\nP(Δt | B⁰ → Bdecay)\\n= |⟨Bdecay|B⁰(Δt)⟩|² /\\n  ∫₀∞ dΔt′ |⟨Bdecay|B⁰(Δt′)⟩|².  (33)\\n\\nFor ΓL ≈ ΓH ≈ Γ and |s|² = 1 − |r|², it is\\n\\nP(Δt | B⁰ → Bdecay) = Γe^(−ΓΔt)\\n× {a + b cos(ΔmΔt) − c sin(ΔmΔt)}\\n  / {a + b Γ²/(Γ²+Δm²) − c ΓΔm/(Γ²+Δm²)},  (36)\\n\\nwhere\\n\\na = |r|²/2 + |q|²(1−|r|²)/(2|p|²),\\nb = |r|²/2 − |q|²(1−|r|²)/(2|p|²),\\nc = (|q|/|p|)|r|√(1−|r|²) sin(θ−φ).\\n\\nThe paper reports that this distribution shifts toward larger Δt as |r| is reduced for an appropriate phase, showing the postselection-induced increase of effective lifetime.'}, {'topic': 'Exact B-meson effective lifetime in terms of the weak value', 'content': 'The postselected effective lifetime is the conditional mean\\n\\nτeff(B⁰ → Bdecay)\\n= [∫₀∞ dΔt′ Δt′ |⟨Bdecay|B⁰(Δt′)⟩|²]\\n  /[∫₀∞ dΔt′ |⟨Bdecay|B⁰(Δt′)⟩|²].  (37)\\n\\nFor ΓL = ΓH = Γ, the corresponding weak value is\\n\\nAw = (|q||s|)/(|p||r|) cos(θ−φ)\\n   + i (|q||s|)/(|p||r|) sin(θ−φ).  (40)\\n\\nThe exact lifetime, without expanding in Δm/Γ, is\\n\\nτeff = {\\n(1+|Aw|²)/Γ²\\n+ (1−|Aw|²)(Γ²−Δm²)/(Γ²+Δm²)²\\n+ 4 Im(Aw)ΓΔm/(Γ²+Δm²)²\\n}\\n/\\n{\\n(1+|Aw|²)/Γ\\n+ (1−|Aw|²)Γ/(Γ²+Δm²)\\n+ 2 Im(Aw)Δm/(Γ²+Δm²)\\n}.  (39)\\n\\nThis full-order result is necessary for B mesons because Δm/Γ ≈ 0.77. For the B system, the paper finds that τeff can reach about 2.6 times the ordinary B⁰ lifetime, near |r| ≈ 0.2 and sin(θ−φ) ≈ −1.'}, {'topic': 'Weak-coupling interpretation of lifetime amplification', 'content': 'In the general limit Δm/Γ ≪ 1, expansion of the exact result gives\\n\\nτeff(B⁰ → Bdecay)\\n= 1/Γ + [Im(Aw)/Γ](Δm/Γ)\\n+ O[(Δm/Γ)²].  (41)\\n\\nTherefore, to first order, the lifetime shift is proportional to Im(Aw). This is the decay-time counterpart of weak-value amplification: postselection alters the interference between unstable energy eigenstates so that the conditional sample has a longer mean decay time.'}, {'topic': 'Amplification of CP-sensitive differences', 'content': 'Assuming |p| = |q| and Δm/Γ ≪ 1, the difference between the CP-conjugate conditional distributions is\\n\\nP(Δt | B⁰ → Bdecay) − P(Δt | B̄⁰ → B̄decay)\\n∝ 2[√(1−|r|²)/|r|] cosθ sinφ\\ne^(−ΓΔt) sin(ΔmΔt).  (42)\\n\\nThe factor √(1−|r|²)/|r| demonstrates how postselection can amplify the CP-sensitive difference. The gain cannot be increased without limit in a real experiment, because increasingly selective postselection reduces event statistics and some CP-sensitive coefficients vanish as |r| becomes too small.'}, {'topic': 'Connecting abstract postselection to measurable decay modes', 'content': 'For a measured final state |f⟩, define decay amplitudes\\n\\nAf = ⟨f|Ŝ|B⁰⟩,\\nĀf = ⟨f|Ŝ|B̄⁰⟩.  (45)\\n\\nThe measurable decay probability reproduces the abstract postselected probability when\\n\\nr*/s* = Af/Āf.  (46)\\n\\nThen\\n\\n|⟨f|Ŝ|B⁰(Δt)⟩|² ∝ |⟨Bdecay|B⁰(Δt)⟩|².  (47)\\n\\nEquivalently, projection of the decay amplitude onto the B-meson subspace gives\\n\\n⟨Bdecay| ∝ Af⟨B⁰| + Āf⟨B̄⁰|.  (48)\\n\\nThus choosing a decay mode with suitable amplitudes Af and Āf implements the postselection.'}, {'topic': 'Proposed B⁰ → K*⁰γ implementation', 'content': 'The proposed implementation uses the helicity structure\\n\\n|B⁰⟩ ↔ |K*⁰⟩|γR⟩,\\n|B̄⁰⟩ ↔ |K̄*⁰⟩|γL⟩.  (49)\\n\\nFor selected states\\n\\n|K*f⟩ = ξ1|K*⁰⟩ + ξ2|K̄*⁰⟩,\\n|γf⟩ = η1|γR⟩ + η2|γL⟩,  (53–54)\\n\\nthe consistency condition is\\n\\nξ1η1/(ξ2η2) = r/s.  (58)\\n\\nOne convenient K* selection is the CP eigenstate\\n\\n|K*⁰1⟩ = (|K*⁰⟩ + |K̄*⁰⟩)/√2,  (59)\\n\\nwhich can be identified through K* → KS⁰π⁰. The required photon state then becomes\\n\\n|γX⟩ = r|γR⟩ + s|γL⟩.  (61)\\n\\nThe paper suggests inferring photon polarization from the angular distribution of charged-lepton pairs produced by photon conversion. This is the essential experimental operation needed to control the postselection parameters.'}, {'topic': 'Belle II time distributions', 'content': 'For the entangled B pair used in Belle II flavor tagging, both positive and negative Δt are included. Taking |q|/|p| = 1, τ = 1/Γ, and φ as the CP phase, the physical densities are\\n\\nPphys(Δt | B⁰ → Bdecay) = e^(−|Δt|/τ)/(2N)\\n× [1 + (2|r|²−1)cos(ΔmΔt)\\n− 2|r|√(1−|r|²)sin(θ−φ)sin(ΔmΔt)],  (63)\\n\\nPphys(Δt | B̄⁰ → B̄decay) = e^(−|Δt|/τ)/(2N)\\n× [1 + (2|r|²−1)cos(ΔmΔt)\\n− 2|r|√(1−|r|²)sin(θ+φ)sin(ΔmΔt)],  (64)\\n\\nwhere\\n\\nN = τ[1 + (2|r|²−1)/(1+(τΔm)²)].  (65)\\n\\nIn the Standard Model, φ corresponds to 2φ1. New physics in the B → K*γ penguin amplitude could shift the measured value.'}, {'topic': 'Numerical and experimental conclusions', 'content': 'Under the Belle II assumptions, the study uses an expected signal yield of about 3.2 × 10³ events and a signal fraction of 0.66, including background and time-resolution models. The simulation finds that the effective lifetime may be prolonged by as much as approximately 2.6 times. For CP-phase measurement, the best precision occurs near |r| = 0.5 and θ = 0°, giving about a 20% improvement relative to the conventional CP-eigenstate choice |r| = 1/√2 ≈ 0.7. Smaller |r| improves signal-background separation by shifting the signal away from Δt = 0, but below about |r| = 0.5 the CP-sensitive sine coefficient becomes too small and the uncertainty grows. The analysis is statistically dominated.'}]\n\nSummary: \nWeak-value amplification of particle decay is formulated by conditioning the non-unitary time evolution on both an initial state |ψ⟩ and a selected final state |φ⟩. For a non-Hermitian decay Hamiltonian, the conditional probability contains the factor exp[2g Im(Aw)], so the imaginary part of the Hamiltonian weak value changes the decay-time profile; in the weak-splitting limit, τeff = Γ⁻¹ + Im(Aw)Δm/Γ² + higher-order terms. In the neutral-B system, the interfering BL and BH components permit a postselected state |Bdecay⟩ = r|B⁰⟩ + s|B̄⁰⟩, with Aw = (|q||s|)/(|p||r|)exp[i(θ−φ)]. Because Δm/Γ ≈ 0.77, the exact lifetime formula must be used, and it predicts a maximum effective-lifetime enhancement of about 2.6. The same parameters modify and can amplify CP-conjugate time-distribution differences. Abstract postselection is realized by selecting a decay channel whose amplitudes satisfy r*/s* = Af/Āf; the proposed example is B⁰ → K*⁰γ, with K* selected through KS⁰π⁰ and the photon selected in a controlled superposition of right- and left-handed polarization. A Belle II simulation indicates that practical optimization balances amplification against postselection statistics: around |r| = 0.5, the CP-phase precision could improve by roughly 20% compared with the standard CP-eigenstate selection.\n\n"
+              },
+              {
+                "tool_call_id": "call_jA3r9Wqsc1QgB19T1Rf7MSpD",
+                "name": "visit",
+                "content": "The useful information in https://arxiv.org/abs/2105.12349 for user goal Find abstract, metadata and source context. as follows: \n\nEvidence in page: \n{'title': 'Weak value amplification and the lifetime of decaying particle', 'authors': ['Yuichiro Mori', 'Izumi Tsutsui'], 'abstract': 'We study the possibility of varying the measured lifetime of a decaying particle based on the technique of weak value amplification in which an additional filtering process called postselection is performed. Our analysis made in a direct measurement scheme presented here shows that, for simple two-level systems, the lifetime may be prolonged more than three times compared to the original one, while it can also be shortened arbitrarily by a proper choice of postselection. This result is consistent with our previous analysis on the possible prolongation of the lifetime of B mesons that may be observed in laboratories, and suggests room for novel applications of weak value amplification beyond precision measurement conventionally considered.', 'metadata': {'submission_status': 'Submitted on 26 May 2021 (v1), last revised 18 Aug 2021 (this version, v3)', 'comments': '11 pages, 4 figures', 'subjects': 'Quantum Physics (quant-ph)', 'report_number': 'KEK-TH-2325', 'citation': 'arXiv:2105.12349 [quant-ph]', 'versioned_citation': 'arXiv:2105.12349v3 [quant-ph]', 'arxiv_doi': 'https://doi.org/10.48550/arXiv.2105.12349', 'journal_reference': 'Phys. Rev. A 104, 032202 (2021)', 'related_doi': 'https://doi.org/10.1103/PhysRevA.104.032202'}, 'submission_history': ['[v1] Wed, 26 May 2021 06:27:09 UTC (476 KB)', '[v2] Thu, 15 Jul 2021 10:38:55 UTC (476 KB)', '[v3] Wed, 18 Aug 2021 06:23:52 UTC (478 KB)'], 'source_context': {'source': 'arXiv', 'current_browse_context': 'quant-ph', 'submitter': 'Yuichiro Mori', 'access_formats': ['View PDF', 'HTML (experimental)', 'TeX Source'], 'reference_and_citation_services': ['INSPIRE HEP', 'NASA ADS', 'Google Scholar', 'Semantic Scholar']}}\n\nSummary: \nThis arXiv Quantum Physics paper by Yuichiro Mori and Izumi Tsutsui investigates whether weak value amplification with postselection can alter the measured lifetime of a decaying particle. For simple two-level systems, the authors report that the lifetime can be extended to more than three times its original value or shortened arbitrarily through suitable postselection, with possible implications for B-meson experiments and applications beyond precision measurement. The 11-page, four-figure paper is arXiv:2105.12349 (version 3, revised 18 August 2021), report KEK-TH-2325, and was published as Phys. Rev. A 104, 032202 (2021), DOI 10.1103/PhysRevA.104.032202.\n\n"
+              }
+            ],
+            "started_at": "2026-08-17 14:20:39.225751+08:00",
+            "finished_at": "2026-08-17 14:24:49.168489+08:00"
+          },
+          {
+            "step_id": 3,
+            "assistant_content": {
+              "content": "# Weak-value scheme for extending the **measured** lifetime of an unstable particle\n\n## 1. Meaning of “lifetime extension”\n\nWeak-value amplification does **not** change the poles of the unstable-particle propagator or the intrinsic widths \\(\\Gamma_j\\) of its decay eigenstates. Instead, it changes the decay-time distribution of a **postselected subensemble**.\n\nIf \\(\\tau_0\\) is the mean decay time without conditioning and \\(\\tau_{\\rm ps}\\) is the mean decay time after selecting a particular final state, the amplification factor is\n\n\\[\n\\boxed{\\mathcal A_\\tau=\\frac{\\tau_{\\rm ps}}{\\tau_0}}.\n\\]\n\nA value \\(\\mathcal A_\\tau>1\\) means that the selected events occur, on average, later than the full ensemble. The price is a reduced event yield.\n\nThe essential ingredients are:\n\n1. prepare a coherent superposition of at least two unstable components;\n2. let them acquire different phases and/or attenuations;\n3. select a final decay channel that projects onto a nearly orthogonal superposition;\n4. use interference to suppress early-time events relative to late-time events.\n\nThroughout, set \\(\\hbar=1\\). It can be restored by replacing \\(\\Delta M\\,t\\) with \\(\\Delta M\\,t/\\hbar\\).\n\n---\n\n# 2. Effective dynamics of an unstable two-level system\n\nConsider two internal states, for example flavor states,\n\n\\[\n|P\\rangle,\\qquad |\\bar P\\rangle,\n\\]\n\nand two decay eigenstates,\n\n\\[\n|P_L\\rangle,\\qquad |P_H\\rangle.\n\\]\n\nA general parameterization is\n\n\\[\n|P_L\\rangle=p_1|P\\rangle+q_1|\\bar P\\rangle,\n\\]\n\n\\[\n|P_H\\rangle=p_2|P\\rangle-q_2|\\bar P\\rangle,\n\\]\n\nwith\n\n\\[\n|p_i|^2+|q_i|^2=1.\n\\]\n\nThe labels \\(L,H\\) can denote light/heavy or simply the two effective modes.\n\n## 2.1 Non-Hermitian Hamiltonian\n\nAfter eliminating the decay products, the surviving unstable subspace is governed by an effective non-Hermitian Hamiltonian\n\n\\[\nH_{\\rm eff}=M-\\frac{i}{2}\\widehat{\\Gamma},\n\\]\n\nwhose right eigenstates satisfy\n\n\\[\nH_{\\rm eff}|P_L\\rangle\n=\n\\left(M_L-\\frac{i}{2}\\Gamma_L\\right)|P_L\\rangle,\n\\]\n\n\\[\nH_{\\rm eff}|P_H\\rangle\n=\n\\left(M_H-\\frac{i}{2}\\Gamma_H\\right)|P_H\\rangle.\n\\]\n\nDefine\n\n\\[\n\\Delta M=M_H-M_L,\n\\qquad\n\\Gamma=\\frac{\\Gamma_L+\\Gamma_H}{2},\n\\qquad\n\\Delta\\Gamma=\\Gamma_H-\\Gamma_L,\n\\]\n\nand\n\n\\[\nM=\\frac{M_L+M_H}{2}.\n\\]\n\nThe complex eigenvalues are\n\n\\[\n\\lambda_L=M_L-\\frac{i}{2}\\Gamma_L,\\qquad\n\\lambda_H=M_H-\\frac{i}{2}\\Gamma_H.\n\\]\n\nNon-Hermiticity describes probability leakage from the unstable subspace into decay products. In a complete theory, the combined particle-plus-decay-products evolution remains unitary.\n\n---\n\n# 3. Preselection\n\n## 3.1 Initial-state preparation\n\nAt \\(t=0\\), prepare a normalized coherent state\n\n\\[\n|\\Psi\\rangle\n=\na_L|P_L\\rangle+a_H|P_H\\rangle.\n\\]\n\nEquivalently,\n\n\\[\n|\\Psi\\rangle=a_P|P\\rangle+a_{\\bar P}|\\bar P\\rangle.\n\\]\n\nFor orthogonal flavor states,\n\n\\[\n|a_P|^2+|a_{\\bar P}|^2=1.\n\\]\n\nExperimentally, the preselection may be implemented by:\n\n- flavor tagging a neutral meson as \\(P^0\\) or \\(\\bar P^0\\);\n- preparing an atomic excited-state superposition with laser pulses;\n- selecting spin or hyperfine states of an unstable particle;\n- using one member of an entangled particle pair to herald the state of the other.\n\nThe initial state must contain both eigencomponents coherently:\n\n\\[\na_La_H\\neq 0.\n\\]\n\nIf only one decay eigenstate is present, there is no two-path interference and ordinary weak-value amplification of the time distribution is unavailable.\n\n## 3.2 Time evolution\n\nThe unnormalized surviving state is\n\n\\[\n|\\Psi(t)\\rangle\n=\ne^{-iH_{\\rm eff}t}|\\Psi\\rangle,\n\\]\n\nor explicitly,\n\n\\[\n\\boxed{\n|\\Psi(t)\\rangle\n=\na_L e^{-iM_Lt-\\Gamma_Lt/2}|P_L\\rangle\n+\na_H e^{-iM_Ht-\\Gamma_Ht/2}|P_H\\rangle.\n}\n\\]\n\nThus the two components acquire:\n\n- a relative phase \\(\\Delta M\\,t\\);\n- a relative attenuation \\(\\Delta\\Gamma\\,t/2\\).\n\nBoth effects are important for postselected interference.\n\n---\n\n# 4. Unpostselected lifetime\n\nThe survival probability is\n\n\\[\nS_\\Psi(t)=\\langle\\Psi(t)|\\Psi(t)\\rangle.\n\\]\n\nIf the decay eigenstates are nonorthogonal, define\n\n\\[\nz=a_L^*a_H\\langle P_L|P_H\\rangle.\n\\]\n\nThen\n\n\\[\nS_\\Psi(t)\n=\n|a_L|^2e^{-\\Gamma_Lt}\n+\n|a_H|^2e^{-\\Gamma_Ht}\n+\n2e^{-\\Gamma t}\n\\operatorname{Re}\\!\\left(\nz e^{-i\\Delta Mt}\n\\right).\n\\]\n\nThe ordinary decay-time density is\n\n\\[\nN(t|\\Psi)=-\\frac{dS_\\Psi(t)}{dt}.\n\\]\n\nAssuming complete decay,\n\n\\[\n\\int_0^\\infty N(t|\\Psi)\\,dt=1.\n\\]\n\nThe unpostselected mean lifetime can be written as\n\n\\[\n\\tau_0\n=\n\\int_0^\\infty tN(t|\\Psi)\\,dt\n=\n\\int_0^\\infty S_\\Psi(t)\\,dt.\n\\]\n\nUsing\n\n\\[\n\\int_0^\\infty e^{-\\Gamma t-i\\Delta Mt}dt\n=\n\\frac{1}{\\Gamma+i\\Delta M},\n\\]\n\none obtains\n\n\\[\n\\boxed{\n\\tau_0\n=\n\\frac{|a_L|^2}{\\Gamma_L}\n+\n\\frac{|a_H|^2}{\\Gamma_H}\n+\n\\frac{2\\left[\n\\Gamma\\,\\operatorname{Re}z+\n\\Delta M\\,\\operatorname{Im}z\n\\right]}\n{\\Gamma^2+\\Delta M^2}.\n}\n\\]\n\nFor orthogonal decay eigenstates, \\(\\langle P_L|P_H\\rangle=0\\), this simplifies to\n\n\\[\n\\boxed{\n\\tau_0=\n\\frac{|a_L|^2}{\\Gamma_L}\n+\n\\frac{|a_H|^2}{\\Gamma_H}.\n}\n\\]\n\nIn particular, for the equal superposition\n\n\\[\n|\\Psi\\rangle=\\frac{|P_L\\rangle+|P_H\\rangle}{\\sqrt2},\n\\]\n\none has\n\n\\[\n\\tau_0=\\frac{1}{2\\Gamma_L}+\\frac{1}{2\\Gamma_H}.\n\\]\n\n---\n\n# 5. Postselection\n\n## 5.1 Abstract final-state selection\n\nChoose a normalized state in the unstable internal space,\n\n\\[\n|\\Phi\\rangle\n=\nb_L|P_L\\rangle+b_H|P_H\\rangle\n=\nb_P|P\\rangle+b_{\\bar P}|\\bar P\\rangle.\n\\]\n\nThe time-dependent transition amplitude is\n\n\\[\n\\mathcal M_\\Phi(t)\n=\n\\langle\\Phi|\\Psi(t)\\rangle.\n\\]\n\nDefine\n\n\\[\nc_L=a_L\\langle\\Phi|P_L\\rangle,\n\\qquad\nc_H=a_H\\langle\\Phi|P_H\\rangle.\n\\]\n\nThen\n\n\\[\n\\boxed{\n\\mathcal M_\\Phi(t)\n=\nc_Le^{-iM_Lt-\\Gamma_Lt/2}\n+\nc_He^{-iM_Ht-\\Gamma_Ht/2}.\n}\n\\]\n\nIts squared magnitude is\n\n\\[\n\\begin{aligned}\nQ_\\Phi(t)\n&=\n|\\mathcal M_\\Phi(t)|^2\\\\\n&=\n|c_L|^2e^{-\\Gamma_Lt}\n+\n|c_H|^2e^{-\\Gamma_Ht}\\\\\n&\\quad+\n2e^{-\\Gamma t}\n\\operatorname{Re}\\!\\left[\nc_L^*c_He^{-i\\Delta Mt}\n\\right].\n\\end{aligned}\n\\]\n\nAfter including channel-dependent decay matrix elements, this is proportional to the decay-time distribution in the selected channel.\n\nThe normalized conditional distribution is\n\n\\[\n\\boxed{\nN(t|\\Psi\\rightarrow\\Phi)\n=\n\\frac{Q_\\Phi(t)}\n{\\displaystyle\\int_0^\\infty Q_\\Phi(t')\\,dt'}.\n}\n\\]\n\nIts conditional mean lifetime is\n\n\\[\n\\boxed{\n\\tau_{\\rm ps}\n=\n\\frac{\\displaystyle\\int_0^\\infty tQ_\\Phi(t)\\,dt}\n{\\displaystyle\\int_0^\\infty Q_\\Phi(t)\\,dt}.\n}\n\\]\n\n## 5.2 How to choose the postselected state\n\nWeak-value amplification requires\n\n\\[\n|\\langle\\Phi|\\Psi\\rangle|\\ll 1,\n\\]\n\nwhile\n\n\\[\n\\langle\\Phi|H_{\\rm eff}|\\Psi\\rangle\n\\]\n\nremains nonzero.\n\nOne can parameterize a nearly orthogonal postselection as\n\n\\[\n|\\Phi\\rangle\n=\n\\sqrt{1-\\epsilon^2}\\,|\\Psi_\\perp\\rangle\n+\n\\epsilon e^{i\\chi}|\\Psi\\rangle,\n\\qquad \\epsilon\\ll1.\n\\]\n\nThen\n\n\\[\n\\langle\\Phi|\\Psi\\rangle=\\epsilon e^{-i\\chi},\n\\]\n\nso the relevant weak value can scale as \\(1/\\epsilon\\). The phase \\(\\chi\\) is chosen so that the imaginary weak value has the sign that reduces the effective decay rate.\n\nThe optimum experimental postselection is not necessarily the mathematically most orthogonal one. It should maximize a precision metric such as\n\n\\[\n\\frac{\\text{lifetime shift}}\n{\\text{statistical and systematic uncertainty}},\n\\]\n\nsubject to an acceptable postselection yield.\n\n---\n\n# 6. Physical implementation through decay products\n\nA particle cannot normally be projected directly after it has decayed. Instead, the decay products implement the projection.\n\nLet \\(|f\\rangle\\) be a measured final state and let \\(T\\) denote the decay transition operator. Define\n\n\\[\nA_f=\\langle f|T|P\\rangle,\n\\qquad\n\\bar A_f=\\langle f|T|\\bar P\\rangle.\n\\]\n\nThe decay amplitude is\n\n\\[\n\\begin{aligned}\n\\mathcal M_f(t)\n&=\n\\langle f|T|\\Psi(t)\\rangle\\\\\n&=\nA_f\\langle P|\\Psi(t)\\rangle\n+\n\\bar A_f\\langle\\bar P|\\Psi(t)\\rangle.\n\\end{aligned}\n\\]\n\nThus selecting \\(|f\\rangle\\) is equivalent to applying the effective bra\n\n\\[\n\\boxed{\n\\langle\\Phi_f|\n\\propto\nA_f\\langle P|\n+\n\\bar A_f\\langle\\bar P|.\n}\n\\]\n\nBy selecting decay channels, polarization, helicity, angular momentum, or kinematic bins, one controls the ratio\n\n\\[\n\\frac{b_P^*}{b_{\\bar P}^*}\n\\propto\n\\frac{A_f}{\\bar A_f}.\n\\]\n\nPossible implementations include:\n\n- photon polarization in radiative meson or atomic decays;\n- angular analysis of daughter particles;\n- helicity-sensitive decay modes;\n- CP-eigenstate final channels;\n- coherent combinations of several experimentally resolved channels.\n\nFor neutral \\(B\\) mesons, one proposed implementation uses \\(B^0\\to K^{*0}\\gamma\\), with the \\(K^*\\) decay mode and photon polarization defining the required postselected superposition.\n\n---\n\n# 7. Weak-value derivation\n\n## 7.1 Separating average decay from weak dynamics\n\nWrite\n\n\\[\nH_{\\rm eff}\n=\n\\left(M-\\frac{i}{2}\\Gamma\\right)I+gA,\n\\]\n\nwhere\n\n\\[\ng=\\frac{\\Delta M}{2},\n\\]\n\nand\n\n\\[\n\\boxed{\nA=\n\\frac{H_{\\rm eff}-(M-i\\Gamma/2)I}{g}.\n}\n\\]\n\nThe transition amplitude becomes\n\n\\[\n\\begin{aligned}\n\\langle\\Phi|e^{-iH_{\\rm eff}t}|\\Psi\\rangle\n&=\ne^{-iMt-\\Gamma t/2}\n\\langle\\Phi|e^{-igtA}|\\Psi\\rangle.\n\\end{aligned}\n\\]\n\nFor sufficiently weak evolution,\n\n\\[\n|gt|\\ll1,\n\\]\n\nexpand\n\n\\[\ne^{-igtA}\\simeq I-igtA.\n\\]\n\nTherefore,\n\n\\[\n\\begin{aligned}\n\\langle\\Phi|e^{-igtA}|\\Psi\\rangle\n&\\simeq\n\\langle\\Phi|\\Psi\\rangle\n-igt\\langle\\Phi|A|\\Psi\\rangle\\\\\n&=\n\\langle\\Phi|\\Psi\\rangle\n\\left(1-igtA_w\\right),\n\\end{aligned}\n\\]\n\nwhere\n\n\\[\n\\boxed{\nA_w=\n\\frac{\\langle\\Phi|A|\\Psi\\rangle}\n{\\langle\\Phi|\\Psi\\rangle}\n}\n\\]\n\nis the weak value.\n\nExponentiating the first-order expression,\n\n\\[\n1-igtA_w\\simeq e^{-igtA_w},\n\\]\n\ngives\n\n\\[\n\\mathcal M_\\Phi(t)\n\\simeq\n\\langle\\Phi|\\Psi\\rangle\ne^{-iMt-\\Gamma t/2}\ne^{-igtA_w}.\n\\]\n\nLet\n\n\\[\nA_w=\\operatorname{Re}A_w+i\\operatorname{Im}A_w.\n\\]\n\nThen\n\n\\[\ne^{-igtA_w}\n=\ne^{-igt\\operatorname{Re}A_w}\ne^{gt\\operatorname{Im}A_w}.\n\\]\n\nConsequently,\n\n\\[\n\\boxed{\n|\\mathcal M_\\Phi(t)|^2\n\\simeq\n|\\langle\\Phi|\\Psi\\rangle|^2\ne^{-\\Gamma t}\ne^{2gt\\,\\operatorname{Im}A_w}.\n}\n\\]\n\nThus the selected distribution behaves approximately as\n\n\\[\nQ_\\Phi(t)\\propto e^{-\\Gamma_{\\rm eff}t},\n\\]\n\nwhere\n\n\\[\n\\boxed{\n\\Gamma_{\\rm eff}\n=\n\\Gamma-2g\\,\\operatorname{Im}A_w\n=\n\\Gamma-\\Delta M\\,\\operatorname{Im}A_w.\n}\n\\]\n\nA positive value of \\(\\operatorname{Im}A_w\\), with the present sign convention, lowers the effective decay rate and extends the conditional lifetime.\n\n## 7.2 Weak-regime lifetime\n\nProvided\n\n\\[\n\\Gamma_{\\rm eff}>0,\n\\]\n\nthe approximate conditional lifetime is\n\n\\[\n\\boxed{\n\\tau_{\\rm ps}\n\\simeq\n\\frac{1}{\\Gamma-2g\\,\\operatorname{Im}A_w}.\n}\n\\]\n\nExpanding to first order,\n\n\\[\n\\begin{aligned}\n\\tau_{\\rm ps}\n&\\simeq\n\\frac{1}{\\Gamma}\n\\frac{1}{1-\\dfrac{2g}{\\Gamma}\\operatorname{Im}A_w}\\\\\n&\\simeq\n\\frac{1}{\\Gamma}\n+\n\\frac{2g}{\\Gamma^2}\\operatorname{Im}A_w.\n\\end{aligned}\n\\]\n\nSince \\(2g=\\Delta M\\),\n\n\\[\n\\boxed{\n\\tau_{\\rm ps}\n\\simeq\n\\frac{1}{\\Gamma}\n+\n\\frac{\\Delta M}{\\Gamma^2}\\operatorname{Im}A_w.\n}\n\\]\n\nIf the reference lifetime is \\(\\tau_0\\simeq1/\\Gamma\\), the weak-regime amplification factor is\n\n\\[\n\\boxed{\n\\mathcal A_\\tau\n\\simeq\n\\frac{\\Gamma}\n{\\Gamma-\\Delta M\\,\\operatorname{Im}A_w}\n\\simeq\n1+\\frac{\\Delta M}{\\Gamma}\\operatorname{Im}A_w.\n}\n\\]\n\nThis is the central WVA result: the imaginary part of the weak value modifies the decay-time envelope.\n\n---\n\n# 8. Why the imaginary weak value affects lifetime\n\nThe real and imaginary parts play different roles:\n\n\\[\n\\mathcal M_\\Phi(t)\n\\propto\ne^{-igt\\operatorname{Re}A_w}\ne^{gt\\operatorname{Im}A_w}.\n\\]\n\nTherefore:\n\n- \\(\\operatorname{Re}A_w\\) produces an amplified phase or energy shift;\n- \\(\\operatorname{Im}A_w\\) changes the amplitude envelope and hence the measured decay rate.\n\nIn physical terms, the two unstable eigencomponents reach the selected final channel with different phases. The postselection can make them interfere destructively at early times while becoming less destructive at later times. After normalization, the selected sample is shifted toward larger \\(t\\).\n\nNo separate external meter is strictly required. The decay time acts as the pointer variable, while the natural Hamiltonian evolution supplies the weak interaction.\n\n---\n\n# 9. Exact conditional lifetime\n\nLarge weak values occur when \\(\\langle\\Phi|\\Psi\\rangle\\) is very small. In that regime, the first-order expansion may fail. The exact two-level result should then be used.\n\nLet\n\n\\[\nC=c_L^*c_H.\n\\]\n\nThe normalization integral is\n\n\\[\nI_0=\\int_0^\\infty Q_\\Phi(t)\\,dt.\n\\]\n\nUsing\n\n\\[\n\\int_0^\\infty e^{-\\Gamma_jt}dt=\\frac{1}{\\Gamma_j}\n\\]\n\nand\n\n\\[\n\\int_0^\\infty e^{-\\Gamma t-i\\Delta Mt}dt\n=\n\\frac{1}{\\Gamma+i\\Delta M},\n\\]\n\none obtains\n\n\\[\n\\boxed{\nI_0\n=\n\\frac{|c_L|^2}{\\Gamma_L}\n+\n\\frac{|c_H|^2}{\\Gamma_H}\n+\n\\frac{2\\Gamma\\,\\operatorname{Re}C\n+\n2\\Delta M\\,\\operatorname{Im}C}\n{\\Gamma^2+\\Delta M^2}.\n}\n\\]\n\nSimilarly,\n\n\\[\nI_1=\\int_0^\\infty tQ_\\Phi(t)\\,dt.\n\\]\n\nBecause\n\n\\[\n\\int_0^\\infty te^{-\\Gamma_jt}dt=\\frac{1}{\\Gamma_j^2}\n\\]\n\nand\n\n\\[\n\\int_0^\\infty te^{-(\\Gamma+i\\Delta M)t}dt\n=\n\\frac{1}{(\\Gamma+i\\Delta M)^2},\n\\]\n\nwe find\n\n\\[\n\\boxed{\n\\begin{aligned}\nI_1\n={}&\n\\frac{|c_L|^2}{\\Gamma_L^2}\n+\n\\frac{|c_H|^2}{\\Gamma_H^2}\\\\\n&+\n\\frac{\n2(\\Gamma^2-\\Delta M^2)\\operatorname{Re}C\n+\n4\\Gamma\\Delta M\\,\\operatorname{Im}C\n}\n{(\\Gamma^2+\\Delta M^2)^2}.\n\\end{aligned}\n}\n\\]\n\nTherefore,\n\n\\[\n\\boxed{\n\\tau_{\\rm ps}=\\frac{I_1}{I_0}.\n}\n\\]\n\nThe exact amplification factor is\n\n\\[\n\\boxed{\n\\mathcal A_\\tau\n=\n\\frac{I_1}{I_0\\,\\tau_0}.\n}\n\\]\n\nThese formulas can be optimized numerically for any specified masses, widths, initial state, decay amplitudes, and experimentally accessible postselection.\n\n---\n\n# 10. Explicit analytic amplification in a symmetric model\n\nA useful model demonstrating more-than-threefold amplification assumes\n\n\\[\n|P_L\\rangle\n=\n\\frac{|P\\rangle+|\\bar P\\rangle}{\\sqrt2},\n\\qquad\n|P_H\\rangle\n=\n\\frac{|P\\rangle-|\\bar P\\rangle}{\\sqrt2},\n\\]\n\nand preselects\n\n\\[\n|\\Psi\\rangle=|P\\rangle\n=\n\\frac{|P_L\\rangle+|P_H\\rangle}{\\sqrt2}.\n\\]\n\nThe reference lifetime is\n\n\\[\n\\tau_0\n=\n\\frac{1}{2\\Gamma_L}+\\frac{1}{2\\Gamma_H}.\n\\]\n\nDefine\n\n\\[\nk=\\frac{\\Gamma_H}{\\Gamma_L}.\n\\]\n\nThen, since\n\n\\[\n\\Gamma=\\frac{\\Gamma_L+\\Gamma_H}{2},\n\\]\n\nthe reference lifetime can also be written as\n\n\\[\n\\boxed{\n\\tau_0=\\frac{(1+k)^2}{4k\\Gamma}.\n}\n\\]\n\nTake the postselected state as\n\n\\[\n|\\Phi\\rangle\n=\nb_P|P\\rangle+b_{\\bar P}|\\bar P\\rangle,\n\\]\n\nwith\n\n\\[\n|b_P|^2+|b_{\\bar P}|^2=1,\n\\]\n\nand define the relative phase through\n\n\\[\nb_Pb_{\\bar P}^*\n=\n|b_P|\\sqrt{1-|b_P|^2}\\,e^{i\\theta}.\n\\]\n\n## 10.1 Weak-splitting limit\n\nConsider\n\n\\[\n\\frac{\\Delta M}{\\Gamma}\\rightarrow0,\n\\]\n\ntogether with\n\n\\[\nk\\rightarrow1,\n\\qquad\n|b_P|\\rightarrow0,\n\\]\n\nwhile keeping\n\n\\[\nx=\\frac{|b_P|}{k-1}\n\\]\n\nfinite. This is a nearly orthogonal postselection because the initial state is \\(|P\\rangle\\), whereas the selected state approaches \\(|\\bar P\\rangle\\).\n\nSubstitution into the exact lifetime formula gives\n\n\\[\n\\boxed{\n\\mathcal A_\\tau(x,\\theta)\n=\n\\frac{\\dfrac38+x\\cos\\theta+x^2}\n{\\dfrac18+\\dfrac{x}{2}\\cos\\theta+x^2}.\n}\n\\]\n\nThe largest amplification occurs for destructive relative phase\n\n\\[\n\\theta=\\pi.\n\\]\n\nThen\n\n\\[\n\\mathcal A_\\tau(x)\n=\n\\frac{x^2-x+\\frac38}\n{x^2-\\frac{x}{2}+\\frac18}.\n\\]\n\nTo find its extrema, differentiate:\n\n\\[\n\\frac{d\\mathcal A_\\tau}{dx}=0.\n\\]\n\nWriting\n\n\\[\nN=x^2-x+\\frac38,\n\\qquad\nD=x^2-\\frac{x}{2}+\\frac18,\n\\]\n\nthe condition is\n\n\\[\nN'D-ND'=0,\n\\]\n\nor\n\n\\[\n(2x-1)\n\\left(x^2-\\frac{x}{2}+\\frac18\\right)\n-\n\\left(x^2-x+\\frac38\\right)\n\\left(2x-\\frac12\\right)\n=0.\n\\]\n\nThe roots are\n\n\\[\nx_\\pm=\\frac{2\\pm\\sqrt2}{4}.\n\\]\n\nAt\n\n\\[\nx_{\\rm max}=\\frac{2-\\sqrt2}{4},\n\\]\n\none obtains\n\n\\[\n\\boxed{\n\\mathcal A_{\\tau,\\max}=2+\\sqrt2\\simeq3.414.\n}\n\\]\n\nAt\n\n\\[\nx_{\\rm min}=\\frac{2+\\sqrt2}{4},\n\\]\n\none obtains\n\n\\[\n\\boxed{\n\\mathcal A_{\\tau,\\min}=2-\\sqrt2\\simeq0.586.\n}\n\\]\n\nThus, within this ideal two-state model,\n\n\\[\n\\boxed{\n\\tau_{\\rm ps}^{\\max}\n=\n(2+\\sqrt2)\\tau_0.\n}\n\\]\n\nThis maximum is a delicate limiting value: the pre- and postselected states become nearly orthogonal, the postselection probability becomes small, and the weak value becomes large. Precise experimental control is therefore required.\n\n---\n\n# 11. Other parameter regimes\n\n## 11.1 \\(\\Delta M\\sim\\Gamma\\)\n\nThe first-order weak expansion is not reliable when the oscillation time is comparable to the decay time. The exact formula must be used.\n\nFor an idealized symmetric-width system with\n\n\\[\n\\Delta M=\\Gamma,\n\\]\n\noptimization gives\n\n\\[\n\\mathcal A_{\\tau,\\max}\n=\n\\frac{3+\\sqrt3}{2}\n\\simeq2.366,\n\\]\n\nand\n\n\\[\n\\mathcal A_{\\tau,\\min}\n=\n\\frac{3-\\sqrt3}{2}\n\\simeq0.634.\n\\]\n\nFor ordinary neutral \\(B\\) mesons,\n\n\\[\n\\frac{\\Delta M}{\\Gamma}\\simeq0.77,\n\\]\n\ndetailed channel optimization gives a possible effective-lifetime amplification of approximately\n\n\\[\n\\mathcal A_\\tau\\simeq2.6.\n\\]\n\n## 11.2 \\(\\Delta M\\gg\\Gamma\\)\n\nWhen many oscillations occur within one lifetime, interference averages out. In the symmetric model,\n\n\\[\n\\mathcal A_{\\tau,\\max}\n=\n\\frac{2k}{1+k}\n=\n\\frac{\\Gamma_H}{\\Gamma},\n\\]\n\nwhile\n\n\\[\n\\mathcal A_{\\tau,\\min}\n=\n\\frac{2}{1+k}\n=\n\\frac{\\Gamma_L}{\\Gamma}.\n\\]\n\nThis approaches classical filtering of long- and short-lived components rather than anomalous weak-value behavior.\n\n---\n\n# 12. Experimental protocol\n\nA practical implementation would proceed as follows.\n\n## Step 1: Produce and tag the particle\n\nPrepare a large sample in a known coherent state,\n\n\\[\n|\\Psi\\rangle=a_L|P_L\\rangle+a_H|P_H\\rangle.\n\\]\n\nRecord the production time \\(t=0\\).\n\n## Step 2: Allow free evolution\n\nThe system evolves under\n\n\\[\nH_{\\rm eff}=M-\\frac{i}{2}\\widehat{\\Gamma}.\n\\]\n\nThe two components accumulate the relative factor\n\n\\[\ne^{-i\\Delta Mt-\\Delta\\Gamma t/2}.\n\\]\n\n## Step 3: Measure decay time\n\nReconstruct the decay vertex or emission time. For relativistic particles, the proper time is\n\n\\[\nt=\\frac{Lm}{|\\mathbf p|},\n\\]\n\nwhere \\(L\\) is the reconstructed flight length.\n\n## Step 4: Postselect the decay products\n\nChoose decay modes, polarization states, helicities, or angular bins that implement an effective state\n\n\\[\n|\\Phi\\rangle=b_P|P\\rangle+b_{\\bar P}|\\bar P\\rangle.\n\\]\n\nThe ratio and phase of \\(b_P/b_{\\bar P}\\) should be tunable or analyzable.\n\n## Step 5: Construct the conditional time distribution\n\nFit the selected events to\n\n\\[\nN(t|\\Psi\\rightarrow\\Phi)\n=\n\\frac{|\\langle\\Phi|e^{-iH_{\\rm eff}t}|\\Psi\\rangle|^2}\n{\\int_0^\\infty\n|\\langle\\Phi|e^{-iH_{\\rm eff}t'}|\\Psi\\rangle|^2dt'}.\n\\]\n\nDetector efficiency, time resolution, acceptance, and backgrounds should be folded into this distribution.\n\n## Step 6: Extract the effective lifetime\n\nEither calculate the sample mean or perform an unbinned likelihood fit for\n\n\\[\n\\tau_{\\rm ps}\n=\n\\frac{\\int tQ_\\Phi(t)dt}{\\int Q_\\Phi(t)dt}.\n\\]\n\nCompare it with the unpostselected lifetime:\n\n\\[\n\\mathcal A_\\tau=\\frac{\\tau_{\\rm ps}}{\\tau_0}.\n\\]\n\n## Step 7: Optimize precision, not amplification alone\n\nFor postselection setting \\(\\Phi\\), minimize the uncertainty on the parameter of interest:\n\n\\[\n\\delta\\tau_{\\rm ps},\\quad\n\\delta(\\Delta M),\\quad\n\\delta(\\Delta\\Gamma),\\quad\n\\delta\\phi_{\\rm CP},\n\\]\n\nrather than maximizing \\(\\mathcal A_\\tau\\) without regard to event loss.\n\n---\n\n# 13. Benefits for precision measurement\n\n## 13.1 Improved timing leverage\n\nA postselected distribution shifted toward later times can provide a larger measurable displacement than the detector’s fixed vertex or timing resolution.\n\n## 13.2 Better separation from prompt backgrounds\n\nPrompt backgrounds are often concentrated near \\(t=0\\). Suppressing early selected events can improve signal-background discrimination.\n\n## 13.3 Amplification of small oscillation or CP effects\n\nThe same interference that changes the lifetime can amplify terms proportional to\n\n\\[\n\\sin(\\Delta Mt),\\qquad\n\\cos(\\Delta Mt),\n\\]\n\nand hence increase sensitivity to:\n\n- small mass splittings;\n- width differences;\n- mixing phases;\n- CP-violating phases;\n- weak helicity amplitudes;\n- nonstandard decay contributions.\n\n## 13.4 More time for manipulation\n\nIn atomic or trapped systems, the selected long-lived subensemble could provide additional time for coherent control, external-field manipulation, or secondary measurements.\n\n---\n\n# 14. Limitations and safeguards\n\n## 14.1 Statistical cost\n\nNear-orthogonal postselection makes\n\n\\[\n|\\langle\\Phi|\\Psi\\rangle|^2\n\\]\n\nsmall. The amplification per successful event rises, but the number of successful events falls. WVA therefore does not generally create unlimited Fisher information. Its main practical advantage is often against technical noise, detector saturation, finite timing resolution, or backgrounds.\n\n## 14.2 Breakdown of the weak approximation\n\nThe approximation\n\n\\[\ne^{-igtA}\\simeq I-igtA\n\\]\n\nis insufficient when the postselection is so close to orthogonal that higher-order terms compete with the first-order term. A practical requirement is stronger than merely \\(gt\\ll1\\); one must also verify that the postselection-enhanced higher-order matrix elements remain small.\n\nFor large amplification, use the exact \\(I_1/I_0\\) expression.\n\n## 14.3 Coherence requirements\n\nEnvironmental interactions, wave-packet separation, flavor mis-tagging, or unresolved decay channels can reduce the interference term\n\n\\[\n2e^{-\\Gamma t}\\operatorname{Re}\n\\left[C e^{-i\\Delta Mt}\\right].\n\\]\n\nLoss of coherence reduces or eliminates the WVA effect.\n\n## 14.4 Channel-dependent efficiencies\n\nDetector acceptance can depend on decay time, angle, helicity, and polarization. These effects must be included in the fit to avoid mistaking selection bias for quantum amplification.\n\n## 14.5 No change of intrinsic widths\n\nThe quantities\n\n\\[\n\\Gamma_L,\\qquad \\Gamma_H\n\\]\n\nare unchanged. What is amplified is\n\n\\[\nE[t\\,|\\,\\text{selected final state}],\n\\]\n\nnot the fundamental lifetime of every particle in the source.\n\n---\n\n# 15. Main result\n\nFor a coherently mixed unstable system, postselection modifies the decay-time distribution through the imaginary weak value of the effective Hamiltonian:\n\n\\[\n\\boxed{\nA_w=\n\\frac{\\langle\\Phi|A|\\Psi\\rangle}\n{\\langle\\Phi|\\Psi\\rangle}.\n}\n\\]\n\nIn the weak regime,\n\n\\[\n\\boxed{\n\\Gamma_{\\rm eff}\n=\n\\Gamma-\\Delta M\\,\\operatorname{Im}A_w,\n}\n\\]\n\nand\n\n\\[\n\\boxed{\n\\tau_{\\rm ps}\n\\simeq\n\\frac{1}{\\Gamma-\\Delta M\\,\\operatorname{Im}A_w}\n\\simeq\n\\frac1\\Gamma+\n\\frac{\\Delta M}{\\Gamma^2}\\operatorname{Im}A_w.\n}\n\\]\n\nFor arbitrary coupling strength, the exact lifetime is\n\n\\[\n\\boxed{\n\\tau_{\\rm ps}\n=\n\\frac{\n\\dfrac{|c_L|^2}{\\Gamma_L^2}\n+\n\\dfrac{|c_H|^2}{\\Gamma_H^2}\n+\n\\dfrac{\n2(\\Gamma^2-\\Delta M^2)\\operatorname{Re}(c_L^*c_H)\n+\n4\\Gamma\\Delta M\\,\\operatorname{Im}(c_L^*c_H)}\n{(\\Gamma^2+\\Delta M^2)^2}\n}{\n\\dfrac{|c_L|^2}{\\Gamma_L}\n+\n\\dfrac{|c_H|^2}{\\Gamma_H}\n+\n\\dfrac{\n2\\Gamma\\operatorname{Re}(c_L^*c_H)\n+\n2\\Delta M\\operatorname{Im}(c_L^*c_H)}\n{\\Gamma^2+\\Delta M^2}\n}.\n}\n\\]\n\nUnder an ideal symmetric two-level construction, the maximum postselected amplification is\n\n\\[\n\\boxed{\n\\mathcal A_{\\tau,\\max}=2+\\sqrt2\\simeq3.414.\n}\n\\]\n\nThe most promising applications are therefore not literal stabilization of particles, but controlled reshaping of decay-time distributions for improved lifetime, mixing, and CP-violation measurements.\n\n**Relevant references:** Mori and Tsutsui, *Phys. Rev. A* **104**, 032202 (2021), [arXiv:2105.12349](https://arxiv.org/abs/2105.12349); Higashino and Mori, weak-value amplification in neutral-\\(B\\) measurements, [arXiv:2011.07560](https://arxiv.org/abs/2011.07560).",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 110492.56391800009,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 14:20:39.225751+08:00",
+            "finished_at": "2026-08-17 14:24:49.168489+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 14:20:39.225751+08:00",
+        "finished_at": "2026-08-17 14:24:49.168489+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_research_rubric",
+          "correct": true,
+          "total_score": 9.25,
+          "passing_threshold": 7.0,
+          "rubric_items": [
+            {
+              "item": "Time evolution and conditional amplitude/lifetime",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Provides |Psi(t)> evolution under non-Hermitian H, writes ⟨Φ|Ψ(t)⟩ = c_L e^{-iM_L t-Γ_L t/2}+c_H e^{-iM_H t-Γ_H t/2} with c_L=a_L⟨Φ|P_L⟩, c_H=a_H⟨Φ|P_H⟩. Gives |⟨Φ|Ψ(t)⟩|^2 with interference term 2 e^{-Γ t} Re[c_L^* c_H e^{-iΔM t}], defines conditional N(t|Ψ→Φ)=Q/∫Q and τ(Ψ→Φ)=∫tQ/∫Q."
+            },
+            {
+              "item": "Ratio R of optimal to standard lifetime (explicit formula)",
+              "max_points": 1.5,
+              "awarded_points": 0.75,
+              "reason": "Does not present the exact R expression given in the rubric. However, derives the general ratio A_τ = (∫tQ)/(∫Q τ0) and, in a symmetric model/limit, an explicit A_τ(x,θ) that is then optimized. Partial credit for providing a concrete ratio and pathway to optimization."
+            },
+            {
+              "item": "Defines pre- and postselected states in 2-level basis",
+              "max_points": 0.75,
+              "awarded_points": 0.75,
+              "reason": "Explicitly writes |Ψ>=a_L|P_L>+a_H|P_H>=a_P|P>+a_\\bar{P}|\\bar P> and |Φ>=b_L|P_L>+b_H|P_H>=b_P|P>+b_\\bar{P}|\\bar P>, with normalized coefficients."
+            },
+            {
+              "item": "Standard (non-postselected) lifetime dependence on initial state",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Computes τ0=∫S(t)dt = |a_L|^2/Γ_L + |a_H|^2/Γ_H + [2(Γ Re z+ΔM Im z)]/(Γ^2+ΔM^2) with z=a_L^* a_H⟨P_L|P_H⟩, highlighting dependence on non-orthogonality ⟨P_L|P_H⟩."
+            },
+            {
+              "item": "Weak-value dependence of lifetime and lifetime shift formula",
+              "max_points": 1.25,
+              "awarded_points": 1.25,
+              "reason": "Introduces A_w=⟨Φ|A|Ψ⟩/⟨Φ|Ψ⟩, shows Γ_eff=Γ−2g Im A_w and derives τ(Ψ→Φ)≈1/Γ + (2g/Γ^2) Im[A_w]. Emphasizes that the imaginary part of the weak value controls the transition probability envelope and that tuning postselection adjusts the lifetime shift."
+            },
+            {
+              "item": "Impact on precision measurements and future advancements",
+              "max_points": 0.75,
+              "awarded_points": 0.75,
+              "reason": "Discusses prolonging the measured lifetime of a postselected subensemble, improved timing leverage, background suppression, and enhanced sensitivity to mixing and CP-violating phases. Gives B-meson examples."
+            },
+            {
+              "item": "Assumptions and approximations",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Assumes a two-level unstable system governed by a non-Hermitian H. Uses weak regime |g t|≪1 with g=ΔM/2 and explicitly considers the ΔM/Γ→0 (weak-splitting) limit for analytic results."
+            },
+            {
+              "item": "Non-Hermitian Hamiltonian formalism",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "States H_eff|P_L>= (M_L−iΓ_L/2)|P_L>, H_eff|P_H>= (M_H−iΓ_H/2)|P_H>, defines ΔM, Γ, ΔΓ, and explains physical meaning of non-Hermiticity."
+            },
+            {
+              "item": "Overview of WVA and its applications",
+              "max_points": 0.75,
+              "awarded_points": 0.75,
+              "reason": "Explains preselection and postselection roles, gives A_w formula, notes postselection after preselection in weak measurement context, and highlights amplification via small denominator to aid precision metrology."
+            },
+            {
+              "item": "Maximum amplification R_max = 2 + sqrt(2)",
+              "max_points": 1.5,
+              "awarded_points": 1.5,
+              "reason": "Derives A_τ(x,θ), optimizes it, and finds x_max with A_τ,max=2+√2≈3.414, matching the required maximum."
+            }
+          ],
+          "summary": "The candidate provides a comprehensive scheme: defines the two-level non-Hermitian formalism, pre/postselection, derives conditional amplitudes and lifetimes (including exact I1/I0 expressions), connects lifetime shifts to the imaginary part of the weak value, and demonstrates an optimal amplification of 2+√2. They also discuss assumptions and experimental relevance, especially for CP studies in B mesons. The only major omission is the specific closed-form R expression requested; otherwise the response meets or exceeds the rubric requirements."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 3,
+            "total_tool_calls": 7,
+            "avg_tool_calls_per_step": 2.3333,
+            "unique_tool_count": 2,
+            "tool_names": [
+              "search",
+              "search",
+              "search",
+              "search",
+              "visit",
+              "visit",
+              "visit"
+            ],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 3,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 3,
+            "mean_ms": 41516.5,
+            "p50_ms": 7229.2,
+            "p90_ms": 89839.9,
+            "p95_ms": 100166.2,
+            "max_ms": 110492.6
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "env_action_ms",
+            "total_steps": 2,
+            "mean_ms": 104191.6,
+            "p50_ms": 104191.6,
+            "p90_ms": 133761.6,
+            "p95_ms": 137457.8,
+            "max_ms": 141154.1
+          },
+          "score": 0
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 14:20:39.225751+08:00",
+            "finished_at": "2026-08-17 14:24:49.168489+08:00",
+            "duration_seconds": 249.94,
+            "total_steps": 3
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 7,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 7,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0,
+            "num_repeated_tools": 0,
+            "repeated_tools": []
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 1,
+            "total_steps": 3,
+            "most_repeated_tool": "search|search|search|search"
+          },
+          "score": 1
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

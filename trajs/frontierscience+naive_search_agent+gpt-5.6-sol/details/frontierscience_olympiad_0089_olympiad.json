@@ -1,0 +1,557 @@
+{
+  "task_id": "frontierscience_olympiad_0089",
+  "category": "olympiad",
+  "correct": true,
+  "solved_at": 1,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": true,
+      "final_answer": "The product is frontalin. Under acid catalysis, X undergoes intramolecular transacetalization, replacing its two methoxy groups with the two hydroxyl oxygens and eliminating two molecules of methanol:\n\n\\[\n\\mathrm{HOCH_2-C^*(OH)(CH_3)-(CH_2)_3-C(OCH_3)_2-CH_3}\n\\longrightarrow \\mathrm{C_8H_{14}O_2}+2\\,\\mathrm{CH_3OH}\n\\]\n\nThe original stereocenter becomes the \\(5R\\) bridgehead of the product, so it must have the \\(2R\\) configuration. Thus X is **(2R)-6,6-dimethoxy-2-methylheptane-1,2-diol**.\n\nFINAL ANSWER: (2R)-6,6-dimethoxy-2-methylheptane-1,2-diol",
+      "ground_truth": "Molecule X is &lt;INCHI&gt;InChI=1S/C10H22O4/c1-9(12,8-11)6-5-7-10(2,13-3)14-4/h11-12H,5-8H2,1-4H3&lt;/INCHI&gt;, &lt;SMILES&gt;CC(CCCC(C)(OC)OC)(CO)O&lt;/SMILES&gt;, &lt;IUPAC&gt;6,6-dimethoxy-2-methylheptane-1,2-diol&lt;/IUPAC&gt;.",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_RwOn9PWKGKpxHmeq9YEQQlOF",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"2-methyl-6,6-dimethoxyheptane-1,2-diol\" frontalin"
+                    }
+                  }
+                },
+                {
+                  "id": "call_mnBMSKdvYeQNRmj8DZFz2qed",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "frontalin synthesis dimethoxy diol precursor C10H22O4"
+                    }
+                  }
+                },
+                {
+                  "id": "call_rEYO40EsaspkN8mO5vpkUv3k",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"1,5-dimethyl-6,8-dioxabicyclo[3.2.1]octane\" \"dimethoxy\""
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 32797.002622974105,
+              "env_action_ms": 5302.220619923901,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "Unknown molecule X reacts with &lt;INCHI&gt;InChI=1S/C7H8O3S/c1-6-2-4-7(5-3-6)11(8,9)10/h2-5H,1H3,(H,8,9,10)&lt;/INCHI&gt;, &lt;SMILES&gt;CC1=CC=C(C=C1)S(=O)(=O)O&lt;/SMILES&gt;, &lt;IUPAC&gt;4-methylbenzenesulfonic acid&lt;/IUPAC&gt; to produce &lt;INCHI&gt;InChI=1S/C8H14O2/c1-7-4-3-5-8(2,10-7)9-6-7/h3-6H2,1-2H3/t7-,8+/m0/s1&lt;/INCHI&gt;, &lt;SMILES&gt;C\\[C@@\\]12CCC\\[C@@\\](O1)(OC2)C&lt;/SMILES&gt;, &lt;IUPAC&gt;(1S,5R)-1,5-dimethyl-6,8-dioxabicyclo\\[3.2.1\\]octane&lt;/IUPAC&gt;. X has chemical formula C10H22O4 and contains an acetal. Provide molecule X.\n\nThink step by step and solve the problem below. At the end of your response, write your final answer on a new line starting with “FINAL ANSWER”. It should be an answer to the question such as providing a number, mathematical expression, formula, or entity name, without any extra commentary or providing multiple answer attempts.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_RwOn9PWKGKpxHmeq9YEQQlOF",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"2-methyl-6,6-dimethoxyheptane-1,2-diol\\\" frontalin\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_mnBMSKdvYeQNRmj8DZFz2qed",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"frontalin synthesis dimethoxy diol precursor C10H22O4\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"The Pherobase Synthesis - frontalin | C8H14O2\", \"link\": \"https://pherobase.com/database/synthesis/synthesis-detail-frontalin.php\", \"snippet\": \"Mass spectrometric studies of the dioxabicylclo[3.2.1]octanes multistriatin, frontalin, and brevicomin.\", \"date\": \"May 17, 2026\", \"position\": 1}, {\"title\": \"Frontalin - an overview\", \"link\": \"https://www.sciencedirect.com/topics/pharmacology-toxicology-and-pharmaceutical-science/frontalin\", \"snippet\": \"(+)-Frontalin (174), the aggregation pheromone of Dendroctonus beetles, was synthesised in eight steps and 40% overall yield via alkylation of the hydrazone ...\", \"position\": 2}, {\"title\": \"Frontalin: De novo biosynthesis of an aggregation ...\", \"link\": \"https://pubmed.ncbi.nlm.nih.gov/12878224/\", \"snippet\": \"by LS Barkawi · 2003 · Cited by 92 — The pheromone component, frontalin (1,5-dimethyl-6,8-dioxabicyclo[3.2.1]octane) is thought to be formed in Dendroctonus spp ... precursor for 6-MHO or frontalin.\", \"position\": 3}, {\"title\": \"A New Synthesis of (−)‐Frontalin, the Bark Beetle Pheromone\", \"link\": \"https://www.semanticscholar.org/paper/A-New-Synthesis-of-(%E2%88%92)%E2%80%90Frontalin%2C-the-Bark-Beetle-Nishimura-Mori/a36e7bb0c6c5ee80c46a4f852ac2181198060132\", \"snippet\": \"Frontalin [(1S,5R)-1,5-dimethyl-6,8-dioxabicyclo[3.2.1]- was synthesized from ethyl 2-oxocyclopentane-1-carboxylate. A short and efficient ...\", \"date\": \"Feb 1, 1998\", \"position\": 4}, {\"title\": \"Frontalin : origin and synthesis\", \"link\": \"https://chimieorganique.faidherbe.org/fronta2.htm\", \"snippet\": \"This precursor contains only one asymmetric center (1S). Although frontalin contains two asymmetric carbon. The configuration at C5 is dictated by the (1S) ...\", \"position\": 5}, {\"title\": \"Frontalin\", \"link\": \"https://en.wikipedia.org/wiki/Frontalin\", \"snippet\": \"Both enantiomers of frontalin can be synthesized starting from the ester of 8-phenylmenthol with pyruvic acid. The alcohol component acts as a chiral auxiliary.\", \"position\": 6}, {\"title\": \"Synthesizing method for 1,2-dimethoxy benzene\", \"link\": \"https://patents.google.com/patent/CN101811942A/en\", \"snippet\": \"The invention discloses a synthesis method of phthalate: taking catechol, strong base and methyl chloride as raw materials and using water as solvent\", \"position\": 7}, {\"title\": \"(PDF) The Pheromone Frontalin and its Dual Function in ...\", \"link\": \"https://www.researchgate.net/publication/236581152_The_Pheromone_Frontalin_and_its_Dual_Function_in_the_Invasive_Bark_Beetle_Dendroctonus_valens\", \"snippet\": \"These results suggest a new role of frontalin as an aggregation pheromone in addition to a female-produced sex pheromone, which was previously ...\", \"date\": \"Aug 7, 2015\", \"position\": 8}, {\"title\": \"A Direct Method for Synthesis of Quinoxalines and ...\", \"link\": \"https://www.mdpi.com/1420-3049/28/21/7391\", \"snippet\": \"by X Lv · 2023 · Cited by 3 — An iodine-mediated one-pot synthesis of pyrrolo/indolo [1,2-a]quinoxalines and quinazolin-4-one via utilizing epoxides as alkyl precursors ...\", \"position\": 9}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_rEYO40EsaspkN8mO5vpkUv3k",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"1,5-dimethyl-6,8-dioxabicyclo[3.2.1]octane\\\" \\\"dimethoxy\\\"\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"The Pherobase Synthesis: Compounds - Monocyclic\", \"link\": \"https://www.pherobase.com/database/synthesis/synthesis-monocyclic.php\", \"snippet\": \"(1S,2R,5R)-2-Ethyl-1,5-dimethyl-6,8-dioxabicyclo[3.2.1]octane, 170.25 ... 1,2-Dimethoxy-4-(1-propenyl)-benzene, 178.23, C11H14O2. 1-Methoxy ...\", \"date\": \"Mar 28, 2026\", \"position\": 1}, {\"title\": \"Search by Name Results\", \"link\": \"https://apps.cdpr.ca.gov/cgi-bin/mon/chemlup.pl?p_syn=met\", \"snippet\": \"(1)BENZOPYRANO(3,4-B)FURO(2,3-H)(1)BENZOPYRAN-6(6AH)-ONE, 1,2,12,12A-TETRAHYRO-8,9-DIMETHOXY-2-(1-METHYLETHENYL)-, (2R-(2. ... (1S)-1,5-DIMETHYL-6,8-DIOXABICYCLO( ...\", \"position\": 2}, {\"title\": \"(PDF) Facile synthesis of the enantiomers of frontalin\", \"link\": \"https://www.researchgate.net/publication/237860483_Facile_synthesis_of_the_enantiomers_of_frontalin\", \"snippet\": \"S-(−)- and R-(+)-frontalin (1,5-dimethyl-6,8-dioxabicyclo[3.2.1]octane) ... Synthesis of the enantiomers of 7.8-dimethoxy-2-phenyl-1,2,4,5-tetrahydro-3 ...\", \"position\": 3}, {\"title\": \"This item was submitted to Loughborough ...\", \"link\": \"https://repository.lboro.ac.uk/articles/thesis/_4_2_And_4_3_Cycloaddition_Reactions_And_Lewis_Acid_Catalysed_Cycloisomerisation_of_Malonyl_Epoxides/9396386/files/17011136.pdf\", \"snippet\": \"... dimethoxy-6,6,8,8-tetraoxa-4,4-spirobi[bicyclo[3.2.1]octane] ....... 100 ... Scheme 58. Frontalin, 1,5-dimethyl-6,8-dioxabicyclo[3.2.1]octane 122 is an ...\", \"date\": \"by A Ahmed\", \"position\": 4}, {\"title\": \"Insect Pheromone Synthesis in Brazil: an Overview\", \"link\": \"https://www.scielo.br/j/jbchs/a/MvcZhWFnJFRMtqzh8Hp4THr/?format=pdf&lang=en\", \"snippet\": \"by PHG Zarbin · 2007 · Cited by 30 — 2,2-dimethoxy-propane,. PPTS, 25 °C, 5 h, 98%. I. O. O. A. 2,2 ... tenius antennae (Scheme 40). 2.30. 1,5-dimethyl-6,8-dioxabicyclo [3.2.1]octane ...\", \"position\": 5}, {\"title\": \"US8142801B2 - Pesticidal compositions and methods of ...\", \"link\": \"https://patents.google.com/patent/US8142801B2/en\", \"snippet\": \"... dimethoxy-sulfanylidene-$l^{5}-phosphane Chemical compound COP(=S)(OC)OC1=CC ... 1,5-dimethyl-6,8-dioxabicyclo[3.2.1]octane Chemical compound C1CC[C@]2 ...\", \"position\": 6}, {\"title\": \"Index of Preferred IUPAC Names (PINs) – D\", \"link\": \"http://www.bcpcpesticidecompendium.org/index-pin-d.html\", \"snippet\": \"... dimethoxy[1,2,4]triazolo[1,5-a]pyrimidine-2-sulfonamide: metosulam; O-(2,6 ... (1S,5R)-1,5-dimethyl-6,8-dioxabicyclo[3.2.1]octane: frontalin; 1-[5,8 ...\", \"position\": 7}, {\"title\": \"The Pherobase Synthesis: Compounds - Chrial\", \"link\": \"https://www.pherobase.com/database/synthesis/synthesis-formula.php\", \"snippet\": \"(1S,2R,5R)-2-Ethyl-1,5-dimethyl-6,8-dioxabicyclo[3.2.1]octane, 170.25 ... 1,2-Dimethoxy-4-(1-propenyl)-benzene, 178.23. 1,2-Dimethoxy-4-(2 ...\", \"date\": \"Mar 28, 2026\", \"position\": 8}, {\"title\": \"Synthesis of 2-Hydroxy-exo-brevicomin | Organic Letters\", \"link\": \"https://pubs.acs.org/doi/10.1021/ol200027f\", \"snippet\": \"... dimethoxy-2,5-dihydrofuran derivs., which hydrolyzed with dil. H2SO4 ... 1]octane as well as frontalin, 1,5-dimethyl-6,8-dioxabicyclo[3.2.1]octane ...\", \"date\": \"Jan 31, 2011\", \"position\": 9}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:56:33.574930+08:00",
+            "finished_at": "2026-08-17 15:58:05.272725+08:00"
+          },
+          {
+            "step_id": 2,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_VAg9NvKmE0BmuI4TQR4CQyF5",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"6,6-dimethoxy-2-methylheptane-1,2-diol\""
+                    }
+                  }
+                },
+                {
+                  "id": "call_0CVKEI8IlEMu6yZd6wptrm9h",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"6,6-dimethoxy-2-methyl-1,2-heptanediol\""
+                    }
+                  }
+                },
+                {
+                  "id": "call_m9g2bZ8GkCThFTe5llqcTDt3",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "frontalin \"heptane-1,2-diol\""
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 34310.23358699167,
+              "env_action_ms": 4668.324336060323,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_VAg9NvKmE0BmuI4TQR4CQyF5",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"6,6-dimethoxy-2-methylheptane-1,2-diol\\\"\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"1,2-Heptanediol, 3-ethyl-,1,2-HEPTANEDIOL, 3-METHYLENE\", \"link\": \"https://www.chemicalregister.com/Suppliers/AName/Page655/aid1.htm\", \"snippet\": \"Compound Structure IUPAC Name: (2R)-6,6-dimethoxy-2-methylheptane-1,2-diol | CAS Registry Number: 88794-77-8. Synonyms: CTK3A6048. Molecular Formula: C10H22O4 ...\", \"position\": 1}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_0CVKEI8IlEMu6yZd6wptrm9h",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"6,6-dimethoxy-2-methyl-1,2-heptanediol\\\"\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_m9g2bZ8GkCThFTe5llqcTDt3",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"frontalin \\\"heptane-1,2-diol\\\"\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"(2S)-(+)-1,2-OCTANEDIOL\", \"link\": \"https://spectrabase.com/compound/C3s04cQ8Oan\", \"snippet\": \"(R)-Heptane-1,2-diol · (S)-(-)-1,2-Decanediol · 1,2-Tetradecanediol · 8-NONEN-1,2 ... Nonracemic frontalin via copper- and palladium-based skeletal construction ...\", \"position\": 1}, {\"title\": \"(R)-7-CHLORO-2-METHYL-HEPTANAL\", \"link\": \"https://spectrabase.com/compound/9sRk4AyhwWK\", \"snippet\": \"... heptane-1,2-diol · 9-hydroxy-9-methyl decanal · 1-Hepten-3-ol, 3-methyl · 14 ... Frontalin Using a Diastereoselective 1,2-Nucleophilic Addition of ...\", \"position\": 2}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:56:33.574930+08:00",
+            "finished_at": "2026-08-17 15:58:05.272725+08:00"
+          },
+          {
+            "step_id": 3,
+            "assistant_content": {
+              "content": "The product is frontalin. Under acid catalysis, X undergoes intramolecular transacetalization, replacing its two methoxy groups with the two hydroxyl oxygens and eliminating two molecules of methanol:\n\n\\[\n\\mathrm{HOCH_2-C^*(OH)(CH_3)-(CH_2)_3-C(OCH_3)_2-CH_3}\n\\longrightarrow \\mathrm{C_8H_{14}O_2}+2\\,\\mathrm{CH_3OH}\n\\]\n\nThe original stereocenter becomes the \\(5R\\) bridgehead of the product, so it must have the \\(2R\\) configuration. Thus X is **(2R)-6,6-dimethoxy-2-methylheptane-1,2-diol**.\n\nFINAL ANSWER: (2R)-6,6-dimethoxy-2-methylheptane-1,2-diol",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 20711.97421202669,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 15:56:33.574930+08:00",
+            "finished_at": "2026-08-17 15:58:05.272725+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 15:56:33.574930+08:00",
+        "finished_at": "2026-08-17 15:58:05.272725+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_olympiad_judge",
+          "correct": true,
+          "reason": "Candidate names the same compound as the reference (6,6-dimethoxy-2-methylheptane-1,2-diol), with stereochemistry specified; formula and functional groups match."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 3,
+            "total_tool_calls": 6,
+            "avg_tool_calls_per_step": 2.0,
+            "unique_tool_count": 1,
+            "tool_names": [
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search"
+            ],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 3,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 3,
+            "mean_ms": 29273.1,
+            "p50_ms": 32797.0,
+            "p90_ms": 34007.6,
+            "p95_ms": 34158.9,
+            "max_ms": 34310.2
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "env_action_ms",
+            "total_steps": 2,
+            "mean_ms": 4985.3,
+            "p50_ms": 4985.3,
+            "p90_ms": 5238.8,
+            "p95_ms": 5270.5,
+            "max_ms": 5302.2
+          },
+          "score": 0
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 15:56:33.574930+08:00",
+            "finished_at": "2026-08-17 15:58:05.272725+08:00",
+            "duration_seconds": 91.7,
+            "total_steps": 3
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 6,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 6,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0,
+            "num_repeated_tools": 0,
+            "repeated_tools": []
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 1,
+            "total_steps": 3,
+            "most_repeated_tool": "search|search|search"
+          },
+          "score": 1
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

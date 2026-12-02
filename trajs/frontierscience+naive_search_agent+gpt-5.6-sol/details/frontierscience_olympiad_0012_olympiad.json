@@ -1,0 +1,525 @@
+{
+  "task_id": "frontierscience_olympiad_0012",
+  "category": "olympiad",
+  "correct": true,
+  "solved_at": 1,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": true,
+      "final_answer": "Let \\(q=X/R\\) denote the angular position of the central mass along the \\(X\\)-direction. Define the local unit vectors \\(\\mathbf e_X,\\mathbf e_Y\\) and outward normal \\(\\mathbf n\\). The positions of the two outer masses can be written, to the required accuracy, as\n\n\\[\n\\mathbf r_\\pm=x\\mathbf e_X\\pm y\\mathbf e_Y+z\\mathbf n,\n\\qquad\nz=\\sqrt{R^2-x^2-y^2}.\n\\]\n\nSince there is no external force in the \\(X\\)-direction, the generalized momentum conjugate to \\(q\\) is conserved. It is initially zero, so, retaining only the leading order in \\(m/M\\),\n\n\\[\nMR^2\\dot q+2m\\left(z\\dot x-x\\dot z\\right)=0.\n\\]\n\nBecause\n\n\\[\ndz=-\\frac{x\\,dx+y\\,dy}{z},\n\\]\n\nthe displacement of the central mass is\n\n\\[\ndX=R\\,dq\n=-\\frac{2m}{M}\n\\left[\ndx+\\frac{x^2-y^2}{2R^2}\\,dx+\\frac{xy}{R^2}\\,dy\n\\right]\n\\]\n\nto the lowest nonzero curvature order. The first term integrates to zero over a closed deformation cycle. Thus\n\n\\[\n\\Delta X\n=-\\frac{2m}{MR^2}\n\\oint\n\\left[\n\\frac{x^2-y^2}{2}\\,dx+xy\\,dy\n\\right].\n\\]\n\nThe prescribed rectangular path is clockwise. By Green’s theorem,\n\n\\[\n\\oint\n\\left[\n\\frac{x^2-y^2}{2}\\,dx+xy\\,dy\n\\right]\n=\n-\\int_0^{L_x}\\int_0^{L_y}2y\\,dy\\,dx\n=-L_xL_y^2.\n\\]\n\nTherefore, the displacement per complete four-step cycle is\n\n\\[\n\\Delta X=\\frac{2m}{M}\\frac{L_xL_y^2}{R^2}.\n\\]\n\nEach transition takes \\(1/f\\), so a complete cycle takes \\(T=4/f\\). Hence\n\n\\[\n\\langle V\\rangle=\\frac{\\Delta X}{T}\n=\\frac{m f L_xL_y^2}{2MR^2}.\n\\]\n\nFINAL ANSWER \\(\\displaystyle \\langle V\\rangle=+\\frac{m}{2M}\\frac{fL_xL_y^2}{R^2}\\)",
+      "ground_truth": "`\\( \\langle V \\rangle = \\frac{mf L_x L_y^2}{2MR^2} \\)`",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_ILfJnUbbzOOkIBUfnnHuP7fg",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "sphere two masses arms Lx Ly frequency f average velocity geometric swimming"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 34484.47796102846,
+              "env_action_ms": 3130.967815988697,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "Consider an object consisting of a particle with mass `\\(M\\)` connected to two particles, each with mass `\\(m\\)`, via two variable-length, massless arms, each of length `\\(s\\)`. This object is restricted to move on the surface of a sphere with a radius `\\(R\\)`, where `\\(s \\ll R\\)`. A local Cartesian coordinate system `\\(XY\\)` is established on the sphere. At time `\\(t \\leq 0\\)`, the object is at position `\\((X, Y) = (0, 0)\\)` with both arms in a retracted state (`\\(s=0\\)`) and is at rest. When `\\(t > 0\\)`, the object begins to move, with both arms extending to the same length and symmetrically opposite in direction to the X-axis. Let the angle between the two arms be `\\(2\\theta\\)`, then the relative position of one of the particles with mass `\\(m\\)` to the particle of mass `\\(M\\)` is `\\((x,y)=s\\times(\\cos\\theta ,\\sin\\theta )\\), and the other \\(s\\times(\\cos\\theta, -\\sin\\theta)\\)`. As the object moves, `\\((x, y)\\)` undergoes periodic changes as described:\n\n`\\((x,y)\\colon(0,0)\\to\\left(0,L_{y}\\right)\\to\\left(L_{x},L_{y}\\right)\\to\\left(L_{x},0\\right)\\to(0,0)\\)`\n\nIf \\\\((x,y)\\\\) to the next of the 4 states with frequency \\\\(f\\\\), find the (signed) average velocity `\\(\\langle V \\rangle\\)` of the object's motion, where positive \\\\(V\\\\) is in the direction of the positive \\\\(X\\\\) axis. Assuming `\\(m \\ll M\\)` and `\\(L_x, L_y \\ll R\\)`, in the calculations, you only need to take the non-zero lowest order terms of `\\(m/M\\)`, `\\(L_x/R\\)`, and `\\(L_y/R\\)`.\n\nThink step by step and solve the problem below. At the end of your response, write your final answer on a new line starting with “FINAL ANSWER”. It should be an answer to the question such as providing a number, mathematical expression, formula, or entity name, without any extra commentary or providing multiple answer attempts.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_ILfJnUbbzOOkIBUfnnHuP7fg",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"sphere two masses arms Lx Ly frequency f average velocity geometric swimming\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Propulsion of a Two-Sphere Swimmer | Phys. Rev. Lett. - APS Journals\", \"link\": \"https://link.aps.org/doi/10.1103/PhysRevLett.115.248102\", \"snippet\": \"We describe experiments and simulations demonstrating the propulsion of a neutrally buoyant swimmer that consists of a pair of spheres ...\", \"date\": \"Dec 7, 2015\", \"position\": 1}, {\"title\": \"Collision between spheres: general result - YouTube\", \"link\": \"https://www.youtube.com/watch?v=zJLTEt_JFYg\", \"snippet\": \"Deriving general vector expressions for the velocities of two smooth spheres following a collision. We include both elastic and inelastic ...\", \"date\": \"Feb 8, 2024\", \"position\": 2}, {\"title\": \"Modeling microscopic swimmers at low Reynolds number\", \"link\": \"https://pubs.aip.org/aip/jcp/article-pdf/doi/10.1063/1.2434160/15394353/064703_1_online.pdf\", \"snippet\": \"The authors employ three numerical methods to explore the motion of low Reynolds number swimmers, modeling the hydrodynamic interactions by ...\", \"date\": \"Feb 9, 2007\", \"position\": 3}, {\"title\": \"[2206.05272] Optimizing the Mean Swimming Velocity of a Model Two ...\", \"link\": \"https://arxiv.org/abs/2206.05272\", \"snippet\": \"The swimming of a two-sphere system oscillating in a viscous fluidis studied on the basis of simplified equations of motion which take account ...\", \"date\": \"Jun 1, 2022\", \"position\": 4}, {\"title\": \"Review of circular motion and orbits (video) - Khan Academy\", \"link\": \"https://www.khanacademy.org/science/ap-college-physics-1/xf557a762645cccc5:ap-physics-1-review/xf557a762645cccc5:ap-physics-1-concept-review/v/ap-physics-1-review-of-centripetal-forces\", \"snippet\": \"... frequency, you could write the speed as two pi R times the frequency. Since ... Let's say two masses, both of mass M, exert a gravitational force F on each other.\", \"date\": \"Sep 29, 2016\", \"position\": 5}, {\"title\": \"Ch 7, Physics Ch 8 MC, Physics Ch 9 MC, Physics Chapter 10 ... - Quizlet\", \"link\": \"https://quizlet.com/466240692/physics-ch-7-physics-ch-8-mc-physics-ch-9-mc-physics-chapter-10-mc-physics-ch-11-mc-physics-ch-17-mc-physics-ch-16-mc-flash-cards/\", \"snippet\": \"The drawing shows three particles that are moving with different velocities. Two of the particles have mass m, and the third has a mass 2m. of mass= 2.65 m/s ...\", \"position\": 6}, {\"title\": \"Two spheres, each of mass can slide freely on a frictionless ... - YouTube\", \"link\": \"https://www.youtube.com/watch?v=W4zN1v6ehXo\", \"snippet\": \"Sphere is moving at a speed when it strikes sphere , which is at rest, and the impact causes sphere to break into two pieces, each of mass ...\", \"date\": \"Sep 28, 2025\", \"position\": 7}, {\"title\": \"[PDF] Two-sphere swimmers in viscoelastic fluids - Soft Matter Group\", \"link\": \"https://mech-aml.sites.olt.ubc.ca/files/2018/12/datt18b.pdf\", \"snippet\": \"We examine swimmers comprising of two rigid spheres which oscillate periodically along their axis of symmetry, velocity of the swimmer,\", \"date\": \"Dec 5, 2018\", \"position\": 8}, {\"title\": \"[PDF] Analytic results for the three-sphere swimmer at low Reynolds number\", \"link\": \"https://eprints.whiterose.ac.uk/id/eprint/121591/1/0711.3700v2.pdf\", \"snippet\": \"The simple model of a low Reynolds number swimmer made from three spheres that are connected by two arms is considered in its general form and ...\", \"date\": \"Feb 14, 2013\", \"position\": 9}, {\"title\": \"Physics Term of the Day (02/04/2026)\", \"link\": \"https://www.facebook.com/secretsofuniverse/posts/physics-term-of-the-day-02042026/1503368191436777/\", \"snippet\": \"Average speed (44): How fast an object is moving; is the absolute value of the slope of an object's position- time graph. Average velocity ...\", \"date\": \"Apr 2, 2026\", \"position\": 10}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:38:17.270260+08:00",
+            "finished_at": "2026-08-17 15:40:43.569620+08:00"
+          },
+          {
+            "step_id": 2,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_owxA2EpVRFr1Hwf5rt1HDIef",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"L_x\" \"L_y\" sphere \"average velocity\" mass M m arms"
+                    }
+                  }
+                },
+                {
+                  "id": "call_u4HtHVnYK86TknocOr7DaxxU",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"two arms\" \"surface of a sphere\" geometric phase particle mass"
+                    }
+                  }
+                },
+                {
+                  "id": "call_0l7MBkbwRAkMWsnJYor8ru8M",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "swimming on a sphere three masses variable length arms displacement"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 39591.16514096968,
+              "env_action_ms": 8855.421475018375,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_owxA2EpVRFr1Hwf5rt1HDIef",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"L_x\\\" \\\"L_y\\\" sphere \\\"average velocity\\\" mass M m arms\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Physics Archive | November 29 2015\", \"link\": \"https://www.chegg.com/homework-help/questions-and-answers/physics-archive-2015-november-29?page=15\", \"snippet\": \"a) Show that in this state <(L_x)>=<(L_y)>=0. b ... A mass M hangs at the end of the arm of a crane. ... calculate the average velocity of the water in the pipe.\", \"position\": 1}, {\"title\": \"Formulae of dynamics in physics\", \"link\": \"https://www.facebook.com/groups/511792402341480/posts/2790580264462671/\", \"snippet\": \"... L_x = y pz - z py L_y = z px - x pz L_z = x py - y px del S/del q_i ... Average Velocity (aV): Average velocity is the total distance ...\", \"position\": 2}, {\"title\": \"On the freely falling circular cylinder with a splitter plate\", \"link\": \"https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/on-the-freely-falling-circular-cylinder-with-a-splitter-plate/829F7083CDAD715FFC36F63DC9294B51\", \"snippet\": \"by YH Sun · 2025 · Cited by 5 — $l_x$ and $l_y$ are the average arms of $f_x$ and $f_y$ about the centre of the circular cylinder, respectively, $V_B$ is the volume of the ...\", \"position\": 3}, {\"title\": \"Implementing the Variability of Crystal Surface Reactivity in ...\", \"link\": \"https://link.springer.com/article/10.1007/s11242-021-01697-w\", \"snippet\": \"by T Prill · 2021 · Cited by 4 — ... L_X x L_Y x L_Z = 1.8 mm x 1.8 mm x 1.92mm. The investigated region ... average velocity of 1 mm/s and the dissolution rate constant in Eq.\", \"position\": 4}, {\"title\": \"Week 5: Prandtl Meyer Shock problem\", \"link\": \"https://skill-lync.com/student-projects/week-5-prandtl-meyer-shock-problem-152\", \"snippet\": \"... l_x=65000m, l_y=45152.5, l_z=8151m which is too. large to handle. So ... As per the calculations, to keep the flow laminar, the average velocity ...\", \"date\": \"Oct 12, 2022\", \"position\": 5}, {\"title\": \"OAK RIDGE NATIONAL LABORATORY Engineering ...\", \"link\": \"https://inis.iaea.org/records/3xfzz-4z534/files/23023402.pdf?download=1\", \"snippet\": \"... l_x(CdTe)x, as functions of com- basic coupled conduction-diffusion model of ... l_y',i,:s. and 145Cs). *t;,_iv,:,._ity. (,f \\\"lemlexsee,. K,l(.,xville ...\", \"position\": 6}, {\"title\": \"THUMS AF05 V7 Documentation 202309 | PDF | Knee\", \"link\": \"https://www.scribd.com/document/727800790/THUMS-AF05-V7-Documentation-202309\", \"snippet\": \"left 8203097 8203098 8203099 K N E L_X K N E L_Y K N E L_Z right 8105097 ... the thorax at an average velocity of 2.76 m/s. Impactor. Cylindrical Impact\", \"position\": 7}, {\"title\": \"boxed{ n_{\\\\mathcal A}=n_m+2n_L-n_t } Repair note ...\", \"link\": \"https://www.facebook.com/groups/238925749213314/posts/768075069631710/\", \"snippet\": \"... [(l_x^2 – l_y^2)/|l|^2] * gamma1(l) + [2 l_x l_y / |l|^2] * gamma2(l) ... average velocity CONSTANT ACCELERATION STRAIGHT LINE MOTION a ...\", \"date\": \"2 months ago\", \"sitelinks\": [{\"title\": \"Trigonometry formula derivation and concepts - Facebook\", \"link\": \"https://www.facebook.com/groups/2659532554369483/posts/3783118062010921/\", \"date\": \"Apr 24, 2024\"}, {\"title\": \"Classical mechanics chapter 2 theory by Alex Kami - Facebook\", \"link\": \"https://www.facebook.com/groups/physicsguide/posts/418455641973036/\", \"date\": \"Jul 8, 2018\"}], \"position\": 8}, {\"title\": \"PIC methods in astrophysics: simulations of relativistic jets and ...\", \"link\": \"https://link.springer.com/article/10.1007/s41115-021-00012-0\", \"snippet\": \"by K Nishikawa · 2021 · Cited by 73 — (2012) for an e^{\\\\pm } plasma jet, the grid size is (L_x,L_y,L_z)=( ... The density fronts move in the forward direction with average velocity ...\", \"position\": 9}], \"peopleAlsoAsk\": [{\"question\": \"What is the formula for calculating velocity?\"}, {\"question\": \"Is average velocity equal to v/u^2?\"}, {\"question\": \"What is the formula for rolling without slipping?\"}, {\"question\": \"What is the symbol for average velocity?\"}], \"relatedSearches\": [{\"query\": \"L_x l_y sphere average velocity mass m m arms review\"}, {\"query\": \"L_x l_y sphere average velocity mass m m arms 2021\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_u4HtHVnYK86TknocOr7DaxxU",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"two arms\\\" \\\"surface of a sphere\\\" geometric phase particle mass\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"On Explanations from Geometry of Motion\", \"link\": \"https://www.journals.uchicago.edu/doi/10.1093/bjps/axw007\", \"snippet\": \"Take a straight stick and parallel transport it over a closed path on the surface of a sphere of radius r (see Figure 1). ... As it does so, the two arms move and ...\", \"position\": 1}, {\"title\": \"Decoherence Time - an overview\", \"link\": \"https://www.sciencedirect.com/topics/mathematics/decoherence-time\", \"snippet\": \"In the bosonic or photonic cat states, the particles channeled in the two arms ... For example, when an object is transported on the surface of a sphere ...\", \"position\": 2}, {\"title\": \"The limitations of geometry in understanding cosmic reality\", \"link\": \"https://www.facebook.com/groups/1530461628066045/posts/1685310482581158/\", \"snippet\": \"... two arms of a galaxy are not geometric tracks; they are **physical fluid currents** formed by the high- pressure influx of the aether as it ...\", \"date\": \"1 month ago\", \"sitelinks\": [{\"title\": \"The holographic principle Entanglement, time and gravity ...\", \"link\": \"https://www.facebook.com/groups/203240488624184/posts/889771446637748/\", \"date\": \"Nov 7, 2024\"}, {\"title\": \"Introduction to topology and its difference from geometry\", \"link\": \"https://www.facebook.com/groups/sciencevsuniverse/posts/2948040725331652/\", \"date\": \"Nov 8, 2023\"}], \"position\": 3}, {\"title\": \"Towards MIGO, the Matter-wave Interferometric Gravitational- ...\", \"link\": \"https://www.arxiv.org/pdf/gr-qc/0312096v2\", \"snippet\": \"He found one example of this geometry in the surface of a sphere, where there exists a constant positive curvature everywhere. ... This is Berry's 'geometric ...\", \"position\": 4}, {\"title\": \"A scalable method to model large suspensions of colloidal ...\", \"link\": \"https://hal.science/hal-04522735v1/file/main.pdf\", \"snippet\": \"by B Delmotte · 2024 · Cited by 13 — Our chiral particles simply consist of one main rod of length Lr = 9µm and width W = 1µm, with two arms of length La = 4µm and width W ...\", \"position\": 5}, {\"title\": \"All Submission Categories\", \"link\": \"https://vixra.org/all/2602\", \"snippet\": \"... surface of a sphere of given radius is considered. Using elementary ... two arms of a galaxy, and thus contributed to the \\\"Dark matter\\\" effect. Thus ...\", \"position\": 6}, {\"title\": \"LI-DISSERTATION-2022.pdf - CRAB Lab\", \"link\": \"https://crablab.gatech.edu/pages/publications/pdf/LI-DISSERTATION-2022.pdf\", \"snippet\": \"This matches our intuition that a gait fully expanding the two arms with length L pro- ... the surface of a sphere,” Physical Review E, vol. 102, no. 1, p. 012 ...\", \"position\": 7}, {\"title\": \"Is the loxodrome the most important infinite curve on a ...\", \"link\": \"https://www.quora.com/Is-the-loxodrome-the-most-important-infinite-curve-on-a-sphere\", \"snippet\": \"Is the loxodrome the most important infinite curve on a sphere?\", \"date\": \"7 months ago\", \"sitelinks\": [{\"title\": \"3 answers\", \"link\": \"https://www.quora.com/Is-the-loxodrome-the-most-important-infinite-curve-on-a-sphere?top_ans=1477743895607026\"}], \"position\": 8}, {\"title\": \"Third-generation gravitational-wave detectors\", \"link\": \"https://www.einstein-online.info/en/spotlight/3-generation-gw-detectors/\", \"snippet\": \"The two arms of the detector are to be 40 kilometers long, and, as with LIGO ... Examples include the plane or the surface of a sphere. stellar black ...\", \"position\": 9}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_0l7MBkbwRAkMWsnJYor8ru8M",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"swimming on a sphere three masses variable length arms displacement\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Simple swimmer at low Reynolds number: Three linked spheres\", \"link\": \"https://link.aps.org/doi/10.1103/PhysRevE.69.062901\", \"snippet\": \"We propose a very simple one-dimensional swimmer consisting of three spheres that are linked by rigid rods whose lengths can change between two ...\", \"date\": \"Jun 16, 2004\", \"position\": 1}, {\"title\": \"Chemoreception and chemotaxis of a three-sphere swimmer\", \"link\": \"https://www.sciencedirect.com/science/article/abs/pii/S1007570422003963\", \"snippet\": \"This swimmer consists of three aligned spheres joined by two contractible arms of zero thickness (see Fig. 1). It exhibits quite large surface motions because ...\", \"position\": 2}, {\"title\": \"[PDF] A bi-directional low-Reynolds-number swimmer with passive elastic arms\", \"link\": \"https://hal.science/hal-04495504v1/file/Hal_Bidirectional_swimmer.pdf\", \"snippet\": \"It can be concluded that the three-sphere swimmer proposed by Montino and DeSimone is able to produce a net displacement depending on the ...\", \"date\": \"Mar 8, 2024\", \"position\": 3}, {\"title\": \"Three-sphere low-Reynolds-number swimmer with a cargo container\", \"link\": \"https://pubmed.ncbi.nlm.nih.gov/18273551/\", \"snippet\": \"A recently introduced model for an autonomous swimmer at low Reynolds number that is comprised of three spheres connected by two arms is considered when one ...\", \"position\": 4}, {\"title\": \"Simple swimmer at low Reynolds number: Three linked spheres\", \"link\": \"https://www.researchgate.net/publication/8463904_Simple_swimmer_at_low_Reynolds_number_Three_linked_spheres\", \"snippet\": \"A swimmer consist of three hard spheres that are linked through two arms. During this movement the middle sphere will be displaced by an amount ∆ f (δ). ...\", \"position\": 5}, {\"title\": \"[PDF] The effect of axisymmetric confinement on propulsion of a ...\", \"link\": \"https://par.nsf.gov/servlets/purl/10562648\", \"snippet\": \"Here, we utilize the three-sphere swimmer model to probe the effect of confinement on swimming at low Re. Microswimmers invari- ably find ...\", \"date\": \"Dec 23, 2024\", \"position\": 6}, {\"title\": \"[PDF] Swimming in Space-Time - DSpace@MIT\", \"link\": \"https://dspace.mit.edu/bitstream/handle/1721.1/6706/AIM-2002-017.pdf\", \"snippet\": \"Consider three masses on the vertices of a triangle, equidistant from each of the three masses. Place one point mass, with mass С0, at the vertex. Then extend ...\", \"position\": 7}, {\"title\": \"Optimal motion control of three-sphere based low-Reynolds ...\", \"link\": \"https://www.cambridge.org/core/journals/robotica/article/optimal-motion-control-of-threesphere-based-lowreynolds-number-swimming-microrobot/5EAB169C6B39F397BB2C8BE8B8BF1301\", \"snippet\": \"The motion of this microswimmer is controlled by changing the length of each arm using prismatic actuators. predator experiences a net center ...\", \"date\": \"Sep 2, 2021\", \"position\": 8}, {\"title\": \"[PDF] arXiv:cond-mat/0402070v1 [cond-mat.soft] 3 Feb 2004\", \"link\": \"https://arxiv.org/pdf/cond-mat/0402070\", \"snippet\": \"(Dated: July 18, 2018). We propose a very simple one-dimensional swimmer consisting of three spheres that are linked by.\", \"date\": \"Feb 3, 2004\", \"position\": 9}, {\"title\": \"[PDF] Analytic results for the three-sphere swimmer at low Reynolds number\", \"link\": \"https://eprints.whiterose.ac.uk/id/eprint/121591/1/0711.3700v2.pdf\", \"snippet\": \"The simple model of a low Reynolds number swimmer made from three spheres that are connected by two arms is considered in its general form and ...\", \"date\": \"Feb 14, 2013\", \"position\": 10}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:38:17.270260+08:00",
+            "finished_at": "2026-08-17 15:40:43.569620+08:00"
+          },
+          {
+            "step_id": 3,
+            "assistant_content": {
+              "content": "Let \\(q=X/R\\) denote the angular position of the central mass along the \\(X\\)-direction. Define the local unit vectors \\(\\mathbf e_X,\\mathbf e_Y\\) and outward normal \\(\\mathbf n\\). The positions of the two outer masses can be written, to the required accuracy, as\n\n\\[\n\\mathbf r_\\pm=x\\mathbf e_X\\pm y\\mathbf e_Y+z\\mathbf n,\n\\qquad\nz=\\sqrt{R^2-x^2-y^2}.\n\\]\n\nSince there is no external force in the \\(X\\)-direction, the generalized momentum conjugate to \\(q\\) is conserved. It is initially zero, so, retaining only the leading order in \\(m/M\\),\n\n\\[\nMR^2\\dot q+2m\\left(z\\dot x-x\\dot z\\right)=0.\n\\]\n\nBecause\n\n\\[\ndz=-\\frac{x\\,dx+y\\,dy}{z},\n\\]\n\nthe displacement of the central mass is\n\n\\[\ndX=R\\,dq\n=-\\frac{2m}{M}\n\\left[\ndx+\\frac{x^2-y^2}{2R^2}\\,dx+\\frac{xy}{R^2}\\,dy\n\\right]\n\\]\n\nto the lowest nonzero curvature order. The first term integrates to zero over a closed deformation cycle. Thus\n\n\\[\n\\Delta X\n=-\\frac{2m}{MR^2}\n\\oint\n\\left[\n\\frac{x^2-y^2}{2}\\,dx+xy\\,dy\n\\right].\n\\]\n\nThe prescribed rectangular path is clockwise. By Green’s theorem,\n\n\\[\n\\oint\n\\left[\n\\frac{x^2-y^2}{2}\\,dx+xy\\,dy\n\\right]\n=\n-\\int_0^{L_x}\\int_0^{L_y}2y\\,dy\\,dx\n=-L_xL_y^2.\n\\]\n\nTherefore, the displacement per complete four-step cycle is\n\n\\[\n\\Delta X=\\frac{2m}{M}\\frac{L_xL_y^2}{R^2}.\n\\]\n\nEach transition takes \\(1/f\\), so a complete cycle takes \\(T=4/f\\). Hence\n\n\\[\n\\langle V\\rangle=\\frac{\\Delta X}{T}\n=\\frac{m f L_xL_y^2}{2MR^2}.\n\\]\n\nFINAL ANSWER \\(\\displaystyle \\langle V\\rangle=+\\frac{m}{2M}\\frac{fL_xL_y^2}{R^2}\\)",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 64840.20531101851,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 15:38:17.270260+08:00",
+            "finished_at": "2026-08-17 15:40:43.569620+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 15:38:17.270260+08:00",
+        "finished_at": "2026-08-17 15:40:43.569620+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_olympiad_judge",
+          "correct": true,
+          "reason": "Final expression matches the reference: ⟨V⟩ = (m f L_x L_y^2)/(2 M R^2), with correct sign and factors at leading order."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 3,
+            "total_tool_calls": 4,
+            "avg_tool_calls_per_step": 1.3333,
+            "unique_tool_count": 1,
+            "tool_names": [
+              "search",
+              "search",
+              "search",
+              "search"
+            ],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 3,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 3,
+            "mean_ms": 46305.3,
+            "p50_ms": 39591.2,
+            "p90_ms": 59790.4,
+            "p95_ms": 62315.3,
+            "max_ms": 64840.2
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "env_action_ms",
+            "total_steps": 2,
+            "mean_ms": 5993.2,
+            "p50_ms": 5993.2,
+            "p90_ms": 8283.0,
+            "p95_ms": 8569.2,
+            "max_ms": 8855.4
+          },
+          "score": 0
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 15:38:17.270260+08:00",
+            "finished_at": "2026-08-17 15:40:43.569620+08:00",
+            "duration_seconds": 146.3,
+            "total_steps": 3
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 4,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 4,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0,
+            "num_repeated_tools": 0,
+            "repeated_tools": []
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 1,
+            "total_steps": 3,
+            "most_repeated_tool": "search"
+          },
+          "score": 1
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

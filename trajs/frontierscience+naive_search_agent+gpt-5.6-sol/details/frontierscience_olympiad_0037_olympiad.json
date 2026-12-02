@@ -1,0 +1,400 @@
+{
+  "task_id": "frontierscience_olympiad_0037",
+  "category": "olympiad",
+  "correct": true,
+  "solved_at": 1,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": true,
+      "final_answer": "Let  \n\\[\n\\varepsilon\\equiv \\frac{\\alpha}{u}\\ll1.\n\\]\n\nAt the beginning of pendulum 1’s cycle, take its phase to be \\(0\\). Pendulum 2 then has phase \\(-\\phi_n\\), so approximately\n\\[\n\\theta_2=-\\frac{u}{\\omega}\\sin\\phi_n,\\qquad\n\\dot\\theta_2=u\\cos\\phi_n.\n\\]\n\nThe impulse from pendulum 1 increases \\(\\dot\\theta_2\\) by \\(\\alpha\\). If \\(\\delta_n\\) is the phase pendulum 2 must subsequently traverse before reaching its positive-going zero crossing, then\n\\[\n\\tan\\delta_n\n=\\frac{\\sin\\phi_n}{\\cos\\phi_n+\\alpha/u}.\n\\]\nTo first order in \\(\\alpha/u\\),\n\\[\n\\delta_n\\simeq \\phi_n-\\frac{\\alpha}{u}\\sin\\phi_n.\n\\]\n\nWhen pendulum 2 reaches that crossing, it gives the same impulse to pendulum 1. Pendulum 1 is then at phase \\(\\delta_n\\). An increase of its velocity by \\(\\alpha\\) shifts its phase backward by\n\\[\n\\frac{\\alpha}{u}\\sin\\delta_n\n\\simeq \\frac{\\alpha}{u}\\sin\\phi_n.\n\\]\nConsequently, pendulum 1’s next cycle is delayed by this amount, producing a second equal reduction in the phase lag. Thus, retaining only first-order terms,\n\\[\n\\phi_{n+1}\n=\\phi_n-\\frac{2\\alpha}{u}\\sin\\phi_n\n+O\\!\\left(\\frac{\\alpha^2}{u^2}\\right).\n\\]\n\nFINAL ANSWER: \\(\\displaystyle \\phi_{n+1}=\\phi_n-\\frac{2\\alpha}{u}\\sin\\phi_n\\)",
+      "ground_truth": "`\\( \\phi_{n+1}=\\phi_{n}-\\frac{2\\alpha\\sin \\phi_{n}}{u}\\)`",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_mJiBXoxIxT7ai32tBBATsNNJ",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "pendulum \"mL^2 alpha\" impulse phase phi_n recursion"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 25468.586071045138,
+              "env_action_ms": 2587.2178099816665,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "Consider two simple non-interacting pendulums. Suppose each pendulum consists of a small mass `\\( m \\)` attached to a string of length `\\( L \\)` that hangs vertically, affected by gravitational acceleration `\\( g \\)`. The string has no mass. As the mass moves, it experiences a constant frictional force of magnitude `\\( mLb \\)` in the direction opposite to its motion. To compensate for the mechanical energy loss due to friction in each period, each pendulum receives a kick along its direction of motion once per period, and we assume the kick occurs at `\\( \\theta=- b/\\omega^{2} \\)` when its angular velocity is positive. Assume that every time a kick is given, an amount of energy equal to `\\( {\\mathfrak{}}mL^{2}h^{2}/2 \\)` is injected into the pendulum. Note that `\\( \\omega\\equiv\\sqrt{g/L} \\)`, and for convenience, any terms involving gravitational acceleration `\\( g \\)` will be expressed in terms of the angular velocity. At time `\\( t \\)`, let `\\( θ_1(t) \\)` and `\\(\\theta_2(t)\\) `denote the angular displacement of the two pendulums from the vertical direction.\n\nThe two pendulums have the same mass `\\( m \\)`, length `\\( L \\)`, friction parameter `\\( b \\)`, and kick magnitude `\\( h \\)`. `\\( u \\)` is the angular velocity of the pendulum at the instant immediately after the kick.\n\nAfter steady state has been achieved, we allow the two pendulums to interact with each other. Suppose that when `\\( \\theta_{2}=- b/\\omega^{2}\\approx0 \\)` (you can assume \\( b/\\omega \\lll u \\)) and the angular velocity of pendulum 2 is positive, pendulum 2 imparts a small angular impulse of magnitude `\\( mL^{2}\\alpha \\)` (\\( L^2\\alpha \\lll u \\)) to pendulum 1. Here, `\\( \\alpha \\)` is a small positive constant.\n\nSimilarly, when `\\( \\theta_{1}=- b/\\omega^{2}\\approx0 \\)` and the angular velocity of pendulum 1 is positive, pendulum 1 imparts a small angular impulse of magnitude `\\( mL^{2}\\alpha \\)` to pendulum 2. Since these impulses are very small, only the lowest-order term in `\\( α/u \\)` needs to be considered in the calculations.\n\nSuppose that at the beginning of the `\\( n^{th} \\)` cycle of pendulum 1, the phase of pendulum 2 lags behind relative to the phase of pendulum 1 by `\\( \\phi_{n} (0<\\phi_n<\\pi/2)\\)`. This means that when pendulum 1 is at `\\( \\theta_1 = -b/\\omega^2 \\)`, pendulum 2 has to go through `\\( \\phi_{n}/\\omega \\)` time before it reaches `\\( \\theta_2 = -b/\\omega^2 \\)`. Find the recursive relation `\\( \\phi_{n+1} \\)` has with `\\( \\phi_n \\)` after using appropriate first-order approximations. The answer should be expressed in the form\n\n`\\( \\phi_{n+1} = f(\\phi_n,\\alpha, u) \\)`,\n\nwhere `\\( f \\)` is a function of `\\( \\phi_n,\\alpha \\)' and `\\( u \\)`.\n\nThink step by step and solve the problem below. At the end of your response, write your final answer on a new line starting with “FINAL ANSWER”. It should be an answer to the question such as providing a number, mathematical expression, formula, or entity name, without any extra commentary or providing multiple answer attempts.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_mJiBXoxIxT7ai32tBBATsNNJ",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"pendulum \\\"mL^2 alpha\\\" impulse phase phi_n recursion\", \"type\": \"search\", \"engine\": \"google\"}, \"searchInformation\": {\"didYouMean\": \"pendulum \\\"mL^2 alpha\\\" impulse phase phin recursion\"}, \"organic\": [], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:45:03.402709+08:00",
+            "finished_at": "2026-08-17 15:45:56.696790+08:00"
+          },
+          {
+            "step_id": 2,
+            "assistant_content": {
+              "content": "Let  \n\\[\n\\varepsilon\\equiv \\frac{\\alpha}{u}\\ll1.\n\\]\n\nAt the beginning of pendulum 1’s cycle, take its phase to be \\(0\\). Pendulum 2 then has phase \\(-\\phi_n\\), so approximately\n\\[\n\\theta_2=-\\frac{u}{\\omega}\\sin\\phi_n,\\qquad\n\\dot\\theta_2=u\\cos\\phi_n.\n\\]\n\nThe impulse from pendulum 1 increases \\(\\dot\\theta_2\\) by \\(\\alpha\\). If \\(\\delta_n\\) is the phase pendulum 2 must subsequently traverse before reaching its positive-going zero crossing, then\n\\[\n\\tan\\delta_n\n=\\frac{\\sin\\phi_n}{\\cos\\phi_n+\\alpha/u}.\n\\]\nTo first order in \\(\\alpha/u\\),\n\\[\n\\delta_n\\simeq \\phi_n-\\frac{\\alpha}{u}\\sin\\phi_n.\n\\]\n\nWhen pendulum 2 reaches that crossing, it gives the same impulse to pendulum 1. Pendulum 1 is then at phase \\(\\delta_n\\). An increase of its velocity by \\(\\alpha\\) shifts its phase backward by\n\\[\n\\frac{\\alpha}{u}\\sin\\delta_n\n\\simeq \\frac{\\alpha}{u}\\sin\\phi_n.\n\\]\nConsequently, pendulum 1’s next cycle is delayed by this amount, producing a second equal reduction in the phase lag. Thus, retaining only first-order terms,\n\\[\n\\phi_{n+1}\n=\\phi_n-\\frac{2\\alpha}{u}\\sin\\phi_n\n+O\\!\\left(\\frac{\\alpha^2}{u^2}\\right).\n\\]\n\nFINAL ANSWER: \\(\\displaystyle \\phi_{n+1}=\\phi_n-\\frac{2\\alpha}{u}\\sin\\phi_n\\)",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 25194.05376299983,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 15:45:03.402709+08:00",
+            "finished_at": "2026-08-17 15:45:56.696790+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 15:45:03.402709+08:00",
+        "finished_at": "2026-08-17 15:45:56.696790+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_olympiad_judge",
+          "correct": true,
+          "reason": "Candidate’s final expression φ_{n+1} = φ_n − (2α/u) sin φ_n matches the reference answer exactly (first-order in α/u)."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 2,
+            "total_tool_calls": 1,
+            "avg_tool_calls_per_step": 0.5,
+            "unique_tool_count": 1,
+            "tool_names": [
+              "search"
+            ],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 2,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 2,
+            "mean_ms": 25331.3,
+            "p50_ms": 25331.3,
+            "p90_ms": 25441.1,
+            "p95_ms": 25454.9,
+            "max_ms": 25468.6
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "env_action_ms",
+            "total_steps": 1,
+            "mean_ms": 2587.2,
+            "p50_ms": 2587.2,
+            "p90_ms": 2587.2,
+            "p95_ms": 2587.2,
+            "max_ms": 2587.2
+          },
+          "score": 0
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 15:45:03.402709+08:00",
+            "finished_at": "2026-08-17 15:45:56.696790+08:00",
+            "duration_seconds": 53.29,
+            "total_steps": 2
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 1,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 1,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0,
+            "num_repeated_tools": 0,
+            "repeated_tools": []
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 1,
+            "total_steps": 2,
+            "most_repeated_tool": "search"
+          },
+          "score": 1
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

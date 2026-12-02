@@ -1,0 +1,359 @@
+{
+  "task_id": "frontierscience_research_0020",
+  "category": "research",
+  "correct": false,
+  "solved_at": null,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": false,
+      "final_answer": "## 1. Amount of silver nitrate added\n\nThe volume of the silver nitrate solution is\n\n\\[\n840\\ \\mathrm{mL}=0.840\\ \\mathrm{dm^3}\n\\]\n\nTherefore,\n\n\\[\nn(\\mathrm{AgNO_3})=cV\n\\]\n\n\\[\nn(\\mathrm{AgNO_3})\n=(0.500\\ \\mathrm{mol\\,dm^{-3}})(0.840\\ \\mathrm{dm^3})\n=0.420\\ \\mathrm{mol}\n\\]\n\nBecause each mole of \\(\\mathrm{AgNO_3}\\) provides one mole of \\(\\mathrm{Ag^+}\\),\n\n\\[\nn_0(\\mathrm{Ag^+})=0.420\\ \\mathrm{mol}\n\\]\n\n---\n\n## 2. Precipitation of the chlorides\n\nBoth salts react with silver nitrate in a \\(1:1\\) mole ratio:\n\n\\[\n\\mathrm{NaCl + AgNO_3 \\rightarrow AgCl(s)+NaNO_3}\n\\]\n\n\\[\n\\mathrm{KCl + AgNO_3 \\rightarrow AgCl(s)+KNO_3}\n\\]\n\nThus, one mole of either NaCl or KCl consumes one mole of \\(\\mathrm{Ag^+}\\).\n\nSilver nitrate is present in excess. After the AgCl precipitate is filtered off, the excess \\(\\mathrm{Ag^+}\\) remains in the filtrate.\n\n---\n\n## 3. Determine the amount of excess silver ions from the copper strip\n\nCopper displaces silver from the remaining silver nitrate:\n\n\\[\n\\mathrm{Cu(s)+2Ag^+(aq)\\rightarrow Cu^{2+}(aq)+2Ag(s)}\n\\]\n\nFor every mole of copper that dissolves, two moles of silver are deposited on the strip.\n\nLet \\(x\\) be the number of moles of copper dissolved.\n\nUsing the usual textbook molar masses\n\n\\[\nM(\\mathrm{Cu})=64\\ \\mathrm{g\\,mol^{-1}},\\qquad\nM(\\mathrm{Ag})=108\\ \\mathrm{g\\,mol^{-1}}\n\\]\n\nthe mass of copper lost is\n\n\\[\nm_{\\text{Cu lost}}=64x\n\\]\n\nand the mass of silver deposited is\n\n\\[\nm_{\\text{Ag deposited}}=2x(108)=216x\n\\]\n\nThe measured mass increase is the deposited silver mass minus the dissolved copper mass:\n\n\\[\n\\Delta m=216x-64x\n\\]\n\nThe strip’s mass increased from \\(100.00\\) g to \\(101.52\\) g:\n\n\\[\n\\Delta m=101.52-100.00=1.52\\ \\mathrm{g}\n\\]\n\nTherefore,\n\n\\[\n1.52=(216-64)x\n\\]\n\n\\[\n1.52=152x\n\\]\n\n\\[\nx=0.0100\\ \\mathrm{mol\\ Cu}\n\\]\n\nSince two moles of silver ions react per mole of copper,\n\n\\[\nn(\\mathrm{Ag^+\\,remaining})=2x\n\\]\n\n\\[\nn(\\mathrm{Ag^+\\,remaining})=2(0.0100)=0.0200\\ \\mathrm{mol}\n\\]\n\nSo \\(0.0200\\) mol of the original silver nitrate remained after the chlorides had precipitated.\n\n---\n\n## 4. Find the total number of moles of chloride salts\n\nThe amount of silver ions consumed in forming AgCl is\n\n\\[\nn(\\mathrm{Ag^+\\,consumed})\n=n_0(\\mathrm{Ag^+})-n(\\mathrm{Ag^+\\,remaining})\n\\]\n\n\\[\nn(\\mathrm{Ag^+\\,consumed})\n=0.420-0.0200\n=0.400\\ \\mathrm{mol}\n\\]\n\nBecause both NaCl and KCl react with \\(\\mathrm{Ag^+}\\) in a \\(1:1\\) ratio,\n\n\\[\nn(\\mathrm{NaCl})+n(\\mathrm{KCl})=0.400\n\\]\n\n---\n\n## 5. Set up equations for NaCl and KCl\n\nLet\n\n\\[\na=n(\\mathrm{NaCl}),\\qquad b=n(\\mathrm{KCl})\n\\]\n\nThen the mole balance is\n\n\\[\na+b=0.400 \\tag{1}\n\\]\n\nUsing the textbook molar masses\n\n\\[\nM(\\mathrm{NaCl})=23+35.5=58.5\\ \\mathrm{g\\,mol^{-1}}\n\\]\n\n\\[\nM(\\mathrm{KCl})=39+35.5=74.5\\ \\mathrm{g\\,mol^{-1}}\n\\]\n\nThe total mass of the mixture is \\(25.0\\) g, so\n\n\\[\n58.5a+74.5b=25.0 \\tag{2}\n\\]\n\nFrom equation (1),\n\n\\[\na=0.400-b\n\\]\n\nSubstitute this into equation (2):\n\n\\[\n58.5(0.400-b)+74.5b=25.0\n\\]\n\nExpand:\n\n\\[\n23.4-58.5b+74.5b=25.0\n\\]\n\n\\[\n23.4+16.0b=25.0\n\\]\n\n\\[\n16.0b=1.6\n\\]\n\n\\[\nb=0.100\\ \\mathrm{mol}\n\\]\n\nTherefore,\n\n\\[\na=0.400-0.100=0.300\\ \\mathrm{mol}\n\\]\n\nThus,\n\n\\[\nn(\\mathrm{NaCl})=0.300\\ \\mathrm{mol}\n\\]\n\n\\[\nn(\\mathrm{KCl})=0.100\\ \\mathrm{mol}\n\\]\n\n---\n\n## 6. Calculate the masses of the two salts\n\n### Sodium chloride\n\n\\[\nm(\\mathrm{NaCl})=(0.300)(58.5)=17.55\\ \\mathrm{g}\n\\]\n\n### Potassium chloride\n\n\\[\nm(\\mathrm{KCl})=(0.100)(74.5)=7.45\\ \\mathrm{g}\n\\]\n\nCheck:\n\n\\[\n17.55+7.45=25.00\\ \\mathrm{g}\n\\]\n\n---\n\n## 7. Calculate the mass percentages\n\n### Sodium chloride\n\n\\[\nw(\\mathrm{NaCl})\n=\\frac{17.55}{25.00}\\times 100\\%\n=70.2\\%\n\\]\n\n### Potassium chloride\n\n\\[\nw(\\mathrm{KCl})\n=\\frac{7.45}{25.00}\\times 100\\%\n=29.8\\%\n\\]\n\n## Final answer\n\n\\[\n\\boxed{\\mathrm{NaCl}=70.2\\% \\text{ by mass}}\n\\]\n\n\\[\n\\boxed{\\mathrm{KCl}=29.8\\% \\text{ by mass}}\n\\]\n\nThis calculation assumes that all excess silver ions in the filtrate react with the copper strip before it is weighed.",
+      "ground_truth": "Points: 1.0, Item: 1. **Understanding the Reaction with Copper Strip**\n   - Full Point: The student correctly states and uses the reaction equation between copper and silver nitrate: (\\\\text{Cu} + 2 \\\\text{AgNO}\\_3 \\\\rightarrow \\\\text{Cu(NO}\\_3{)}\\_2 + 2 \\\\text{Ag}).\nPoints: 1.0, Item: 10. **Calculating Mass Percent Composition of KCl**\n    - Full Point: Computes (\\\\frac{7.4}{25} \\\\times 100 = 29.6%) for KCl.\nPoints: 1.0, Item: 2. **Determining Mass Change due to Silver Deposition**\n   - Full Point: The student identifies that the mass of silver deposited minus the mass of copper dissolved leads to a 1.52 g increase.\nPoints: 1.0, Item: 3. **Solving the System for Silver (x) and Copper (y)**\n   - Full Point: Correctly solves (\\\\frac{63.5}{y} = \\\\frac{2 \\\\times 108}{x}) and (x - y = 1.52) to find (x = 2.15 , \\\\text{g}) and (y = 0.63 , \\\\text{g}).\nPoints: 1.0, Item: 4. **Calculating Mass of Silver Ions (Ag⁺)**\n   - Full Point: Accurately calculates (45.36 , \\\\text{g}) of Ag⁺ using the ratio (\\\\frac{108}{170}).\nPoints: 1.0, Item: 5. Correctly subtracted the excess silver (45.36 - 2.15 = 43.21)\nPoints: 1.0, Item: 6. **Calculating Total Mass of Chloride Ions (Cl⁻)**\n   - Full Point: Correctly finds 14.2 g of Cl⁻ using (\\\\frac{35.5}{108}).\nPoints: 1.0, Item: 7. **Establishing the System of Equations for NaCl and KCl**\n   - Full Point: Provides the equations (m + n = 25) and (\\\\frac{35.5m}{58.5} + \\\\frac{35.5n}{74.6} = 14.2).\nPoints: 1.0, Item: 8. **Solving the System for NaCl (m) and KCl (n)**\n   - Full Point: Correctly solves to find (m = 17.6 , \\\\text{g}) for NaCl and (n = 7.4 , \\\\text{g}) for KCl.\nPoints: 1.0, Item: 9. **Calculating Mass Percent Composition of NaCl**\n   - Full Point: Computes (\\\\frac{17.6}{25} \\\\times 100 = 70.4%) for NaCl.",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "## 1. Amount of silver nitrate added\n\nThe volume of the silver nitrate solution is\n\n\\[\n840\\ \\mathrm{mL}=0.840\\ \\mathrm{dm^3}\n\\]\n\nTherefore,\n\n\\[\nn(\\mathrm{AgNO_3})=cV\n\\]\n\n\\[\nn(\\mathrm{AgNO_3})\n=(0.500\\ \\mathrm{mol\\,dm^{-3}})(0.840\\ \\mathrm{dm^3})\n=0.420\\ \\mathrm{mol}\n\\]\n\nBecause each mole of \\(\\mathrm{AgNO_3}\\) provides one mole of \\(\\mathrm{Ag^+}\\),\n\n\\[\nn_0(\\mathrm{Ag^+})=0.420\\ \\mathrm{mol}\n\\]\n\n---\n\n## 2. Precipitation of the chlorides\n\nBoth salts react with silver nitrate in a \\(1:1\\) mole ratio:\n\n\\[\n\\mathrm{NaCl + AgNO_3 \\rightarrow AgCl(s)+NaNO_3}\n\\]\n\n\\[\n\\mathrm{KCl + AgNO_3 \\rightarrow AgCl(s)+KNO_3}\n\\]\n\nThus, one mole of either NaCl or KCl consumes one mole of \\(\\mathrm{Ag^+}\\).\n\nSilver nitrate is present in excess. After the AgCl precipitate is filtered off, the excess \\(\\mathrm{Ag^+}\\) remains in the filtrate.\n\n---\n\n## 3. Determine the amount of excess silver ions from the copper strip\n\nCopper displaces silver from the remaining silver nitrate:\n\n\\[\n\\mathrm{Cu(s)+2Ag^+(aq)\\rightarrow Cu^{2+}(aq)+2Ag(s)}\n\\]\n\nFor every mole of copper that dissolves, two moles of silver are deposited on the strip.\n\nLet \\(x\\) be the number of moles of copper dissolved.\n\nUsing the usual textbook molar masses\n\n\\[\nM(\\mathrm{Cu})=64\\ \\mathrm{g\\,mol^{-1}},\\qquad\nM(\\mathrm{Ag})=108\\ \\mathrm{g\\,mol^{-1}}\n\\]\n\nthe mass of copper lost is\n\n\\[\nm_{\\text{Cu lost}}=64x\n\\]\n\nand the mass of silver deposited is\n\n\\[\nm_{\\text{Ag deposited}}=2x(108)=216x\n\\]\n\nThe measured mass increase is the deposited silver mass minus the dissolved copper mass:\n\n\\[\n\\Delta m=216x-64x\n\\]\n\nThe strip’s mass increased from \\(100.00\\) g to \\(101.52\\) g:\n\n\\[\n\\Delta m=101.52-100.00=1.52\\ \\mathrm{g}\n\\]\n\nTherefore,\n\n\\[\n1.52=(216-64)x\n\\]\n\n\\[\n1.52=152x\n\\]\n\n\\[\nx=0.0100\\ \\mathrm{mol\\ Cu}\n\\]\n\nSince two moles of silver ions react per mole of copper,\n\n\\[\nn(\\mathrm{Ag^+\\,remaining})=2x\n\\]\n\n\\[\nn(\\mathrm{Ag^+\\,remaining})=2(0.0100)=0.0200\\ \\mathrm{mol}\n\\]\n\nSo \\(0.0200\\) mol of the original silver nitrate remained after the chlorides had precipitated.\n\n---\n\n## 4. Find the total number of moles of chloride salts\n\nThe amount of silver ions consumed in forming AgCl is\n\n\\[\nn(\\mathrm{Ag^+\\,consumed})\n=n_0(\\mathrm{Ag^+})-n(\\mathrm{Ag^+\\,remaining})\n\\]\n\n\\[\nn(\\mathrm{Ag^+\\,consumed})\n=0.420-0.0200\n=0.400\\ \\mathrm{mol}\n\\]\n\nBecause both NaCl and KCl react with \\(\\mathrm{Ag^+}\\) in a \\(1:1\\) ratio,\n\n\\[\nn(\\mathrm{NaCl})+n(\\mathrm{KCl})=0.400\n\\]\n\n---\n\n## 5. Set up equations for NaCl and KCl\n\nLet\n\n\\[\na=n(\\mathrm{NaCl}),\\qquad b=n(\\mathrm{KCl})\n\\]\n\nThen the mole balance is\n\n\\[\na+b=0.400 \\tag{1}\n\\]\n\nUsing the textbook molar masses\n\n\\[\nM(\\mathrm{NaCl})=23+35.5=58.5\\ \\mathrm{g\\,mol^{-1}}\n\\]\n\n\\[\nM(\\mathrm{KCl})=39+35.5=74.5\\ \\mathrm{g\\,mol^{-1}}\n\\]\n\nThe total mass of the mixture is \\(25.0\\) g, so\n\n\\[\n58.5a+74.5b=25.0 \\tag{2}\n\\]\n\nFrom equation (1),\n\n\\[\na=0.400-b\n\\]\n\nSubstitute this into equation (2):\n\n\\[\n58.5(0.400-b)+74.5b=25.0\n\\]\n\nExpand:\n\n\\[\n23.4-58.5b+74.5b=25.0\n\\]\n\n\\[\n23.4+16.0b=25.0\n\\]\n\n\\[\n16.0b=1.6\n\\]\n\n\\[\nb=0.100\\ \\mathrm{mol}\n\\]\n\nTherefore,\n\n\\[\na=0.400-0.100=0.300\\ \\mathrm{mol}\n\\]\n\nThus,\n\n\\[\nn(\\mathrm{NaCl})=0.300\\ \\mathrm{mol}\n\\]\n\n\\[\nn(\\mathrm{KCl})=0.100\\ \\mathrm{mol}\n\\]\n\n---\n\n## 6. Calculate the masses of the two salts\n\n### Sodium chloride\n\n\\[\nm(\\mathrm{NaCl})=(0.300)(58.5)=17.55\\ \\mathrm{g}\n\\]\n\n### Potassium chloride\n\n\\[\nm(\\mathrm{KCl})=(0.100)(74.5)=7.45\\ \\mathrm{g}\n\\]\n\nCheck:\n\n\\[\n17.55+7.45=25.00\\ \\mathrm{g}\n\\]\n\n---\n\n## 7. Calculate the mass percentages\n\n### Sodium chloride\n\n\\[\nw(\\mathrm{NaCl})\n=\\frac{17.55}{25.00}\\times 100\\%\n=70.2\\%\n\\]\n\n### Potassium chloride\n\n\\[\nw(\\mathrm{KCl})\n=\\frac{7.45}{25.00}\\times 100\\%\n=29.8\\%\n\\]\n\n## Final answer\n\n\\[\n\\boxed{\\mathrm{NaCl}=70.2\\% \\text{ by mass}}\n\\]\n\n\\[\n\\boxed{\\mathrm{KCl}=29.8\\% \\text{ by mass}}\n\\]\n\nThis calculation assumes that all excess silver ions in the filtrate react with the copper strip before it is weighed.",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 42619.17883402202,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "Context: A sample containing a mixture of sodium chloride and potassium chloride weighs 25 g. After its dissolution in water, 840 ml of AgNO3 solution (c = 0.5 mol dm^-3) is added. The precipitate is filtered off, and a strip of copper weighing 100.00 g is dipped into the filtrate. After a given time interval the strip weighs 101.52 g.\nQuestion: Calculate the mass percent composition of the mixture. Show all steps\n\nThink step by step and solve the problem below. In your answer, you should include all intermediate derivations, formulas, important steps, and justifications for how you arrived at your answer. Be as detailed as possible in your response.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 14:49:10.815145+08:00",
+            "finished_at": "2026-08-17 14:49:53.478435+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 14:49:10.815145+08:00",
+        "finished_at": "2026-08-17 14:49:53.478435+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_research_rubric",
+          "correct": false,
+          "total_score": 6.5,
+          "passing_threshold": 7.0,
+          "rubric_items": [
+            {
+              "item": "Cu–AgNO3 reaction stated/used",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Used the correct displacement reaction in ionic form: Cu + 2Ag+ → Cu2+ + 2Ag."
+            },
+            {
+              "item": "Mass change due to Ag deposit and Cu loss",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Explicitly identified Δm = m(Ag deposited) − m(Cu dissolved) = 1.52 g."
+            },
+            {
+              "item": "Solve for Ag and Cu from strip mass change",
+              "max_points": 1.0,
+              "awarded_points": 0.5,
+              "reason": "Solved via moles (x for Cu) to get x = 0.0100 mol and consistent masses, but did not present the specific (x=2.15 g Ag, y=0.63 g Cu) solution or the stated system."
+            },
+            {
+              "item": "Mass of Ag+ initially present",
+              "max_points": 1.0,
+              "awarded_points": 0.5,
+              "reason": "Computed 0.420 mol Ag+; equivalent to 45.36 g, but did not convert to mass or use 108/170 ratio."
+            },
+            {
+              "item": "Subtract excess Ag to find Ag consumed",
+              "max_points": 1.0,
+              "awarded_points": 0.5,
+              "reason": "Found Ag+ remaining (0.0200 mol) and consumed (0.400 mol) by subtraction, but not as masses (45.36 − 2.15 = 43.21 g)."
+            },
+            {
+              "item": "Total mass of chloride ions",
+              "max_points": 1.0,
+              "awarded_points": 0.5,
+              "reason": "Determined 0.400 mol of Cl− but did not convert to 14.2 g using the 35.5/108 ratio."
+            },
+            {
+              "item": "Set up NaCl/KCl system using Cl− mass",
+              "max_points": 1.0,
+              "awarded_points": 0.5,
+              "reason": "Established a valid system (a+b=0.400 and 58.5a+74.5b=25.0), but not the specific chloride-mass equations requested."
+            },
+            {
+              "item": "Solve for masses of NaCl and KCl",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Obtained ~17.55 g NaCl and 7.45 g KCl, consistent with expected 17.6 g and 7.4 g."
+            },
+            {
+              "item": "Mass percent of NaCl",
+              "max_points": 1.0,
+              "awarded_points": 0.5,
+              "reason": "Calculated 70.2%; close but not the expected 70.4% due to rounding."
+            },
+            {
+              "item": "Mass percent of KCl",
+              "max_points": 1.0,
+              "awarded_points": 0.5,
+              "reason": "Calculated 29.8%; close but not the expected 29.6% due to rounding."
+            }
+          ],
+          "summary": "The solution correctly uses the displacement reaction and mass change logic, determines Ag+ consumed and sets up/solves a consistent system to obtain nearly correct salt masses. However, it does not follow several rubric-specific steps in grams (45.36 g Ag+, 43.21 g Ag, 14.2 g Cl−) and yields slightly rounded mass percent values."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 1,
+            "total_tool_calls": 0,
+            "avg_tool_calls_per_step": 0.0,
+            "unique_tool_count": 0,
+            "tool_names": [],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 1,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 1,
+            "mean_ms": 42619.2,
+            "p50_ms": 42619.2,
+            "p90_ms": 42619.2,
+            "p95_ms": 42619.2,
+            "max_ms": 42619.2
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {},
+          "error": "no env_action_ms data in trajectory"
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 14:49:10.815145+08:00",
+            "finished_at": "2026-08-17 14:49:53.478435+08:00",
+            "duration_seconds": 42.66,
+            "total_steps": 1
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 0,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_tools": 0,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 0,
+            "total_steps": 1
+          },
+          "score": 0
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

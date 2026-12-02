@@ -1,0 +1,295 @@
+{
+  "task_id": "frontierscience_olympiad_0011",
+  "category": "olympiad",
+  "correct": true,
+  "solved_at": 1,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": true,
+      "final_answer": "Born rigidity requires different proper accelerations along the vehicle. Introduce a comoving coordinate \\(\\xi\\), where the rear is at \\(\\xi=0\\) and the front at \\(\\xi=L\\). The corresponding Born-rigid (Rindler) coordinates are\n\n\\[\nct=\\left(\\frac{c^{2}}{a}+\\xi\\right)\\sinh\\!\\left(\\frac{a\\tau}{c}\\right),\n\\qquad\nx=\\left(\\frac{c^{2}}{a}+\\xi\\right)\\cosh\\!\\left(\\frac{a\\tau}{c}\\right)-\\frac{c^{2}}{a}.\n\\]\n\nThe rear therefore has rapidity\n\n\\[\n\\eta=\\frac{a\\tau_{\\rm r}}{c},\\qquad\n\\tanh\\eta=\\frac vc,\n\\]\n\nso that\n\n\\[\n\\cosh\\eta=\\gamma,\\qquad\n\\sinh\\eta=\\gamma\\frac vc,\n\\qquad\n\\gamma=\\frac{1}{\\sqrt{1-v^{2}/c^{2}}}.\n\\]\n\nAt the laboratory time when the rear has rapidity \\(\\eta\\), the simultaneous front event generally has a different comoving time and rapidity \\(\\eta_{\\rm f}\\). Equality of laboratory times gives\n\n\\[\n\\left(\\frac{c^{2}}a+L\\right)\\sinh\\eta_{\\rm f}\n=\n\\frac{c^{2}}a\\sinh\\eta.\n\\]\n\nDefining \\(\\alpha=aL/c^{2}\\),\n\n\\[\n\\sinh\\eta_{\\rm f}=\\frac{\\sinh\\eta}{1+\\alpha}.\n\\]\n\nThe simultaneous laboratory separation is consequently\n\n\\[\nL_{\\rm lab}\n=x_{\\rm f}-x_{\\rm r}\n=\n\\frac{c^{2}}a\n\\left[(1+\\alpha)\\cosh\\eta_{\\rm f}-\\cosh\\eta\\right].\n\\]\n\nUsing \\(\\cosh^{2}\\eta_{\\rm f}=1+\\sinh^{2}\\eta_{\\rm f}\\), this becomes\n\n\\[\nL_{\\rm lab}\n=\n\\frac{c^{2}}a\n\\left[\n\\sqrt{\\gamma^{2}+2\\alpha+\\alpha^{2}}-\\gamma\n\\right].\n\\]\n\nFINAL ANSWER \\(\\displaystyle L_{\\mathrm{lab}}=\\frac{c^{2}}{a}\\left[\\sqrt{\\frac{1}{1-v^{2}/c^{2}}+\\frac{2aL}{c^{2}}+\\left(\\frac{aL}{c^{2}}\\right)^{2}}-\\frac{1}{\\sqrt{1-v^{2}/c^{2}}}\\right]\\)",
+      "ground_truth": "`\\( L_{\\text{lab}} = \\frac{c^2}{a} \\Big[ \\sqrt{ (1+\\frac{a L}{c^2})^2 + \\frac{v^2}{c^2 - v^2} } - \\frac{c}{\\sqrt{ c^2- v^2}} \\Big] \\)`",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "Born rigidity requires different proper accelerations along the vehicle. Introduce a comoving coordinate \\(\\xi\\), where the rear is at \\(\\xi=0\\) and the front at \\(\\xi=L\\). The corresponding Born-rigid (Rindler) coordinates are\n\n\\[\nct=\\left(\\frac{c^{2}}{a}+\\xi\\right)\\sinh\\!\\left(\\frac{a\\tau}{c}\\right),\n\\qquad\nx=\\left(\\frac{c^{2}}{a}+\\xi\\right)\\cosh\\!\\left(\\frac{a\\tau}{c}\\right)-\\frac{c^{2}}{a}.\n\\]\n\nThe rear therefore has rapidity\n\n\\[\n\\eta=\\frac{a\\tau_{\\rm r}}{c},\\qquad\n\\tanh\\eta=\\frac vc,\n\\]\n\nso that\n\n\\[\n\\cosh\\eta=\\gamma,\\qquad\n\\sinh\\eta=\\gamma\\frac vc,\n\\qquad\n\\gamma=\\frac{1}{\\sqrt{1-v^{2}/c^{2}}}.\n\\]\n\nAt the laboratory time when the rear has rapidity \\(\\eta\\), the simultaneous front event generally has a different comoving time and rapidity \\(\\eta_{\\rm f}\\). Equality of laboratory times gives\n\n\\[\n\\left(\\frac{c^{2}}a+L\\right)\\sinh\\eta_{\\rm f}\n=\n\\frac{c^{2}}a\\sinh\\eta.\n\\]\n\nDefining \\(\\alpha=aL/c^{2}\\),\n\n\\[\n\\sinh\\eta_{\\rm f}=\\frac{\\sinh\\eta}{1+\\alpha}.\n\\]\n\nThe simultaneous laboratory separation is consequently\n\n\\[\nL_{\\rm lab}\n=x_{\\rm f}-x_{\\rm r}\n=\n\\frac{c^{2}}a\n\\left[(1+\\alpha)\\cosh\\eta_{\\rm f}-\\cosh\\eta\\right].\n\\]\n\nUsing \\(\\cosh^{2}\\eta_{\\rm f}=1+\\sinh^{2}\\eta_{\\rm f}\\), this becomes\n\n\\[\nL_{\\rm lab}\n=\n\\frac{c^{2}}a\n\\left[\n\\sqrt{\\gamma^{2}+2\\alpha+\\alpha^{2}}-\\gamma\n\\right].\n\\]\n\nFINAL ANSWER \\(\\displaystyle L_{\\mathrm{lab}}=\\frac{c^{2}}{a}\\left[\\sqrt{\\frac{1}{1-v^{2}/c^{2}}+\\frac{2aL}{c^{2}}+\\left(\\frac{aL}{c^{2}}\\right)^{2}}-\\frac{1}{\\sqrt{1-v^{2}/c^{2}}}\\right]\\)",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 24840.79224296147,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "Consider a vehicle with a proper length of `\\( L \\)` in the `\\(x\\)`-direction.\nThe rear end of the vehicle moves with a uniform proper acceleration `\\( \\vec{a} = a \\hat{x} \\)`, with `\\( a > 0 \\)`, i.e., in the inertial instantaneous rest frame of the vehicle's rear end, the vehicle's rear end has an acceleration of `\\( \\vec{a} \\)`. \nAt a certain moment, the velocity of the rear end of this vehicle relative to the laboratory frame, a fixed inertial frame, is `\\( \\vec{v} = v \\hat{x}\\)`, with `\\( v > 0\\)`.\nFind the length `\\( L_{\\text{lab}} \\)` of the vehicle body measured in the laboratory frame at this moment.\nYou need to consider special relativistic effects, with the speed of light being `\\( c \\)`.\nPlease observe that, so as for the vehicle to not disintegrate during the acceleration process, we enforce that, for any constituent atom of the vehicle, when viewed within the instantaneous rest frame of that atom, the relative distance between that atom and any other atom of the vehicle does not change over time.\nGive your answer in terms of `\\(L, a, v\\)` and `\\(c\\)`.\n\nThink step by step and solve the problem below. At the end of your response, write your final answer on a new line starting with “FINAL ANSWER”. It should be an answer to the question such as providing a number, mathematical expression, formula, or entity name, without any extra commentary or providing multiple answer attempts.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 15:38:12.004273+08:00",
+            "finished_at": "2026-08-17 15:38:36.890331+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 15:38:12.004273+08:00",
+        "finished_at": "2026-08-17 15:38:36.890331+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_olympiad_judge",
+          "correct": true,
+          "reason": "Candidate’s expression is algebraically identical to the reference: with γ=1/√(1−v²/c²), c/√(c²−v²)=γ and v²/(c²−v²)=γ²−1, both forms reduce to (c²/a)[√(γ²+2(aL/c²)+(aL/c²)²)−γ]."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 1,
+            "total_tool_calls": 0,
+            "avg_tool_calls_per_step": 0.0,
+            "unique_tool_count": 0,
+            "tool_names": [],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 1,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 1,
+            "mean_ms": 24840.8,
+            "p50_ms": 24840.8,
+            "p90_ms": 24840.8,
+            "p95_ms": 24840.8,
+            "max_ms": 24840.8
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {},
+          "error": "no env_action_ms data in trajectory"
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 15:38:12.004273+08:00",
+            "finished_at": "2026-08-17 15:38:36.890331+08:00",
+            "duration_seconds": 24.89,
+            "total_steps": 1
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 0,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_tools": 0,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 0,
+            "total_steps": 1
+          },
+          "score": 0
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

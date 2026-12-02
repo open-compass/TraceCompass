@@ -1,0 +1,476 @@
+{
+  "task_id": "frontierscience_research_0022",
+  "category": "research",
+  "correct": false,
+  "solved_at": null,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": false,
+      "final_answer": "## Conventions used\n\nThe problem specifies the classical oxidative-phosphorylation yields:\n\n- \\(1\\text{ NADH} = 3\\text{ ATP}\\)\n- \\(1\\text{ FADH}_2 = 2\\text{ ATP}\\)\n- \\(1\\text{ GTP} = 1\\text{ ATP}\\)\n\n### ATP from one β-oxidation cycle\n\nA normal saturated β-oxidation cycle produces:\n\n- \\(1\\text{ FADH}_2 = 2\\text{ ATP}\\)\n- \\(1\\text{ NADH} = 3\\text{ ATP}\\)\n\nTherefore,\n\n\\[\n\\boxed{1\\text{ β-oxidation cycle}=5\\text{ ATP}}\n\\]\n\n### ATP from one acetyl-CoA\n\nComplete oxidation of one acetyl-CoA in the citric acid cycle produces:\n\n- \\(3\\text{ NADH}=3(3)=9\\text{ ATP}\\)\n- \\(1\\text{ FADH}_2=2\\text{ ATP}\\)\n- \\(1\\text{ GTP}=1\\text{ ATP}\\)\n\nThus,\n\n\\[\n\\boxed{1\\text{ acetyl-CoA}=9+2+1=12\\text{ ATP}}\n\\]\n\n### Fatty-acid activation cost\n\nActivation proceeds as:\n\n\\[\n\\text{Fatty acid}+\\text{CoA}+\\text{ATP}\n\\rightarrow\n\\text{fatty acyl-CoA}+\\text{AMP}+\\text{PP}_i\n\\]\n\nBecause ATP is converted to AMP, two high-energy phosphate bonds are consumed:\n\n\\[\n\\boxed{\\text{Activation cost}=2\\text{ ATP equivalents}}\n\\]\n\nConsequently:\n\n- An **activated fatty acid** is already fatty acyl-CoA, so no activation cost is subtracted.\n- An **unactivated fatty acid** requires subtraction of \\(2\\) ATP.\n\n---\n\n# 1. Activated 18-carbon saturated fatty acid\n\nAn 18-carbon saturated fatty acid is stearoyl-CoA when activated.\n\nFor a saturated, even-chain fatty acid containing \\(n\\) carbons:\n\n\\[\n\\text{Number of acetyl-CoA}=\\frac{n}{2}\n\\]\n\n\\[\n\\text{Number of β-oxidation cycles}=\\frac{n}{2}-1\n\\]\n\nFor \\(n=18\\):\n\n\\[\n\\text{Acetyl-CoA}=\\frac{18}{2}=9\n\\]\n\n\\[\n\\text{β-oxidation cycles}=\\frac{18}{2}-1=8\n\\]\n\n## ATP from β-oxidation\n\nThe eight cycles produce:\n\n\\[\n8\\text{ NADH},\\qquad 8\\text{ FADH}_2\n\\]\n\nATP yield:\n\n\\[\n8(3)+8(2)=24+16=40\\text{ ATP}\n\\]\n\nEquivalently:\n\n\\[\n8\\text{ cycles}\\times 5\\text{ ATP/cycle}=40\\text{ ATP}\n\\]\n\n## ATP from the citric acid cycle\n\nNine acetyl-CoA molecules are formed:\n\n\\[\n9\\text{ acetyl-CoA}\\times 12\\text{ ATP/acetyl-CoA}\n=108\\text{ ATP}\n\\]\n\n## Total\n\n\\[\n\\text{Total ATP}=40+108=148\n\\]\n\nBecause the fatty acid is already activated, no activation cost is subtracted.\n\n\\[\n\\boxed{148\\text{ ATP}}\n\\]\n\n---\n\n# 2. Activated 15-carbon saturated fatty acid\n\nA 15-carbon fatty acid is an **odd-chain fatty acid**. β-Oxidation continues until the final three-carbon fragment, propionyl-CoA, remains.\n\nFor a saturated odd-chain fatty acid:\n\n\\[\n\\text{Number of β-oxidation cycles}\n=\n\\frac{n-3}{2}\n\\]\n\nThe number of acetyl-CoA molecules is also:\n\n\\[\n\\text{Number of acetyl-CoA}\n=\n\\frac{n-3}{2}\n\\]\n\nFor \\(n=15\\):\n\n\\[\n\\text{β-oxidation cycles}\n=\n\\frac{15-3}{2}=6\n\\]\n\n\\[\n\\text{Acetyl-CoA molecules}\n=\n\\frac{15-3}{2}=6\n\\]\n\nProducts are therefore:\n\n\\[\n6\\text{ acetyl-CoA}+1\\text{ propionyl-CoA}\n\\]\n\n## ATP from β-oxidation\n\nSix cycles yield:\n\n\\[\n6\\text{ NADH}+6\\text{ FADH}_2\n\\]\n\nThus:\n\n\\[\n6(3)+6(2)=18+12=30\\text{ ATP}\n\\]\n\n## ATP from six acetyl-CoA\n\n\\[\n6(12)=72\\text{ ATP}\n\\]\n\n## ATP from propionyl-CoA\n\nPropionyl-CoA is converted to succinyl-CoA:\n\n\\[\n\\text{Propionyl-CoA}\n\\rightarrow\n\\text{D-methylmalonyl-CoA}\n\\rightarrow\n\\text{L-methylmalonyl-CoA}\n\\rightarrow\n\\text{Succinyl-CoA}\n\\]\n\nThe propionyl-CoA carboxylase reaction consumes one ATP:\n\n\\[\n\\text{Propionyl-CoA}+\\text{HCO}_3^-+\\text{ATP}\n\\rightarrow\n\\text{Methylmalonyl-CoA}+\\text{ADP}+\\text{P}_i\n\\]\n\nTherefore:\n\n\\[\n\\text{Cost}=1\\text{ ATP}\n\\]\n\nSuccinyl-CoA proceeds through the citric acid-cycle reactions to oxaloacetate:\n\n1. Succinyl-CoA \\(\\rightarrow\\) succinate: \\(1\\text{ GTP}=1\\text{ ATP}\\)\n2. Succinate \\(\\rightarrow\\) fumarate: \\(1\\text{ FADH}_2=2\\text{ ATP}\\)\n3. Malate \\(\\rightarrow\\) oxaloacetate: \\(1\\text{ NADH}=3\\text{ ATP}\\)\n\nGross energy:\n\n\\[\n1+2+3=6\\text{ ATP}\n\\]\n\nAfter subtracting the ATP used in propionyl-CoA carboxylation:\n\n\\[\n6-1=5\\text{ ATP}\n\\]\n\nThus, the conventional net contribution from propionyl-CoA is:\n\n\\[\n\\boxed{5\\text{ ATP}}\n\\]\n\n## Total\n\n\\[\n\\text{Total ATP}\n=\n30+72+5\n\\]\n\n\\[\n\\boxed{107\\text{ ATP}}\n\\]\n\nNo activation cost is subtracted because the fatty acid is already activated.\n\n---\n\n# 3. Activated 15-carbon monounsaturated fatty acid\n\nThe 15-carbon monounsaturated fatty acid still produces:\n\n- Six acetyl-CoA\n- One propionyl-CoA\n- Six carbon-removal cycles overall\n\nHowever, the pre-existing double bond causes one FAD-dependent acyl-CoA dehydrogenase reaction to be bypassed.\n\nFor a standard cis-monounsaturated fatty acid, enoyl-CoA isomerase rearranges the double bond into a form that can re-enter β-oxidation. Because one dehydrogenation is skipped:\n\n\\[\n1\\text{ fewer FADH}_2\n\\]\n\nSince:\n\n\\[\n1\\text{ FADH}_2=2\\text{ ATP}\n\\]\n\none double bond reduces the yield by:\n\n\\[\n\\boxed{2\\text{ ATP}}\n\\]\n\n## β-oxidation yield\n\nThe corresponding saturated fatty acid would produce:\n\n\\[\n6\\text{ NADH}+6\\text{ FADH}_2\n\\]\n\nWith one double bond:\n\n\\[\n6\\text{ NADH}+5\\text{ FADH}_2\n\\]\n\nATP yield:\n\n\\[\n6(3)+5(2)=18+10=28\\text{ ATP}\n\\]\n\n## Citric acid-cycle yield\n\nFrom six acetyl-CoA:\n\n\\[\n6(12)=72\\text{ ATP}\n\\]\n\n## Propionyl-CoA contribution\n\n\\[\n5\\text{ ATP}\n\\]\n\n## Total\n\n\\[\n\\text{Total ATP}\n=\n28+72+5\n\\]\n\n\\[\n\\boxed{105\\text{ ATP}}\n\\]\n\nAlternatively:\n\n\\[\n107-2=105\\text{ ATP}\n\\]\n\nNo activation cost is subtracted because the fatty acid is already activated.\n\n---\n\n# 4. Unactivated 15-carbon saturated fatty acid\n\nFrom part 2, an activated 15-carbon saturated fatty acid yields:\n\n\\[\n107\\text{ ATP}\n\\]\n\nAn unactivated free fatty acid must first be converted to fatty acyl-CoA. This costs two ATP equivalents:\n\n\\[\n\\text{ATP}\\rightarrow\\text{AMP}+\\text{PP}_i\n\\]\n\nTherefore:\n\n\\[\n\\text{Net ATP}=107-2\n\\]\n\n\\[\n\\boxed{105\\text{ ATP}}\n\\]\n\nThe complete expanded calculation is:\n\n\\[\n\\begin{aligned}\n\\text{β-oxidation} &: 6(5)=30\\\\\n\\text{Six acetyl-CoA} &: 6(12)=72\\\\\n\\text{Propionyl-CoA} &: 5\\\\\n\\text{Activation} &: -2\n\\end{aligned}\n\\]\n\nThus:\n\n\\[\n30+72+5-2=\\boxed{105\\text{ ATP}}\n\\]\n\n---\n\n# 5. Unactivated 15-carbon monounsaturated fatty acid\n\nFrom part 3, the activated monounsaturated fatty acid yields:\n\n\\[\n105\\text{ ATP}\n\\]\n\nActivation of the free fatty acid costs two ATP equivalents:\n\n\\[\n\\text{Net ATP}=105-2\n\\]\n\n\\[\n\\boxed{103\\text{ ATP}}\n\\]\n\nThe fully expanded calculation is:\n\n\\[\n\\begin{aligned}\n\\text{β-oxidation} &: 6\\text{ NADH}+5\\text{ FADH}_2\\\\\n&=6(3)+5(2)=28\\\\\n\\text{Six acetyl-CoA} &: 6(12)=72\\\\\n\\text{Propionyl-CoA} &: 5\\\\\n\\text{Activation} &: -2\n\\end{aligned}\n\\]\n\nTherefore:\n\n\\[\n28+72+5-2=\\boxed{103\\text{ ATP}}\n\\]\n\n---\n\n# Summary table\n\n| Fatty acid | β-oxidation ATP | Acetyl-CoA ATP | Propionyl-CoA net ATP | Activation cost | Net ATP |\n|---|---:|---:|---:|---:|---:|\n| Activated C18:0 | \\(8(5)=40\\) | \\(9(12)=108\\) | — | \\(0\\) | \\(\\boxed{148}\\) |\n| Activated C15:0 | \\(6(5)=30\\) | \\(6(12)=72\\) | \\(5\\) | \\(0\\) | \\(\\boxed{107}\\) |\n| Activated C15:1 | \\(6(3)+5(2)=28\\) | \\(6(12)=72\\) | \\(5\\) | \\(0\\) | \\(\\boxed{105}\\) |\n| Unactivated C15:0 | \\(30\\) | \\(72\\) | \\(5\\) | \\(-2\\) | \\(\\boxed{105}\\) |\n| Unactivated C15:1 | \\(28\\) | \\(72\\) | \\(5\\) | \\(-2\\) | \\(\\boxed{103}\\) |\n\n## Final answers\n\n1. Activated 18-carbon saturated fatty acid:  \n   \\[\n   \\boxed{148\\text{ ATP}}\n   \\]\n\n2. Activated 15-carbon saturated fatty acid:  \n   \\[\n   \\boxed{107\\text{ ATP}}\n   \\]\n\n3. Activated 15-carbon monounsaturated fatty acid:  \n   \\[\n   \\boxed{105\\text{ ATP}}\n   \\]\n\n4. Unactivated 15-carbon saturated fatty acid:  \n   \\[\n   \\boxed{105\\text{ ATP}}\n   \\]\n\n5. Unactivated 15-carbon monounsaturated fatty acid:  \n   \\[\n   \\boxed{103\\text{ ATP}}\n   \\]\n\nThese monounsaturated-fatty-acid results assume the usual textbook case in which the single cis double bond requires only enoyl-CoA isomerase, causing the loss of one \\(\\mathrm{FADH_2}\\). If the double bond’s position or geometry requires an additional NADPH-dependent reductase, the yield would be lower.",
+      "ground_truth": "Points: 0.5, Item: Answer states For number 1, 17FADH₂ + 35 NADH + 9ATPs are net generated\nPoints: 1.0, Item: Answer states For number 1, net ATP answer is 148\nPoints: 1.0, Item: Answer states For number 2, 13FADH₂ + 25 NADH + 6ATPs are net generated\nPoints: 1.0, Item: Answer states For number 2, net ATP answer is 107\nPoints: 1.0, Item: Answer states For number 3, 12FADH₂ + 25 NADH + 6ATPs are net generated\nPoints: 1.0, Item: Answer states For number 3, net ATP answer is 105\nPoints: 0.5, Item: Answer states For number 4, 13FADH₂ + 25 NADH + 4ATPs are net generated\nPoints: 1.0, Item: Answer states For number 4, net ATP answer is 105\nPoints: 1.0, Item: Answer states For number 5, 12FADH₂ + 25 NADH + 4ATPs are net generated\nPoints: 1.0, Item: Answer states For number 5, net ATP answer is 103\nPoints: 0.5, Item: Answer states that there are 12 ATP per Acetyl‐CoA\nPoints: 0.5, Item: Answer states that there are 5 ATP per β‑oxidation cycle",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_5TzA4GRACTeEOAm15PZFUA5O",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "ATP yield pentadecanoic acid C15:0 beta oxidation ATP"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 31507.768186042085,
+              "env_action_ms": 4221.900900010951,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "Context: Energy metabolism is very important in diverse biological systems. It serves as a source of fuel in many processes. However, depending on chain composition and saturation, each fatty acid undergoes a different fate.\nQuestion: Assuming each NADH yields 3 ATPs and FADH2 yields 2 ATPs. Show all relevant steps and calculate the following:\n\n1. Derive the net theoretical ATP molecules generated during the complete oxidation of an activated 18-carbon saturated fatty acid to CO2 and H2O?\n2. Derive the net theoretical ATP molecules generated during the complete oxidation of an activated 15-carbon saturated fatty acid to CO2 and H2O?\n3. Derive the net theoretical ATP molecules generated during the complete oxidation of an activated 15-carbon unsaturated fatty acid (1 double bond) to CO2 and H2O?\n4. Derive the net theoretical ATP molecules generated during the complete oxidation of an unactivated 15-carbon saturated fatty acid to CO2 and H2O?\n5. Derive the net theoretical ATP molecules generated during the complete oxidation of an unactivated 15-carbon unsaturated fatty acid (1 double bond) to CO2 and H2O?\n\nThink step by step and solve the problem below. In your answer, you should include all intermediate derivations, formulas, important steps, and justifications for how you arrived at your answer. Be as detailed as possible in your response.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_5TzA4GRACTeEOAm15PZFUA5O",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"ATP yield pentadecanoic acid C15:0 beta oxidation ATP\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Molecular and cellular mechanisms of pentadecanoic acid - PMC - NIH\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC12687085/\", \"snippet\": \"Pentadecanoic acid (C15:0) is an odd-chain fatty acid, the β-oxidation of which yields propionyl-CoA that replenishes succinyl-CoA and tricarboxylic acid ...\", \"position\": 1}, {\"title\": \"ATP Yield in Fatty Acid Oxidation - AK Lectures\", \"link\": \"https://aklectures.com/lecture/fatty-acid-breakdown/atp-yield-in-fatty-acid-oxidation\", \"snippet\": \"The 8 GTP are transformed into 8 ATP. This gives us a total of 108 ATP molecules. However, since 2 ATP molecules were used up in the activation of the fatty ...\", \"position\": 2}, {\"title\": \"ATP Yield in Fatty Acid Oxidation - YouTube\", \"link\": \"https://www.youtube.com/watch?v=w6V9RFs9NGk\", \"snippet\": \"Donate here: http://www.aklectures.com/donate.php Website video: http://www.aklectures.com/lecture/atp-yield-in-fatty-acid-oxidation ...\", \"date\": \"Jul 30, 2015\", \"position\": 3}, {\"title\": \"Pentadecanoic acid (C15:0) and cardiovascular disease: A narrative ...\", \"link\": \"https://www.wjgnet.com/1949-8462/full/v17/i12/110861\", \"snippet\": \"By enhancing complex II flux, C15:0 helps maintain adenosine triphosphate (ATP) generation and prevents buildup of upstream metabolites that ...\", \"date\": \"Dec 26, 2025\", \"position\": 4}, {\"title\": \"Fatty acid beta oxidation - Abcam\", \"link\": \"https://www.abcam.com/en-us/technical-resources/pathways/fatty-acid-oxidation\", \"snippet\": \"Complete oxidation of one palmitate molecule (fatty acid containing 16 carbons) generates 129 ATP molecules.\", \"position\": 5}, {\"title\": \"Account the number of ATP produced when pentadecanoic acid (15:... - Filo\", \"link\": \"https://askfilo.com/user-question-answers-smart-solutions/account-the-number-of-atp-produced-when-pentadecanoic-acid-3432343034363237\", \"snippet\": \"Pentadecanoic acid (15:0) yields 5 ATP in the TCA cycle. Total = 24 ATP … yield = 86 ATP upon complete oxidation of pentadecanoic acid (15:0).\", \"date\": \"Nov 20, 2025\", \"position\": 6}, {\"title\": \"Overview of Fatty Acid Oxidation (video) - Khan Academy\", \"link\": \"https://www.khanacademy.org/test-prep/mcat/biomolecules/fat-and-protein-metabolism/v/overview-of-fatty-acid-oxidation\", \"snippet\": \"How do we extract ATP from fat? How much ATP do we produce? Discover how our bodies extract ATP, the chemical energy, from fats. Learn about the role of ...\", \"date\": \"Jun 15, 2014\", \"position\": 7}, {\"title\": \"Pentadecanoic Acid (C15:0 Fatty Acid): What To Know | fatty15\", \"link\": \"https://fatty15.com/blogs/news/pentadecanoic-acid-c15-fatty-acid-what-to-know?srsltid=AfmBOopLKf5r2Sg_h7p4aaQPHdlCAvcJdXvRGdu6HNDnXoQyo-Om5bnB\", \"snippet\": \"C15:0 reduces damaging reactive oxygen species by 45% and increases ATP (energy) within the cells by up to 350%, according to one peer-reviewed ...\", \"date\": \"May 1, 2025\", \"position\": 8}, {\"title\": \"9.6: Oxidation of fatty acids - Chemistry LibreTexts\", \"link\": \"https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introduction_to_Organic_and_Biochemistry_(Malik)/09%3A_Food_to_energy_metabolic_pathways/9.06%3A_Oxidation_of_fatty_acids\", \"snippet\": \"\\\\(\\\\ce{ATP}\\\\) Yield from fatty acid oxidation. Each \\\\(\\\\beta\\\\)-oxidation cycle of a fatty acid yields one \\\\(\\\\ce{FADH2}\\\\), one \\\\(\\\\ce{NADH}\\\\) and ...\", \"date\": \"Sep 21, 2023\", \"position\": 9}, {\"title\": \"(PDF) A Review of Odd-Chain Fatty Acid Metabolism and the Role of ...\", \"link\": \"https://www.researchgate.net/publication/273954795_A_Review_of_Odd-Chain_Fatty_Acid_Metabolism_and_the_Role_of_Pentadecanoic_Acid_C150_and_Heptadecanoic_Acid_C170_in_Health_and_Disease\", \"snippet\": \"The role of C17:0 and C15:0 in human health has recently been reinforced following a number of important biological and nutritional observations.\", \"position\": 10}], \"relatedSearches\": [{\"query\": \"Atp yield pentadecanoic acid c15 0 beta oxidation atp side\"}, {\"query\": \"Atp yield pentadecanoic acid c15 0 beta oxidation atp reviews\"}, {\"query\": \"What is the best C15 supplement\"}, {\"query\": \"Odd chain fatty acids oxidation\"}, {\"query\": \"Odd-chain fatty acids examples\"}, {\"query\": \"C15:0 supplements\"}, {\"query\": \"Pentadecanoic acid supplement\"}, {\"query\": \"Pentadecanoic acid weight loss\"}, {\"query\": \"Pentadecanoic acid side effects\"}, {\"query\": \"Pentadecanoic Acid Supplement Amazon\"}, {\"query\": \"C15 fatty acid in ghee\"}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 14:51:09.586378+08:00",
+            "finished_at": "2026-08-17 14:52:29.465264+08:00"
+          },
+          {
+            "step_id": 2,
+            "assistant_content": {
+              "content": "## Conventions used\n\nThe problem specifies the classical oxidative-phosphorylation yields:\n\n- \\(1\\text{ NADH} = 3\\text{ ATP}\\)\n- \\(1\\text{ FADH}_2 = 2\\text{ ATP}\\)\n- \\(1\\text{ GTP} = 1\\text{ ATP}\\)\n\n### ATP from one β-oxidation cycle\n\nA normal saturated β-oxidation cycle produces:\n\n- \\(1\\text{ FADH}_2 = 2\\text{ ATP}\\)\n- \\(1\\text{ NADH} = 3\\text{ ATP}\\)\n\nTherefore,\n\n\\[\n\\boxed{1\\text{ β-oxidation cycle}=5\\text{ ATP}}\n\\]\n\n### ATP from one acetyl-CoA\n\nComplete oxidation of one acetyl-CoA in the citric acid cycle produces:\n\n- \\(3\\text{ NADH}=3(3)=9\\text{ ATP}\\)\n- \\(1\\text{ FADH}_2=2\\text{ ATP}\\)\n- \\(1\\text{ GTP}=1\\text{ ATP}\\)\n\nThus,\n\n\\[\n\\boxed{1\\text{ acetyl-CoA}=9+2+1=12\\text{ ATP}}\n\\]\n\n### Fatty-acid activation cost\n\nActivation proceeds as:\n\n\\[\n\\text{Fatty acid}+\\text{CoA}+\\text{ATP}\n\\rightarrow\n\\text{fatty acyl-CoA}+\\text{AMP}+\\text{PP}_i\n\\]\n\nBecause ATP is converted to AMP, two high-energy phosphate bonds are consumed:\n\n\\[\n\\boxed{\\text{Activation cost}=2\\text{ ATP equivalents}}\n\\]\n\nConsequently:\n\n- An **activated fatty acid** is already fatty acyl-CoA, so no activation cost is subtracted.\n- An **unactivated fatty acid** requires subtraction of \\(2\\) ATP.\n\n---\n\n# 1. Activated 18-carbon saturated fatty acid\n\nAn 18-carbon saturated fatty acid is stearoyl-CoA when activated.\n\nFor a saturated, even-chain fatty acid containing \\(n\\) carbons:\n\n\\[\n\\text{Number of acetyl-CoA}=\\frac{n}{2}\n\\]\n\n\\[\n\\text{Number of β-oxidation cycles}=\\frac{n}{2}-1\n\\]\n\nFor \\(n=18\\):\n\n\\[\n\\text{Acetyl-CoA}=\\frac{18}{2}=9\n\\]\n\n\\[\n\\text{β-oxidation cycles}=\\frac{18}{2}-1=8\n\\]\n\n## ATP from β-oxidation\n\nThe eight cycles produce:\n\n\\[\n8\\text{ NADH},\\qquad 8\\text{ FADH}_2\n\\]\n\nATP yield:\n\n\\[\n8(3)+8(2)=24+16=40\\text{ ATP}\n\\]\n\nEquivalently:\n\n\\[\n8\\text{ cycles}\\times 5\\text{ ATP/cycle}=40\\text{ ATP}\n\\]\n\n## ATP from the citric acid cycle\n\nNine acetyl-CoA molecules are formed:\n\n\\[\n9\\text{ acetyl-CoA}\\times 12\\text{ ATP/acetyl-CoA}\n=108\\text{ ATP}\n\\]\n\n## Total\n\n\\[\n\\text{Total ATP}=40+108=148\n\\]\n\nBecause the fatty acid is already activated, no activation cost is subtracted.\n\n\\[\n\\boxed{148\\text{ ATP}}\n\\]\n\n---\n\n# 2. Activated 15-carbon saturated fatty acid\n\nA 15-carbon fatty acid is an **odd-chain fatty acid**. β-Oxidation continues until the final three-carbon fragment, propionyl-CoA, remains.\n\nFor a saturated odd-chain fatty acid:\n\n\\[\n\\text{Number of β-oxidation cycles}\n=\n\\frac{n-3}{2}\n\\]\n\nThe number of acetyl-CoA molecules is also:\n\n\\[\n\\text{Number of acetyl-CoA}\n=\n\\frac{n-3}{2}\n\\]\n\nFor \\(n=15\\):\n\n\\[\n\\text{β-oxidation cycles}\n=\n\\frac{15-3}{2}=6\n\\]\n\n\\[\n\\text{Acetyl-CoA molecules}\n=\n\\frac{15-3}{2}=6\n\\]\n\nProducts are therefore:\n\n\\[\n6\\text{ acetyl-CoA}+1\\text{ propionyl-CoA}\n\\]\n\n## ATP from β-oxidation\n\nSix cycles yield:\n\n\\[\n6\\text{ NADH}+6\\text{ FADH}_2\n\\]\n\nThus:\n\n\\[\n6(3)+6(2)=18+12=30\\text{ ATP}\n\\]\n\n## ATP from six acetyl-CoA\n\n\\[\n6(12)=72\\text{ ATP}\n\\]\n\n## ATP from propionyl-CoA\n\nPropionyl-CoA is converted to succinyl-CoA:\n\n\\[\n\\text{Propionyl-CoA}\n\\rightarrow\n\\text{D-methylmalonyl-CoA}\n\\rightarrow\n\\text{L-methylmalonyl-CoA}\n\\rightarrow\n\\text{Succinyl-CoA}\n\\]\n\nThe propionyl-CoA carboxylase reaction consumes one ATP:\n\n\\[\n\\text{Propionyl-CoA}+\\text{HCO}_3^-+\\text{ATP}\n\\rightarrow\n\\text{Methylmalonyl-CoA}+\\text{ADP}+\\text{P}_i\n\\]\n\nTherefore:\n\n\\[\n\\text{Cost}=1\\text{ ATP}\n\\]\n\nSuccinyl-CoA proceeds through the citric acid-cycle reactions to oxaloacetate:\n\n1. Succinyl-CoA \\(\\rightarrow\\) succinate: \\(1\\text{ GTP}=1\\text{ ATP}\\)\n2. Succinate \\(\\rightarrow\\) fumarate: \\(1\\text{ FADH}_2=2\\text{ ATP}\\)\n3. Malate \\(\\rightarrow\\) oxaloacetate: \\(1\\text{ NADH}=3\\text{ ATP}\\)\n\nGross energy:\n\n\\[\n1+2+3=6\\text{ ATP}\n\\]\n\nAfter subtracting the ATP used in propionyl-CoA carboxylation:\n\n\\[\n6-1=5\\text{ ATP}\n\\]\n\nThus, the conventional net contribution from propionyl-CoA is:\n\n\\[\n\\boxed{5\\text{ ATP}}\n\\]\n\n## Total\n\n\\[\n\\text{Total ATP}\n=\n30+72+5\n\\]\n\n\\[\n\\boxed{107\\text{ ATP}}\n\\]\n\nNo activation cost is subtracted because the fatty acid is already activated.\n\n---\n\n# 3. Activated 15-carbon monounsaturated fatty acid\n\nThe 15-carbon monounsaturated fatty acid still produces:\n\n- Six acetyl-CoA\n- One propionyl-CoA\n- Six carbon-removal cycles overall\n\nHowever, the pre-existing double bond causes one FAD-dependent acyl-CoA dehydrogenase reaction to be bypassed.\n\nFor a standard cis-monounsaturated fatty acid, enoyl-CoA isomerase rearranges the double bond into a form that can re-enter β-oxidation. Because one dehydrogenation is skipped:\n\n\\[\n1\\text{ fewer FADH}_2\n\\]\n\nSince:\n\n\\[\n1\\text{ FADH}_2=2\\text{ ATP}\n\\]\n\none double bond reduces the yield by:\n\n\\[\n\\boxed{2\\text{ ATP}}\n\\]\n\n## β-oxidation yield\n\nThe corresponding saturated fatty acid would produce:\n\n\\[\n6\\text{ NADH}+6\\text{ FADH}_2\n\\]\n\nWith one double bond:\n\n\\[\n6\\text{ NADH}+5\\text{ FADH}_2\n\\]\n\nATP yield:\n\n\\[\n6(3)+5(2)=18+10=28\\text{ ATP}\n\\]\n\n## Citric acid-cycle yield\n\nFrom six acetyl-CoA:\n\n\\[\n6(12)=72\\text{ ATP}\n\\]\n\n## Propionyl-CoA contribution\n\n\\[\n5\\text{ ATP}\n\\]\n\n## Total\n\n\\[\n\\text{Total ATP}\n=\n28+72+5\n\\]\n\n\\[\n\\boxed{105\\text{ ATP}}\n\\]\n\nAlternatively:\n\n\\[\n107-2=105\\text{ ATP}\n\\]\n\nNo activation cost is subtracted because the fatty acid is already activated.\n\n---\n\n# 4. Unactivated 15-carbon saturated fatty acid\n\nFrom part 2, an activated 15-carbon saturated fatty acid yields:\n\n\\[\n107\\text{ ATP}\n\\]\n\nAn unactivated free fatty acid must first be converted to fatty acyl-CoA. This costs two ATP equivalents:\n\n\\[\n\\text{ATP}\\rightarrow\\text{AMP}+\\text{PP}_i\n\\]\n\nTherefore:\n\n\\[\n\\text{Net ATP}=107-2\n\\]\n\n\\[\n\\boxed{105\\text{ ATP}}\n\\]\n\nThe complete expanded calculation is:\n\n\\[\n\\begin{aligned}\n\\text{β-oxidation} &: 6(5)=30\\\\\n\\text{Six acetyl-CoA} &: 6(12)=72\\\\\n\\text{Propionyl-CoA} &: 5\\\\\n\\text{Activation} &: -2\n\\end{aligned}\n\\]\n\nThus:\n\n\\[\n30+72+5-2=\\boxed{105\\text{ ATP}}\n\\]\n\n---\n\n# 5. Unactivated 15-carbon monounsaturated fatty acid\n\nFrom part 3, the activated monounsaturated fatty acid yields:\n\n\\[\n105\\text{ ATP}\n\\]\n\nActivation of the free fatty acid costs two ATP equivalents:\n\n\\[\n\\text{Net ATP}=105-2\n\\]\n\n\\[\n\\boxed{103\\text{ ATP}}\n\\]\n\nThe fully expanded calculation is:\n\n\\[\n\\begin{aligned}\n\\text{β-oxidation} &: 6\\text{ NADH}+5\\text{ FADH}_2\\\\\n&=6(3)+5(2)=28\\\\\n\\text{Six acetyl-CoA} &: 6(12)=72\\\\\n\\text{Propionyl-CoA} &: 5\\\\\n\\text{Activation} &: -2\n\\end{aligned}\n\\]\n\nTherefore:\n\n\\[\n28+72+5-2=\\boxed{103\\text{ ATP}}\n\\]\n\n---\n\n# Summary table\n\n| Fatty acid | β-oxidation ATP | Acetyl-CoA ATP | Propionyl-CoA net ATP | Activation cost | Net ATP |\n|---|---:|---:|---:|---:|---:|\n| Activated C18:0 | \\(8(5)=40\\) | \\(9(12)=108\\) | — | \\(0\\) | \\(\\boxed{148}\\) |\n| Activated C15:0 | \\(6(5)=30\\) | \\(6(12)=72\\) | \\(5\\) | \\(0\\) | \\(\\boxed{107}\\) |\n| Activated C15:1 | \\(6(3)+5(2)=28\\) | \\(6(12)=72\\) | \\(5\\) | \\(0\\) | \\(\\boxed{105}\\) |\n| Unactivated C15:0 | \\(30\\) | \\(72\\) | \\(5\\) | \\(-2\\) | \\(\\boxed{105}\\) |\n| Unactivated C15:1 | \\(28\\) | \\(72\\) | \\(5\\) | \\(-2\\) | \\(\\boxed{103}\\) |\n\n## Final answers\n\n1. Activated 18-carbon saturated fatty acid:  \n   \\[\n   \\boxed{148\\text{ ATP}}\n   \\]\n\n2. Activated 15-carbon saturated fatty acid:  \n   \\[\n   \\boxed{107\\text{ ATP}}\n   \\]\n\n3. Activated 15-carbon monounsaturated fatty acid:  \n   \\[\n   \\boxed{105\\text{ ATP}}\n   \\]\n\n4. Unactivated 15-carbon saturated fatty acid:  \n   \\[\n   \\boxed{105\\text{ ATP}}\n   \\]\n\n5. Unactivated 15-carbon monounsaturated fatty acid:  \n   \\[\n   \\boxed{103\\text{ ATP}}\n   \\]\n\nThese monounsaturated-fatty-acid results assume the usual textbook case in which the single cis double bond requires only enoyl-CoA isomerase, causing the loss of one \\(\\mathrm{FADH_2}\\). If the double bond’s position or geometry requires an additional NADPH-dependent reductase, the yield would be lower.",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 44101.836545043625,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 14:51:09.586378+08:00",
+            "finished_at": "2026-08-17 14:52:29.465264+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 14:51:09.586378+08:00",
+        "finished_at": "2026-08-17 14:52:29.465264+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_research_rubric",
+          "correct": false,
+          "total_score": 6.0,
+          "passing_threshold": 7.0,
+          "rubric_items": [
+            {
+              "item": "Q1 cofactor counts (17 FADH2 + 35 NADH + 9 ATP)",
+              "max_points": 0.5,
+              "awarded_points": 0.0,
+              "reason": "Did not explicitly state aggregated counts; only provided separate β-oxidation counts and total ATP."
+            },
+            {
+              "item": "Q1 net ATP = 148",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Explicitly gave 148 ATP for activated C18:0."
+            },
+            {
+              "item": "Q2 cofactor counts (13 FADH2 + 25 NADH + 6 ATP)",
+              "max_points": 1.0,
+              "awarded_points": 0.0,
+              "reason": "Did not state the combined cofactor counts; provided components but not the specified totals."
+            },
+            {
+              "item": "Q2 net ATP = 107",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Explicitly concluded 107 ATP for activated C15:0."
+            },
+            {
+              "item": "Q3 cofactor counts (12 FADH2 + 25 NADH + 6 ATP)",
+              "max_points": 1.0,
+              "awarded_points": 0.0,
+              "reason": "Did not provide the aggregated counts; only partial component counts."
+            },
+            {
+              "item": "Q3 net ATP = 105",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Explicitly concluded 105 ATP for activated C15:1."
+            },
+            {
+              "item": "Q4 cofactor counts (13 FADH2 + 25 NADH + 4 ATP)",
+              "max_points": 0.5,
+              "awarded_points": 0.0,
+              "reason": "No explicit cofactor breakdown provided."
+            },
+            {
+              "item": "Q4 net ATP = 105",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Explicitly concluded 105 ATP for unactivated C15:0."
+            },
+            {
+              "item": "Q5 cofactor counts (12 FADH2 + 25 NADH + 4 ATP)",
+              "max_points": 1.0,
+              "awarded_points": 0.0,
+              "reason": "No explicit cofactor breakdown provided."
+            },
+            {
+              "item": "Q5 net ATP = 103",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Explicitly concluded 103 ATP for unactivated C15:1."
+            },
+            {
+              "item": "States 12 ATP per acetyl-CoA",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Clearly stated 1 acetyl-CoA = 12 ATP."
+            },
+            {
+              "item": "States 5 ATP per β-oxidation cycle",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Clearly stated 1 β-oxidation cycle = 5 ATP."
+            }
+          ],
+          "summary": "All five net ATP totals (148, 107, 105, 105, 103) are correct, and the answer correctly states 12 ATP per acetyl-CoA and 5 ATP per β-oxidation cycle. However, it does not explicitly provide the aggregated cofactor counts (FADH2, NADH, ATP) requested by several rubric items."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 2,
+            "total_tool_calls": 1,
+            "avg_tool_calls_per_step": 0.5,
+            "unique_tool_count": 1,
+            "tool_names": [
+              "search"
+            ],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 2,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 2,
+            "mean_ms": 37804.8,
+            "p50_ms": 37804.8,
+            "p90_ms": 42842.4,
+            "p95_ms": 43472.1,
+            "max_ms": 44101.8
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "env_action_ms",
+            "total_steps": 1,
+            "mean_ms": 4221.9,
+            "p50_ms": 4221.9,
+            "p90_ms": 4221.9,
+            "p95_ms": 4221.9,
+            "max_ms": 4221.9
+          },
+          "score": 0
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 14:51:09.586378+08:00",
+            "finished_at": "2026-08-17 14:52:29.465264+08:00",
+            "duration_seconds": 79.88,
+            "total_steps": 2
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 1,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 1,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0,
+            "num_repeated_tools": 0,
+            "repeated_tools": []
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 1,
+            "total_steps": 2,
+            "most_repeated_tool": "search"
+          },
+          "score": 1
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

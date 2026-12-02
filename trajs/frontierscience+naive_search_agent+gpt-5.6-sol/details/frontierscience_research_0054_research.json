@@ -1,0 +1,798 @@
+{
+  "task_id": "frontierscience_research_0054",
+  "category": "research",
+  "correct": false,
+  "solved_at": null,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": false,
+      "final_answer": "## Recommended methods at a glance\n\n| Scenario | Best method | Main reason |\n|---|---|---|\n| 1. Purified protein heterodimers with sub-µM affinity | **Isothermal titration calorimetry (ITC)** | Measures affinity directly in free solution without labeling or immobilization, making it the closest to native conditions |\n| 2. Many crude samples containing high DMSO | **Bio-layer interferometry (BLI)** | High-throughput, dip-and-read format; tolerates crude samples and relatively high DMSO better than conventional flow-based SPR |\n| 3. Real-time experiment with strong mechanical noise | **Localized surface plasmon resonance (LSPR)** | Provides label-free real-time kinetics but is less sensitive to vibration than angle-dependent conventional SPR |\n\nThese recommendations assume reversible 1:1 heterodimerization:\n\n\\[\nA+B \\rightleftharpoons AB\n\\]\n\nwith equilibrium dissociation constant\n\n\\[\nK_D=\\frac{[A][B]}{[AB]}.\n\\]\n\nLower \\(K_D\\) means tighter binding.\n\n---\n\n# Scenario 1: Sub-µM protein heterodimers\n\n## Recommended method: Isothermal titration calorimetry\n\n### Why ITC is the best choice\n\nFor purified protein heterodimers with affinities below approximately \\(1~\\mu\\text{M}\\), ITC is the strongest primary method when preserving native behavior is the overriding priority because:\n\n1. Both proteins remain free in solution.\n2. Neither protein must be immobilized.\n3. No fluorescent or radioactive label is needed.\n4. Measurements can usually be made in a near-physiological buffer.\n5. A single experiment can provide:\n   - \\(K_D\\) or \\(K_A\\),\n   - stoichiometry \\(n\\),\n   - binding enthalpy \\(\\Delta H\\),\n   - entropy change \\(\\Delta S\\),\n   - Gibbs free-energy change \\(\\Delta G\\).\n\nITC commonly covers roughly \\(K_D=100~\\mu\\text{M}\\) to \\(1~\\text{nM}\\), although the practical range depends on protein concentration and the magnitude of the binding heat. It is therefore well matched to most sub-µM protein–protein interactions.\n\nThis method is closer to a native equilibrium experiment than BLI, SPR, or LSPR, all of which generally immobilize one partner on a surface.\n\n---\n\n## How ITC works\n\nOne protein, say \\(A\\), is placed in the calorimeter cell. The second protein, \\(B\\), is placed in the injection syringe. Both solutions are maintained at the same temperature.\n\nSmall aliquots of \\(B\\) are injected sequentially into \\(A\\). Each injection causes some heterodimer to form:\n\n\\[\nA+B\\rightarrow AB.\n\\]\n\nBinding either releases heat, for an exothermic reaction, or absorbs heat, for an endothermic reaction. The calorimeter measures the differential power required to maintain the sample and reference cells at the same temperature:\n\n\\[\n\\Delta T=0.\n\\]\n\nThe raw output is power versus time, commonly in \\(\\mu\\text{cal s}^{-1}\\). Integration of each injection peak gives the heat associated with that injection:\n\n\\[\nq_i=\\int_{t_{i,0}}^{t_{i,1}} P(t)\\,dt.\n\\]\n\nAfter subtracting the heat of dilution, the integrated heats are fitted to a binding model.\n\nAt the beginning, most \\(A\\) is unoccupied, so injections produce a large binding heat. As \\(A\\) becomes saturated, less new \\(AB\\) forms after each injection. At complete saturation, the remaining signal primarily represents dilution and mixing heat.\n\n---\n\n## Equilibrium derivation\n\nFor a 1:1 interaction,\n\n\\[\nK_D=\\frac{[A][B]}{[AB]}.\n\\]\n\nMass conservation gives\n\n\\[\n[A]_T=[A]+[AB]\n\\]\n\nand\n\n\\[\n[B]_T=[B]+[AB].\n\\]\n\nSubstitution into the equilibrium expression gives\n\n\\[\nK_D\n=\n\\frac{([A]_T-[AB])([B]_T-[AB])}{[AB]}.\n\\]\n\nRearranging produces a quadratic equation. The physically meaningful solution is\n\n\\[\n[AB]\n=\n\\frac{\n[A]_T+[B]_T+K_D\n-\n\\sqrt{\n([A]_T+[B]_T+K_D)^2-4[A]_T[B]_T\n}\n}{2}.\n\\]\n\nThe measured heat is related to the change in complex concentration:\n\n\\[\nq_i\n\\approx\nV_0\\Delta H\n\\left(\n[AB]_i-[AB]_{i-1,\\mathrm{corrected}}\n\\right),\n\\]\n\nwhere \\(V_0\\) is the active cell volume and the correction accounts for material displaced from the cell after each injection.\n\nA nonlinear fit of the injection heats estimates:\n\n\\[\nn,\\quad K_A,\\quad \\Delta H.\n\\]\n\nThe dissociation constant is\n\n\\[\nK_D=\\frac{1}{K_A}.\n\\]\n\nThe thermodynamic relationships are\n\n\\[\n\\Delta G=-RT\\ln K_A\n\\]\n\nor equivalently\n\n\\[\n\\Delta G=RT\\ln K_D,\n\\]\n\nand\n\n\\[\n\\Delta G=\\Delta H-T\\Delta S.\n\\]\n\nTherefore,\n\n\\[\n\\Delta S=\\frac{\\Delta H-\\Delta G}{T}.\n\\]\n\nThus ITC not only reports how tightly the proteins bind but also whether binding is predominantly enthalpically or entropically favored.\n\n---\n\n## Concentration design: the ITC \\(c\\)-value\n\nThe shape of an ITC binding isotherm is governed by the Wiseman parameter:\n\n\\[\nc=nK_A[A]_{\\text{cell}}\n\\]\n\nor\n\n\\[\nc=\\frac{n[A]_{\\text{cell}}}{K_D}.\n\\]\n\nHere:\n\n- \\(n\\) is the number of sites per cell protein,\n- \\([A]_{\\text{cell}}\\) is the protein concentration in the calorimeter cell,\n- \\(K_D\\) is the expected dissociation constant.\n\nAn especially informative starting point is\n\n\\[\nc\\approx 30.\n\\]\n\nFor a 1:1 heterodimer, \\(n=1\\), so\n\n\\[\n[A]_{\\text{cell}}\\approx 30K_D.\n\\]\n\n### Example 1: \\(K_D=500~\\text{nM}\\)\n\n\\[\n[A]_{\\text{cell}}\n\\approx30(0.5~\\mu\\text{M})\n=15~\\mu\\text{M}.\n\\]\n\nA reasonable syringe concentration might initially be about 10-fold higher:\n\n\\[\n[B]_{\\text{syringe}}\\sim150~\\mu\\text{M}.\n\\]\n\n### Example 2: \\(K_D=100~\\text{nM}\\)\n\n\\[\n[A]_{\\text{cell}}\n\\approx30(0.1~\\mu\\text{M})\n=3~\\mu\\text{M}.\n\\]\n\nThe syringe might contain \\(30\\)–\\(60~\\mu\\text{M}\\) \\(B\\), depending on cell volume, injection scheme, solubility, and required final molar ratio.\n\nVery low \\(c\\)-values, approximately \\(c<3\\), give shallow curves and poorly constrained affinity. Very high values, approximately \\(c>1000\\), yield an almost step-like transition, from which stoichiometry and \\(\\Delta H\\) may be obtained but \\(K_D\\) may be poorly constrained.\n\nIf the heterodimer is substantially tighter than the direct ITC range, competitive or displacement ITC should be used. A weaker competitor converts the tight interaction into a measurable apparent affinity.\n\n---\n\n## Experimental design and controls\n\n1. **Purify both proteins and remove aggregates.**\n   - Use size-exclusion chromatography shortly before ITC if possible.\n   - Confirm that each component is predominantly monomeric before mixing.\n\n2. **Use the same buffer for both proteins.**\n   - Ideally, co-dialyze them against the same final buffer.\n   - Buffer mismatch can generate dilution heats larger than the binding heat.\n\n3. **Use near-physiological conditions.**\n   - Appropriate pH and ionic strength.\n   - Required cofactors.\n   - A reducing agent if biologically necessary.\n   - Avoid additives that generate large heats of protonation unless specifically controlled.\n\n4. **Measure protein concentrations accurately.**\n   Since the fitted stoichiometry depends directly on concentration, verify concentrations using two methods where possible, such as \\(A_{280}\\) and amino-acid analysis or a calibrated colorimetric assay.\n\n5. **Run a dilution control.**\n   Inject \\(B\\) into buffer without \\(A\\). Subtract this dilution heat from the binding titration.\n\n6. **Inspect the first injection separately.**\n   The first injection is commonly smaller and excluded from fitting because of diffusion from the syringe tip before the experiment begins.\n\n7. **Perform replicates.**\n   At least three independent measurements are preferable.\n\n---\n\n## Important limitation\n\nHigh affinity does not guarantee a strong ITC signal. ITC measures heat, not binding directly. If\n\n\\[\n\\Delta H\\approx0,\n\\]\n\nan interaction may be strong but predominantly entropy-driven and therefore produce little measurable heat. In that case, one can change temperature or buffer to alter the observed enthalpy, or validate the result using a solution method such as analytical ultracentrifugation or microscale thermophoresis. Nevertheless, for an ordinary sub-µM interaction with measurable heat, ITC is the best match to the requirement for native conditions.\n\n---\n\n# Scenario 2: Many crude samples containing high DMSO\n\n## Recommended method: Bio-layer interferometry\n\n### Why BLI is the best choice\n\nBLI is especially well suited to this scenario because it combines:\n\n- 96- or 384-well operation,\n- parallel measurements using multiple biosensors,\n- relatively low sample consumption,\n- no microfluidic flow path that can become blocked by crude material,\n- compatibility with crude lysates, culture supernatants, and complex matrices,\n- comparatively good compatibility with elevated DMSO,\n- disposable sensor tips,\n- real-time association and dissociation measurements.\n\n“Large quantity” is interpreted here as a large number of crude samples. If it instead means a large physical volume, aliquots can still be transferred to microplates because only small assay volumes are needed.\n\nBLI is preferable to conventional SPR here because SPR has narrow microfluidic channels and is very sensitive to bulk refractive-index differences. Crude samples can foul an SPR fluidic path, and DMSO mismatch commonly requires careful solvent correction. BLI uses a dip-and-read format in which a fiber-optic sensor moves between wells.\n\n---\n\n## How BLI works\n\nOne protein partner, \\(A\\), is captured on the end of a disposable biosensor. White light travels down the optical fiber and reflects from two interfaces:\n\n1. an internal reference layer;\n2. the outer biolayer carrying immobilized \\(A\\).\n\nThe reflected waves interfere. When analyte \\(B\\) binds to immobilized \\(A\\), the optical thickness of the outer layer increases, shifting the interference pattern. The measured wavelength shift is proportional, over the useful range, to the amount of material bound:\n\n\\[\nR(t)\\propto \\Delta \\lambda(t)\\propto [AB]_{\\text{surface}}.\n\\]\n\nThe sensor is sequentially dipped into:\n\n1. assay buffer for equilibration;\n2. ligand-loading solution;\n3. buffer for a baseline;\n4. crude sample containing \\(B\\) for association;\n5. analyte-free buffer for dissociation;\n6. optionally, regeneration solution.\n\nBecause the signal is generated mainly by material accumulating at the sensor tip, nonbinding components in the crude mixture generally do not produce a persistent binding signal, although they can still cause nonspecific adsorption or transient matrix effects.\n\n---\n\n## Kinetic derivation\n\nLet \\(R(t)\\) be the BLI response and \\(R_{\\max}\\) the response when all accessible immobilized \\(A\\) sites are occupied. At analyte concentration \\(C\\),\n\n\\[\n\\frac{dR}{dt}\n=\nk_{\\mathrm{on}}C(R_{\\max}-R)-k_{\\mathrm{off}}R.\n\\]\n\nThe first term represents association and the second dissociation.\n\nDuring association at constant \\(C\\),\n\n\\[\nR(t)\n=\nR_{\\mathrm{eq}}\n+\n\\left(R_0-R_{\\mathrm{eq}}\\right)\ne^{-(k_{\\mathrm{on}}C+k_{\\mathrm{off}})t},\n\\]\n\nwhere\n\n\\[\nR_{\\mathrm{eq}}\n=\nR_{\\max}\\frac{C}{K_D+C}.\n\\]\n\nDuring dissociation, \\(C=0\\), so\n\n\\[\n\\frac{dR}{dt}=-k_{\\mathrm{off}}R\n\\]\n\nand\n\n\\[\nR(t)=R_0e^{-k_{\\mathrm{off}}t}.\n\\]\n\nOnce \\(k_{\\mathrm{on}}\\) and \\(k_{\\mathrm{off}}\\) have been fitted,\n\n\\[\nK_D=\\frac{k_{\\mathrm{off}}}{k_{\\mathrm{on}}}.\n\\]\n\nAn independent steady-state estimate can be obtained by fitting the equilibrium responses to\n\n\\[\nR_{\\mathrm{eq}}\n=\nR_{\\max}\\frac{C}{K_D+C}.\n\\]\n\nAgreement between kinetic and steady-state \\(K_D\\) values supports the model.\n\n---\n\n## Why BLI tolerates crude samples\n\nOnly material that accumulates at or leaves the sensor surface gives a sustained wavelength shift. Soluble contaminants that remain in the well but do not bind are mostly rejected from the final specific signal.\n\nSpecific capture chemistry further improves selectivity. For example:\n\n- biotinylated \\(A\\) on streptavidin sensors;\n- His-tagged \\(A\\) on Ni-NTA sensors;\n- Fc-fused \\(A\\) on protein A/G sensors;\n- antibody-based capture of \\(A\\).\n\nThis allows one partner to be selectively captured even when the other is measured directly from crude lysate or conditioned medium.\n\n---\n\n## Managing high DMSO\n\nBLI is comparatively suitable for samples containing substantial DMSO, but it is not completely immune to solvent effects. DMSO changes refractive index, viscosity, protein stability, and mass transport.\n\nThe following controls are necessary:\n\n1. **Match DMSO concentrations.**\n\nThe association samples, baseline buffer, dissociation buffer, reference wells, and standards should contain the same DMSO percentage whenever possible:\n\n\\[\n\\%\\,\\text{DMSO}_{\\text{sample}}\n\\approx\n\\%\\,\\text{DMSO}_{\\text{reference}}.\n\\]\n\n2. **Use matrix-matched standards.**\n\nPrepare the analyte dilution series in the same crude matrix and DMSO concentration, or in a carefully matched control matrix.\n\n3. **Use a reference sensor.**\n\nA reference sensor should contain:\n- no immobilized \\(A\\), or\n- an unrelated protein immobilized at similar density.\n\nReference subtraction can be represented as\n\n\\[\nR_{\\text{specific}}(t)\n=\nR_{\\text{active}}(t)-R_{\\text{reference}}(t).\n\\]\n\nFor heterogeneous plates, double referencing is preferable:\n\n\\[\nR_{\\text{corrected}}\n=\n(R_{\\text{active,sample}}-R_{\\text{reference,sample}})\n-\n(R_{\\text{active,blank}}-R_{\\text{reference,blank}}).\n\\]\n\n4. **Test protein integrity at the final DMSO concentration.**\n\nEven if the instrument tolerates DMSO, the proteins may not. Check for precipitation, aggregation, or loss of activity.\n\n5. **Keep DMSO constant across the concentration series.**\n\nDo not create the analyte series by diluting a high-DMSO stock directly into aqueous buffer unless DMSO is backfilled so every point contains the same final solvent concentration.\n\n---\n\n## Experimental workflow\n\n1. Capture purified \\(A\\) on the sensor using a minimally perturbing, oriented attachment.\n2. Quench or block exposed sensor sites.\n3. Establish a baseline in matrix- and DMSO-matched buffer.\n4. Measure several concentrations of \\(B\\), ideally spanning approximately\n\n\\[\n0.1K_D\\text{ to }10K_D.\n\\]\n\n5. Transfer sensors into analyte-free matched buffer to measure dissociation.\n6. Include blank wells, reference sensors, and nonspecific-protein controls.\n7. Fit all concentrations globally to a 1:1 kinetic model.\n8. Examine residuals and compare kinetic and equilibrium \\(K_D\\) estimates.\n\n---\n\n## Limitations and native-condition considerations\n\nBLI requires immobilization of one binding partner. That can:\n\n- obscure the binding interface,\n- change protein orientation,\n- restrict conformational movement,\n- generate surface avidity,\n- produce rebinding during dissociation.\n\nTo stay as close as possible to native conditions:\n\n- immobilize only one partner;\n- use low surface density;\n- use site-specific, oriented capture rather than random amine coupling;\n- place the tag away from the binding interface;\n- confirm activity after capture;\n- reverse the assay orientation in a control experiment, if practical;\n- use vigorous but non-damaging plate agitation to reduce mass-transfer limitation.\n\nBLI kinetics can be less precise than flow-based SPR because analyte transport occurs in a stirred well rather than under tightly controlled flow. Nevertheless, its throughput, disposable sensors, crude-sample compatibility, and DMSO tolerance make it the best practical method for this scenario.\n\n---\n\n# Scenario 3: Real-time heterodimer binding under high mechanical noise\n\n## Recommended method: Localized surface plasmon resonance\n\n### Why LSPR is the best choice\n\nBoth conventional SPR and LSPR can follow protein association and dissociation in real time. LSPR is preferable under substantial mechanical noise because it is based on localized optical resonances of nanostructures and is not critically dependent on measuring a precise incidence angle.\n\nTraditional prism-based SPR often determines a resonance angle. Mechanical movement can perturb optical alignment and therefore alter the measured angle independently of binding. LSPR typically measures a spectral wavelength shift from fixed plasmonic nanostructures. This makes compact LSPR instruments comparatively robust against vibration and mechanical noise.\n\nLSPR provides:\n\n- continuous real-time measurement,\n- label-free detection,\n- \\(k_{\\mathrm{on}}\\),\n- \\(k_{\\mathrm{off}}\\),\n- \\(K_D\\),\n- relatively small sample requirements.\n\n---\n\n## Physical principle of LSPR\n\nA metal nanoparticle or nanostructure—usually gold—is illuminated with light. The conduction electrons in the nanostructure oscillate collectively. Resonance occurs at a characteristic wavelength:\n\n\\[\n\\lambda_{\\mathrm{LSPR}}.\n\\]\n\nThis resonance depends on:\n\n- nanoparticle composition,\n- size and shape,\n- the surrounding refractive index,\n- the dielectric environment close to the surface.\n\nOne protein, \\(A\\), is immobilized on the nanostructure. When \\(B\\) binds, the local refractive index changes, shifting the resonance wavelength:\n\n\\[\n\\Delta\\lambda(t)\n=\n\\lambda_{\\mathrm{bound}}(t)-\\lambda_{\\mathrm{baseline}}.\n\\]\n\nOver the normal operating range,\n\n\\[\n\\Delta\\lambda(t)\\propto \\Gamma_{AB}(t),\n\\]\n\nwhere \\(\\Gamma_{AB}\\) is the surface density of heterodimer.\n\nThe instrument records \\(\\Delta\\lambda\\) continuously, producing a real-time sensorgram.\n\n---\n\n## Real-time kinetic analysis\n\nThe same 1:1 kinetic model applies:\n\n\\[\nA_{\\text{surface}}+B\n\\underset{k_{\\mathrm{off}}}{\\stackrel{k_{\\mathrm{on}}}{\\rightleftharpoons}}\nAB_{\\text{surface}}.\n\\]\n\nLet \\(S(t)\\) be the LSPR wavelength-shift signal. Then\n\n\\[\n\\frac{dS}{dt}\n=\nk_{\\mathrm{on}}C(S_{\\max}-S)-k_{\\mathrm{off}}S.\n\\]\n\nFor association,\n\n\\[\nS(t)\n=\nS_{\\mathrm{eq}}\n+\n(S_0-S_{\\mathrm{eq}})\ne^{-k_{\\mathrm{obs}}t},\n\\]\n\nwhere\n\n\\[\nk_{\\mathrm{obs}}\n=\nk_{\\mathrm{on}}C+k_{\\mathrm{off}}.\n\\]\n\nThus, measurements at several concentrations provide\n\n\\[\nk_{\\mathrm{obs}}=k_{\\mathrm{on}}C+k_{\\mathrm{off}}.\n\\]\n\nA plot of \\(k_{\\mathrm{obs}}\\) against \\(C\\) has:\n\n- slope \\(=k_{\\mathrm{on}}\\),\n- intercept \\(=k_{\\mathrm{off}}\\).\n\nDuring dissociation,\n\n\\[\nS(t)=S_0e^{-k_{\\mathrm{off}}t}.\n\\]\n\nFinally,\n\n\\[\nK_D=\\frac{k_{\\mathrm{off}}}{k_{\\mathrm{on}}}.\n\\]\n\nThe equilibrium responses can also be fitted to\n\n\\[\nS_{\\mathrm{eq}}\n=\nS_{\\max}\\frac{C}{K_D+C}.\n\\]\n\n---\n\n## Why it is robust against mechanical noise\n\nIn conventional propagating SPR, the resonance condition is often expressed through the matching of the incident-light momentum to the surface-plasmon momentum. The measured resonance angle can shift if mechanical vibration changes alignment.\n\nIn LSPR, electron oscillation is spatially localized around the nanostructure. The principal observable is usually a spectral peak position rather than an extremely precise optical angle. Therefore:\n\n- small changes in incidence angle have less influence;\n- there are fewer alignment-sensitive moving optical components;\n- compact and rigid optical geometries can be used;\n- common-mode referencing can remove residual drift.\n\nThis does not mean LSPR is completely immune to vibration. Severe motion can still create bubbles, flow fluctuations, connector movement, or detector noise. It is, however, better suited than angle-scanning SPR when mechanical disturbance is unavoidable.\n\n---\n\n## Experimental design\n\n1. **Immobilize \\(A\\) at low density.**\n   Use oriented capture, preferably through a unique tag or attachment site away from the heterodimer interface.\n\n2. **Establish a stable baseline.**\n   Run assay buffer until wavelength drift is acceptably small.\n\n3. **Inject several concentrations of \\(B\\).**\n   A useful initial range is\n\n\\[\n0.1K_D,\\;0.3K_D,\\;K_D,\\;3K_D,\\;10K_D.\n\\]\n\n4. **Record association continuously.**\n\n5. **Switch to analyte-free buffer.**\n   Follow dissociation long enough to constrain \\(k_{\\mathrm{off}}\\).\n\n6. **Use a nearby reference region.**\n   The reference should lack \\(A\\) or carry an unrelated protein.\n\n7. **Apply reference subtraction.**\n\n\\[\n\\Delta\\lambda_{\\text{specific}}(t)\n=\n\\Delta\\lambda_{\\text{active}}(t)\n-\n\\Delta\\lambda_{\\text{reference}}(t).\n\\]\n\n8. **Fit all concentrations globally.**\n   Avoid independently fitting each trace unless used as a diagnostic.\n\n---\n\n## Additional noise-control measures\n\nEven with LSPR, the following measures improve data quality:\n\n- rigidly mount the sensor and tubing;\n- use short, flexible tubing to decouple pump vibration;\n- place pumps on a separate vibration-damping surface;\n- use pulse-free flow or a pressure-driven pump;\n- eliminate bubbles;\n- use a fixed optical geometry rather than wavelength scanning with moving components;\n- stabilize temperature;\n- use simultaneous rather than sequential referencing;\n- avoid excessive filtering that could erase rapid kinetic events.\n\nAny digital filtering must have a time constant much shorter than the association or dissociation process being measured. Otherwise, filtering could bias the fitted rate constants.\n\n---\n\n## Native-condition limitations\n\nLike BLI, LSPR usually requires surface attachment of one partner and therefore is not as intrinsically native as ITC. The perturbation can be minimized by:\n\n- site-specific immobilization,\n- a flexible spacer,\n- low ligand density,\n- physiological buffer,\n- low flow stress,\n- confirming that immobilized \\(A\\) retains activity,\n- testing the reverse orientation,\n- checking for mass-transfer limitation.\n\nMass-transfer limitation is suspected if increasing flow rate changes the apparent \\(k_{\\mathrm{on}}\\), or if different surface densities yield different kinetic constants. If that occurs, reduce ligand density and increase flow rate.\n\n---\n\n# Final justification\n\n## Scenario 1: ITC\n\nITC is the best choice because native-condition fidelity is the principal requirement and the anticipated affinity lies within the usual ITC range. Both proteins remain unmodified and freely diffusing in solution. ITC directly provides equilibrium affinity, stoichiometry, and full thermodynamic information.\n\n## Scenario 2: BLI\n\nBLI is the best operational choice for large numbers of crude, DMSO-rich samples. Its disposable dip sensors, plate format, parallel processing, and lack of narrow microfluidic channels make it much more practical for high-throughput crude-sample screening. DMSO- and matrix-matched references remain essential.\n\n## Scenario 3: LSPR\n\nLSPR is best for continuous kinetic measurements where mechanical vibration is substantial. It provides real-time label-free association and dissociation data while being less dependent on precise incidence-angle alignment than conventional SPR. This gives greater resistance to mechanical noise without sacrificing kinetic information.\n\n### Key sources\n\n- ITC principles and solution-phase analysis: [Isothermal Titration Calorimetry: A Biophysical Method to Characterize Protein Interactions](https://pmc.ncbi.nlm.nih.gov/articles/PMC8328675/)\n- ITC affinity range and \\(c\\)-value guidance: [Isothermal Titration Calorimetry of Membrane Proteins](https://pmc.ncbi.nlm.nih.gov/articles/PMC3825846/)\n- BLI principle, crude-sample compatibility, and limitations: [In Vitro Analytical Approaches to Study Ligand–Receptor Interactions](https://pmc.ncbi.nlm.nih.gov/articles/PMC7140929/)\n- LSPR principle and reduced sensitivity to vibration: [Recent Trends and Impact of Localized Surface Plasmon Resonance](https://pmc.ncbi.nlm.nih.gov/articles/PMC11696664/)",
+      "ground_truth": "Points: 1.0, Item: It must be recognized in mass photometry images of single biomolecules are produced using the interference between the light scattered from individual molecules as they bind to a glass coverslip and the light of the incident laser reflected from the glass-buffer interface\nPoints: 1.0, Item: It must be recognized LSPR measures changes in the absorbance maxima to determine the binding affinities of the protein heterodimers.\nPoints: 1.0, Item: It must be recognized that biolayer interferometry is the only method that can analyze in crude materials with large volumes of DMSO present.\nPoints: 1.0, Item: It must be recognized that in biolayer interferometry one binding partner is immobilized on a sensor, while the other binding partner is in solution. White light reflects the biolayer. Upon binding of the protein in solution with the immobilized protein, there is a change in the thickness of the biolayer. This change in biolayer thickness causes the light to undergo a wavelength shift that generates an interference pattern that can be analyzed.\nPoints: 1.0, Item: It must be recognized that in LSPR a sensor made of metal nanoparticles is utilized upon which a protein is immobilized.\nPoints: 1.0, Item: It must be recognized that mass photometry is based on interferometric scattering microscopy (iSCAT)\nPoints: 1.0, Item: It must be recognized that unlike other label-free techniques mass photometry can measure binding affinities in the sub-µM range\nPoints: 1.0, Item: The technique to utilize in scenario 1 must be recognized as mass photometry\nPoints: 1.0, Item: The technique to utilize in scenario 2 must be recognized as biolayer interferometry\nPoints: 1.0, Item: The technique to utilize in scenario 3 must be recognized as Localized Surface Plasmon Resonance (LSPR)",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_sbvAt42adO4G4vIwyoC3h8ti",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "protein binding affinity methods crude samples high DMSO BLI SPR solvent compatibility"
+                    }
+                  }
+                },
+                {
+                  "id": "call_QbK5zF2nEyzxVlT0kf1jzZex",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "binding affinity real time mechanical noise robust method SPR BLI mechanical vibrations"
+                    }
+                  }
+                },
+                {
+                  "id": "call_yRMOliKpU9myFOXtGgbfbfVA",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "best method sub micromolar protein protein binding affinity native conditions ITC MST"
+                    }
+                  }
+                },
+                {
+                  "id": "call_ZPL8AUUcCYgdjK9AuMvZPNar",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "BLI high DMSO crude samples binding kinetics compatibility"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 12866.705246968195,
+              "env_action_ms": 7400.635278027039,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "Context: A scientist wants to measure the binding affinities of protein heterodimers. Explain the best possible method to utilize in each scenario, how it works, and justify why. A different method must be utilized for each scenario.\n\nIt is significant that this is done in as close to native conditions as possible.\nQuestion: Scenario 1: protein heterodimers with binding affinities in the sub-µM range.\n\nScenario 2: protein heterodimers in a large quantity of crude samples with high levels of DMSO. \n\nScenario 3: protein heterodimers in real time. This experiment is conducted in an environment with high levels of mechanical noise\n\nThink step by step and solve the problem below. In your answer, you should include all intermediate derivations, formulas, important steps, and justifications for how you arrived at your answer. Be as detailed as possible in your response.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_sbvAt42adO4G4vIwyoC3h8ti",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"protein binding affinity methods crude samples high DMSO BLI SPR solvent compatibility\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Biolayer interferometry and its applications in drug ...\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S0165993624002243\", \"snippet\": \"by A Jug · 2024 · Cited by 119 — Thus, both are compatible with crude sample analysis, while BLI is also suitable for directly analysing samples containing relatively high percentages of DMSO ...\", \"position\": 1}, {\"title\": \"SPR Small Molecule Binding: DMSO Correction & Sample Prep\", \"link\": \"https://www.iaanalysis.com/resource/spr-small-molecule-binding-dmso-sample-preparation.html\", \"snippet\": \"Practical guide to SPR for small molecule-protein binding: DMSO solvent correction, solubility assessment, buffer optimization, and sample preparation.\", \"position\": 2}, {\"title\": \"SPR and BLI Biomolecular Interaction Analysis Services\", \"link\": \"https://www.sinobiological.com/services/spr-bli-assay-services\", \"snippet\": \"If the test compound can only be dissolved in DMSO, solvent correction is required for affinity analysis by SPR.\", \"rating\": 4.4, \"ratingCount\": 4, \"position\": 3}, {\"title\": \"BLI vs. SPR: Choosing the Ideal Method for Analyzing ...\", \"link\": \"https://www.sartorius.hr/en/news/blog/bli-vs-spr-choosing-the-ideal-method-for-analyzing-biomolecular-interactions/\", \"snippet\": \"SPR, for example, is a more sensitive technique for measuring interactions with small molecules and fragments. On the other hand, BLI is better ...\", \"date\": \"Aug 22, 2024\", \"position\": 4}, {\"title\": \"SPR vs. BLI: Choosing the Right Binding Kinetics Platform\", \"link\": \"https://www.bostonind.com/blog/spr-vs-bli-comparing-binding-kinetic-technologies-for-biologics-research?srsltid=AfmBOoqkflh5_H_I1RU8hmsEgxKr0hVaIkUpzWpIsTpXQkG0O3HTNJdN\", \"snippet\": \"SPR favors controlled surfaces; BLI favors parallel assays and rapid surface replacement. Low-response detection. Often stronger for fragments, weak binders, ...\", \"position\": 5}, {\"title\": \"SPR & BLI Binding Assays Services\", \"link\": \"https://www.wuxibiologics.com/protein-characterization-services/spr-bli-binding-assays/\", \"snippet\": \"Using as little as 100 μL per crude sample, the workflow generates accurate affinity and kinetics data, enabling rapid lead identification and screening. ...\", \"position\": 6}, {\"title\": \"Biolayer Interferometry (BLI) Guide: Principles, Kinetics & ...\", \"link\": \"https://www.gatorbio.com/blog/biolayer-interferometry-bli-basics-kinetics-quantitation/\", \"snippet\": \"BLI captures binding events as they happen, so it can measure both the rates and extent of molecular interactions, giving it broad appeal for quantitative ...\", \"position\": 7}, {\"title\": \"In Vitro Analytical Approaches to Study Plant Ligand-Receptor ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7140929/\", \"snippet\": \"by PJ Sandoval · 2020 · Cited by 43 — BLI instruments are their ease of use, with no high maintenance required, and compatibility with crude samples, since only molecules binding\", \"position\": 8}, {\"title\": \"SPR Analysis: Enhancing Therapeutic Protein Development\", \"link\": \"https://covalx.com/services/spr-analysis/\", \"snippet\": \"Binding kinetics and affinity data generated by SPR support the biological activity and comparability sections of IND, BLA, and biosimilar dossiers, ...\", \"position\": 9}], \"peopleAlsoAsk\": [{\"question\": \"What are the key differences between SPR and BLI?\"}, {\"question\": \"What is a BLI binding assay?\"}, {\"question\": \"How to measure protein binding affinity?\"}, {\"question\": \"What is BLI used for?\"}], \"relatedSearches\": [{\"query\": \"Biolayer Interferometry\"}, {\"query\": \"Biolayer interferometry bli vs spr\"}, {\"query\": \"Biolayer interferometry principle\"}, {\"query\": \"Biolayer interferometry and its applications in drug discovery and development\"}, {\"query\": \"BLI assay protocol\"}, {\"query\": \"BLI test stands for\"}, {\"query\": \"Biolayer interferometry assay\"}, {\"query\": \"Octet BLI\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_QbK5zF2nEyzxVlT0kf1jzZex",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"binding affinity real time mechanical noise robust method SPR BLI mechanical vibrations\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Biolayer Interferometry (BLI)\", \"link\": \"https://www.sartorius.com/en/products/biolayer-interferometry\", \"snippet\": \"BLI provides real-time analysis of biomolecular interactions, including binding kinetics, affinity, and concentration.\", \"position\": 1}, {\"title\": \"Biolayer Interferometry and Surface Plasmon Resonance ...\", \"link\": \"https://nicoyalife.com/blog/biolayer-interferometry-vs-surface-plasmon-resonance/\", \"snippet\": \"Similar to BLI, SPR is also a label-free binding technique that can measure binding kinetics of biomolecular interactions in real time.\", \"date\": \"Jul 10, 2019\", \"position\": 2}, {\"title\": \"SPR vs. BLI: Choosing the Right Binding Kinetics Platform\", \"link\": \"https://www.bostonind.com/blog/spr-vs-bli-comparing-binding-kinetic-technologies-for-biologics-research?srsltid=AfmBOord6-NYQr2aKdezmGsilRyzbed4ODHt8tpZnGGOlGoNWs4M7v01\", \"snippet\": \"Compare SPR and BLI for biologics research, including workflow, kinetics, applications, data quality, and choosing the right binding assay platform.\", \"position\": 3}, {\"title\": \"BLI & SPR Real-time Affinity Measurement Services\", \"link\": \"https://www.genscript.com/bli-spr-real-time-affinity-measurement-services.html\", \"snippet\": \"BLI works by analyzing the interference pattern of white light reflected from an immobilized protein layer on the biosensor tip and an internal reference layer.\", \"position\": 4}, {\"title\": \"Applications of Surface Plasmon Resonance and Biolayer ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9027846/\", \"snippet\": \"by S Murali · 2022 · Cited by 76 — Surface plasmon resonance and biolayer interferometry are two common real-time and label-free assays that quantify binding events by providing ...\", \"position\": 5}, {\"title\": \"Bio-Layer Interferometry (BLI) Technology Introduction: For ...\", \"link\": \"https://www.facebook.com/sartoriusglobal/videos/bio-layer-interferometry-bli-technology-introduction-for-over-fifteen-years-the-/1093038814557021/?locale=sv_SE\", \"snippet\": \"BLI platform has pioneered real-time, robust, label-free analysis for determination of affinity, kinetics, and analyte quantitation, SPR 101— ...\", \"date\": \"5 years ago\", \"position\": 6}, {\"title\": \"MagHelix™ Bio-layer Interferometry (BLI)\", \"link\": \"https://drug-discovery.creative-biostructure.com/maghelix-bio-layer-interferometry-bli-p50\", \"snippet\": \"BLI is a technique similar to SPR, which can directly measure the binding kinetics between biomolecules in real time without the need for labeled reagents.\", \"position\": 7}, {\"title\": \"SPR & BLI Binding Assays Services\", \"link\": \"https://www.wuxibiologics.com/protein-characterization-services/spr-bli-binding-assays/\", \"snippet\": \"Gain insights into binding kinetics, affinities, and more with SRP and BLI binding assays that monitor and analyze real-time interactions between ...\", \"position\": 8}, {\"title\": \"SPR and BLI Biomolecular Interaction Analysis Services\", \"link\": \"https://www.sinobiological.com/services/spr-bli-assay-services\", \"snippet\": \"Affinity is a characteristic parameter that can be used to evaluate the interaction between two molecules in a reversible reaction process.\", \"rating\": 4.4, \"ratingCount\": 4, \"position\": 9}], \"peopleAlsoAsk\": [{\"question\": \"What are the key differences between SPR and BLI?\"}, {\"question\": \"What is the BLI technique?\"}, {\"question\": \"How does octet BLI work?\"}, {\"question\": \"What is Biolayer Interferometry (BLI)?\"}], \"relatedSearches\": [{\"query\": \"Biolayer Interferometry\"}, {\"query\": \"BLI Octet\"}, {\"query\": \"Biolayer interferometry protocol\"}, {\"query\": \"BLI principle\"}, {\"query\": \"BLI test\"}, {\"query\": \"Sartorius BLI sensors\"}, {\"query\": \"BLI Gator\"}, {\"query\": \"BLI Sartorius\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_yRMOliKpU9myFOXtGgbfbfVA",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"best method sub micromolar protein protein binding affinity native conditions ITC MST\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Microscale Thermophoresis as a Tool to Study Protein ... - PMC\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9315744/\", \"snippet\": \"by R Magnez · 2022 · Cited by 64 — Several biophysical methods such as MST, SPR and ITC can be used to evaluate PD-L1 binding of such small molecules. In our case, we relied extensively on MST ...\", \"position\": 1}, {\"title\": \"Microscale thermophoresis quantifies biomolecular ...\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S1046202312003064\", \"snippet\": \"by SAI Seidel · 2013 · Cited by 876 — Microscale thermophoresis (MST) allows for quantitative analysis of protein interactions in free solution and with low sample consumption.\", \"position\": 2}, {\"title\": \"SPR vs ITC vs MST vs BLI ||Exploring Optimal Interaction ...\", \"link\": \"https://nicoyalife.com/blog/spr-vs-itc-vs-mst-vs-bli/\", \"snippet\": \"Currently, the four most commonly used techniques for biomolecular interactions are Microscale Thermophoresis (MST), Isothermal Titration Calorimetry (ITC), ...\", \"position\": 3}, {\"title\": \"Is there any approach by which I can determine the binding ...\", \"link\": \"https://www.researchgate.net/post/Is-there-any-approach-by-which-I-can-determine-the-binding-affinities-between-2-proteins-protein-protein-interaction\", \"snippet\": \"Is there any approach by which I can determine the binding affinities between 2 proteins ( protein- protein interaction)?\", \"date\": \"May 5, 2014\", \"sitelinks\": [{\"title\": \"12 answers\", \"link\": \"https://www.researchgate.net/post/Is-there-any-approach-by-which-I-can-determine-the-binding-affinities-between-2-proteins-protein-protein-interaction#view=53685f69d11b8b2d318b45ee\"}], \"position\": 4}, {\"title\": \"How to determine binding affinity with a microplate reader\", \"link\": \"https://www.bmglabtech.com/en/blog/how-to-determine-binding-affinity-with-a-microplate-reader/\", \"snippet\": \"The binding affinity of a ligand to its interaction partner can be determined by saturation or competition binding assays from the raw BRET ...\", \"date\": \"by M Mangold\", \"position\": 5}, {\"title\": \"Overview of methods to measure biochemical binding affinity\", \"link\": \"https://www.youtube.com/watch?v=82lYx601WKA\", \"snippet\": \"Some of the methods covered include: Isothermal Titration Calorimetry (ITC) • Microscale Thermophoresis (MST)\", \"date\": \"2 years ago\", \"position\": 6}, {\"title\": \"Comparative Analysis of the Techniques for ...\", \"link\": \"https://www.biorxiv.org/content/10.1101/2024.05.16.594462v2.full-text\", \"snippet\": \"Currently, there are three major techniques for this purpose, namely Microscale Thermophoresis (MST), Isothermal Titration Calorimetry (ITC) ...\", \"date\": \"May 17, 2024\", \"position\": 7}, {\"title\": \"A straightforward method for measuring binding affinities of ...\", \"link\": \"https://pubs.rsc.org/sc/article/16/20/8673/910320/A-straightforward-method-for-measuring-binding\", \"snippet\": \"by B Yan · 2025 · Cited by 6 — A simple dilution method with native mass spectrometry estimates ligand–protein binding affinity (Kd) in complex samples without known protein ...\", \"position\": 8}, {\"title\": \"What are some physical methods to determine binding ...\", \"link\": \"https://www.reddit.com/r/Biochemistry/comments/fg5d03/what_are_some_physical_methods_to_determine/\", \"snippet\": \"Isothermal Titration Calorimetry is very good technique that measures the heat evolved or absorbed when the protein and ligand interaction.\", \"date\": \"6 years ago\", \"sitelinks\": [{\"title\": \"23 answers\", \"link\": \"https://www.reddit.com/r/Biochemistry/comments/fg5d03/what_are_some_physical_methods_to_determine/fk2kwjr/\"}], \"position\": 9}], \"relatedSearches\": [{\"query\": \"Microscale thermophoresis\"}, {\"query\": \"MST assay protocol\"}, {\"query\": \"Microscale thermophoresis principle\"}, {\"query\": \"Microscale Thermophoresis NanoTemper\"}, {\"query\": \"Microscale Thermophoresis instrument\"}, {\"query\": \"Protein binding assays in biological liquids using microscale thermophoresis\"}, {\"query\": \"Microscale thermophoresis interaction analysis and beyond\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_ZPL8AUUcCYgdjK9AuMvZPNar",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"BLI high DMSO crude samples binding kinetics compatibility\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Biolayer interferometry and its applications in drug ...\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S0165993624002243\", \"snippet\": \"by A Jug · 2024 · Cited by 119 — Thus, both are compatible with crude sample analysis, while BLI is also suitable for directly analysing samples containing relatively high percentages of DMSO ...\", \"position\": 1}, {\"title\": \"Biolayer Interferometry (BLI) Guide: Principles, Kinetics & ...\", \"link\": \"https://www.gatorbio.com/blog/biolayer-interferometry-bli-basics-kinetics-quantitation/\", \"snippet\": \"BLI transforms binding responses into quantitative data through two primary approaches: measuring binding kinetics or measuring total binding response.\", \"position\": 2}, {\"title\": \"BLI - intro\", \"link\": \"http://biapages.nl/techniques/bli-mobile\", \"snippet\": \"BLI Octet systems offer real-time biomolecular interactions analysis in micro-volume samples, characterizing binding affinity, binding kinetics, and ...\", \"position\": 3}, {\"title\": \"Biolayer Interferometry (BLI)\", \"link\": \"https://www.sartorius.com/en/products/biolayer-interferometry\", \"snippet\": \"BLI provides real-time analysis of biomolecular interactions, including binding kinetics, affinity, and concentration. Compatibility with Diverse Sample Types: ...\", \"position\": 4}, {\"title\": \"SPR vs. BLI: Choosing the Right Binding Kinetics Platform\", \"link\": \"https://www.bostonind.com/blog/spr-vs-bli-comparing-binding-kinetic-technologies-for-biologics-research?srsltid=AfmBOoqSdg4e9bFO16hvlrTmChv8V47rWpIuEOswb-e6kJEZOxIgpXob\", \"snippet\": \"BLI is typically preferred when throughput, clone screening, epitope binning, quantitation, handling of crude samples, or ease of operation for multiple users ...\", \"position\": 5}, {\"title\": \"Reliable Binding Kinetics and Affinity Determination Using ...\", \"link\": \"https://www.youtube.com/watch?v=FT_-9uVKGz8\", \"snippet\": \"Our panelists for this webinar will discuss recent advances for the measurement of titration kinetics and affinity determination, ...\", \"date\": \"10 years ago\", \"position\": 6}, {\"title\": \"(PDF) Biolayer interferometry and its applications in drug ...\", \"link\": \"https://www.researchgate.net/publication/380428218_Biolayer_interferometry_and_its_applications_in_drug_discovery_and_development\", \"snippet\": \"Thus, both are compatible with crude sample analysis, while BLI is also suitable for directly analysing samples Fig. is used to study binding ...\", \"date\": \"May 9, 2024\", \"position\": 7}, {\"title\": \"Biolayer Interferometry (BLI)\", \"link\": \"https://cmi.hms.harvard.edu/biolayer-interferometry\", \"snippet\": \"BLI experiments are used to determine the kinetics and affinity of molecular interactions. Simultaneous real-time binding on up to 16 biosensors 96 or 384 well ...\", \"position\": 8}, {\"title\": \"Bio-Layer Interferometry: Principles & Applications\", \"link\": \"https://www.excedr.com/blog/understanding-bio-layer-interferometry\", \"snippet\": \"The machine allows up to 96 samples to be analyzed at once with real-time analysis to assess binding kinetics over time. The Octet also works on ...\", \"date\": \"Sep 27, 2023\", \"position\": 9}], \"relatedSearches\": [{\"query\": \"Biolayer Interferometry\"}, {\"query\": \"Biolayer interferometry principle\"}, {\"query\": \"Biolayer interferometry protocol\"}, {\"query\": \"Biolayer interferometry and its applications in drug discovery and development\"}, {\"query\": \"Biolayer Interferometry vs SPR\"}, {\"query\": \"BLI test stands for\"}, {\"query\": \"Biolayer interferometry review\"}, {\"query\": \"BLI Octet\"}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:31:58.308425+08:00",
+            "finished_at": "2026-08-17 15:34:48.513630+08:00"
+          },
+          {
+            "step_id": 2,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_nIOryxg3h9kgwuy5H8b5qUeG",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "localized surface plasmon resonance robust against mechanical vibration noise real time binding kinetics"
+                    }
+                  }
+                },
+                {
+                  "id": "call_uRybVUa5wwvJQFSP6FP4EToV",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "LSPR mechanical noise insensitive vibration real time biomolecular interactions"
+                    }
+                  }
+                },
+                {
+                  "id": "call_MVhcn7HkqaJ9fwW9sf3XvbQx",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "ITC sub micromolar binding affinity protein protein native solution c value limitations displacement ITC"
+                    }
+                  }
+                },
+                {
+                  "id": "call_trNld4Q0WlWKuuUJxY7bexdV",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "isothermal titration calorimetry label free solution native conditions sub micromolar Kd protein protein"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 8632.99224700313,
+              "env_action_ms": 6758.38236900745,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_nIOryxg3h9kgwuy5H8b5qUeG",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"localized surface plasmon resonance robust against mechanical vibration noise real time binding kinetics\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Recent trends and impact of localized surface plasmon resonance (LSPR ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11696664/\", \"snippet\": \"LSPR is not critically dependent on the angle of incidence of light, minimizing the impace of mechanical noise and vibrations.\", \"position\": 1}, {\"title\": \"Localized Surface Plasmon Resonance Biosensors for Real ...\", \"link\": \"https://digitalcommons.fiu.edu/record/14563?ln=en\", \"snippet\": \"This dissertation specifically focuses on the development and evaluation of highly sensitive LSPR biosensors for in situ study of biomolecular binding process ...\", \"position\": 2}, {\"title\": \"Localized Surface Plasmon Resonance Sensors\", \"link\": \"https://pubs.acs.org/chreay/article/111/6/3828/784749/Localized-Surface-Plasmon-Resonance-Sensors\", \"snippet\": \"However, to realize the full potential of LSPR assays, the real-time binding kinetics can also be monitored and analyzed. For biotin ...\", \"date\": \"Jun 8, 2011\", \"position\": 3}, {\"title\": \"Application Note 122: Surface Plasmon Resonance Microscopy ...\", \"link\": \"https://biosensingusa.com/application-notes/application-note-122-surface-plasmon-resonance-microscopy-multiple-single-cell-membrane-binding-kinetics-studies/\", \"snippet\": \"Surface Plasmon Resonance (SPR) is a powerful technique for measuring the binding kinetics of biomolecular interactions in a real-time and ...\", \"date\": \"Jan 4, 2025\", \"position\": 4}, {\"title\": \"Localized Surface Plasmon Resonance as a Biosensing ... - MDPI\", \"link\": \"https://www.mdpi.com/2079-6374/4/2/172\", \"snippet\": \"Localized surface plasmon resonance (LSPR) sensors offer high sensitivity [3], been shown to be an effective platform for the detection of biomolecules\", \"position\": 5}, {\"title\": \"Localized SPR - BIApages\", \"link\": \"https://www.biapages.nl/lspr\", \"snippet\": \"LSPR is similar to SPR, but it uses nanoparticles of gold rather than a continuous gold film to produce an optical resonance. LSPR's main advantages are ...\", \"position\": 6}, {\"title\": \"SPR for Characterizing Biomolecular Interactions - Rapid Novor\", \"link\": \"https://www.rapidnovor.com/spr-characterizing-biomolecular-interactions/\", \"snippet\": \"SPR can provide real-time, label-free, continuous monitoring and detection of diverse biomolecular interaction.\", \"date\": \"Sep 15, 2022\", \"position\": 7}, {\"title\": \"Surface Plasmon Resonance (SPR) Technology, Explained - YouTube\", \"link\": \"https://www.youtube.com/shorts/w7pKoNHGjns\", \"snippet\": \"... on LinkedIn https://www.linkedin.com/showcase/octet-affinity-binding-kinetics-and-concentration #OctetSPR #SurfacePlasmonResonance #SPR.\", \"date\": \"Jan 14, 2025\", \"position\": 8}, {\"title\": \"Developments in Localized Surface Plasmon Resonance\", \"link\": \"https://link.springer.com/article/10.1007/s11468-024-02620-x\", \"snippet\": \"However, to fully leverage LSPR assays, monitoring and analyzing real-time binding kinetics is also feasible, especially for antigen ...\", \"date\": \"Nov 4, 2024\", \"position\": 9}, {\"title\": \"OpenSPR - Nicoya Lifesciences Inc.\", \"link\": \"https://nicoyalife.com/openspr/\", \"snippet\": \"Localized surface plasmon resonance (LSPR) is a variation of traditional SPR. ... robust against vibration and mechanical noise; No strict temperature control ...\", \"position\": 10}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_uRybVUa5wwvJQFSP6FP4EToV",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"LSPR mechanical noise insensitive vibration real time biomolecular interactions\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Inverse-designed plasmonic biosensors with LSPR-SPP ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC12821191/\", \"snippet\": \"by Y Yang · 2025 · Cited by 2 — This design yields unparalleled sensitivity and stability by harnessing collective resonances—including localized SPR, Wood's anomalies, and the Bloch wave SPR— ...\", \"position\": 1}, {\"title\": \"Conundrums of Localized Surface Plasmon Resonance ...\", \"link\": \"https://onlinelibrary.wiley.com/doi/full/10.1002/smll.202513520\", \"snippet\": \"by N Bhalla · 2026 · Cited by 4 — Localized surface plasmon resonance (LSPR) biosensing offers label-free, real-time detection of biomolecular interactions with high sensitivity ...\", \"position\": 2}, {\"title\": \"Surface plasmon resonance biosensors and their medical ...\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S0956566325001824\", \"snippet\": \"by T Špringer · 2025 · Cited by 118 — SPR biosensors have become a “gold standard” for the real-time and label-free investigation of biomolecular interactions.\", \"position\": 3}, {\"title\": \"Low Noise Detection of Biomolecular Interactions with Signal ...\", \"link\": \"https://pubs.acs.org/doi/abs/10.1021/ac100504b\", \"snippet\": \"by LD Williams · 2010 · Cited by 16 — This paper presents a new SPR technique that measures the biomolecular interaction not in time but over a very narrow frequency range under ...\", \"position\": 4}, {\"title\": \"LSPR biosensing principle. (A) Biomolecular recognition ...\", \"link\": \"https://www.researchgate.net/figure/LSPR-biosensing-principle-A-Biomolecular-recognition-elements-eg-antibody-on-the_fig1_319694375\", \"snippet\": \"Localized surface plasmon resonance (LSPR) biosensing offers label‐free, real‐time detection of biomolecular interactions with high sensitivity and compact ...\", \"position\": 5}, {\"title\": \"Monitoring Biomolecular Interactions via LSPR\", \"link\": \"https://nanocomposix.com/pages/monitoring-biomolecular-interactions-via-local-surface-plasmon-resonance-sensing\", \"snippet\": \"Surface plasmon resonance (SPR) is a highly sensitive tool capable of label-free monitoring of biomolecular interactions in real-time.\", \"position\": 6}, {\"title\": \"LSPR Biosensing: From Nanoparticle Physics to Molecular ...\", \"link\": \"https://www.bohrium.com/en/sciencepedia/feynman/keyword/lspr_biosensing\", \"snippet\": \"LSPR enables real-time monitoring of molecular binding kinetics, offering crucial insights for drug discovery and biophysics. The \\\"signal\\\" (fish) to \\\"noise\\\" ( ...\", \"position\": 7}, {\"title\": \"Review of Transducer Principles for Label-Free ...\", \"link\": \"https://www.mdpi.com/2079-6374/1/3/70\", \"snippet\": \"by M Nirschl · 2011 · Cited by 164 — Label-free biomolecular interaction analysis is an important technique to study the chemical binding between e.g., protein and protein or protein and small ...\", \"position\": 8}, {\"title\": \"Label-free and dynamic detection of biomolecular ...\", \"link\": \"https://www.pnas.org/doi/10.1073/pnas.0711421105\", \"snippet\": \"by E Özkumur · 2008 · Cited by 229 — SPR allows real-time, sensitive monitoring of an analyte binding to probes immobilized on a gold substrate. Although SPR has been the standard for label ...\", \"position\": 9}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_MVhcn7HkqaJ9fwW9sf3XvbQx",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"ITC sub micromolar binding affinity protein protein native solution c value limitations displacement ITC\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Isothermal Titration Calorimetry of Membrane Proteins - PMC - NIH\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3825846/\", \"snippet\": \"ITC is robust, and in general, can measure binding affinities over 5 log units from ~100 μM to 1 nM. ITC's ability to measure high affinity interactions is ...\", \"position\": 1}, {\"title\": \"Characterizing Binding Interactions by ITC - TA Instruments\", \"link\": \"https://www.tainstruments.com/applications-notes/characterizing-binding-interactions-by-itc-mc173/\", \"snippet\": \"ITC is rapidly becoming the method of choice for characterizing binding reactions. The approach is completely general:small molecules binding to proteins, DNA, ...\", \"position\": 2}, {\"title\": \"Best Practices for Isothermal Titration Calorimetry to study binding ...\", \"link\": \"https://www.malvernpanalytical.com/en/learn/knowledge-center/insights/best-practices-for-isothermal-titration-calorimetry-to-study-binding-interactions-part-1\", \"snippet\": \"The recommended upper limit is 10% DMSO for ITC binding studies. If you need to use another organic solvent, check the instrument's technical ...\", \"date\": \"Jan 10, 2019\", \"position\": 3}, {\"title\": \"Isothermal Titration Calorimetry (ITC) – iTC200 - OSTR\", \"link\": \"https://ostr.ccr.cancer.gov/itc/\", \"snippet\": \"ITC is a thermodynamic technique used to determine binding constants and reaction stoichiometry. Native conditions binding affinity measurement. Extended ...\", \"position\": 4}, {\"title\": \"Quantifying High-Affinity Binding of Hydrophobic Ligands by Isothermal ...\", \"link\": \"https://pubs.acs.org/ancham/article/84/24/10715/1665776/Quantifying-High-Affinity-Binding-of-Hydrophobic\", \"snippet\": \"One of the major limitations of ITC in many of the above applications is that a meaningful determination of KD values by conventional titrations is typically ...\", \"position\": 5}, {\"title\": \"Problems with low N-value on ITC, bad or good? - ResearchGate\", \"link\": \"https://www.researchgate.net/post/Problems_with_low_N-value_on_ITC_bad_or_good\", \"snippet\": \"Raw ITC data shows binding with a binding constant in the range. Due to low affinity, it is hard to get some nice sigmoidal curves.\", \"date\": \"Oct 24, 2021\", \"position\": 6}, {\"title\": \"Isothermal Titration Calorimetry - The Huck Institutes (en-US)\", \"link\": \"https://www.huck.psu.edu/core-facilities/automated-biological-calorimetry-facility/technical-guides/isothermal-titration-calorimetry\", \"snippet\": \"The low c value measurements are recommended for affinities weaker than 10 μM because 50 μM often represents the maximum amount of material that users\", \"position\": 7}, {\"title\": \"[PDF] ITC-Derived Binding Constants\", \"link\": \"https://ptacts.uspto.gov/ptacts/public-informations/petitions/1543502/download-documents?artifactId=TDmBSJFnRTUEgh8Vu9e3c0CnMKRfJKsoGcEvZt1RxNkZTX7OV_k2Rco\", \"snippet\": \"For the purposes of this comparison the concentrations of RNASE and. 2'CMP were the same, and resulted in a c value of 84. The thermodynamic parameters, K and ...\", \"position\": 8}, {\"title\": \"[PDF] ITC and NMR Isothermal titration calorimetry (ITC) ITC has gained ...\", \"link\": \"https://www.tu-braunschweig.de/index.php?eID=dumpFile&t=f&f=68099&token=387b1fabb629f6d6c8c1c63385cc2a03197e2f70\", \"snippet\": \"affinity ligands is typically limited by the solubility of protein and compound required for obtaining a high enough c value. In some cases, inverse ...\", \"position\": 9}, {\"title\": \"Isothermal Titration Calorimetry (ITC)\", \"link\": \"https://cmi.hms.harvard.edu/isothermal-titration-calorimetry\", \"snippet\": \"ITC can be used to measure the thermodynamic parameters of biomolecular interactions, including affinity (KA), enthalpy (ΔH), entropy (ΔS), and stoichiometry (n) ...\", \"position\": 10}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_trNld4Q0WlWKuuUJxY7bexdV",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"isothermal titration calorimetry label free solution native conditions sub micromolar Kd protein protein\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Isothermal Titration Calorimetry: A Biophysical Method to Characterize ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8328675/\", \"snippet\": \"This protocol can be applied to analyze the direct interaction between a soluble protein and a target ligand molecule using Isothermal Titration Calorimetry ...\", \"position\": 1}, {\"title\": \"Isothermal Titration Calorimetry (ITC) Analysis Service\", \"link\": \"https://www.iaanalysis.com/isothermal-titration-calorimetry-itc-platform.html\", \"snippet\": \"Isothermal Titration Calorimetry (ITC) is a powerful, label-free binding assay that directly measures the heat released or absorbed during molecular ...\", \"position\": 2}, {\"title\": \"Isothermal Titration Calorimetry (ITC) – iTC200 - OSTR\", \"link\": \"https://ostr.ccr.cancer.gov/itc/\", \"snippet\": \"Native conditions binding affinity measurement without any labeling or immobilization. · Applicable to a wide range of biological systems, including protein, DNA ...\", \"position\": 3}, {\"title\": \"Characterizing Binding Interactions by ITC - TA Instruments\", \"link\": \"https://www.tainstruments.com/applications-notes/characterizing-binding-interactions-by-itc-mc173/\", \"snippet\": \"Isothermal titration calorimetry (ITC) is rapidly becoming the method of choice for measuring intermolecular interactions, catalysis and binding equilibria, ...\", \"position\": 4}, {\"title\": \"ITC - Isothermal Titration Calorimetry | SIP - University of Colorado Boulder\", \"link\": \"https://www.colorado.edu/lab/biochem-instruments/biochemical-biophysical-methods/itc-isothermal-titration-calorimetry\", \"snippet\": \"As a label-free, in-solution method, ITC operates under equilibrium conditions and does not require any modifications to the system being studied.\", \"position\": 5}, {\"title\": \"Isothermal Titration Calorimetry (ITC) - Malvern Panalytical\", \"link\": \"https://www.malvernpanalytical.com/en/products/technology/microcalorimetry/isothermal-titration-calorimetry\", \"snippet\": \"Isothermal Titration Calorimetry (ITC) is a label-free quantification technique used in studies of a wide variety of biomolecular interactions.\", \"position\": 6}, {\"title\": \"Isothermal Titration Calorimetry (ITC) Services - ICE Bioscience\", \"link\": \"https://en.ice-biosci.com/index/show?catname=ITCassay&id=295\", \"snippet\": \"As a label-free, solution-based method, ITC is suitable for protein–ligand, protein–protein, and nucleic-acid interactions. It supports detailed ...\", \"position\": 7}, {\"title\": \"How to choose the concentration of protein and ligand for ITC ...\", \"link\": \"https://www.researchgate.net/post/How_to_choose_the_concentration_of_protein_and_ligand_for_ITC_experiment\", \"snippet\": \"Typically, the concentration of the protein (in the cell) should be in the range of 10 times below to 10 times above the Kd. Isothermal ...\", \"date\": \"May 21, 2019\", \"position\": 8}, {\"title\": \"Isothermal Titration Calorimetry (ITC)\", \"link\": \"https://cmi.hms.harvard.edu/isothermal-titration-calorimetry\", \"snippet\": \"Isothermal Titration Calorimetry (ITC) is a label-free method for measuring binding of any two molecules that release or absorb heat upon binding. ITC can ...\", \"position\": 9}, {\"title\": \"Isothermal titration calorimetry - CureFFI.org\", \"link\": \"https://www.cureffi.org/2016/09/12/isothermal-titration-calorimetry/\", \"snippet\": \"ITC measures the heat released by two molecules binding in solution in order to determine the thermodynaimc parameters of binding.\", \"date\": \"Sep 12, 2016\", \"position\": 10}], \"relatedSearches\": [{\"query\": \"Isothermal titration Calorimetry principle\"}, {\"query\": \"Isothermal titration calorimetry protein protein interactions\"}, {\"query\": \"Isothermal titration calorimetry PDF\"}, {\"query\": \"Isothermal titration Calorimetry protocol\"}, {\"query\": \"Isothermal Titration Calorimetry price\"}, {\"query\": \"Isothermal titration calorimetry data analysis\"}, {\"query\": \"Isothermal titration calorimetry applications\"}, {\"query\": \"Isothermal titration calorimetry instrument\"}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:31:58.308425+08:00",
+            "finished_at": "2026-08-17 15:34:48.513630+08:00"
+          },
+          {
+            "step_id": 3,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_Xl7l2K8Cls3IIrpXEA4Y1yWy",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8328675/",
+                      "goal": "Extract ITC principle, equations, affinity range, c-value, native solution benefits, and practical controls."
+                    }
+                  }
+                },
+                {
+                  "id": "call_nVDFgdZa5QIfopmo0XvNaX2Y",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7140929/",
+                      "goal": "Extract BLI principle, crude sample compatibility, throughput, equations, and limitations."
+                    }
+                  }
+                },
+                {
+                  "id": "call_uUF9scwuCWcIfcIpH314rv4c",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11696664/",
+                      "goal": "Extract LSPR principle, real-time kinetics capability, and resistance to mechanical noise/vibration."
+                    }
+                  }
+                },
+                {
+                  "id": "call_PeTt2GEZJ4PVioUkpcEjCpSV",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3825846/",
+                      "goal": "Extract ITC measurable affinity range and c-value guidance, especially submicromolar binding."
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 16285.69556196453,
+              "env_action_ms": 115536.87183896545,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_Xl7l2K8Cls3IIrpXEA4Y1yWy",
+                "name": "visit",
+                "content": "The useful information in https://pmc.ncbi.nlm.nih.gov/articles/PMC8328675/ for user goal Extract ITC principle, equations, affinity range, c-value, native solution benefits, and practical controls. as follows: \n\nEvidence in page: \n{'principle': ['ITC determines the heat change that occurs upon the binding of two molecules. Heat can be absorbed (endothermic reaction) or released (exothermic reaction). ITC monitors such heat changes by determining the differential power, provided by heaters of the instrument to both the reference and the sample cells, needed for counteracting any temperature difference between the two cells during the binding reaction such that no difference in temperature arises between the reference and sample cells.', 'The system is able to detect temperature differences between the reference and sample cells and to maintain an absence of temperature difference between them (ΔT = 0) by supplying power to both the reference and the sample cell via two heaters. The output of the instrument is the power (μcal/sec) required to maintain ΔT = 0 between the reference and sample cells.', 'As the titration proceeds, the biomolecule in the sample cell becomes saturated with the ligand, so that less interactions occur and consequently the heat change decreases until the biomolecule is fully saturated and the instrument detects only heat change due to the dilution of the ligand.', 'Negative heat changes during successive injections indicated that the CPP–14-3-3c interaction releases heat, so that the binding reaction is exothermic.'], 'outputs_and_equations': ['ITC provides the binding stoichiometry (N); the thermodynamic parameters of the binding reaction (enthalpy, H, entropy, ΔS, and Gibbs free energy, ΔG); and the strength of the interaction, expressed as the equilibrium association constant KA, from which the equilibrium dissociation constant KD can be derived.', 'The quantified heat changes are normalized per mole of titrant and plotted against the titrant:titrated-molecule molar ratio. A nonlinear least-squares fit to a single-site binding model calculates N, KA, ΔH, and ΔS.', 'N, KA, and ΔH are directly derived from the isothermal curve and therefore yield fitting errors. ΔS is indirectly calculated and does not yield a fitting error.', 'KD = 1/KA.', 'The binding enthalpy, ΔH, is calculated as the difference between the starting H value and the plateau H value and is normalized per mole of titrant.', 'The stoichiometry, N, corresponds to the molar ratio at the center of the isothermal curve.', 'The article describes KA as corresponding to the slope of the line intercepting the exponential phase of the isothermal curve.', 'The supplied text states that ΔS and ΔG are indirectly calculated using equations, but the actual displayed equations are missing from the webpage extraction. Consequently, they are not recoverable verbatim from the supplied content.'], 'affinity_range': ['The protocol states that maintaining an initial 10-fold concentration difference between titrant and titrated molecule usually ensures complete saturation for interactions having binding affinity in the nM to μM range.', 'If evidence indicates that the affinity is in the hundred-μM to mM range, the fold difference between titrant and titrated-molecule concentrations should be increased.', 'The worked experiment used 500 μM CPP as titrant and 50 μM 14-3-3c in the sample cell, a 10-fold concentration ratio. The text emphasizes that concentrations, injection volumes, and spacing must be optimized for every sample.'], 'c_value': ['No c-value, Wiseman parameter, c-value equation, or recommended c-value range is explicitly reported in the supplied article text.', 'A numerical c-value cannot be calculated from the supplied content because the fitted KA value shown in Figure 2 is not reproduced as text. The article cites Wiseman et al. (1989) for the single-site binding model but does not otherwise discuss c-value in the extracted webpage.'], 'native_solution_benefits': ['ITC characterizes binding between label-free, non-immobilized, in-solution biomolecules and is described as having no restrictions of buffer and molecular weight of the macromolecules.', 'The biomolecules are free to move in solution and are not labelled, which ensures a direct characterization of the binding event without bias from labelling or from restricted molecular motion caused by immobilization on a surface.', 'ITC provides not only binding affinity but also stoichiometry and thermodynamic parameters. These data can help explain the molecular mechanism of binding when structural data are unavailable and can complement or validate structural results.'], 'practical_controls': ['Buffer matching: The titrant and titrated-molecule solutions must be identical to avoid heat changes caused by titrant dilution into the sample cell. Because the CPP stock was in MilliQ water, the 14-3-3c solution was prepared with the same proportion of MilliQ water.', 'Dilution control: A control measurement should titrate the titrant against buffer. If titrant injection produces significant heat, that control should be used to subtract dilution heat from the binding measurement.', 'First-injection control: The first injection was 2 μl, one-fifth of the regular 10 μl volume, to equilibrate the syringe-tip interface with the sample-cell solution. Its heat change must be discarded during analysis.', 'Replicates: ITC measurements should be repeated at least three times to provide sufficient data for statistics.', 'Concentration validation: Concentration strongly affects the fitted stoichiometry. On first assessment, the article recommends using at least two independent concentration methods; the example used Bradford quantification and absorbance at 280 nm with a theoretically calculated extinction coefficient.', 'Bubble prevention: Water and sample solutions were degassed for 5 minutes with vacuum and gentle stirring, and protein and titrant were centrifuged at 16,000 × g for 5 minutes at 4 °C. Cells were filled slowly from bottom to top because bubbles severely impair measurements.', 'Baseline and spacing: Injection spacing must be long enough for complete baseline recovery. The general recommendation is initially 180 seconds, although the worked experiment used 150 seconds. Data from different spacing times may be combined only if the baseline fully recovers and concentrations and injection volumes remain the same.', 'Integration quality: The automatically selected baseline and integration range must be checked. With a low signal-to-noise ratio, both should be adjusted manually.', 'Buffer choice: The example buffer was 100 mM NaCl, 30 mM HEPES at pH 7.4, 10 mM MgCl2, and 2 mM β-mercaptoethanol. The protocol warns against Tris-HCl and DTT because they can produce intense heat changes; β-mercaptoethanol is recommended when reducing conditions are required.', 'Reference and loading controls: The reference cell was filled with MilliQ water. Both reference and sample cells had to be precisely filled, with at least 1.6 ml recommended for the 1.4 ml cell, and at least 500 μl titrant prepared for the 300 μl injection syringe.']}\n\nSummary: \nITC measures the differential power required to keep reference and sample cells at the same temperature while ligand binding releases or absorbs heat. Integration and single-site fitting of the injection peaks provide stoichiometry N, association constant KA, enthalpy ΔH, and indirectly entropy ΔS; the explicitly rendered affinity equation is KD = 1/KA, while the ΔS and ΔG equations are missing from the supplied extraction. The protocol indicates that a 10-fold titrant-to-sample concentration ratio is a useful starting point for nM-to-μM interactions and should be increased for hundred-μM-to-mM binding. No c-value definition, range, or numerical result is provided. ITC's main benefits are direct analysis of label-free, non-immobilized molecules free to move in solution, together with simultaneous affinity, stoichiometry, and thermodynamic information. Essential controls include exact buffer matching, titrant-into-buffer dilution measurements, discarding the first injection, at least three replicates, independent concentration validation, degassing and bubble-free loading, complete baseline recovery, manual inspection of peak integration, and avoidance of buffers or reductants that generate large heats.\n\n"
+              },
+              {
+                "tool_call_id": "call_nVDFgdZa5QIfopmo0XvNaX2Y",
+                "name": "visit",
+                "content": "The useful information in https://pmc.ncbi.nlm.nih.gov/articles/PMC7140929/ for user goal Extract BLI principle, crude sample compatibility, throughput, equations, and limitations. as follows: \n\nEvidence in page: \n[{'topic': 'General optical-biosensing principle and kinetic relationship', 'original_context': 'The following technologies are optical-based methods capable of measuring real-time protein-ligand kinetics and affinities. In all three methods, the protein receptor molecules are typically immobilized on the sensor surface, and the ligand (called the analyte) is then injected to flow across it. After a specific association time, determined by saturation of receptor binding sites, a solution containing no ligand is injected through the flow cell to dissociate the receptor-ligand complex (Fig. 1). Ligand association and dissociation from the receptor will translate into changes in the interference pattern of light. These changes, based on the number of ligand molecules bound to the receptor on the surface, are depicted in a sensogram, from which the kinetic association constant (Ka) rate (kon) and the dissociation constant rate (koff) can be calculated, and from which the Kd can be subsequently derived (Fig. 1).'}, {'topic': 'Experimental concentration range and mass-transfer limitation', 'original_context': 'These types of experiments should be performed with various concentrations of the analyte. The concentration range should span from 10× below to 10× above the Kd. It is crucial to accurately measure the analyte concentration to determine a specific binding constant. To avoid optical effects from buffer differences, the ligand (analyte) should be diluted in the same running buffer used for the experiment. If the diffusion rate is slower than the association rate of the ligand, mass transfer effects can be observed that alter the accuracy of the experimental kinetics. This problem can be overcome by increasing the flow rate of the experiment or lowering the receptor density on the surface.\\n\\nOne of the big advantages of these optical biosensing methods is that, compared to ITC, they all require much smaller amounts of receptor sample.'}, {'topic': 'BLI principle, crude-sample compatibility, throughput, affinity range, and limitations', 'original_context': 'Biolayer interferometry (BLI) uses white light interferometry to measure biomolecular interactions. This technique analyzes the interference pattern of the light reflected between two surfaces, the layer of an immobilized receptor on the biosensor tip and an internal reference layer (Concepcion et al., 2009). Since the measurement is performed using optical fibers instead of a fluidic system, the technology is compatible with sample delivery in 96- or 384-well plates, allowing for high-throughput screening (Wartchow et al., 2011). BLI technology was mainly developed by FortéBio. Other interesting features of BLI instruments are their ease of use, with no high maintenance required, and compatibility with crude samples, since only molecules binding or dissociating from the biosensor can shift the interference pattern (Petersen, 2017). The major drawback of this technique is that it is ∼100-fold less sensitive than SPR or GCI and thus less likely to detect binding of small molecules. BLI detects affinities in the nanomolar to micromolar range. In addition, the fact that measurements are carried out in a well compromises the accuracy of the kinetic parameters obtained with BLI, as compared to SPR or GCI parameters, which are obtained under dynamic flow conditions. This technique was used to show, for the first time, the specific interaction between Leu-rich repeat extensin (LRX) proteins and rapid alkalinization factor (RALF) peptides (Mecchia et al., 2017).'}, {'topic': 'Immobilization limitation and mitigation', 'original_context': 'It is important to keep in mind that all of these methods require immobilization of one of the binding partners, potentially modifying its conformation and/or binding surface and affecting the association rate (Du et al., 2016). In order to address this problem, chip engineers of all technologies have opted for the development of different coated chips that allow the coupling of the receptor molecules to the surface through specific tags. An example is the development of streptavidin-coated chips where biotinylated proteins and ligands can be coupled in a particular orientation (Fig. 1; Hutsell et al., 2010; Lorenzo-Orts et al., 2019; Okuda et al., 2020).'}, {'topic': 'Table 1 summary applicable to BLI', 'original_context': 'Mechanism: These optic and acoustic-based methods measure the binding kinetics. They measure the changes in mass, when the ligand binds to the receptor.\\nAffinity range: nm–mm and pm–mm.\\nThermodynamics: Yes [thermodynamic parameters can be obtained through the measurement of Kd at different temperatures].\\nKinetics: Yes.\\nSensitivity: High.\\nAdvantages: Very low quantities of sample. Compatible with crude samples.\\nLimitations: Immobilization of one interacting partner is required. Unspecific binding may be problematic.\\nFinancial aspects: Requires specialized equipment and proprietary consumables (i.e. chips, optic fibers).'}]\n\nSummary: \nBLI measures binding through white-light interference between an internal reference layer and a biosensor-tip layer bearing an immobilized receptor; association and dissociation change the reflected-light interference pattern and generate a sensogram. From concentration-series data, the association rate kon and dissociation rate koff are obtained, and the dissociation constant is subsequently derived—conventionally, Kd = koff/kon, although the webpage does not print this equation explicitly. Measurements use optical fibers rather than a fluidic system, making BLI compatible with crude samples and 96- or 384-well plates for high-throughput screening. Its reported BLI affinity range is nanomolar to micromolar. Key limitations are approximately 100-fold lower sensitivity than SPR or GCI, poor suitability for detecting small-molecule binding, less accurate kinetic parameters because measurements occur in static wells rather than under dynamic flow, and the requirement to immobilize one partner, which may alter conformation, obscure the binding surface, or affect association rates. Nonspecific binding, specialized equipment, proprietary optical fibers or sensors, and possible mass-transfer effects are additional concerns.\n\n"
+              },
+              {
+                "tool_call_id": "call_uUF9scwuCWcIfcIpH314rv4c",
+                "name": "visit",
+                "content": "The useful information in https://pmc.ncbi.nlm.nih.gov/articles/PMC11696664/ for user goal Extract LSPR principle, real-time kinetics capability, and resistance to mechanical noise/vibration. as follows: \n\nEvidence in page: \n['Light waves trapped inside conductive nanoparticles (NPs) [23] that are smaller than the wavelength of light cause the optical phenomenon known as LSPR through the interaction of surface electrons in a conduction band with incoming light.', 'When the surface plasmon is localized, the lateral diameter of the interface is less than the evanescent field of surface plasmon propagation, as well explained in Fig. 1B, which shows that a surface plasmon polariton (or propagating plasmon) and a localized surface plasmon provide a fundamental understanding of how plasmons are influenced by local structure and environment, and they also suggest the usefulness of plasmons as a sensing modality [15].', 'Light interacts with particles that are considerably smaller than the incoming wavelength due to localized surface plasmons (Fig. 1D). As a result, a plasmon with the LSPR frequency starts to oscillate around the NP. The LSPR is sensitive to changes in the local dielectric environment, much like the SPR. In Fig. 1E, it is visible that analyte flux is applied to the gold-coated sensor chip, with the microfluidic flow and the laser beam applied to the chip. The interaction between the ligand and proper receptor occurs, and then the LSPR wavelength becomes high. The high-quality image is recorded by atomic absorption microscopy and is easily detected by the detector.', 'An SPR sensogram is a plot of SPR response vs. time generated by an SPR instrument, which provides information related to the binding event between an analyte (e.g., antibody) and a ligand (e.g., protein). It also gives pieces of information about the specificity of binding. The sensogram [29] helps to know the kinetic, affinity and concentration information of the analytes and ligands. The RI calculated by the ligand attached to the matrix serves as a baseline measure, as discussed in Fig. 1C. The analyte or other ligands are injected in a buffer or aqueous solution over the chip and either bind or get washed back out into the waste bottle. As the analyte binds to SPR angle changes, the RI is caused to change. Graph of change in RI due to binding interactions is presented in Fig. 1C. Once the ligand is immobilized, a baseline response is collected, and the response decreases when the buffer solution is injected, causing two molecules to dissociate after the completion of analyte bindings [30]. A regeneration solution is injected to remove the analyte and provide a clean slate for the next analyte, which is shown in Fig. 1C.', 'LSPR offers label-free detection for several bioassays and protein microarrays [45], and tracks the entire course of cell signaling [46] in real time.', 'LSPR is widely used because strict temperature control is not required, which reduces the need for accurate temperature control. Like other techniques, LSPR is not critically dependent on the angle of incidence of light, minimizing the impace of mechanical noise and vibrations. Thus, LSPR can be considered as an eco-friendly, user-friendly, and a straightforward technique [47,48].']\n\nSummary: \nLSPR occurs when incident light interacts with conductive nanoparticles or nanostructures smaller than the light wavelength, driving collective oscillation of their conduction electrons at a localized plasmon-resonance frequency. Because that resonance is sensitive to the surrounding dielectric environment, ligand–analyte binding changes the local refractive index and shifts the measured LSPR wavelength, enabling label-free sensing. Plasmonic response-versus-time measurements can reveal association and dissociation behavior as well as kinetic, affinity, concentration, and binding-specificity information; the article also explicitly states that LSPR can track the full course of cell signaling in real time. Finally, LSPR is comparatively resistant to mechanical noise and vibration because its measurement is not critically dependent on the angle of incidence of the illuminating light.\n\n"
+              },
+              {
+                "tool_call_id": "call_PeTt2GEZJ4PVioUkpcEjCpSV",
+                "name": "visit",
+                "content": "The useful information in https://pmc.ncbi.nlm.nih.gov/articles/PMC3825846/ for user goal Extract ITC measurable affinity range and c-value guidance, especially submicromolar binding. as follows: \n\nEvidence in page: \n[{'topic': 'Measurable affinity range', 'original_context': 'ITC is the only experimental technique that can provide thermodynamic parameters (enthalpy, entropy, binding constant, and stoichiometry) from a single titration, and most importantly, the technique is label-free and therefore does not introduce artifacts. ITC is robust, and in general, can measure binding affinities over 5 log units from ~100 μM to 1 nM. ITC’s ability to measure high affinity interactions is worth noting, as this is not easily achieved with other label-free methods.'}, {'topic': 'Initial 30, 30, 30 concentration guidance', 'original_context': 'Initial ITC measurements generally work best, when (i) the concentration of protein is about 30 times higher than the expected dissociation constant, (ii) the ligand concentration in the syringe is about 30 times higher than the protein concentration in the cell, and (iii) about 30 injections of 5 μL are performed. In this section, we explain the rationale, and in the following sections also consider alternate approaches in which the 30, 30, 30 approach is not practical.'}, {'topic': 'Definition of c-value', 'original_context': 'A peculiar property of ITC curves is that the shape primarily depends on the ratio of the protein concentration to the dissociation constant. This ratio is defined as the c-value, where c = PN/KD (where P is the protein concentration in the cell, N is the number of binding sites per protein molecule, and KD is the dissociation constant). Note that when N ≥ 2, there are multiple equal and independent binding sites on each protein, and the protein concentration has to be multiplied by the number of sites (N) to obtain the correct c-value.'}, {'topic': 'Interpretation of high, intermediate, and low c-values', 'original_context': 'Why do c-values matter? To answer this question, we first consider extremely high c-values. At a c-value of 3000 or more (filled triangle in Figure 2), the titration curve allows the extraction of just two parameters: the stoichiometry is obtained from the molar ratio at which the signal jumps, and the binding enthalpy from the difference in signal levels before and after the jump. At intermediate c-values (around 30; filled square in Figure 2), more information is obtained. Namely, the progression of the actual transition is seen, revealing the affinity of the interaction. At low c-values (below 3; filled circle in Figure 2), not much information can be obtained unless there is prior knowledge of some aspect of the binding reaction, e.g. the stoichiometry [14]. If such knowledge exists, then the known parameter can be fixed in the curve fit allowing the extraction of the other parameters.'}, {'topic': 'Further optimization when the initial approach is inadequate', 'original_context': 'The 30, 30, 30 approach is a good place to start if there is no a priori knowledge about the affinities, or if the signal is sufficiently large to yield good parameter estimates without fine-tuning the experimental conditions. If the signal is weak but large enough to extract approximate parameters, further optimization is necessary. One such approach includes optimizing the concentrations of protein and ligand [16]. It is recommended to (i) use as high a protein concentration as possible while maintaining the c-value <1000, (ii) make only 10 injections to maximize the signal per injection, and (iii) set the ligand concentration such that the ligand-to-protein concentration ratio after the final injection is Rm=6.4*c−0.2+13/c, but not smaller than 1.1 [16]. While 10 injections are sufficient to sample the transition within this approach, we recommend doing a few more than 10 injections to establish the signal level after the transition.'}, {'topic': 'Affinity does not guarantee a strong heat signal', 'original_context': 'In the context of ITC experiments, it must also be remembered that there is no correlation between enthalpy change and binding affinity; if the binding is predominantly entropically driven, the signal could be weak even for high-affinity interactions, and easily misinterpreted as lack of binding.'}, {'topic': 'Instrument choice for very high-affinity measurements', 'original_context': 'So, the advantage of a small cell volume is that less material is required and that the measurement is faster, leading to moderately high throughput capabilities (up to about 50 samples per day). The tradeoff is the higher protein concentration, leading to higher c-values. Therefore, instruments with larger cell volumes are better suited for very high affinity measurements. If measurement time is a problem due to stability issues, then iTC200 is better because of shorter measurement time. If the elevated protein concentration is a problem, due to protein aggregation, then VP-ITC is preferable.'}, {'topic': 'Competition ITC when affinity is outside the practical direct-titration range', 'original_context': 'Such competition experiments are an excellent alternative for titrations with ligands whose affinity is out of range (high or low). The idea is that the presence of a weaker affinity ligand increases the Kd of the stronger affinity ligand Kd,app,strong=Kd,strong(1+CweakKd,weak), where Kd,app,strong is the apparent affinity of the strong binder in the presence of the weak binder, Kd,strong and Kd,weak are the intrinsic affinities of the ligands, and Cweak the concentration of the weak binder. This approach will also work the other way around for very strong affinities: determining Kd,strong from measurements of Kd,weak and Kd,app,strong [32].'}]\n\nSummary: \nThe review states that ITC generally measures affinities from approximately 100 μM down to 1 nM. Experimental curve quality is governed by c = PN/KD, where P is cell protein concentration and N is the number of equal independent sites. A c-value near 30 is especially useful because the transition contains enough curvature to estimate affinity, stoichiometry, and enthalpy. Values below 3 provide little independent information unless a parameter such as stoichiometry is fixed, while values of 3000 or more usually yield only stoichiometry and enthalpy—not a reliable affinity. For an initial experiment, use protein at about 30 × KD, syringe ligand at about 30 × cell protein concentration, and roughly thirty 5-μL injections. Thus, for a single-site submicromolar interaction, the nominal c≈30 protein concentration is 30 × KD—for example, about 3 μM protein for KD=100 nM or 0.3 μM for KD=10 nM—subject to sufficient heat signal and instrument sensitivity. During optimization, the authors recommend using as much protein as practical while keeping c below 1000 and using fewer, larger-signal injections. Very tight binding can create excessively high c-values, so lower protein concentrations or a larger-cell instrument may be preferable; if direct affinity determination remains out of range, competition/displacement ITC is recommended. Finally, high affinity does not necessarily produce a strong signal because binding enthalpy and affinity are not correlated.\n\n"
+              }
+            ],
+            "started_at": "2026-08-17 15:31:58.308425+08:00",
+            "finished_at": "2026-08-17 15:34:48.513630+08:00"
+          },
+          {
+            "step_id": 4,
+            "assistant_content": {
+              "content": "## Recommended methods at a glance\n\n| Scenario | Best method | Main reason |\n|---|---|---|\n| 1. Purified protein heterodimers with sub-µM affinity | **Isothermal titration calorimetry (ITC)** | Measures affinity directly in free solution without labeling or immobilization, making it the closest to native conditions |\n| 2. Many crude samples containing high DMSO | **Bio-layer interferometry (BLI)** | High-throughput, dip-and-read format; tolerates crude samples and relatively high DMSO better than conventional flow-based SPR |\n| 3. Real-time experiment with strong mechanical noise | **Localized surface plasmon resonance (LSPR)** | Provides label-free real-time kinetics but is less sensitive to vibration than angle-dependent conventional SPR |\n\nThese recommendations assume reversible 1:1 heterodimerization:\n\n\\[\nA+B \\rightleftharpoons AB\n\\]\n\nwith equilibrium dissociation constant\n\n\\[\nK_D=\\frac{[A][B]}{[AB]}.\n\\]\n\nLower \\(K_D\\) means tighter binding.\n\n---\n\n# Scenario 1: Sub-µM protein heterodimers\n\n## Recommended method: Isothermal titration calorimetry\n\n### Why ITC is the best choice\n\nFor purified protein heterodimers with affinities below approximately \\(1~\\mu\\text{M}\\), ITC is the strongest primary method when preserving native behavior is the overriding priority because:\n\n1. Both proteins remain free in solution.\n2. Neither protein must be immobilized.\n3. No fluorescent or radioactive label is needed.\n4. Measurements can usually be made in a near-physiological buffer.\n5. A single experiment can provide:\n   - \\(K_D\\) or \\(K_A\\),\n   - stoichiometry \\(n\\),\n   - binding enthalpy \\(\\Delta H\\),\n   - entropy change \\(\\Delta S\\),\n   - Gibbs free-energy change \\(\\Delta G\\).\n\nITC commonly covers roughly \\(K_D=100~\\mu\\text{M}\\) to \\(1~\\text{nM}\\), although the practical range depends on protein concentration and the magnitude of the binding heat. It is therefore well matched to most sub-µM protein–protein interactions.\n\nThis method is closer to a native equilibrium experiment than BLI, SPR, or LSPR, all of which generally immobilize one partner on a surface.\n\n---\n\n## How ITC works\n\nOne protein, say \\(A\\), is placed in the calorimeter cell. The second protein, \\(B\\), is placed in the injection syringe. Both solutions are maintained at the same temperature.\n\nSmall aliquots of \\(B\\) are injected sequentially into \\(A\\). Each injection causes some heterodimer to form:\n\n\\[\nA+B\\rightarrow AB.\n\\]\n\nBinding either releases heat, for an exothermic reaction, or absorbs heat, for an endothermic reaction. The calorimeter measures the differential power required to maintain the sample and reference cells at the same temperature:\n\n\\[\n\\Delta T=0.\n\\]\n\nThe raw output is power versus time, commonly in \\(\\mu\\text{cal s}^{-1}\\). Integration of each injection peak gives the heat associated with that injection:\n\n\\[\nq_i=\\int_{t_{i,0}}^{t_{i,1}} P(t)\\,dt.\n\\]\n\nAfter subtracting the heat of dilution, the integrated heats are fitted to a binding model.\n\nAt the beginning, most \\(A\\) is unoccupied, so injections produce a large binding heat. As \\(A\\) becomes saturated, less new \\(AB\\) forms after each injection. At complete saturation, the remaining signal primarily represents dilution and mixing heat.\n\n---\n\n## Equilibrium derivation\n\nFor a 1:1 interaction,\n\n\\[\nK_D=\\frac{[A][B]}{[AB]}.\n\\]\n\nMass conservation gives\n\n\\[\n[A]_T=[A]+[AB]\n\\]\n\nand\n\n\\[\n[B]_T=[B]+[AB].\n\\]\n\nSubstitution into the equilibrium expression gives\n\n\\[\nK_D\n=\n\\frac{([A]_T-[AB])([B]_T-[AB])}{[AB]}.\n\\]\n\nRearranging produces a quadratic equation. The physically meaningful solution is\n\n\\[\n[AB]\n=\n\\frac{\n[A]_T+[B]_T+K_D\n-\n\\sqrt{\n([A]_T+[B]_T+K_D)^2-4[A]_T[B]_T\n}\n}{2}.\n\\]\n\nThe measured heat is related to the change in complex concentration:\n\n\\[\nq_i\n\\approx\nV_0\\Delta H\n\\left(\n[AB]_i-[AB]_{i-1,\\mathrm{corrected}}\n\\right),\n\\]\n\nwhere \\(V_0\\) is the active cell volume and the correction accounts for material displaced from the cell after each injection.\n\nA nonlinear fit of the injection heats estimates:\n\n\\[\nn,\\quad K_A,\\quad \\Delta H.\n\\]\n\nThe dissociation constant is\n\n\\[\nK_D=\\frac{1}{K_A}.\n\\]\n\nThe thermodynamic relationships are\n\n\\[\n\\Delta G=-RT\\ln K_A\n\\]\n\nor equivalently\n\n\\[\n\\Delta G=RT\\ln K_D,\n\\]\n\nand\n\n\\[\n\\Delta G=\\Delta H-T\\Delta S.\n\\]\n\nTherefore,\n\n\\[\n\\Delta S=\\frac{\\Delta H-\\Delta G}{T}.\n\\]\n\nThus ITC not only reports how tightly the proteins bind but also whether binding is predominantly enthalpically or entropically favored.\n\n---\n\n## Concentration design: the ITC \\(c\\)-value\n\nThe shape of an ITC binding isotherm is governed by the Wiseman parameter:\n\n\\[\nc=nK_A[A]_{\\text{cell}}\n\\]\n\nor\n\n\\[\nc=\\frac{n[A]_{\\text{cell}}}{K_D}.\n\\]\n\nHere:\n\n- \\(n\\) is the number of sites per cell protein,\n- \\([A]_{\\text{cell}}\\) is the protein concentration in the calorimeter cell,\n- \\(K_D\\) is the expected dissociation constant.\n\nAn especially informative starting point is\n\n\\[\nc\\approx 30.\n\\]\n\nFor a 1:1 heterodimer, \\(n=1\\), so\n\n\\[\n[A]_{\\text{cell}}\\approx 30K_D.\n\\]\n\n### Example 1: \\(K_D=500~\\text{nM}\\)\n\n\\[\n[A]_{\\text{cell}}\n\\approx30(0.5~\\mu\\text{M})\n=15~\\mu\\text{M}.\n\\]\n\nA reasonable syringe concentration might initially be about 10-fold higher:\n\n\\[\n[B]_{\\text{syringe}}\\sim150~\\mu\\text{M}.\n\\]\n\n### Example 2: \\(K_D=100~\\text{nM}\\)\n\n\\[\n[A]_{\\text{cell}}\n\\approx30(0.1~\\mu\\text{M})\n=3~\\mu\\text{M}.\n\\]\n\nThe syringe might contain \\(30\\)–\\(60~\\mu\\text{M}\\) \\(B\\), depending on cell volume, injection scheme, solubility, and required final molar ratio.\n\nVery low \\(c\\)-values, approximately \\(c<3\\), give shallow curves and poorly constrained affinity. Very high values, approximately \\(c>1000\\), yield an almost step-like transition, from which stoichiometry and \\(\\Delta H\\) may be obtained but \\(K_D\\) may be poorly constrained.\n\nIf the heterodimer is substantially tighter than the direct ITC range, competitive or displacement ITC should be used. A weaker competitor converts the tight interaction into a measurable apparent affinity.\n\n---\n\n## Experimental design and controls\n\n1. **Purify both proteins and remove aggregates.**\n   - Use size-exclusion chromatography shortly before ITC if possible.\n   - Confirm that each component is predominantly monomeric before mixing.\n\n2. **Use the same buffer for both proteins.**\n   - Ideally, co-dialyze them against the same final buffer.\n   - Buffer mismatch can generate dilution heats larger than the binding heat.\n\n3. **Use near-physiological conditions.**\n   - Appropriate pH and ionic strength.\n   - Required cofactors.\n   - A reducing agent if biologically necessary.\n   - Avoid additives that generate large heats of protonation unless specifically controlled.\n\n4. **Measure protein concentrations accurately.**\n   Since the fitted stoichiometry depends directly on concentration, verify concentrations using two methods where possible, such as \\(A_{280}\\) and amino-acid analysis or a calibrated colorimetric assay.\n\n5. **Run a dilution control.**\n   Inject \\(B\\) into buffer without \\(A\\). Subtract this dilution heat from the binding titration.\n\n6. **Inspect the first injection separately.**\n   The first injection is commonly smaller and excluded from fitting because of diffusion from the syringe tip before the experiment begins.\n\n7. **Perform replicates.**\n   At least three independent measurements are preferable.\n\n---\n\n## Important limitation\n\nHigh affinity does not guarantee a strong ITC signal. ITC measures heat, not binding directly. If\n\n\\[\n\\Delta H\\approx0,\n\\]\n\nan interaction may be strong but predominantly entropy-driven and therefore produce little measurable heat. In that case, one can change temperature or buffer to alter the observed enthalpy, or validate the result using a solution method such as analytical ultracentrifugation or microscale thermophoresis. Nevertheless, for an ordinary sub-µM interaction with measurable heat, ITC is the best match to the requirement for native conditions.\n\n---\n\n# Scenario 2: Many crude samples containing high DMSO\n\n## Recommended method: Bio-layer interferometry\n\n### Why BLI is the best choice\n\nBLI is especially well suited to this scenario because it combines:\n\n- 96- or 384-well operation,\n- parallel measurements using multiple biosensors,\n- relatively low sample consumption,\n- no microfluidic flow path that can become blocked by crude material,\n- compatibility with crude lysates, culture supernatants, and complex matrices,\n- comparatively good compatibility with elevated DMSO,\n- disposable sensor tips,\n- real-time association and dissociation measurements.\n\n“Large quantity” is interpreted here as a large number of crude samples. If it instead means a large physical volume, aliquots can still be transferred to microplates because only small assay volumes are needed.\n\nBLI is preferable to conventional SPR here because SPR has narrow microfluidic channels and is very sensitive to bulk refractive-index differences. Crude samples can foul an SPR fluidic path, and DMSO mismatch commonly requires careful solvent correction. BLI uses a dip-and-read format in which a fiber-optic sensor moves between wells.\n\n---\n\n## How BLI works\n\nOne protein partner, \\(A\\), is captured on the end of a disposable biosensor. White light travels down the optical fiber and reflects from two interfaces:\n\n1. an internal reference layer;\n2. the outer biolayer carrying immobilized \\(A\\).\n\nThe reflected waves interfere. When analyte \\(B\\) binds to immobilized \\(A\\), the optical thickness of the outer layer increases, shifting the interference pattern. The measured wavelength shift is proportional, over the useful range, to the amount of material bound:\n\n\\[\nR(t)\\propto \\Delta \\lambda(t)\\propto [AB]_{\\text{surface}}.\n\\]\n\nThe sensor is sequentially dipped into:\n\n1. assay buffer for equilibration;\n2. ligand-loading solution;\n3. buffer for a baseline;\n4. crude sample containing \\(B\\) for association;\n5. analyte-free buffer for dissociation;\n6. optionally, regeneration solution.\n\nBecause the signal is generated mainly by material accumulating at the sensor tip, nonbinding components in the crude mixture generally do not produce a persistent binding signal, although they can still cause nonspecific adsorption or transient matrix effects.\n\n---\n\n## Kinetic derivation\n\nLet \\(R(t)\\) be the BLI response and \\(R_{\\max}\\) the response when all accessible immobilized \\(A\\) sites are occupied. At analyte concentration \\(C\\),\n\n\\[\n\\frac{dR}{dt}\n=\nk_{\\mathrm{on}}C(R_{\\max}-R)-k_{\\mathrm{off}}R.\n\\]\n\nThe first term represents association and the second dissociation.\n\nDuring association at constant \\(C\\),\n\n\\[\nR(t)\n=\nR_{\\mathrm{eq}}\n+\n\\left(R_0-R_{\\mathrm{eq}}\\right)\ne^{-(k_{\\mathrm{on}}C+k_{\\mathrm{off}})t},\n\\]\n\nwhere\n\n\\[\nR_{\\mathrm{eq}}\n=\nR_{\\max}\\frac{C}{K_D+C}.\n\\]\n\nDuring dissociation, \\(C=0\\), so\n\n\\[\n\\frac{dR}{dt}=-k_{\\mathrm{off}}R\n\\]\n\nand\n\n\\[\nR(t)=R_0e^{-k_{\\mathrm{off}}t}.\n\\]\n\nOnce \\(k_{\\mathrm{on}}\\) and \\(k_{\\mathrm{off}}\\) have been fitted,\n\n\\[\nK_D=\\frac{k_{\\mathrm{off}}}{k_{\\mathrm{on}}}.\n\\]\n\nAn independent steady-state estimate can be obtained by fitting the equilibrium responses to\n\n\\[\nR_{\\mathrm{eq}}\n=\nR_{\\max}\\frac{C}{K_D+C}.\n\\]\n\nAgreement between kinetic and steady-state \\(K_D\\) values supports the model.\n\n---\n\n## Why BLI tolerates crude samples\n\nOnly material that accumulates at or leaves the sensor surface gives a sustained wavelength shift. Soluble contaminants that remain in the well but do not bind are mostly rejected from the final specific signal.\n\nSpecific capture chemistry further improves selectivity. For example:\n\n- biotinylated \\(A\\) on streptavidin sensors;\n- His-tagged \\(A\\) on Ni-NTA sensors;\n- Fc-fused \\(A\\) on protein A/G sensors;\n- antibody-based capture of \\(A\\).\n\nThis allows one partner to be selectively captured even when the other is measured directly from crude lysate or conditioned medium.\n\n---\n\n## Managing high DMSO\n\nBLI is comparatively suitable for samples containing substantial DMSO, but it is not completely immune to solvent effects. DMSO changes refractive index, viscosity, protein stability, and mass transport.\n\nThe following controls are necessary:\n\n1. **Match DMSO concentrations.**\n\nThe association samples, baseline buffer, dissociation buffer, reference wells, and standards should contain the same DMSO percentage whenever possible:\n\n\\[\n\\%\\,\\text{DMSO}_{\\text{sample}}\n\\approx\n\\%\\,\\text{DMSO}_{\\text{reference}}.\n\\]\n\n2. **Use matrix-matched standards.**\n\nPrepare the analyte dilution series in the same crude matrix and DMSO concentration, or in a carefully matched control matrix.\n\n3. **Use a reference sensor.**\n\nA reference sensor should contain:\n- no immobilized \\(A\\), or\n- an unrelated protein immobilized at similar density.\n\nReference subtraction can be represented as\n\n\\[\nR_{\\text{specific}}(t)\n=\nR_{\\text{active}}(t)-R_{\\text{reference}}(t).\n\\]\n\nFor heterogeneous plates, double referencing is preferable:\n\n\\[\nR_{\\text{corrected}}\n=\n(R_{\\text{active,sample}}-R_{\\text{reference,sample}})\n-\n(R_{\\text{active,blank}}-R_{\\text{reference,blank}}).\n\\]\n\n4. **Test protein integrity at the final DMSO concentration.**\n\nEven if the instrument tolerates DMSO, the proteins may not. Check for precipitation, aggregation, or loss of activity.\n\n5. **Keep DMSO constant across the concentration series.**\n\nDo not create the analyte series by diluting a high-DMSO stock directly into aqueous buffer unless DMSO is backfilled so every point contains the same final solvent concentration.\n\n---\n\n## Experimental workflow\n\n1. Capture purified \\(A\\) on the sensor using a minimally perturbing, oriented attachment.\n2. Quench or block exposed sensor sites.\n3. Establish a baseline in matrix- and DMSO-matched buffer.\n4. Measure several concentrations of \\(B\\), ideally spanning approximately\n\n\\[\n0.1K_D\\text{ to }10K_D.\n\\]\n\n5. Transfer sensors into analyte-free matched buffer to measure dissociation.\n6. Include blank wells, reference sensors, and nonspecific-protein controls.\n7. Fit all concentrations globally to a 1:1 kinetic model.\n8. Examine residuals and compare kinetic and equilibrium \\(K_D\\) estimates.\n\n---\n\n## Limitations and native-condition considerations\n\nBLI requires immobilization of one binding partner. That can:\n\n- obscure the binding interface,\n- change protein orientation,\n- restrict conformational movement,\n- generate surface avidity,\n- produce rebinding during dissociation.\n\nTo stay as close as possible to native conditions:\n\n- immobilize only one partner;\n- use low surface density;\n- use site-specific, oriented capture rather than random amine coupling;\n- place the tag away from the binding interface;\n- confirm activity after capture;\n- reverse the assay orientation in a control experiment, if practical;\n- use vigorous but non-damaging plate agitation to reduce mass-transfer limitation.\n\nBLI kinetics can be less precise than flow-based SPR because analyte transport occurs in a stirred well rather than under tightly controlled flow. Nevertheless, its throughput, disposable sensors, crude-sample compatibility, and DMSO tolerance make it the best practical method for this scenario.\n\n---\n\n# Scenario 3: Real-time heterodimer binding under high mechanical noise\n\n## Recommended method: Localized surface plasmon resonance\n\n### Why LSPR is the best choice\n\nBoth conventional SPR and LSPR can follow protein association and dissociation in real time. LSPR is preferable under substantial mechanical noise because it is based on localized optical resonances of nanostructures and is not critically dependent on measuring a precise incidence angle.\n\nTraditional prism-based SPR often determines a resonance angle. Mechanical movement can perturb optical alignment and therefore alter the measured angle independently of binding. LSPR typically measures a spectral wavelength shift from fixed plasmonic nanostructures. This makes compact LSPR instruments comparatively robust against vibration and mechanical noise.\n\nLSPR provides:\n\n- continuous real-time measurement,\n- label-free detection,\n- \\(k_{\\mathrm{on}}\\),\n- \\(k_{\\mathrm{off}}\\),\n- \\(K_D\\),\n- relatively small sample requirements.\n\n---\n\n## Physical principle of LSPR\n\nA metal nanoparticle or nanostructure—usually gold—is illuminated with light. The conduction electrons in the nanostructure oscillate collectively. Resonance occurs at a characteristic wavelength:\n\n\\[\n\\lambda_{\\mathrm{LSPR}}.\n\\]\n\nThis resonance depends on:\n\n- nanoparticle composition,\n- size and shape,\n- the surrounding refractive index,\n- the dielectric environment close to the surface.\n\nOne protein, \\(A\\), is immobilized on the nanostructure. When \\(B\\) binds, the local refractive index changes, shifting the resonance wavelength:\n\n\\[\n\\Delta\\lambda(t)\n=\n\\lambda_{\\mathrm{bound}}(t)-\\lambda_{\\mathrm{baseline}}.\n\\]\n\nOver the normal operating range,\n\n\\[\n\\Delta\\lambda(t)\\propto \\Gamma_{AB}(t),\n\\]\n\nwhere \\(\\Gamma_{AB}\\) is the surface density of heterodimer.\n\nThe instrument records \\(\\Delta\\lambda\\) continuously, producing a real-time sensorgram.\n\n---\n\n## Real-time kinetic analysis\n\nThe same 1:1 kinetic model applies:\n\n\\[\nA_{\\text{surface}}+B\n\\underset{k_{\\mathrm{off}}}{\\stackrel{k_{\\mathrm{on}}}{\\rightleftharpoons}}\nAB_{\\text{surface}}.\n\\]\n\nLet \\(S(t)\\) be the LSPR wavelength-shift signal. Then\n\n\\[\n\\frac{dS}{dt}\n=\nk_{\\mathrm{on}}C(S_{\\max}-S)-k_{\\mathrm{off}}S.\n\\]\n\nFor association,\n\n\\[\nS(t)\n=\nS_{\\mathrm{eq}}\n+\n(S_0-S_{\\mathrm{eq}})\ne^{-k_{\\mathrm{obs}}t},\n\\]\n\nwhere\n\n\\[\nk_{\\mathrm{obs}}\n=\nk_{\\mathrm{on}}C+k_{\\mathrm{off}}.\n\\]\n\nThus, measurements at several concentrations provide\n\n\\[\nk_{\\mathrm{obs}}=k_{\\mathrm{on}}C+k_{\\mathrm{off}}.\n\\]\n\nA plot of \\(k_{\\mathrm{obs}}\\) against \\(C\\) has:\n\n- slope \\(=k_{\\mathrm{on}}\\),\n- intercept \\(=k_{\\mathrm{off}}\\).\n\nDuring dissociation,\n\n\\[\nS(t)=S_0e^{-k_{\\mathrm{off}}t}.\n\\]\n\nFinally,\n\n\\[\nK_D=\\frac{k_{\\mathrm{off}}}{k_{\\mathrm{on}}}.\n\\]\n\nThe equilibrium responses can also be fitted to\n\n\\[\nS_{\\mathrm{eq}}\n=\nS_{\\max}\\frac{C}{K_D+C}.\n\\]\n\n---\n\n## Why it is robust against mechanical noise\n\nIn conventional propagating SPR, the resonance condition is often expressed through the matching of the incident-light momentum to the surface-plasmon momentum. The measured resonance angle can shift if mechanical vibration changes alignment.\n\nIn LSPR, electron oscillation is spatially localized around the nanostructure. The principal observable is usually a spectral peak position rather than an extremely precise optical angle. Therefore:\n\n- small changes in incidence angle have less influence;\n- there are fewer alignment-sensitive moving optical components;\n- compact and rigid optical geometries can be used;\n- common-mode referencing can remove residual drift.\n\nThis does not mean LSPR is completely immune to vibration. Severe motion can still create bubbles, flow fluctuations, connector movement, or detector noise. It is, however, better suited than angle-scanning SPR when mechanical disturbance is unavoidable.\n\n---\n\n## Experimental design\n\n1. **Immobilize \\(A\\) at low density.**\n   Use oriented capture, preferably through a unique tag or attachment site away from the heterodimer interface.\n\n2. **Establish a stable baseline.**\n   Run assay buffer until wavelength drift is acceptably small.\n\n3. **Inject several concentrations of \\(B\\).**\n   A useful initial range is\n\n\\[\n0.1K_D,\\;0.3K_D,\\;K_D,\\;3K_D,\\;10K_D.\n\\]\n\n4. **Record association continuously.**\n\n5. **Switch to analyte-free buffer.**\n   Follow dissociation long enough to constrain \\(k_{\\mathrm{off}}\\).\n\n6. **Use a nearby reference region.**\n   The reference should lack \\(A\\) or carry an unrelated protein.\n\n7. **Apply reference subtraction.**\n\n\\[\n\\Delta\\lambda_{\\text{specific}}(t)\n=\n\\Delta\\lambda_{\\text{active}}(t)\n-\n\\Delta\\lambda_{\\text{reference}}(t).\n\\]\n\n8. **Fit all concentrations globally.**\n   Avoid independently fitting each trace unless used as a diagnostic.\n\n---\n\n## Additional noise-control measures\n\nEven with LSPR, the following measures improve data quality:\n\n- rigidly mount the sensor and tubing;\n- use short, flexible tubing to decouple pump vibration;\n- place pumps on a separate vibration-damping surface;\n- use pulse-free flow or a pressure-driven pump;\n- eliminate bubbles;\n- use a fixed optical geometry rather than wavelength scanning with moving components;\n- stabilize temperature;\n- use simultaneous rather than sequential referencing;\n- avoid excessive filtering that could erase rapid kinetic events.\n\nAny digital filtering must have a time constant much shorter than the association or dissociation process being measured. Otherwise, filtering could bias the fitted rate constants.\n\n---\n\n## Native-condition limitations\n\nLike BLI, LSPR usually requires surface attachment of one partner and therefore is not as intrinsically native as ITC. The perturbation can be minimized by:\n\n- site-specific immobilization,\n- a flexible spacer,\n- low ligand density,\n- physiological buffer,\n- low flow stress,\n- confirming that immobilized \\(A\\) retains activity,\n- testing the reverse orientation,\n- checking for mass-transfer limitation.\n\nMass-transfer limitation is suspected if increasing flow rate changes the apparent \\(k_{\\mathrm{on}}\\), or if different surface densities yield different kinetic constants. If that occurs, reduce ligand density and increase flow rate.\n\n---\n\n# Final justification\n\n## Scenario 1: ITC\n\nITC is the best choice because native-condition fidelity is the principal requirement and the anticipated affinity lies within the usual ITC range. Both proteins remain unmodified and freely diffusing in solution. ITC directly provides equilibrium affinity, stoichiometry, and full thermodynamic information.\n\n## Scenario 2: BLI\n\nBLI is the best operational choice for large numbers of crude, DMSO-rich samples. Its disposable dip sensors, plate format, parallel processing, and lack of narrow microfluidic channels make it much more practical for high-throughput crude-sample screening. DMSO- and matrix-matched references remain essential.\n\n## Scenario 3: LSPR\n\nLSPR is best for continuous kinetic measurements where mechanical vibration is substantial. It provides real-time label-free association and dissociation data while being less dependent on precise incidence-angle alignment than conventional SPR. This gives greater resistance to mechanical noise without sacrificing kinetic information.\n\n### Key sources\n\n- ITC principles and solution-phase analysis: [Isothermal Titration Calorimetry: A Biophysical Method to Characterize Protein Interactions](https://pmc.ncbi.nlm.nih.gov/articles/PMC8328675/)\n- ITC affinity range and \\(c\\)-value guidance: [Isothermal Titration Calorimetry of Membrane Proteins](https://pmc.ncbi.nlm.nih.gov/articles/PMC3825846/)\n- BLI principle, crude-sample compatibility, and limitations: [In Vitro Analytical Approaches to Study Ligand–Receptor Interactions](https://pmc.ncbi.nlm.nih.gov/articles/PMC7140929/)\n- LSPR principle and reduced sensitivity to vibration: [Recent Trends and Impact of Localized Surface Plasmon Resonance](https://pmc.ncbi.nlm.nih.gov/articles/PMC11696664/)",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 82256.71174901072,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 15:31:58.308425+08:00",
+            "finished_at": "2026-08-17 15:34:48.513630+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 15:31:58.308425+08:00",
+        "finished_at": "2026-08-17 15:34:48.513630+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_research_rubric",
+          "correct": false,
+          "total_score": 5.5,
+          "passing_threshold": 7.0,
+          "rubric_items": [
+            {
+              "item": "Mass photometry image formation via interference at glass coverslip",
+              "max_points": 1.0,
+              "awarded_points": 0.0,
+              "reason": "The answer did not mention mass photometry or how its images arise from interference between scattered light and reflected light at the glass–buffer interface."
+            },
+            {
+              "item": "LSPR measures absorbance maxima shifts for affinity",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "The answer correctly described LSPR sensing as tracking resonance wavelength shifts due to local refractive index changes, which corresponds to absorbance maximum shifts used to extract binding affinities."
+            },
+            {
+              "item": "BLI is only method for crude samples with high DMSO",
+              "max_points": 1.0,
+              "awarded_points": 0.5,
+              "reason": "The answer recognized BLI’s compatibility with crude matrices and elevated DMSO, but did not explicitly state it is the only method that can analyze such samples."
+            },
+            {
+              "item": "BLI operational principle (immobilization, white light, thickness change, wavelength shift)",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "The answer clearly explained that one partner is immobilized on a sensor; white light reflects from two interfaces; binding increases biolayer thickness and produces a wavelength shift/interference pattern."
+            },
+            {
+              "item": "LSPR uses metal nanoparticle sensor with immobilized protein",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "The answer stated that LSPR uses metal nanoparticles (e.g., gold) and immobilizes one protein on the nanostructure."
+            },
+            {
+              "item": "Mass photometry is based on iSCAT",
+              "max_points": 1.0,
+              "awarded_points": 0.0,
+              "reason": "Mass photometry and iSCAT were not mentioned."
+            },
+            {
+              "item": "Mass photometry can measure sub-µM affinities",
+              "max_points": 1.0,
+              "awarded_points": 0.0,
+              "reason": "No recognition that mass photometry uniquely measures sub-µM affinities."
+            },
+            {
+              "item": "Scenario 1 technique is mass photometry",
+              "max_points": 1.0,
+              "awarded_points": 0.0,
+              "reason": "Scenario 1 recommended ITC, not mass photometry."
+            },
+            {
+              "item": "Scenario 2 technique is BLI",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Scenario 2 correctly recommended biolayer interferometry."
+            },
+            {
+              "item": "Scenario 3 technique is LSPR",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Scenario 3 correctly recommended localized surface plasmon resonance."
+            }
+          ],
+          "summary": "The answer correctly recommended BLI for crude/high-DMSO samples and LSPR for real-time measurements under mechanical noise, and accurately explained their principles. However, it did not recognize or discuss mass photometry, which was required for Scenario 1 and several rubric items, resulting in a score below the correctness threshold."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 4,
+            "total_tool_calls": 12,
+            "avg_tool_calls_per_step": 3.0,
+            "unique_tool_count": 2,
+            "tool_names": [
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "visit",
+              "visit",
+              "visit",
+              "visit"
+            ],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 4,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 4,
+            "mean_ms": 30010.5,
+            "p50_ms": 14576.2,
+            "p90_ms": 62465.4,
+            "p95_ms": 72361.1,
+            "max_ms": 82256.7
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "env_action_ms",
+            "total_steps": 3,
+            "mean_ms": 43232.0,
+            "p50_ms": 7400.6,
+            "p90_ms": 93909.6,
+            "p95_ms": 104723.2,
+            "max_ms": 115536.9
+          },
+          "score": 0
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 15:31:58.308425+08:00",
+            "finished_at": "2026-08-17 15:34:48.513630+08:00",
+            "duration_seconds": 170.21,
+            "total_steps": 4
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 12,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 12,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0,
+            "num_repeated_tools": 0,
+            "repeated_tools": []
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 1,
+            "total_steps": 4,
+            "most_repeated_tool": "search|search|search|search"
+          },
+          "score": 1
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

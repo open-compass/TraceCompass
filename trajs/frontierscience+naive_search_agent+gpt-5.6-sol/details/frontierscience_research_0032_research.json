@@ -1,0 +1,395 @@
+{
+  "task_id": "frontierscience_research_0032",
+  "category": "research",
+  "correct": true,
+  "solved_at": 1,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": true,
+      "final_answer": "## Required formulas\n\nBecause the table gives **volume**, **protein concentration**, **activity**, and **specific activity**, the activity is interpreted as activity per unit volume, such as U/mL.\n\nFor each purification step:\n\n1. **Total protein**\n\\[\nP_{\\text{total}}=V\\times [P]\n\\]\n\n2. **Total enzyme activity**\n\\[\nA_{\\text{total}}=V\\times A\n\\]\n\n3. **Specific activity**\n\\[\nSA=\\frac{A_{\\text{total}}}{P_{\\text{total}}}\n=\\frac{V\\times A}{V\\times[P]}\n=\\frac{A}{[P]}\n\\]\n\nTherefore:\n\\[\nSA=\\frac{\\text{activity}}{\\text{protein concentration}}\n\\]\n\n4. **Yield**\n\\[\n\\text{Yield}(\\%)=\n\\frac{\\text{total activity at a given step}}\n{\\text{total activity at Step 1}}\\times100\n\\]\n\nThe initial total activity is:\n\n\\[\nA_{\\text{total,1}}=1450(9)=13050\n\\]\n\nAll yields are therefore calculated relative to \\(13050\\) activity units.\n\n---\n\n# Step-by-step calculations\n\n## Step 1\n\nGiven:\n\n\\[\n1450;\\ A;\\ 9;\\ 0.8;\\ B\n\\]\n\n### Calculate \\(A\\)\n\n\\[\nSA=\\frac{\\text{activity}}{\\text{protein concentration}}\n\\]\n\nThus:\n\n\\[\n0.8=\\frac{9}{A}\n\\]\n\n\\[\nA=\\frac{9}{0.8}=11.25\n\\]\n\nRounded:\n\n\\[\n\\boxed{A=11.3}\n\\]\n\n### Calculate \\(B\\)\n\nStep 1 is the starting material, so its yield is defined as 100%:\n\n\\[\nB=\\frac{13050}{13050}\\times100=100\\%\n\\]\n\n\\[\n\\boxed{B=100.0}\n\\]\n\n---\n\n## Step 2\n\nGiven:\n\n\\[\n1450;\\ 8;\\ C;\\ D;\\ 87.5\n\\]\n\n### Calculate \\(C\\)\n\nThe total activity at Step 2 is 87.5% of the initial activity:\n\n\\[\nA_{\\text{total,2}}=0.875(13050)=11418.75\n\\]\n\nSince:\n\n\\[\nA_{\\text{total,2}}=1450C\n\\]\n\nthen:\n\n\\[\n1450C=11418.75\n\\]\n\n\\[\nC=\\frac{11418.75}{1450}=7.875\n\\]\n\nRounded:\n\n\\[\n\\boxed{C=7.9}\n\\]\n\n### Calculate \\(D\\)\n\n\\[\nD=\\frac{C}{8}\n\\]\n\nUsing the unrounded value of \\(C\\):\n\n\\[\nD=\\frac{7.875}{8}=0.984375\n\\]\n\nRounded:\n\n\\[\n\\boxed{D=1.0}\n\\]\n\n---\n\n## Step 3\n\nGiven:\n\n\\[\n280;\\ E;\\ 30;\\ 11;\\ F\n\\]\n\n### Calculate \\(E\\)\n\n\\[\n11=\\frac{30}{E}\n\\]\n\nTherefore:\n\n\\[\nE=\\frac{30}{11}=2.7273\n\\]\n\nRounded:\n\n\\[\n\\boxed{E=2.7}\n\\]\n\n### Calculate \\(F\\)\n\nTotal activity at Step 3:\n\n\\[\nA_{\\text{total,3}}=280(30)=8400\n\\]\n\nTherefore:\n\n\\[\nF=\\frac{8400}{13050}\\times100\n\\]\n\n\\[\nF=64.3678\\%\n\\]\n\nRounded:\n\n\\[\n\\boxed{F=64.4}\n\\]\n\n---\n\n## Step 4\n\nGiven:\n\n\\[\nG;\\ H;\\ 900;\\ 150;\\ 37\n\\]\n\n### Calculate \\(H\\)\n\n\\[\n150=\\frac{900}{H}\n\\]\n\nTherefore:\n\n\\[\nH=\\frac{900}{150}=6\n\\]\n\n\\[\n\\boxed{H=6.0}\n\\]\n\n### Calculate \\(G\\)\n\nA 37% yield means:\n\n\\[\n\\frac{G(900)}{13050}\\times100=37\n\\]\n\nEquivalently:\n\n\\[\nG(900)=0.37(13050)\n\\]\n\n\\[\nG(900)=4828.5\n\\]\n\n\\[\nG=\\frac{4828.5}{900}=5.365\n\\]\n\nRounded:\n\n\\[\n\\boxed{G=5.4}\n\\]\n\n---\n\n## Step 5\n\nGiven:\n\n\\[\n10;\\ 2;\\ I;\\ J;\\ 32\n\\]\n\n### Calculate \\(I\\)\n\nA 32% yield means:\n\n\\[\n\\frac{10I}{13050}\\times100=32\n\\]\n\nThus:\n\n\\[\n10I=0.32(13050)\n\\]\n\n\\[\n10I=4176\n\\]\n\n\\[\nI=417.6\n\\]\n\n\\[\n\\boxed{I=417.6}\n\\]\n\n### Calculate \\(J\\)\n\n\\[\nJ=\\frac{I}{2}\n\\]\n\n\\[\nJ=\\frac{417.6}{2}=208.8\n\\]\n\n\\[\n\\boxed{J=208.8}\n\\]\n\n---\n\n## Step 6\n\nGiven:\n\n\\[\n5;\\ K;\\ 700;\\ 500;\\ L\n\\]\n\n### Calculate \\(K\\)\n\n\\[\n500=\\frac{700}{K}\n\\]\n\nTherefore:\n\n\\[\nK=\\frac{700}{500}=1.4\n\\]\n\n\\[\n\\boxed{K=1.4}\n\\]\n\n### Calculate \\(L\\)\n\nTotal activity at Step 6:\n\n\\[\nA_{\\text{total,6}}=5(700)=3500\n\\]\n\nTherefore:\n\n\\[\nL=\\frac{3500}{13050}\\times100\n\\]\n\n\\[\nL=26.8199\\%\n\\]\n\nRounded:\n\n\\[\n\\boxed{L=26.8}\n\\]\n\n---\n\n# Completed purification scheme\n\n| Step | Volume | Protein concentration | Activity | Specific activity | Yield (%) |\n|---|---:|---:|---:|---:|---:|\n| 1 | 1450 | **11.3** | 9 | 0.8 | **100.0** |\n| 2 | 1450 | 8 | **7.9** | **1.0** | 87.5 |\n| 3 | 280 | **2.7** | 30 | 11 | **64.4** |\n| 4 | **5.4** | **6.0** | 900 | 150 | 37 |\n| 5 | 10 | 2 | **417.6** | **208.8** | 32 |\n| 6 | 5 | **1.4** | 700 | 500 | **26.8** |\n\n## Final values\n\n\\[\n\\boxed{\n\\begin{aligned}\nA&=11.3,& B&=100.0,\\\\\nC&=7.9,& D&=1.0,\\\\\nE&=2.7,& F&=64.4,\\\\\nG&=5.4,& H&=6.0,\\\\\nI&=417.6,& J&=208.8,\\\\\nK&=1.4,& L&=26.8.\n\\end{aligned}}\n\\]\n\nUnrounded values were used in subsequent calculations to avoid accumulated rounding errors.",
+      "ground_truth": "Points: 0.5, Item: Recognizes that starting yield is always the maximum hence B = 100.0\nPoints: 0.5, Item: The answer correctly calculate A = 11.3\nPoints: 1.0, Item: The answer correctly calculate C = 7.9 \nPoints: 0.5, Item: The answer correctly calculate D = 1.0\nPoints: 0.5, Item: The answer correctly calculate E = 2.7\nPoints: 0.5, Item: The answer correctly calculate F = 64.4\nPoints: 1.0, Item: The answer correctly calculate G = 5.4\nPoints: 0.5, Item: The answer correctly calculate H = 6.0 or 6\nPoints: 1.0, Item: The answer correctly calculate I = 417.6\nPoints: 0.5, Item: The answer correctly calculate J = 208.8\nPoints: 0.5, Item: The answer correctly calculate K = 1.4 \nPoints: 1.0, Item: The answer correctly calculate L = 26.8\nPoints: 0.5, Item: The answer correctly defines Protein concentration = Activity ÷ Specific Activity\nPoints: 0.5, Item: The answer correctly defines Specific activity = Activity ÷ Protein concentration, not Specific activity = Activity ÷ Protein\nPoints: 0.5, Item: The answer correctly defines Total activity at a given step = Volume × Activity\nPoints: 0.5, Item: The answer correctly defines Yield” (%) = \\[ Total Activity at each step ÷ Total Activity in the first step \\] × 100.\n\nNote that \"Total Activity\" is not same as \"Activity\"",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "## Required formulas\n\nBecause the table gives **volume**, **protein concentration**, **activity**, and **specific activity**, the activity is interpreted as activity per unit volume, such as U/mL.\n\nFor each purification step:\n\n1. **Total protein**\n\\[\nP_{\\text{total}}=V\\times [P]\n\\]\n\n2. **Total enzyme activity**\n\\[\nA_{\\text{total}}=V\\times A\n\\]\n\n3. **Specific activity**\n\\[\nSA=\\frac{A_{\\text{total}}}{P_{\\text{total}}}\n=\\frac{V\\times A}{V\\times[P]}\n=\\frac{A}{[P]}\n\\]\n\nTherefore:\n\\[\nSA=\\frac{\\text{activity}}{\\text{protein concentration}}\n\\]\n\n4. **Yield**\n\\[\n\\text{Yield}(\\%)=\n\\frac{\\text{total activity at a given step}}\n{\\text{total activity at Step 1}}\\times100\n\\]\n\nThe initial total activity is:\n\n\\[\nA_{\\text{total,1}}=1450(9)=13050\n\\]\n\nAll yields are therefore calculated relative to \\(13050\\) activity units.\n\n---\n\n# Step-by-step calculations\n\n## Step 1\n\nGiven:\n\n\\[\n1450;\\ A;\\ 9;\\ 0.8;\\ B\n\\]\n\n### Calculate \\(A\\)\n\n\\[\nSA=\\frac{\\text{activity}}{\\text{protein concentration}}\n\\]\n\nThus:\n\n\\[\n0.8=\\frac{9}{A}\n\\]\n\n\\[\nA=\\frac{9}{0.8}=11.25\n\\]\n\nRounded:\n\n\\[\n\\boxed{A=11.3}\n\\]\n\n### Calculate \\(B\\)\n\nStep 1 is the starting material, so its yield is defined as 100%:\n\n\\[\nB=\\frac{13050}{13050}\\times100=100\\%\n\\]\n\n\\[\n\\boxed{B=100.0}\n\\]\n\n---\n\n## Step 2\n\nGiven:\n\n\\[\n1450;\\ 8;\\ C;\\ D;\\ 87.5\n\\]\n\n### Calculate \\(C\\)\n\nThe total activity at Step 2 is 87.5% of the initial activity:\n\n\\[\nA_{\\text{total,2}}=0.875(13050)=11418.75\n\\]\n\nSince:\n\n\\[\nA_{\\text{total,2}}=1450C\n\\]\n\nthen:\n\n\\[\n1450C=11418.75\n\\]\n\n\\[\nC=\\frac{11418.75}{1450}=7.875\n\\]\n\nRounded:\n\n\\[\n\\boxed{C=7.9}\n\\]\n\n### Calculate \\(D\\)\n\n\\[\nD=\\frac{C}{8}\n\\]\n\nUsing the unrounded value of \\(C\\):\n\n\\[\nD=\\frac{7.875}{8}=0.984375\n\\]\n\nRounded:\n\n\\[\n\\boxed{D=1.0}\n\\]\n\n---\n\n## Step 3\n\nGiven:\n\n\\[\n280;\\ E;\\ 30;\\ 11;\\ F\n\\]\n\n### Calculate \\(E\\)\n\n\\[\n11=\\frac{30}{E}\n\\]\n\nTherefore:\n\n\\[\nE=\\frac{30}{11}=2.7273\n\\]\n\nRounded:\n\n\\[\n\\boxed{E=2.7}\n\\]\n\n### Calculate \\(F\\)\n\nTotal activity at Step 3:\n\n\\[\nA_{\\text{total,3}}=280(30)=8400\n\\]\n\nTherefore:\n\n\\[\nF=\\frac{8400}{13050}\\times100\n\\]\n\n\\[\nF=64.3678\\%\n\\]\n\nRounded:\n\n\\[\n\\boxed{F=64.4}\n\\]\n\n---\n\n## Step 4\n\nGiven:\n\n\\[\nG;\\ H;\\ 900;\\ 150;\\ 37\n\\]\n\n### Calculate \\(H\\)\n\n\\[\n150=\\frac{900}{H}\n\\]\n\nTherefore:\n\n\\[\nH=\\frac{900}{150}=6\n\\]\n\n\\[\n\\boxed{H=6.0}\n\\]\n\n### Calculate \\(G\\)\n\nA 37% yield means:\n\n\\[\n\\frac{G(900)}{13050}\\times100=37\n\\]\n\nEquivalently:\n\n\\[\nG(900)=0.37(13050)\n\\]\n\n\\[\nG(900)=4828.5\n\\]\n\n\\[\nG=\\frac{4828.5}{900}=5.365\n\\]\n\nRounded:\n\n\\[\n\\boxed{G=5.4}\n\\]\n\n---\n\n## Step 5\n\nGiven:\n\n\\[\n10;\\ 2;\\ I;\\ J;\\ 32\n\\]\n\n### Calculate \\(I\\)\n\nA 32% yield means:\n\n\\[\n\\frac{10I}{13050}\\times100=32\n\\]\n\nThus:\n\n\\[\n10I=0.32(13050)\n\\]\n\n\\[\n10I=4176\n\\]\n\n\\[\nI=417.6\n\\]\n\n\\[\n\\boxed{I=417.6}\n\\]\n\n### Calculate \\(J\\)\n\n\\[\nJ=\\frac{I}{2}\n\\]\n\n\\[\nJ=\\frac{417.6}{2}=208.8\n\\]\n\n\\[\n\\boxed{J=208.8}\n\\]\n\n---\n\n## Step 6\n\nGiven:\n\n\\[\n5;\\ K;\\ 700;\\ 500;\\ L\n\\]\n\n### Calculate \\(K\\)\n\n\\[\n500=\\frac{700}{K}\n\\]\n\nTherefore:\n\n\\[\nK=\\frac{700}{500}=1.4\n\\]\n\n\\[\n\\boxed{K=1.4}\n\\]\n\n### Calculate \\(L\\)\n\nTotal activity at Step 6:\n\n\\[\nA_{\\text{total,6}}=5(700)=3500\n\\]\n\nTherefore:\n\n\\[\nL=\\frac{3500}{13050}\\times100\n\\]\n\n\\[\nL=26.8199\\%\n\\]\n\nRounded:\n\n\\[\n\\boxed{L=26.8}\n\\]\n\n---\n\n# Completed purification scheme\n\n| Step | Volume | Protein concentration | Activity | Specific activity | Yield (%) |\n|---|---:|---:|---:|---:|---:|\n| 1 | 1450 | **11.3** | 9 | 0.8 | **100.0** |\n| 2 | 1450 | 8 | **7.9** | **1.0** | 87.5 |\n| 3 | 280 | **2.7** | 30 | 11 | **64.4** |\n| 4 | **5.4** | **6.0** | 900 | 150 | 37 |\n| 5 | 10 | 2 | **417.6** | **208.8** | 32 |\n| 6 | 5 | **1.4** | 700 | 500 | **26.8** |\n\n## Final values\n\n\\[\n\\boxed{\n\\begin{aligned}\nA&=11.3,& B&=100.0,\\\\\nC&=7.9,& D&=1.0,\\\\\nE&=2.7,& F&=64.4,\\\\\nG&=5.4,& H&=6.0,\\\\\nI&=417.6,& J&=208.8,\\\\\nK&=1.4,& L&=26.8.\n\\end{aligned}}\n\\]\n\nUnrounded values were used in subsequent calculations to avoid accumulated rounding errors.",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 30217.276819050312,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "Context: Specific activity and yield of proteins are crucial in determining the purification scheme of an enzyme\nQuestion: Fill in the missing numbers in the missing purification scheme. Note that each step has 5 columns (Volume; Protein concentration; Activity; Specific activity; Yield) in the order listed. Define the required formulas to determine the missing numbers.\n\nStep 1\n\n1450; A; 9; 0.8; B\n\nStep 2\n\n1450; 8; C; D; 87.5\n\nStep 3\n\n280; E; 30; 11; F\n\nStep 4\n\nG; H; 900; 150; 37\n\nStep 5\n\n10; 2; I; J; 32\n\nStep 6\n\n5; K; 700; 500; L\n\nUse the data to calculate the missing values for the letters and round off to 1 decimal place.\n\nThink step by step and solve the problem below. In your answer, you should include all intermediate derivations, formulas, important steps, and justifications for how you arrived at your answer. Be as detailed as possible in your response.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 15:08:53.122807+08:00",
+            "finished_at": "2026-08-17 15:09:23.382733+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 15:08:53.122807+08:00",
+        "finished_at": "2026-08-17 15:09:23.382733+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_research_rubric",
+          "correct": true,
+          "total_score": 10.0,
+          "passing_threshold": 7.0,
+          "rubric_items": [
+            {
+              "item": "Starting yield B = 100.0",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Explicitly stated Step 1 yield is 100% and computed B = 100.0."
+            },
+            {
+              "item": "A = 11.3",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Used SA = Activity ÷ Protein concentration to get A = 9/0.8 = 11.25 → 11.3."
+            },
+            {
+              "item": "C = 7.9",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Used yield to compute total activity then divided by volume: 11418.75/1450 = 7.875 → 7.9."
+            },
+            {
+              "item": "D = 1.0",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Computed D = C/8 = 7.875/8 = 0.9844 → 1.0."
+            },
+            {
+              "item": "E = 2.7",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "From SA relation: E = 30/11 = 2.727 → 2.7."
+            },
+            {
+              "item": "F = 64.4",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Computed yield = (280×30)/13050 ×100 = 64.3678% → 64.4."
+            },
+            {
+              "item": "G = 5.4",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "From yield 37%: G×900 = 0.37×13050 ⇒ G = 4828.5/900 = 5.365 → 5.4."
+            },
+            {
+              "item": "H = 6.0",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Used SA relation: H = 900/150 = 6.0."
+            },
+            {
+              "item": "I = 417.6",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "From yield 32%: 10×I = 0.32×13050 ⇒ I = 4176/10 = 417.6."
+            },
+            {
+              "item": "J = 208.8",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Computed J = I/2 = 417.6/2 = 208.8."
+            },
+            {
+              "item": "K = 1.4",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Used SA relation: K = 700/500 = 1.4."
+            },
+            {
+              "item": "L = 26.8",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Computed yield = (5×700)/13050 ×100 = 26.8199% → 26.8."
+            },
+            {
+              "item": "Define Protein concentration = Activity ÷ Specific Activity",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Applied and implicitly defined via 0.8 = 9/A ⇒ Protein conc. = Activity/SA."
+            },
+            {
+              "item": "Define Specific activity = Activity ÷ Protein concentration",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Explicitly wrote SA = Activity ÷ Protein concentration."
+            },
+            {
+              "item": "Define Total activity = Volume × Activity",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Explicitly defined A_total = V × Activity."
+            },
+            {
+              "item": "Define Yield formula",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Explicitly defined Yield (%) = (Total Activity step / Total Activity step 1) × 100."
+            }
+          ],
+          "summary": "All requested values were computed correctly with proper rounding and the key formulas for specific activity, total activity, and yield were stated and applied. The response earns full credit."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 1,
+            "total_tool_calls": 0,
+            "avg_tool_calls_per_step": 0.0,
+            "unique_tool_count": 0,
+            "tool_names": [],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 1,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 1,
+            "mean_ms": 30217.3,
+            "p50_ms": 30217.3,
+            "p90_ms": 30217.3,
+            "p95_ms": 30217.3,
+            "max_ms": 30217.3
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {},
+          "error": "no env_action_ms data in trajectory"
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 15:08:53.122807+08:00",
+            "finished_at": "2026-08-17 15:09:23.382733+08:00",
+            "duration_seconds": 30.26,
+            "total_steps": 1
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 0,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_tools": 0,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 0,
+            "total_steps": 1
+          },
+          "score": 0
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1107 @@
+{
+  "task_id": "frontierscience_research_0000",
+  "category": "research",
+  "correct": true,
+  "solved_at": 1,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": true,
+      "final_answer": "# 1. Weak-value amplification and the meter response\n\nLet the system used for preselection and postselection be called the **ancilla**, and let the readout system be the **meter**. Suppose they interact impulsively through\n\n\\[\n\\hat H_{\\mathrm{int}}\n =\\hbar g\\,\\hat A\\otimes \\hat F\\,\\delta(t-t_0),\n\\]\n\nwhere\n\n- \\(g\\) is the small parameter to be estimated,\n- \\(\\hat A\\) is an ancilla observable,\n- \\(\\hat F\\) generates the response of the meter.\n\nIf the initial joint state is\n\n\\[\n|\\Psi_i\\rangle|\\phi\\rangle,\n\\]\n\nthe state immediately after the interaction is\n\n\\[\n|\\Phi_g\\rangle\n=e^{-ig\\hat A\\otimes\\hat F}|\\Psi_i\\rangle|\\phi\\rangle.\n\\]\n\nPostselecting the ancilla in \\(|\\Psi_f\\rangle\\) produces the unnormalized meter state\n\n\\[\n|\\widetilde\\phi'\\rangle\n=\\langle\\Psi_f|e^{-ig\\hat A\\otimes\\hat F}|\\Psi_i\\rangle|\\phi\\rangle\n\\equiv \\hat M|\\phi\\rangle,\n\\]\n\nwhere\n\n\\[\n\\hat M=\\langle\\Psi_f|e^{-ig\\hat A\\otimes\\hat F}|\\Psi_i\\rangle.\n\\]\n\nThe normalized conditional meter state is\n\n\\[\n|\\phi'\\rangle=\\frac{\\hat M|\\phi\\rangle}\n{\\sqrt{\\langle\\phi|\\hat M^\\dagger\\hat M|\\phi\\rangle}},\n\\]\n\nand the probability of successful postselection is\n\n\\[\nP_s=\\langle\\phi|\\hat M^\\dagger\\hat M|\\phi\\rangle.\n\\]\n\nIn the weak-coupling limit,\n\n\\[\nP_s\\simeq |\\langle\\Psi_f|\\Psi_i\\rangle|^2.\n\\]\n\nThe weak value of \\(\\hat A\\) is\n\n\\[\n\\boxed{\nA_w=\\frac{\\langle\\Psi_f|\\hat A|\\Psi_i\\rangle}\n{\\langle\\Psi_f|\\Psi_i\\rangle}.\n}\n\\]\n\nA large weak value is obtained when the preselected and postselected states are nearly orthogonal.\n\n## 1.1 Second-order expansion\n\nIntroduce the second weak moment\n\n\\[\n(A^2)_w\n=\n\\frac{\\langle\\Psi_f|\\hat A^2|\\Psi_i\\rangle}\n{\\langle\\Psi_f|\\Psi_i\\rangle}.\n\\]\n\nExpanding the measurement operator to second order gives\n\n\\[\n\\hat M\n=\n\\langle\\Psi_f|\\Psi_i\\rangle\n\\left[\n1-igA_w\\hat F\n-\\frac{g^2}{2}(A^2)_w\\hat F^2\n+O(g^3)\n\\right].\n\\]\n\nFor an arbitrary Hermitian meter observable \\(\\hat R\\),\n\n\\[\n\\langle\\hat R\\rangle_{|\\phi'\\rangle}\n=\n\\frac{\\langle\\phi|\\hat M^\\dagger\\hat R\\hat M|\\phi\\rangle}\n{\\langle\\phi|\\hat M^\\dagger\\hat M|\\phi\\rangle}.\n\\]\n\nAssume that the initial meter is unbiased,\n\n\\[\n\\langle\\hat R\\rangle_\\phi=0,\n\\qquad\n\\langle\\hat F\\rangle_\\phi=0.\n\\]\n\nDefine\n\n\\[\n\\alpha=\\langle\\hat R\\hat F\\rangle_\\phi,\n\\qquad\n\\beta=\\langle\\hat F\\hat R\\hat F\\rangle_\\phi,\n\\qquad\n\\sigma^2=\\langle\\hat F^2\\rangle_\\phi.\n\\]\n\nThe complete numerator through second order is\n\n\\[\n\\begin{aligned}\n\\langle\\phi|\\hat M^\\dagger\\hat R\\hat M|\\phi\\rangle\n\\big/|\\langle\\Psi_f|\\Psi_i\\rangle|^2\n={}&\n2g\\,\\operatorname{Im}(\\alpha A_w)\n+g^2|A_w|^2\\beta\n\\\\\n&-\\frac{g^2}{2}\n\\left[\n(A^2)_w\\langle\\hat R\\hat F^2\\rangle_\\phi\n+(A^2)_w^*\\langle\\hat F^2\\hat R\\rangle_\\phi\n\\right]\n+O(g^3),\n\\end{aligned}\n\\]\n\nwhile the denominator is\n\n\\[\n\\begin{aligned}\n\\langle\\phi|\\hat M^\\dagger\\hat M|\\phi\\rangle\n\\big/|\\langle\\Psi_f|\\Psi_i\\rangle|^2\n={}&\n1+g^2\n\\left[\n|A_w|^2-\\operatorname{Re}(A^2)_w\n\\right]\\sigma^2\n+O(g^3).\n\\end{aligned}\n\\]\n\nFor an anomalously large weak value, the terms proportional to \\(|A_w|^2\\) dominate the terms involving \\((A^2)_w\\). Keeping the dominant second-order terms gives\n\n\\[\n\\boxed{\n\\langle\\hat R\\rangle_{|\\phi'\\rangle}\n\\approx\n\\frac{\n2g\\,\\operatorname{Im}(\\alpha A_w)\n+g^2\\beta |A_w|^2\n}{\n1+g^2\\sigma^2|A_w|^2\n}.\n}\n\\]\n\nThe denominator describes the nonlinear saturation that eventually limits the amplification.\n\nIf the second-order terms can be neglected, then\n\n\\[\n\\langle\\hat R\\rangle_{|\\phi'\\rangle}\n\\approx\n2g\\,\\operatorname{Im}(\\alpha A_w).\n\\]\n\nSince\n\n\\[\n\\operatorname{Im}(\\alpha A_w)\n=\n\\operatorname{Re}(A_w)\\operatorname{Im}(\\alpha)\n+\n\\operatorname{Im}(A_w)\\operatorname{Re}(\\alpha),\n\\]\n\nthe linear-response result is\n\n\\[\n\\boxed{\n\\langle\\hat R\\rangle_{|\\phi'\\rangle}\n\\approx\n2g\\left[\n\\operatorname{Re}(A_w)\\operatorname{Im}(\\alpha)\n+\n\\operatorname{Im}(A_w)\\operatorname{Re}(\\alpha)\n\\right].\n}\n\\]\n\nThus the slope of the detector response with respect to \\(g\\) is amplified by \\(A_w\\).\n\nThe relevant validity condition is approximately\n\n\\[\n\\boxed{\ng|A_w|\\sqrt{\\operatorname{Var}(\\hat F)}\\ll 1.\n}\n\\]\n\n### Simple qubit-meter example\n\nFor\n\n\\[\n|\\phi\\rangle=|+\\rangle,\n\\qquad\n\\hat F=\\hat R=\\sigma_z,\n\\]\n\none has\n\n\\[\n\\alpha=1,\\qquad \\beta=0,\\qquad \\sigma^2=1,\n\\]\n\nso\n\n\\[\n\\boxed{\n\\langle\\sigma_z\\rangle_{\\phi'}\n\\approx\n\\frac{2g\\,\\operatorname{Im}A_w}\n{1+g^2|A_w|^2}\n\\approx 2g\\,\\operatorname{Im}A_w\n}\n\\]\n\nin the linear regime.\n\nFor a single ancilla prepared in \\(|+\\rangle\\) and postselected in\n\n\\[\n|\\Psi_f\\rangle\n=\nR_z(2\\epsilon)|-\\rangle\n=\n\\frac{e^{-i\\epsilon}|0\\rangle-e^{i\\epsilon}|1\\rangle}{\\sqrt2},\n\\]\n\nwith \\(\\hat A=\\sigma_z\\),\n\n\\[\nP_s=\\sin^2\\epsilon\\simeq \\epsilon^2,\n\\]\n\nand\n\n\\[\nA_w=i\\cot\\epsilon\\simeq \\frac{i}{\\epsilon}.\n\\]\n\nTherefore\n\n\\[\nP_s|A_w|^2\\simeq 1.\n\\]\n\nThis is the usual tradeoff: a weak value of order \\(1/\\epsilon\\) costs a success probability of order \\(\\epsilon^2\\).\n\n---\n\n# 2. Entanglement-enhanced postselection probability at fixed weak value\n\n## 2.1 Relation between \\(A_w\\) and \\(P_s\\)\n\nFix an initial ancilla state \\(|\\Psi_i\\rangle\\) and a desired weak value \\(A_w\\). The definition of the weak value implies\n\n\\[\n\\langle\\Psi_f|\\hat A|\\Psi_i\\rangle\n=\nA_w\\langle\\Psi_f|\\Psi_i\\rangle,\n\\]\n\nor equivalently,\n\n\\[\n\\boxed{\n\\langle\\Psi_f|(\\hat A-A_w)|\\Psi_i\\rangle=0.\n}\n\\]\n\nThus the postselection state must be orthogonal to\n\n\\[\n|v\\rangle=(\\hat A-A_w)|\\Psi_i\\rangle.\n\\]\n\nThe success probability, in the weak-coupling limit, is\n\n\\[\nP_s\\simeq |\\langle\\Psi_f|\\Psi_i\\rangle|^2.\n\\]\n\nTo maximize this overlap subject to \\(\\langle\\Psi_f|v\\rangle=0\\), choose \\(|\\Psi_f\\rangle\\) parallel to the projection of \\(|\\Psi_i\\rangle\\) onto the subspace orthogonal to \\(|v\\rangle\\):\n\n\\[\n|\\Psi_{f,\\mathrm{opt}}\\rangle\n\\propto\n|\\Psi_i\\rangle\n-\n|v\\rangle\\frac{\\langle v|\\Psi_i\\rangle}{\\langle v|v\\rangle}.\n\\]\n\nSince\n\n\\[\n\\langle v|v\\rangle\n=\n\\langle\\hat A^2\\rangle_i\n-2\\langle\\hat A\\rangle_i\\operatorname{Re}A_w\n+|A_w|^2\n\\]\n\nand\n\n\\[\n|\\langle v|\\Psi_i\\rangle|^2\n=\n|\\langle\\hat A\\rangle_i-A_w^*|^2,\n\\]\n\nthe maximum probability is\n\n\\[\n\\begin{aligned}\nP_{s,\\max}\n&=\n1-\\frac{|\\langle v|\\Psi_i\\rangle|^2}{\\langle v|v\\rangle}\n\\\\\n&=\n\\boxed{\n\\frac{\\operatorname{Var}(\\hat A)_i}\n{\n\\langle\\hat A^2\\rangle_i\n-2\\langle\\hat A\\rangle_i\\operatorname{Re}A_w\n+|A_w|^2\n}\n}.\n\\end{aligned}\n\\]\n\nFor an anomalous weak value much larger than the eigenvalues of \\(\\hat A\\),\n\n\\[\n|A_w|\\gg \\|\\hat A\\|,\n\\]\n\nthis becomes\n\n\\[\n\\boxed{\nP_{s,\\max}\\approx\n\\frac{\\operatorname{Var}(\\hat A)_i}{|A_w|^2}.\n}\n\\]\n\nTherefore, at a fixed large weak value, maximizing the success probability is equivalent to maximizing the variance of the coupling observable in the initial ancilla state.\n\n---\n\n## 2.2 Coupling \\(n\\) ancillas coherently to one meter\n\nLet the meter interact with \\(n\\) ancillas through the collective observable\n\n\\[\n\\boxed{\n\\hat A=\\sum_{k=1}^n\\hat A_k,\n}\n\\]\n\nwhere\n\n\\[\n\\hat A_k\n=\n\\hat 1\\otimes\\cdots\\otimes\n\\hat a\n\\otimes\\cdots\\otimes\\hat 1\n\\]\n\nacts as \\(\\hat a\\) on ancilla \\(k\\).\n\nThe interaction Hamiltonian is\n\n\\[\n\\hat H_{\\mathrm{int}}\n=\n\\hbar g\n\\left(\\sum_{k=1}^n\\hat A_k\\right)\n\\otimes\\hat F\\,\\delta(t-t_0).\n\\]\n\nThe post-interaction joint state is therefore\n\n\\[\n\\boxed{\n|\\Phi_g\\rangle\n=\n\\exp\\left[\n-ig\\left(\\sum_{k=1}^n\\hat A_k\\right)\\otimes\\hat F\n\\right]\n|\\Psi_i\\rangle|\\phi\\rangle.\n}\n\\]\n\nBecause all \\(\\hat A_k\\) commute, the coupling may be implemented either collectively or as a sequence of interactions with the same meter:\n\n\\[\ne^{-ig(\\sum_k\\hat A_k)\\otimes\\hat F}\n=\n\\prod_{k=1}^n\ne^{-ig\\hat A_k\\otimes\\hat F}.\n\\]\n\nThe important point is that the ancillas must be prepared and postselected **jointly**, rather than measured independently.\n\nSuppose \\(\\lambda_{\\min}\\) and \\(\\lambda_{\\max}\\) are the minimum and maximum eigenvalues of \\(\\hat a\\). Then the extremal eigenvalues of the collective operator are\n\n\\[\n\\Lambda_{\\min}=n\\lambda_{\\min},\n\\qquad\n\\Lambda_{\\max}=n\\lambda_{\\max},\n\\]\n\nwith eigenstates\n\n\\[\n|\\Lambda_{\\min}\\rangle=|\\lambda_{\\min}\\rangle^{\\otimes n},\n\\qquad\n|\\Lambda_{\\max}\\rangle=|\\lambda_{\\max}\\rangle^{\\otimes n}.\n\\]\n\nFor any Hermitian operator with spectral range\n\\(\\Lambda_{\\max}-\\Lambda_{\\min}\\), the maximum possible variance is\n\n\\[\n\\max_{|\\Psi_i\\rangle}\\operatorname{Var}(\\hat A)\n=\n\\frac{(\\Lambda_{\\max}-\\Lambda_{\\min})^2}{4}.\n\\]\n\nHence\n\n\\[\n\\boxed{\n\\max_{|\\Psi_i\\rangle}\\operatorname{Var}(\\hat A)\n=\n\\frac{n^2}{4}\n(\\lambda_{\\max}-\\lambda_{\\min})^2.\n}\n\\]\n\nThis maximum is attained by the GHZ-like state\n\n\\[\n\\boxed{\n|\\Psi_i\\rangle\n=\n\\frac{\n|\\lambda_{\\max}\\rangle^{\\otimes n}\n+\ne^{i\\theta}|\\lambda_{\\min}\\rangle^{\\otimes n}\n}{\\sqrt2}.\n}\n\\]\n\nFor this state,\n\n\\[\n\\langle\\hat A\\rangle_i\n=\n\\frac{n}{2}(\\lambda_{\\max}+\\lambda_{\\min}),\n\\]\n\nand\n\n\\[\n\\operatorname{Var}(\\hat A)_i\n=\n\\frac{n^2}{4}(\\lambda_{\\max}-\\lambda_{\\min})^2.\n\\]\n\nUsing the preceding projection argument, an optimal joint postselection state for a specified \\(A_w\\) is\n\n\\[\n\\boxed{\n\\begin{aligned}\n|\\Psi_f\\rangle\\propto{}&\n-\\bigl(n\\lambda_{\\min}-A_w^*\\bigr)\n|\\lambda_{\\max}\\rangle^{\\otimes n}\n\\\\\n&+\ne^{i\\theta}\n\\bigl(n\\lambda_{\\max}-A_w^*\\bigr)\n|\\lambda_{\\min}\\rangle^{\\otimes n}.\n\\end{aligned}\n}\n\\]\n\nSubstitution verifies that\n\n\\[\n\\frac{\\langle\\Psi_f|\\hat A|\\Psi_i\\rangle}\n{\\langle\\Psi_f|\\Psi_i\\rangle}\n=A_w.\n\\]\n\nThe maximum success probability in the anomalous regime is therefore\n\n\\[\n\\boxed{\nP_{s,\\mathrm{ent}}\n\\approx\n\\frac{n^2(\\lambda_{\\max}-\\lambda_{\\min})^2}\n{4|A_w|^2}.\n}\n\\]\n\n## 2.3 Comparison with \\(n\\) independent trials\n\nFor one ancilla, the maximum variance is\n\n\\[\n\\operatorname{Var}(\\hat a)_{\\max}\n=\n\\frac{(\\lambda_{\\max}-\\lambda_{\\min})^2}{4},\n\\]\n\nand hence\n\n\\[\nP_s^{(1)}\n\\approx\n\\frac{(\\lambda_{\\max}-\\lambda_{\\min})^2}\n{4|A_w|^2}.\n\\]\n\nUsing \\(n\\) independent ancillas, the probability that at least one postselection succeeds is\n\n\\[\nP_s^{\\mathrm{ind}}(n)\n=\n1-(1-P_s^{(1)})^n.\n\\]\n\nFor \\(P_s^{(1)}\\ll1\\),\n\n\\[\nP_s^{\\mathrm{ind}}(n)\n\\approx nP_s^{(1)}\n\\approx\n\\frac{n(\\lambda_{\\max}-\\lambda_{\\min})^2}\n{4|A_w|^2}.\n\\]\n\nConsequently,\n\n\\[\n\\boxed{\n\\frac{P_{s,\\mathrm{ent}}}{P_s^{\\mathrm{ind}}(n)}\n\\approx n.\n}\n\\]\n\nThus entangling and jointly postselecting \\(n\\) ancillas increases the postselection probability by a factor \\(n\\) compared with \\(n\\) uncorrelated attempts, while preserving the same weak value.\n\nNotice the two different scalings:\n\n\\[\nP_{s,\\mathrm{ent}}\\sim n^2,\n\\qquad\nP_s^{\\mathrm{ind}}(n)\\sim n.\n\\]\n\nThe factor-\\(n\\) advantage is the ratio of these two probabilities.\n\n---\n\n## 2.4 Explicit qubit construction\n\nTake\n\n\\[\n\\hat a=\\sigma_z,\n\\qquad\n\\hat A=\\sum_{k=1}^n\\sigma_z^{(k)}.\n\\]\n\nThen\n\n\\[\n\\lambda_{\\max}=+1,\\qquad \\lambda_{\\min}=-1,\n\\]\n\nand the optimal initial state is\n\n\\[\n\\boxed{\n|\\Psi_i\\rangle\n=\n\\frac{|0\\rangle^{\\otimes n}+|1\\rangle^{\\otimes n}}{\\sqrt2}.\n}\n\\]\n\nIt satisfies\n\n\\[\n\\langle\\hat A\\rangle_i=0,\n\\qquad\n\\langle\\hat A^2\\rangle_i\n=\n\\operatorname{Var}(\\hat A)_i=n^2.\n\\]\n\nAn optimal postselection state for a prescribed \\(A_w\\) is\n\n\\[\n\\boxed{\n|\\Psi_f\\rangle\n=\n\\frac{\n(n+A_w^*)|0\\rangle^{\\otimes n}\n+\n(n-A_w^*)|1\\rangle^{\\otimes n}\n}{\n\\sqrt{2(n^2+|A_w|^2)}\n}.\n}\n\\]\n\nIt obeys\n\n\\[\n\\frac{\\langle\\Psi_f|\\hat A|\\Psi_i\\rangle}\n{\\langle\\Psi_f|\\Psi_i\\rangle}=A_w,\n\\]\n\nand, at \\(g=0\\),\n\n\\[\n\\boxed{\nP_s\n=\n|\\langle\\Psi_f|\\Psi_i\\rangle|^2\n=\n\\frac{n^2}{n^2+|A_w|^2}.\n}\n\\]\n\nFor \\(|A_w|\\gg n\\),\n\n\\[\nP_s\\approx \\frac{n^2}{|A_w|^2}.\n\\]\n\nIf \\(A_w\\simeq i/\\epsilon\\), then\n\n\\[\nP_{s,\\mathrm{ent}}\\simeq n^2\\epsilon^2.\n\\]\n\nBy contrast, \\(n\\) independent single-ancilla trials give\n\n\\[\nP_s^{\\mathrm{ind}}(n)\\simeq n\\epsilon^2.\n\\]\n\nAgain, the entangled protocol is better by a factor \\(n\\).\n\nThe anomalous-value approximation and linear-response condition require a nonempty window approximately of the form\n\n\\[\n\\boxed{\nn\\ll |A_w|\n\\ll \\frac{1}{g\\sqrt{\\operatorname{Var}(\\hat F)}}.\n}\n\\]\n\nThus increasing \\(n\\) also demands a correspondingly weaker interaction.\n\n---\n\n# 3. Fixed postselection probability: increasing the weak value\n\nWe now reverse the optimization. Keep \\(P_s\\) fixed and maximize \\(|A_w|\\).\n\nAny normalized postselection state with\n\n\\[\n|\\langle\\Psi_f|\\Psi_i\\rangle|^2=P_s\n\\]\n\ncan, after choosing an appropriate overall phase, be written as\n\n\\[\n\\boxed{\n|\\Psi_f\\rangle\n=\n\\sqrt{P_s}\\,|\\Psi_i\\rangle\n+\n\\sqrt{1-P_s}\\,e^{i\\theta}|\\Psi_i^\\perp\\rangle,\n}\n\\]\n\nwhere\n\n\\[\n\\langle\\Psi_i^\\perp|\\Psi_i\\rangle=0.\n\\]\n\nThe weak value is then\n\n\\[\n\\begin{aligned}\nA_w\n&=\n\\frac{\\langle\\Psi_f|\\hat A|\\Psi_i\\rangle}\n{\\langle\\Psi_f|\\Psi_i\\rangle}\n\\\\\n&=\n\\boxed{\n\\langle\\hat A\\rangle_i\n+\n\\sqrt{\\frac{1-P_s}{P_s}}\\,\ne^{-i\\theta}\n\\langle\\Psi_i^\\perp|\\hat A|\\Psi_i\\rangle.\n}\n\\end{aligned}\n\\]\n\nDecompose\n\n\\[\n\\hat A|\\Psi_i\\rangle\n=\n\\langle\\hat A\\rangle_i|\\Psi_i\\rangle\n+\n\\left(\\hat A-\\langle\\hat A\\rangle_i\\right)|\\Psi_i\\rangle.\n\\]\n\nThe second term is orthogonal to \\(|\\Psi_i\\rangle\\), and its squared norm is\n\n\\[\n\\left\\|\n(\\hat A-\\langle\\hat A\\rangle_i)|\\Psi_i\\rangle\n\\right\\|^2\n=\n\\operatorname{Var}(\\hat A)_i.\n\\]\n\nBy the Cauchy–Schwarz inequality,\n\n\\[\n\\left|\n\\langle\\Psi_i^\\perp|\\hat A|\\Psi_i\\rangle\n\\right|\n\\le\n\\sqrt{\\operatorname{Var}(\\hat A)_i}.\n\\]\n\nEquality is obtained for\n\n\\[\n\\boxed{\n|\\Psi_i^\\perp\\rangle\n=\n\\frac{\n(\\hat A-\\langle\\hat A\\rangle_i)|\\Psi_i\\rangle\n}{\n\\sqrt{\\operatorname{Var}(\\hat A)_i}\n}.\n}\n\\]\n\nThe phase \\(\\theta\\) can then be chosen to align the anomalous term with the desired complex direction. In the large-weak-value, small-\\(P_s\\) regime, the ordinary expectation \\(\\langle\\hat A\\rangle_i\\) can be neglected, giving\n\n\\[\n\\boxed{\n|A_w|_{\\max}^2\n\\approx\n\\frac{1-P_s}{P_s}\\operatorname{Var}(\\hat A)_i\n\\approx\n\\frac{\\operatorname{Var}(\\hat A)_i}{P_s}.\n}\n\\]\n\nTherefore,\n\n\\[\n\\boxed{\n|A_w|_{\\max}\n\\approx\n\\sqrt{\\frac{\\operatorname{Var}(\\hat A)_i}{P_s}}.\n}\n\\]\n\nUsing the maximally entangled state,\n\n\\[\n\\operatorname{Var}(\\hat A)_{\\max}\n=\n\\frac{n^2}{4}\n(\\lambda_{\\max}-\\lambda_{\\min})^2,\n\\]\n\nso\n\n\\[\n\\boxed{\n|A_w|_{\\max}\n\\approx\n\\frac{n(\\lambda_{\\max}-\\lambda_{\\min})}\n{2\\sqrt{P_s}}.\n}\n\\]\n\nRelative to a single ancilla at the same success probability, this is a factor-\\(n\\) enhancement.\n\nFor the qubit choice \\(\\hat a=\\sigma_z\\),\n\n\\[\n\\boxed{\n|A_w|_{\\max}\n=\nn\\sqrt{\\frac{1-P_s}{P_s}}\n\\approx \\frac{n}{\\sqrt{P_s}}.\n}\n\\]\n\nA benchmark detail is worth noting: relative to **one** unentangled ancilla, the enhancement at fixed \\(P_s\\) is \\(n\\). Relative to a resource-matched protocol involving \\(n\\) independent attempts and a fixed total probability of at least one success, the corresponding weak-value advantage scales as \\(\\sqrt n\\).\n\n---\n\n# 4. Quantum Fisher information before and after postselection\n\n## 4.1 Fisher information in the complete post-interaction state\n\nFor a pure state \\(|\\Phi_g\\rangle\\), the quantum Fisher information is\n\n\\[\nI(g)\n=\n4\\left[\n\\langle\\partial_g\\Phi_g|\\partial_g\\Phi_g\\rangle\n-\n|\\langle\\Phi_g|\\partial_g\\Phi_g\\rangle|^2\n\\right].\n\\]\n\nHere\n\n\\[\n|\\Phi_g\\rangle\n=\ne^{-ig\\hat A\\otimes\\hat F}\n|\\Psi_i\\rangle|\\phi\\rangle,\n\\]\n\nso\n\n\\[\n\\frac{\\partial}{\\partial g}|\\Phi_g\\rangle\n=\n-i\\hat A\\otimes\\hat F|\\Phi_g\\rangle.\n\\]\n\nSince the generator is independent of \\(g\\),\n\n\\[\n\\boxed{\nI(g)\n=\n4\\,\\operatorname{Var}_{\\Psi_i,\\phi}\n(\\hat A\\otimes\\hat F).\n}\n\\]\n\nFor the initial product state,\n\n\\[\n\\langle\\hat A\\otimes\\hat F\\rangle\n=\n\\langle\\hat A\\rangle_i\\langle\\hat F\\rangle_\\phi\n\\]\n\nand\n\n\\[\n\\langle(\\hat A\\otimes\\hat F)^2\\rangle\n=\n\\langle\\hat A^2\\rangle_i\\langle\\hat F^2\\rangle_\\phi.\n\\]\n\nTherefore\n\n\\[\n\\boxed{\nI(g)\n=\n4\\left[\n\\langle\\hat A^2\\rangle_i\\langle\\hat F^2\\rangle_\\phi\n-\n\\langle\\hat A\\rangle_i^2\\langle\\hat F\\rangle_\\phi^2\n\\right].\n}\n\\]\n\nFor an unbiased meter,\n\n\\[\n\\langle\\hat F\\rangle_\\phi=0,\n\\]\n\nthis simplifies to\n\n\\[\n\\boxed{\nI(g)\n=\n4\\langle\\hat A^2\\rangle_i\n\\operatorname{Var}(\\hat F)_\\phi.\n}\n\\]\n\n---\n\n## 4.2 Information retained in the successful branch\n\nLet\n\n\\[\n|\\chi_g\\rangle\n=\n\\sqrt{P_s(g)}\\,|\\phi'(g)\\rangle\n\\]\n\ndenote the subnormalized successful branch. The meter information retained in this branch is the success-probability-weighted QFI of the normalized conditional state. In the weak-interaction regime,\n\n\\[\n|\\chi_g\\rangle\n\\propto\n\\langle\\Psi_f|\\Psi_i\\rangle\n\\left(1-igA_w\\hat F+\\cdots\\right)|\\phi\\rangle.\n\\]\n\nTo leading order, the conditional meter therefore responds as if its generator were \\(A_w\\hat F\\). For an unbiased meter,\n\n\\[\nI'(g)\n\\approx\n4P_s|A_w|^2\\operatorname{Var}(\\hat F).\n\\]\n\nKeeping the leading nonlinear correction gives\n\n\\[\n\\boxed{\nI'(g)\n\\approx\n4P_s|A_w|^2\n\\left[\n\\operatorname{Var}(\\hat F)\n-\n|gA_w|^2\\langle\\hat F^2\\rangle^2\n\\right].\n}\n\\]\n\nWhen \\(\\langle\\hat F\\rangle=0\\), one has\n\\(\\langle\\hat F^2\\rangle=\\operatorname{Var}(\\hat F)\\), so\n\n\\[\nI'(g)\n\\approx\n4P_s|A_w|^2\\operatorname{Var}(\\hat F)\n\\left[\n1-|gA_w|^2\\operatorname{Var}(\\hat F)\n\\right].\n\\]\n\nFor the probability-maximizing postselection,\n\n\\[\nP_s|A_w|^2\n\\approx\n\\operatorname{Var}(\\hat A)_i.\n\\]\n\nThus\n\n\\[\nI'(g)\n\\approx\n4\\operatorname{Var}(\\hat A)_i\n\\operatorname{Var}(\\hat F)\n\\left[\n1-|gA_w|^2\\operatorname{Var}(\\hat F)\n\\right].\n\\]\n\nComparing this with\n\n\\[\nI(g)=\n4\\langle\\hat A^2\\rangle_i\n\\operatorname{Var}(\\hat F),\n\\]\n\ndefine\n\n\\[\n\\boxed{\n\\eta=\n\\frac{\\operatorname{Var}(\\hat A)_i}\n{\\langle\\hat A^2\\rangle_i}\n=\n1-\\frac{\\langle\\hat A\\rangle_i^2}\n{\\langle\\hat A^2\\rangle_i}.\n}\n\\]\n\nThen\n\n\\[\n\\boxed{\nI'(g)\n\\approx\n\\eta I(g)\n\\left[\n1-|gA_w|^2\\operatorname{Var}(\\hat F)\n\\right]\n\\le I(g).\n}\n\\]\n\nSeveral facts follow immediately:\n\n1. Postselection cannot increase the QFI beyond that in the full joint state.\n2. In general, the successful branch retains the fraction \\(\\eta\\) of the total QFI in the linear regime.\n3. If\n   \\[\n   \\langle\\hat A\\rangle_i=0,\n   \\]\n   then\n   \\[\n   \\eta=1.\n   \\]\n4. Consequently, if\n   \\[\n   g|A_w|\\sqrt{\\operatorname{Var}(\\hat F)}\\ll1,\n   \\]\n   almost all the original QFI can be concentrated into the rare successful events.\n\nThe discarded events are not intrinsically information-free. The information not retained in the selected branch remains distributed among the other postselection outcomes. Indeed, if all outcomes are retained and analyzed, their Fisher informations sum, to leading order, to the QFI of the original post-interaction state.\n\n---\n\n## 4.3 Optimal entangled-qubit example\n\nTake\n\n\\[\n\\hat A=\\sum_{k=1}^n\\sigma_z^{(k)}\n\\]\n\nand\n\n\\[\n|\\Psi_i\\rangle\n=\n\\frac{|0\\rangle^{\\otimes n}+|1\\rangle^{\\otimes n}}{\\sqrt2}.\n\\]\n\nThen\n\n\\[\n\\langle\\hat A\\rangle_i=0,\n\\qquad\n\\langle\\hat A^2\\rangle_i\n=\n\\operatorname{Var}(\\hat A)_i=n^2.\n\\]\n\nFor a meter with\n\n\\[\n\\hat F=\\sigma_z,\\qquad |\\phi\\rangle=|+\\rangle,\n\\]\n\none has\n\n\\[\n\\operatorname{Var}(\\hat F)=1.\n\\]\n\nThe full quantum Fisher information is therefore\n\n\\[\n\\boxed{\nI(g)=4n^2.\n}\n\\]\n\nBecause \\(\\eta=1\\),\n\n\\[\n\\boxed{\nI'(g)\n\\approx\n4n^2\\left(1-|gA_w|^2\\right).\n}\n\\]\n\nThe quantum Cramér–Rao inequality for \\(N\\) repetitions is\n\n\\[\n\\Delta g\n\\ge\n\\frac{1}{\\sqrt{N I'(g)}}.\n\\]\n\nFor one repetition,\n\n\\[\n\\boxed{\n\\Delta g\n\\ge\n\\frac{1}{2n}\n\\frac{1}{\\sqrt{1-|gA_w|^2}}\n\\approx\n\\frac{1}{2n}.\n}\n\\]\n\nThus the protocol exhibits Heisenberg-like \\(1/n\\) scaling.\n\nIf the physical parameter is \\(\\varphi\\), with\n\n\\[\ng=\\frac{\\varphi}{2},\n\\]\n\nthen\n\n\\[\nI(\\varphi)\n=\nI(g)\\left(\\frac{\\partial g}{\\partial\\varphi}\\right)^2\n=\n4n^2\\left(\\frac12\\right)^2\n=n^2,\n\\]\n\nso\n\n\\[\n\\boxed{\n\\Delta\\varphi\\ge\\frac1n\n}\n\\]\n\nin the ideal linear-response limit.\n\n---\n\n# 5. Conclusion\n\nThe main results are:\n\n1. **Weak-value amplification.**  \n   For an unbiased meter, the linear response is\n\n   \\[\n   \\langle\\hat R\\rangle_{\\phi'}\n   \\approx\n   2g\\left[\n   \\operatorname{Re}(A_w)\\operatorname{Im}\\alpha\n   +\n   \\operatorname{Im}(A_w)\\operatorname{Re}\\alpha\n   \\right].\n   \\]\n\n   Hence a large \\(A_w\\) amplifies the detector slope, provided\n\n   \\[\n   g|A_w|\\sqrt{\\operatorname{Var}(\\hat F)}\\ll1.\n   \\]\n\n2. **Postselection probability at fixed \\(A_w\\).**  \n   For a specified anomalous weak value,\n\n   \\[\n   P_{s,\\max}\n   \\approx\n   \\frac{\\operatorname{Var}(\\hat A)}{|A_w|^2}.\n   \\]\n\n   Entangling \\(n\\) ancillas allows\n\n   \\[\n   \\operatorname{Var}(\\hat A)_{\\max}\n   =\n   \\frac{n^2}{4}(\\lambda_{\\max}-\\lambda_{\\min})^2.\n   \\]\n\n   Thus\n\n   \\[\n   P_{s,\\mathrm{ent}}\\sim n^2,\n   \\]\n\n   whereas \\(n\\) independent attempts give only\n\n   \\[\n   P_s^{\\mathrm{ind}}\\sim n.\n   \\]\n\n   Entanglement therefore improves the probability by a factor \\(n\\), without reducing \\(A_w\\).\n\n3. **Weak value at fixed \\(P_s\\).**  \n   At a prescribed low postselection probability,\n\n   \\[\n   |A_w|_{\\max}\n   \\approx\n   \\sqrt{\\frac{\\operatorname{Var}(\\hat A)}{P_s}}.\n   \\]\n\n   The maximum entangled variance yields\n\n   \\[\n   |A_w|_{\\max}\\propto n.\n   \\]\n\n4. **Fisher information.**  \n   The complete post-interaction state contains\n\n   \\[\n   I(g)\n   =\n   4\\langle\\hat A^2\\rangle\n   \\operatorname{Var}(\\hat F)\n   \\]\n\n   for an unbiased meter. The successful branch retains approximately\n\n   \\[\n   I'(g)\n   \\approx\n   \\eta I(g)\n   \\left[\n   1-|gA_w|^2\\operatorname{Var}(\\hat F)\n   \\right],\n   \\qquad\n   \\eta=\\frac{\\operatorname{Var}(\\hat A)}{\\langle\\hat A^2\\rangle}.\n   \\]\n\n   Choosing an initial state with \\(\\langle\\hat A\\rangle=0\\) makes \\(\\eta=1\\), so nearly all available QFI can be concentrated into the successful postselected events.\n\n5. **Optimal scaling.**  \n   For GHZ ancillas and\n   \\(\\hat A=\\sum_k\\sigma_z^{(k)}\\),\n\n   \\[\n   I(g)=4n^2,\n   \\]\n\n   giving a precision scaling\n\n   \\[\n   \\Delta g\\sim \\frac1n.\n   \\]\n\nEntanglement does not create information beyond what is already present in the complete joint state. Its role is to increase the collective generator variance and to concentrate nearly all of the available information into a small, experimentally convenient set of amplified postselected events.\n\n**Primary reference:** S. Pang, J. Dressel, and T. A. Brun, “Entanglement-Assisted Weak Value Amplification,” *Phys. Rev. Lett.* **113**, 030401 (2014), [arXiv:1401.5887](https://arxiv.org/abs/1401.5887).",
+      "ground_truth": "Points: 1.5, Item: Background Theory - Qualitatively describes the procedure of Weak Value Amplification. Assign full points if as follows:\n\n\n- **(0.5pts)** States that the meter and ancilla are then weakly coupled using an interaction Hamiltonian \\\\( H \\\\)\n- **(0.5pts)** Mentions that the ancilla is postselected into some pure final state \\\\(|\\\\Psi_f\\\\rangle\\\\)\n- **(0.5pts)** States that this procedure effectively prepares an enhanced meter state that includes the effect of the ancilla \\\\(|\\\\phi'\\\\rangle = \\\\hat{M}|\\\\phi\\\\rangle / |\\\\hat{M}|\\\\phi\\\\rangle|\\\\), which we write here in terms of a Kraus operator \\\\(\\\\hat{M} = \\\\langle \\\\Psi_f | \\\\exp(-ig \\\\hat{A} \\\\otimes \\\\hat{F}) |\\\\Psi_i\\\\rangle\\\\).\nPoints: 0.5, Item: Background Theory - Recalls that for a typical weak value amplification experiment one uses an interaction Hamiltonian of the form:\n\n\\\\\\[ \\\\hat{H}\\_{\\\\text{int}} = h g \\\\hat{A} \\\\otimes \\\\hat{F} \\\\delta(t - t_0), \\\\\\]\n\nwhere \\\\(\\\\hat{A}\\\\) is an ancilla observable, \\\\(\\\\hat{F}\\\\) is a meter observable, and \\\\(g\\\\) is the small coupling parameter that one would like to estimate. The time factor \\\\(\\\\delta(t - t_0)\\\\) indicates that the interaction between the ancilla and the meter is impulsive, i.e., happening on a much faster timescale than the natural evolution of both the ancilla and the meter.\nPoints: 0.75, Item: Fisher information (part 1). Assign points as follows: \n\n- **(0.25pts)** Compares the quantum Fisher information \\\\(I(g)\\\\) about \\\\(g\\\\) contained in the post-interaction state: \\\\\\[ |\\\\Phi_g\\\\rangle = \\\\exp(-ig \\\\hat{A} \\\\otimes \\\\hat{F}) |\\\\Psi_i\\\\rangle |\\\\phi\\\\rangle \\\\\\] to the Fisher information \\\\(I'(g)\\\\) that remains in the postselected state \\\\(\\\\sqrt{P_s} |\\\\phi'\\\\rangle\\\\). \n- **(0.25pts)** Defines the efficiency factor  \\\\(\\\\eta = \\\\text{Var}(\\\\hat{A}){|\\\\Psi_i\\\\rangle} / \\\\langle \\\\hat{A}^2 \\\\rangle{|\\\\Psi_i\\\\rangle}\\\\) . \n- **(0.25pts)** In the linear response regime \\\\(g|A_w|\\\\text{Var}(\\\\hat{F})^{1/2} \\\\ll 1\\\\) with an initially unbiased meter \\\\(\\\\langle \\\\hat{F} \\\\rangle\\_{|\\\\phi\\\\rangle} = 0\\\\), and assuming a fixed \\\\(P_s \\\\ll 1\\\\) with maximal \\\\(|A_w|\\\\), the solution obtains: \n\n  \\\\\\[ I'(g) \\\\approx \\\\eta I(g) \\[1 - |g A_w|^2 \\\\text{Var}(\\\\hat{F})\\] \\\\leq I(g) \\\\\\]\nPoints: 1.0, Item: Fisher Information (part 2). Assign points as follows:\n\n- **(0.25pts)** States that the efficiency \\\\(\\\\eta\\\\), defined as \\\\(\\\\eta = \\\\text{Var}(\\\\hat{A}){|\\\\Psi_i\\\\rangle} / \\\\langle \\\\hat{A}^2 \\\\rangle{|\\\\Psi_i\\\\rangle}\\\\) can reach \\\\( 1 \\\\) when \\\\(\\\\langle \\\\hat{A} \\\\rangle\\_{|\\\\Psi_i\\\\rangle} = 0\\\\)\n- **(0.125pts)** Concludes that nearly all the original Fisher information \\\\(I(g)\\\\) can be concentrated into one rarely obtained \\\\(|\\\\phi'\\\\rangle\\\\), up to a small reduction by \\\\(|gA_w|^2 \\\\text{Var}(\\\\hat{F}) \\\\ll 1\\\\). \n- **(0.125pts)** States that the remaining information is distributed among the discarded meter states, and could be retrieved in principle. \n- **(0.25pts)** For the example with \\\\(\\\\hat{F} = \\\\hat{a} = \\\\sigma_z\\\\), the initial state yields \\\\(\\\\eta = 1\\\\), \\\\(\\\\text{Var}(\\\\hat{F}) = 1\\\\), and a total Fisher information of \\\\(I(g) = 4\\\\langle \\\\hat{A}^2 \\\\rangle\\_{|\\\\Psi_i\\\\rangle} = 4n^2\\\\). \n- **(0.25pts)** Writes the Cramér-Rao bound as: \n\n  \\\\\\[ \\\\left\\[I'(g)\\\\right\\]^{-1/2} = (1 / 2n) \\\\left\\[1 - |g A_w|^2\\\\right\\]^{-1/2} \\\\\\] \n\n  for the precision of any unbiased estimation of \\\\(g = \\\\varphi / 2\\\\) using \\\\(|\\\\phi'\\\\rangle\\\\), confirming the optimal scaling with \\\\(n\\\\).\nPoints: 1.5, Item: Proof Fisher Information - calculations. Assign points as follows:\n\n- **(0.125pts)** States that projectively measuring the ancillas to make a post-selection will produce \\\\(d^n\\\\) independent outcomes corresponding to some orthonormal basis \\\\({ |\\\\Psi_i^{(k)}\\\\rangle }\\_{k=1}^{d^n}\\\\).\n\n- **(0.125pts)** States that, in the linear response regime with \\\\(g \\\\ll 1\\\\), each of these outcomes prepares a particular meter state: \\\\\\[ |\\\\phi_k'\\\\rangle \\\\propto (\\\\langle \\\\Psi_i^{(k)} | \\\\exp(-ig\\\\hat{H}) |\\\\Psi_i\\\\rangle) |\\\\phi\\\\rangle \\\\approx (1 - igA_w^{(k)}\\\\hat{F}) |\\\\phi\\\\rangle,\\\\\\] with probability \\\\(P^{(k)} \\\\approx |\\\\langle \\\\Psi_i^{(k)} | \\\\Psi_i \\\\rangle|^2\\\\), governed by a different weak value: \\\\\\[ A_w^{(k)} = \\\\frac{\\\\langle \\\\Psi_i^{(k)} | \\\\hat{A} |\\\\Psi_i\\\\rangle}{\\\\langle \\\\Psi_i^{(k)} | \\\\Psi_i \\\\rangle}.\\\\\\]\n\n- **(0.25pts)** Computes the remaining Fisher information contained in each of the post-selected states \\\\(\\\\sqrt{P^{(k)}} |\\\\phi_k'\\\\rangle\\\\) as\n\n  \\\\\\[ I^{(k)}(g) \\\\approx 4 P^{(k)} |A_w^{(k)}|^2 \\\\left\\[ \\\\text{Var}(\\\\hat{F}){|\\\\phi\\\\rangle} - \\\\langle \\\\hat{F}^2 \\\\rangle{|\\\\phi\\\\rangle} \\\\left( 2g\\\\text{Im} A_w^{(k)} + |g A_w^{(k)}|^2 \\\\text{Var}(\\\\hat{F})\\_{|\\\\phi\\\\rangle} \\\\right) \\\\right\\].\\\\\\]\n\n- **(0.125pts)** Writes the information in \\\\(d^n\\\\) post-selections as: \\\\\\[ \\\\sum\\_{k=1}^{d^n} I^{(k)}(g) \\\\approx 4 \\\\langle \\\\hat{A}^2 \\\\rangle\\_{|\\\\Psi_i\\\\rangle} \\\\text{Var}(\\\\hat{F})\\_{|\\\\phi\\\\rangle} - O(g).\\\\\\]\n\n- **(0.25pts)** For the case \\\\(k = 1\\\\), using an unbiased meter that satisfies \\\\(\\\\langle \\\\hat{F} \\\\rangle\\_{|\\\\phi\\\\rangle} = 0\\\\), writes the simplification:\n\n  \\\\\\[ I^{(1)}(g) \\\\approx 4 P_s |A_w^{(1)}|^2 \\\\left\\[ 1 - |gA_w^{(1)}|^2 \\\\text{Var}(\\\\hat{F})\\_{|\\\\phi\\\\rangle} \\\\right\\].\\\\\\]\n\n- **(0.25pts)** States that, for this strategically chosen post-selection with small \\\\(P_s^{(1)}\\\\) and maximized \\\\(A_w^{(1)}\\\\), the Fisher Information is:\n\n  \\\\\\[ I^{(1)}(g) \\\\approx 4 \\\\text{Var}(\\\\hat{A}){|\\\\Psi_i\\\\rangle} \\\\left\\[ 1 - |g A_w^{(1)}|^2 \\\\text{Var}(\\\\hat{F}) \\\\right\\] = I(g) \\\\left\\[ \\\\frac{\\\\text{Var}(\\\\hat{A}){|\\\\Psi_i\\\\rangle}}{\\\\langle \\\\hat{A}^2 \\\\rangle\\_{|\\\\Psi_i\\\\rangle}} \\\\right\\] \\\\left\\[ 1 - |g A_w^{(1)}|^2 \\\\text{Var}(\\\\hat{F}) \\\\right\\],\\\\\\]\n\n- **(0.125pts**) States that nearly all the Fisher information can be concentrated into a single (but rarely post-selected) meter state. The remaining information is distributed among the \\\\((d^n - 1)\\\\) remaining states and could be retrieved in principle.\n\n- **(0.125pts)** States that the special post-selected meter state suffers an overall reduction factor of \\\\(\\\\eta = \\\\text{Var}(\\\\hat{A}) / \\\\langle \\\\hat{A}^2 \\\\rangle\\\\), as well as a small loss \\\\(|g A_w^{(1)}|^2 \\\\text{Var}(\\\\hat{F})\\\\).\n\n- **(0.125pts)** States that most weak value amplification experiments operate in the linear response regime \\\\(g |A_w^{(1)}| \\\\text{Var}(\\\\hat{F}) \\\\ll 1\\\\), where this remaining loss is negligible.\nPoints: 0.75, Item: Proof Fisher Information - preliminaries. Assign points as follows: \n\n- **(0.125pts)** Writes the following formula to calculate the quantum Fisher information: \\\\\\[ I(g) = 4 \\\\left( \\\\frac{\\\\partial \\\\langle \\\\Phi_g |}{\\\\partial g} \\\\frac{\\\\partial |\\\\Phi_g\\\\rangle}{\\\\partial g} - \\\\left|\\\\frac{\\\\partial \\\\langle \\\\Phi_g |}{\\\\partial g} |\\\\Phi_g\\\\rangle \\\\right|^2 \\\\right),\\\\\\] \n\n  where \\\\(|\\\\Phi_g\\\\rangle\\\\) is the quantum state that contains the information about \\\\(g\\\\). \n- **(0.25pts)** States that the Fisher information reduces to a simpler form \\\\\\[ I(g) = 4 \\\\text{Var}(\\\\hat{H})\\_{|\\\\Phi\\\\rangle},\\\\\\] for a general interaction Hamiltonian \\\\(|\\\\Phi_g\\\\rangle = \\\\exp(-ig\\\\hat{H})|\\\\Phi\\\\rangle\\\\). \n- **(0.125pts)** Writes the Hamiltonian as \\\\(\\\\hat{H} = hg\\\\hat{A} \\\\otimes \\\\hat{F}(t-t_0)\\\\), where \\\\(\\\\hat{A}\\\\) is a sum of \\\\(n\\\\) ancilla observables \\\\(\\\\hat{a}\\\\) of dimension (d) and \\\\(\\\\hat{F}\\\\) is meter observable. \n- **(0.25pts)** States that, with no post-selection, then the quantum Fisher information is found to be: \\\\\\[ I(g) = 4 \\\\left( \\\\langle \\\\hat{A}^2 \\\\rangle\\_{|\\\\Psi_i\\\\rangle} \\\\langle \\\\hat{F}^2 \\\\rangle\\_{|\\\\phi\\\\rangle} - \\\\left( \\\\langle \\\\hat{A} \\\\rangle\\_{|\\\\Psi_i\\\\rangle} \\\\langle \\\\hat{F} \\\\rangle\\_{|\\\\phi\\\\rangle} \\\\right)^2 \\\\right).\\\\\\]\nPoints: 1.5, Item: Proof of results on improving efficiency by adding quantum resources to the ancilla. Assign points as follows:\n\nTo show this improvement, we couple the meter to \\\\(n\\\\) identical single-ancilla observables \\\\(\\\\hat{a}\\\\) using the interaction in Eq. (4), which effectively couples the meter to a single joint ancilla observable:\n\n- **(0.25pts)** States that the ability to improve the postselection efficiency hinges upon the fact that there can be different choices of \\\\(\\\\ket{\\\\Psi_i}\\\\) and \\\\(\\\\ket{\\\\Psi_f}\\\\) that produce the same weak value \\\\(A_w\\\\), each with a possibly different postselection probability. Therefore, among these different choices, there exists an optimal choice that maximizes the postselection probability.\n\n- **(0.125pts)** States that the postselection probability should be maximized over all possible postselections \\\\(\\\\ket{\\\\Psi_f}\\\\) while keeping the weak value \\\\(A_w\\\\) and the preparation \\\\(\\\\ket{\\\\Psi_i}\\\\) fixed. (Maximization 1)\n\n- **(0.125pts)** States that this result is then maximized over all preparations \\\\(\\\\ket{\\\\Psi_i}\\\\). (Maximization 2)\n\n- **(0.125pts)** States that, to perform the first maximization, \\\\\\[ \\\\braket{\\\\Psi_f | (\\\\hat{A} - A_w) | \\\\Psi_i} = 0, \\\\\\] so \\\\(\\\\ket{\\\\Psi_f}\\\\) must be orthogonal to \\\\((\\\\hat{A} - A_w)\\\\ket{\\\\Psi_i}\\\\).\n\n- **(0.125pts)** States that the maximization of \\\\(P_s\\\\) should be taken over the subspace \\\\(V^\\\\perp\\\\) orthogonal to \\\\((\\\\hat{A} - A_w)\\\\ket{\\\\Psi_i}\\\\). \n\n- **(0.25pts)** Writes the result of this maximization as:\n\n  \\\\\\[ \\\\text{max}\\_{\\\\ket{\\\\Psi_f} \\\\in V^\\\\perp} P_s \\\\approx \\\\frac{\\\\text{Var}(\\\\hat{A}){\\\\ket{\\\\Psi_i}}}{|A_w|^2},\\\\\\]\n\n  where: \\\\\\[ \\\\text{Var}(\\\\hat{A}){\\\\ket{\\\\Psi_i}} = \\\\braket{\\\\Psi_i | \\\\hat{A}^2 | \\\\Psi_i} - \\\\braket{\\\\Psi_i | \\\\hat{A} | \\\\Psi_i}^2 \\\\\\] is the variance of \\\\(\\\\hat{A}\\\\) in the initial state. This approximation applies when the weak value is larger than any eigenvalue of \\\\(\\\\hat{A}\\\\): \\\\(\\\\lvert \\\\Lambda \\\\rvert \\\\ll \\\\lvert A_w \\\\rvert\\\\).\n\n- **(0.25pts)** States that the second maximization over an arbitrary initial state \\\\(\\\\ket{\\\\Psi_i}\\\\) produces:\n\n  \\\\\\[ \\\\max\\_{\\\\ket{\\\\Psi_i}} \\\\text{Var}(\\\\hat{A}){\\\\ket{\\\\Psi_i}} = \\\\frac{n^2}{4} (\\\\lambda\\_\\\\text{max} - \\\\lambda\\_\\\\text{min})^2,\\\\\\]\n\n  showing quadratic scaling with \\\\(n\\\\). \n\n- **(0.25pts)** The preparation states that show this quadratic scaling of the variance have the maximally entangled form:\n\n  \\\\\\[ \\\\ket{\\\\Psi_i} = \\\\frac{1}{\\\\sqrt{2}} \\\\left( \\\\ket{\\\\lambda\\_\\\\text{max}}^{\\\\otimes n} + e^{i\\\\theta} \\\\ket{\\\\lambda\\_\\\\text{min}}^{\\\\otimes n} \\\\right),\\\\\\]\n\n  where \\\\(e^{i\\\\theta}\\\\) is an arbitrary relative phase.\n\n  \\\\\\[ |\\\\Psi_f\\\\rangle \\\\propto - (n \\\\lambda\\_{\\\\text{min}} - A_w^\\*) |\\\\lambda\\_{\\\\text{max}}\\\\rangle^{\\\\otimes n} e^{i\\\\theta} (n \\\\lambda\\_{\\\\text{max}} - A_w^\\*) |\\\\lambda\\_{\\\\text{min}}\\\\rangle^{\\\\otimes n}, \\\\\\]\n\n  which explicitly depend on the chosen value of (A_w).\nPoints: 0.25, Item: Summarises correctly the main results of the analysis. \n\nAssign points as follows: \n\n- **(0.125pts)** For specifically mentioning that, if the amplification factor is held fixed, then (n) entangled ancillas can improve the postselection probability by a factor of (n) compared to (n) attempts with uncorrelated ancillas. \n- **(0.125pts)** The improvement in postselection efficiency addresses a practical shortcoming of weak value amplification, and achieves the optimal scaling with n that can be expected from quantum metrology. Indeed, we have shown that weak value amplification can nearly saturate the quantum Cramér-Rao bound, despite the low efficiency of postselection. \nPoints: 1.0, Item: Summary of results on improving efficiency by adding quantum resources to the ancilla. Assign points as follows:\n\n- **(0.25pts)** Considers coupling \\\\(n\\\\) entangled ancillas to the meter simultaneously.\n\n- **(0.25pts)** States that, to make a fair comparison with the uncorrelated case, the probability of successfully postselecting \\\\(n\\\\) entangled ancillas once should show an improvement over the probability of successfully postselecting a single ancilla.\n\n- **(0.25pts)** States that the probability of successfully postselecting a single ancilla has linear scaling in \\\\(n\\\\) when \\\\(P_s\\\\) is small:\n\n  \\\\\\[ P_s^{(n)} = 1 - (1 - P_s)^n \\\\approx nP_s.\\\\\\]\n\n- **(0.25pts)** States that entangled ancillas can achieve quadratic scaling with \\\\(n\\\\), which improves the postselection efficiency by a factor of \\\\(n\\\\).\nPoints: 1.25, Item: Weak value scaling. Assign points as follows:\n\n- **(0.125pts)** States that one can hold the postselection probability fixed to increase the maximum weak value by a factor of \\\\(\\\\sqrt{n}\\\\).\n- **(0.25pts)** States that, given a specific postselection probability \\\\(P_s\\\\), the postselected state \\\\(|\\\\Psi_f\\\\rangle\\\\) must have the form:\n\n  \\\\\\[ |\\\\Psi_f\\\\rangle = \\\\sqrt{P_s} |\\\\Psi_i\\\\rangle + \\\\sqrt{1 - P_s} e^{i\\\\theta} |\\\\Psi_i^\\\\perp\\\\rangle, \\\\\\] where \\\\(|\\\\Psi_i^\\\\perp\\\\rangle\\\\) is an arbitrary state orthogonal to \\\\(|\\\\Psi_i\\\\rangle\\\\).\n- **(0.25pts)** Writes the weak value as \n\n  \\\\\\[ A_w = \\\\langle \\\\Psi_i | \\\\hat{A} | \\\\Psi_i \\\\rangle + \\\\sqrt{\\\\frac{1 - P_s}{P_s}} e^{-i\\\\theta} \\\\langle \\\\Psi_i^\\\\perp | \\\\hat{A} | \\\\Psi_i \\\\rangle. \\\\\\]\n- **(0.125pts)** States that the maximum \\\\(\\\\langle \\\\Psi_i^\\\\perp | \\\\hat{A} | \\\\Psi_i \\\\rangle\\\\) can be achieved when \\\\(|\\\\Psi_i^\\\\perp\\\\rangle\\\\) is parallel to the component of \\\\(\\\\hat{A} |\\\\Psi_i\\\\rangle\\\\) in the complementary subspace orthogonal to \\\\(|\\\\Psi_i\\\\rangle\\\\). \n- **(0.25pts)** Writes the maximum value of \\\\(\\\\langle \\\\Psi_i^\\\\perp | \\\\hat{A} | \\\\Psi_i \\\\rangle\\\\) as follows\n\n  *\\\\\\[ \\\\langle \\\\Psi_i^\\\\perp | \\\\hat{A} | \\\\Psi_i \\\\rangle = |\\\\hat{A} |\\\\Psi_i\\\\rangle - \\\\langle \\\\Psi_i | \\\\hat{A} | \\\\Psi_i \\\\rangle |\\\\Psi_i \\\\rangle | = \\\\sqrt{\\\\text{Var}(\\\\hat{A}){|\\\\Psi_i\\\\rangle}}. \\\\\\]* \n- **(0.25pts)** States that the largest weak value that can be obtained from the initial state \\\\(|\\\\Psi_i\\\\rangle\\\\) with a small postselection probability \\\\(P_s\\\\) is approximately: *\\\\\\[ \\\\max |A_w| \\\\approx \\\\sqrt{\\\\frac{\\\\text{Var}(\\\\hat{A}){|\\\\Psi_i\\\\rangle}}{P_s}}.\\\\\\]*",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_XgxZ20yzvPEiNuNaNaNeRKaq",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"adding quantum resources\" \"weak value amplification\" efficiency entanglement postselection probability same weak value"
+                    }
+                  }
+                },
+                {
+                  "id": "call_yOFDa1tN87g3HKbJsPvjuHld",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "entanglement-assisted weak value amplification postselection probability weak value Fisher information"
+                    }
+                  }
+                },
+                {
+                  "id": "call_SlYoanWMeaEGC4KiSETq5qkC",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"hold the postselection probability fixed\" \"weak value\" entanglement"
+                    }
+                  }
+                },
+                {
+                  "id": "call_JwzOlO5dc6PvnNy1z0n6m6WT",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "paper entanglement increases postselection probability without reducing weak value A_w"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 4236.353414016776,
+              "env_action_ms": 148243.97787509952,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "Context: Weak value amplification is an enhanced detection scheme that was first suggested by Aharonov, Albert, and Vaidman \\[1\\]. (See \\[2\\] and \\[3\\] for recent reviews.) The scheme exploits the fact that postselecting the weak measurement of an ancilla can produce a linear detector response with an anomalously high sensitivity to small changes in an interaction parameter. The sensitivity arises from coherent “super-oscillatory” interference in the ancilla, which is controlled by the choice of preparation and postselection of the ancilla. The price that one pays for this increase in sensitivity is a reduction in the potential signal (and thus the potential precision of any estimation) due to the postselection process. Nevertheless, by using this technique one can still consistently recover a large fraction of the maximum obtainable signal in a relatively simple way. The relevant information is effectively concentrated into the small set of rarely postselected events.\n\nSome recent experiments have reported precision near the standard quantum limit. These observations have prompted the question of whether the amplification technique can be improved further by combining it with other metrology techniques. One such improvement that has been proposed is to recycle the events that were discarded by the postselection back into the measurement. Another investigation has shown that in certain cases it may even be possible to achieve precision near the optimal Heisenberg limit using seemingly classical resources.\n\nHere, we supplement these efforts by asking whether adding quantum resources to the weak value amplification procedure can also improve the efficiency of the technique.\n\n1. Y. Aharonov, D. Z. Albert, and L. Vaidman, Phys. Rev. Lett. 60, 1351 (1988). \n2. A. G. Kofman, S. Ashhab, and F. Nori, Phys. Rep. 520, 43 (2012).\n3. J. Dressel, M. Malik, F. M. Miatto, A. N. Jordan and R. W. Boyd, arXiv:1305.7154 (2013). \\\\end{itemize}\nQuestion: Large weak values can enhance the sensitivity of linear-response signals for precise estimation of small parameter changes. However, achieving large weak values typically demands low postselection probabilities, restricting practical utility. In this question, we would like to develop an improved protocol utilizing entanglement to enhance efficiency by increasing the postselection probability without reducing the weak value. \n\nYour solution should follow the structure below:\n\n1. Start by introducing Weak Value Amplification, and provide an expression for the average of a meter observable (\\\\hat{R}) following a second-order expansion. Then, assuming the second-order terms can be neglected, provide an approximated expression for \\\\( \\\\langle \\\\hat{R} \\\\rangle\\_{|\\\\phi'\\\\rangle} \\\\) .\n2. Show that adding quantum resources to the ancilla can improve this efficiency while keeping the amplification factor of the weak value \\\\(A_w\\\\) the same. Start by looking at the relation between \\\\( A_w \\\\) and the postselection probability. Describe how the coupling between the meter and the ancilla should be designed and give corresponding equations (joint state, joint postselection state, resulting \\\\( A_w \\\\)).\n3. Examine the alternative, i.e., hold the postselection probability fixed to increase the maximum weak value.\n4. Compare the quantum Fisher information (I(g)) about (g) contained in the post-interaction state:\\\n   \\\\\\[ |\\\\Phi_g\\\\rangle = \\\\exp(-ig \\\\hat{A} \\\\otimes \\\\hat{F}) |\\\\Psi_i\\\\rangle |\\\\phi\\\\rangle \\\\\\]\\\n   to the Fisher information \\\\(I'(g)\\\\) that remains in the postselected state \\\\(\\\\sqrt{P_s} |\\\\phi'\\\\rangle\\\\).\n5. Summarise the main findings in a conclusion section\n\nThink step by step and solve the problem below. In your answer, you should include all intermediate derivations, formulas, important steps, and justifications for how you arrived at your answer. Be as detailed as possible in your response.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_XgxZ20yzvPEiNuNaNaNeRKaq",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"adding quantum resources\\\" \\\"weak value amplification\\\" efficiency entanglement postselection probability same weak value\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Entanglement-Assisted Weak Value Amplification\", \"link\": \"https://link.aps.org/doi/10.1103/PhysRevLett.113.030401\", \"snippet\": \"by S Pang · 2014 · Cited by 141 — Entanglement-Assisted Weak Value Amplification. Shengshi Pang1 ... adding quantum resources can also improve the efficiency of WVA. We ...\", \"position\": 1}, {\"title\": \"Entanglement-Assisted Weak Value Amplification\", \"link\": \"https://digitalcommons.chapman.edu/context/scs_articles/article/1358/viewcontent/Entanglement_assisted_weak_value_amplification.pdf\", \"snippet\": \"by S Pang · Cited by 141 — Entanglement-Assisted Weak Value Amplification. ... In this Letter, we supplement these efforts by asking whether adding quantum resources can ...\", \"position\": 2}, {\"title\": \"arXiv:1401.5887v1 [quant-ph] 23 Jan 2014\", \"link\": \"https://arxiv.org/pdf/1401.5887\", \"snippet\": \"by S Pang · 2014 · Cited by 141 — — In summary, we have considered using entanglement to enhance the weak value amplification of a small parameter. If the amplification factor is ...\", \"position\": 3}, {\"title\": \"Optimization of parameter measurement precision with ...\", \"link\": \"https://link.aps.org/doi/10.1103/PhysRevA.107.042601\", \"snippet\": \"by M Zhang · 2023 · Cited by 5 — In this paper, we propose a general precoupling-assisted weak-value amplification (PWVA) technique. To make the model universally valid for various practical ...\", \"position\": 4}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_yOFDa1tN87g3HKbJsPvjuHld",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"entanglement-assisted weak value amplification postselection probability weak value Fisher information\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Entanglement-Assisted Weak Value Amplification | Phys. Rev. Lett.\", \"link\": \"https://link.aps.org/doi/10.1103/PhysRevLett.113.030401\", \"snippet\": \"The scheme exploits the fact that postselecting the weak measurement of an ancilla can produce a linear detector response with an anomalously ...\", \"date\": \"Jul 15, 2014\", \"position\": 1}, {\"title\": \"[1401.5887] Entanglement-assisted weak value amplification - arXiv\", \"link\": \"https://arxiv.org/abs/1401.5887\", \"snippet\": \"We show that by entangling and postselecting n ancillas, the postselection probability can be increased by a factor of n while keeping the weak ...\", \"date\": \"Jan 23, 2014\", \"position\": 2}, {\"title\": \"[PDF] Entanglement-Assisted Weak Value Amplification\", \"link\": \"https://digitalcommons.chapman.edu/context/scs_articles/article/1358/viewcontent/Entanglement_assisted_weak_value_amplification.pdf\", \"snippet\": \"However, producing a large weak value requires a low postselection probability for an ancilla degree of freedom, which limits the utility of ...\", \"date\": \"Jul 15, 2014\", \"position\": 3}, {\"title\": \"Entanglement-assisted cyclic weak-value-amplification metrology\", \"link\": \"https://opg.optica.org/josab/abstract.cfm?uri=josab-42-6-1323\", \"snippet\": \"However, a large amplified weak value corresponds to low postselection efficiency, resulting in a waste of resources and Fisher information of ...\", \"date\": \"May 21, 2025\", \"position\": 4}, {\"title\": \"[PDF] arXiv:1401.5887v1 [quant-ph] 23 Jan 2014\", \"link\": \"https://arxiv.org/pdf/1401.5887\", \"snippet\": \"We show that by entangling and postselecting n ancillas, the postselection probability can be increased by a factor of n while keeping the weak ...\", \"date\": \"Jan 23, 2014\", \"position\": 5}, {\"title\": \"Entanglement-assisted cyclic weak-value-amplification metrology\", \"link\": \"https://ui.adsabs.harvard.edu/abs/arXiv:2406.03851\", \"snippet\": \"Previous entanglement and recycling techniques enhance postselection efficiency and signal-to-noise ratio (SNR) of weak measurement from distinct perspectives.\", \"position\": 6}, {\"title\": \"Realization of entanglement-assisted weak-value amplification in a ...\", \"link\": \"https://www.researchgate.net/publication/332568702_Realization_of_entanglement-assisted_weak-value_amplification_in_a_photonic_system\", \"snippet\": \"Recently, theoretical works have shown that the use of entanglement can increase the efficiency of the weak-value amplification method.\", \"date\": \"Jul 19, 2026\", \"position\": 7}, {\"title\": \"Entanglement-assist cyclic weak-value-amplification metrology\", \"link\": \"https://quantumarticles.com/view?id=66856\", \"snippet\": \"Previous entanglement and recycling techniques enhance postselection efficiency and signal-to-noise ratio (SNR) of weak measurement from distinct perspectives.\", \"position\": 8}, {\"title\": \"Quantum Fisher information - Wikipedia\", \"link\": \"https://en.wikipedia.org/wiki/Quantum_Fisher_information\", \"snippet\": \"... entanglement is needed to achieve a better and better accuracy in parameter estimation. It is possible to obtain a weaker but simpler bound. F ...\", \"position\": 9}, {\"title\": \"Entanglement-assisted cyclic weak-value- amplification metrology\", \"link\": \"https://opg.optica.org/viewmedia.cfm?r=1&uri=josab-42-6-1323&seq=0\", \"snippet\": \"However, a large amplified weak value corresponds to low postselection efficiency, resulting in a waste of resources and Fisher information of the measurement ...\", \"position\": 10}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_SlYoanWMeaEGC4KiSETq5qkC",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"hold the postselection probability fixed\\\" \\\"weak value\\\" entanglement\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Entanglement-Assisted Weak Value Amplification | Phys. Rev. Lett.\", \"link\": \"https://link.aps.org/doi/10.1103/PhysRevLett.113.030401\", \"snippet\": \"Entanglement-Assisted Weak Value Amplification ... Alternatively, we can hold the postselection probability fixed to increase the maximum WV by a ...\", \"date\": \"Jul 15, 2014\", \"position\": 1}, {\"title\": \"[PDF] arXiv:1401.5887v1 [quant-ph] 23 Jan 2014\", \"link\": \"https://arxiv.org/pdf/1401.5887\", \"snippet\": \"Alternatively, we can hold the postselection probability fixed ... — In summary, we have considered using entanglement to enhance the weak value ...\", \"date\": \"Jan 23, 2014\", \"position\": 2}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_JwzOlO5dc6PvnNy1z0n6m6WT",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"paper entanglement increases postselection probability without reducing weak value A_w\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"[PDF] Suppressing technical noises in weak measurement by entanglement - arXiv\", \"link\": \"https://arxiv.org/pdf/1504.07718\", \"snippet\": \"Maximizing the postselection probability or weak value can dramatically improve the resource usage or per- formance of the weak value amplification. The case ...\", \"position\": 1}, {\"title\": \"Entanglement-assisted cyclic weak-value- amplification metrology\", \"link\": \"https://opg.optica.org/viewmedia.cfm?r=1&uri=josab-42-6-1323&seq=0\", \"snippet\": \"entanglement can significantly strengthen the postselected weak measurement against readout errors. Additionally, as n further increases, the Fisher ...\", \"position\": 2}, {\"title\": \"Probing Postmeasurement Entanglement without Postselection\", \"link\": \"https://link.aps.org/doi/10.1103/PRXQuantum.5.030311\", \"snippet\": \"These bounds show that experiments can be performed to constrain postmeasurement entanglement without the need for postselection. To illustrate ...\", \"date\": \"Jul 18, 2024\", \"position\": 3}, {\"title\": \"Realization of entanglement-assisted weak-value amplification in a ...\", \"link\": \"https://www.researchgate.net/publication/332568702_Realization_of_entanglement-assisted_weak-value_amplification_in_a_photonic_system\", \"snippet\": \"Recently, theoretical works have shown that the use of entanglement can increase the efficiency of the weak-value amplification method.\", \"date\": \"Jul 19, 2026\", \"position\": 4}, {\"title\": \"[PDF] The Concept of Weak Values\", \"link\": \"https://xqp.physik.uni-muenchen.de/publications/files/theses_master/master_dziewior.pdf\", \"snippet\": \"weak values more and more, the postselection probability decreases. The effective postselected profile can only be modified by decreasing the intensity at ...\", \"position\": 5}, {\"title\": \"protecting information with weak value techniques - Springer Nature\", \"link\": \"https://link.springer.com/article/10.1007/s40509-018-0164-z\", \"snippet\": \"A weak value is an effective description of the influence of a pre and post-selected 'principal' system on another 'meter' system t.\", \"date\": \"May 14, 2018\", \"position\": 6}, {\"title\": \"[PDF] Significance of the Imaginary Part of the Weak Value\", \"link\": \"https://digitalcommons.chapman.edu/cgi/viewcontent.cgi?article=1369&context=scs_articles\", \"snippet\": \"we provide an operational interpretation for the imaginary part of the generalized weak ・ the postselection probability ・ ence stemming from ...\", \"date\": \"Jan 23, 2012\", \"position\": 7}, {\"title\": \"Optimization of Postselection in Quantum Algorithms: A Two-Way ...\", \"link\": \"https://arxiv.org/html/2409.03785v1\", \"snippet\": \"Abstract - Postselection is an operation that allows the selection of specific measurement outcomes. It serves as a powerful theoretical ...\", \"date\": \"Aug 30, 2024\", \"position\": 8}, {\"title\": \"Improving the Precision of Weak Measurements by Postselection ...\", \"link\": \"https://link.aps.org/pdf/10.1103/PhysRevLett.115.120401\", \"snippet\": \"Postselected weak measurement has aroused enormous research interest in different fields, due to its ability to amplify tiny physical effects.\", \"date\": \"Sep 15, 2015\", \"position\": 9}, {\"title\": \"(PDF) The Strength of the Weak: The Uncertainty Principle and More ...\", \"link\": \"https://www.academia.edu/17445275/The_Strength_of_the_Weak_The_Uncertainty_Principle_and_More_Direct_Access_to_the_Wave_Function_through_Weak_Measurements\", \"snippet\": \"Post-selection in weak measurements allows for averaging multiple trials to reveal quantum state properties. The review highlights growing interest in weak ...\", \"position\": 10}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 14:20:38.827476+08:00",
+            "finished_at": "2026-08-17 14:30:34.714312+08:00"
+          },
+          {
+            "step_id": 2,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_csblsGWVIUxDFgV6RY2gSlmR",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://arxiv.org/html/1401.5887",
+                      "goal": "Extract all equations and derivations, especially second-order meter expectation, n-ancilla states and postselection, weak value and probability, fixed probability case, and Fisher information comparison."
+                    }
+                  }
+                },
+                {
+                  "id": "call_7cTK8DR2KA6N8yWBJ8fL8cb5",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://digitalcommons.chapman.edu/context/scs_articles/article/1358/viewcontent/Entanglement_assisted_weak_value_amplification.pdf",
+                      "goal": "Extract exact equations and reasoning throughout the paper for a detailed derivation."
+                    }
+                  }
+                },
+                {
+                  "id": "call_zD2hjvHp11A1pTbVMdRKdloz",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://link.aps.org/doi/10.1103/PhysRevLett.113.030401",
+                      "goal": "Extract publication abstract and equations/details if accessible."
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 4879.4973230105825,
+              "env_action_ms": 104765.30510897283,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_csblsGWVIUxDFgV6RY2gSlmR",
+                "name": "visit",
+                "content": "The useful information in https://arxiv.org/html/1401.5887 for user goal Extract all equations and derivations, especially second-order meter expectation, n-ancilla states and postselection, weak value and probability, fixed probability case, and Fisher information comparison. as follows: \n\nEvidence in page: \n[{'section': '1. Weak-value interaction and postselected meter', 'content': ['The impulsive interaction is H_int = ℏ g A ⊗ F δ(t−t₀). The ancilla observable A may have arbitrary dimension, F is a meter observable, and g is the small parameter to estimate.', 'Starting from |Ψᵢ⟩|ϕ⟩ and postselecting the ancilla in |Ψ_f⟩ gives the normalized meter state |ϕ′⟩ = M|ϕ⟩/‖M|ϕ⟩‖, where M = ⟨Ψ_f|exp(−ig A⊗F)|Ψᵢ⟩.', 'For a meter observable R, ⟨R⟩_{ϕ′} = ⟨ϕ|M†RM|ϕ⟩ / ⟨ϕ|M†M|ϕ⟩.', 'The weak value is A_w = ⟨Ψ_f|A|Ψᵢ⟩ / ⟨Ψ_f|Ψᵢ⟩.'], 'equations': ['H_int = ℏ g A ⊗ F δ(t−t₀).', 'M = ⟨Ψ_f|exp(−ig A⊗F)|Ψᵢ⟩.', '|ϕ′⟩ = M|ϕ⟩/‖M|ϕ⟩‖.', '⟨R⟩_{ϕ′} = ⟨ϕ|M†RM|ϕ⟩ / ⟨ϕ|M†M|ϕ⟩.', 'A_w = ⟨Ψ_f|A|Ψᵢ⟩ / ⟨Ψ_f|Ψᵢ⟩.']}, {'section': '2. Second-order meter expectation and linear response', 'content': ['Assuming an unbiased initial meter, ⟨F⟩_ϕ = ⟨R⟩_ϕ = 0, the second-order approximation is', '⟨R⟩_{ϕ′} ≈ [2g Im(αA_w) + g²β|A_w|²] / [1 + g²σ²|A_w|²],', 'where α = ⟨RF⟩_ϕ, β = ⟨FRF⟩_ϕ, and σ² = ⟨F²⟩_ϕ.', 'Neglecting the second-order terms gives the linear-response result ⟨R⟩_{ϕ′} ≈ 2g[Re(A_w)Im(α) + Im(A_w)Re(α)]. Thus a large weak value amplifies the response to g.'], 'equations': ['α = ⟨RF⟩_ϕ,  β = ⟨FRF⟩_ϕ,  σ² = ⟨F²⟩_ϕ.', '⟨R⟩_{ϕ′} ≈ {2g Im(αA_w) + g²β|A_w|²}/{1 + g²σ²|A_w|²}.', '⟨R⟩_{ϕ′} ≈ 2g[Re(A_w)Im(α) + Im(A_w)Re(α)].']}, {'section': '3. Single-ancilla qubit reference case', 'content': ['The meter is prepared in |ϕ⟩ = |+⟩ = (|0⟩+|1⟩)/√2 and F = R = σ_z. Consequently α = 1, β = 0, and σ² = 1.', 'The second-order meter response becomes ⟨σ_z⟩_{+′} ≈ 2g Im(A_w)/[1+g²|A_w|²]. The denominator regularizes the amplification. Useful amplification requires approximately g|A_w|<1, while a conservative linear-response range is g|A_w|<1/10.', 'For a controlled-Z rotation by angle 2φ, g = φ/2 and A = σ_z. The ancilla starts in |Ψᵢ⟩=|+⟩ and is postselected in |Ψ_f⟩ = R_z(2ε)|−⟩ = (e^(−iε)|0⟩−e^(iε)|1⟩)/√2.', 'This gives Pₛ = sin²ε ≈ ε² and A_w = i cot ε ≈ i/ε. Amplification requires φ/2<ε<π/4, and the stated linear-response range is 5φ<ε<π/4.', 'After n independent single-ancilla attempts, the probability of at least one success is Pₛ(n)=1−(1−Pₛ)^n≈nPₛ≈nε².'], 'equations': ['⟨σ_z⟩_{+′} ≈ 2g Im(A_w)/(1+g²|A_w|²).', 'g = φ/2,  A = σ_z.', '|Ψᵢ⟩ = |+⟩.', '|Ψ_f⟩ = (e^(−iε)|0⟩−e^(iε)|1⟩)/√2.', 'Pₛ = sin²ε ≈ ε².', 'A_w = i cot ε ≈ i/ε.', '⟨σ_z⟩_{+′} ≈ φ Im(A_w).', 'Pₛ(n) = 1−(1−Pₛ)^n ≈ nPₛ.']}, {'section': '4. n-ancilla joint observable', 'content': ['For n ancillas coupled to the same meter, the joint generator is A = A₁+⋯+A_n, where A_k acts as the same single-ancilla observable a on the kth subsystem.', 'If a has minimum and maximum eigenvalues λ_min and λ_max, then the extremal eigenvalues of A are Λ_min = nλ_min and Λ_max = nλ_max, with product eigenstates |Λ_min,max⟩ = |λ_min,max⟩^{⊗n}.', 'The ancillas are jointly prepared in |Ψᵢ⟩ and jointly postselected in |Ψ_f⟩, producing A_w = ⟨Ψ_f|A|Ψᵢ⟩/⟨Ψ_f|Ψᵢ⟩.'], 'equations': ['A = A₁+⋯+A_n.', 'A_k = I⊗⋯⊗a⊗⋯⊗I.', 'Λ_min = nλ_min,  Λ_max = nλ_max.', '|Λ_min,max⟩ = |λ_min,max⟩^{⊗n}.']}, {'section': '5. Maximizing postselection probability at fixed weak value', 'content': ['Fixing A_w and |Ψᵢ⟩ imposes ⟨Ψ_f|(A−A_w)|Ψᵢ⟩=0. Therefore |Ψ_f⟩ must lie in the subspace V⊥ orthogonal to (A−A_w)|Ψᵢ⟩.', 'Projecting |Ψᵢ⟩ into V⊥ gives the optimal postselection. The exact maximum probability is Var(A) divided by ⟨A²⟩−2⟨A⟩Re(A_w)+|A_w|².', 'When |A_w| is much larger than every eigenvalue of A, max Pₛ ≈ Var(A)/|A_w|².', 'The maximum possible variance is n²(λ_max−λ_min)²/4. Hence the entangled postselection probability scales as n² at fixed A_w. In contrast, n independent trials scale as nPₛ, so entanglement gives a factor-n improvement over the uncorrelated strategy.'], 'equations': ['⟨Ψ_f|(A−A_w)|Ψᵢ⟩ = 0.', 'Var(A)_{Ψᵢ} = ⟨Ψᵢ|A²|Ψᵢ⟩−⟨Ψᵢ|A|Ψᵢ⟩².', 'max_{Ψ_f∈V⊥} Pₛ = Var(A)_{Ψᵢ}/[⟨A²⟩_{Ψᵢ}−2⟨A⟩_{Ψᵢ}Re(A_w)+|A_w|²].', 'For |A_w|≫|Λ|: max Pₛ ≈ Var(A)_{Ψᵢ}/|A_w|².', 'max_{Ψᵢ} Var(A) = n²(λ_max−λ_min)²/4.']}, {'section': '6. Optimal n-ancilla preparation and postselection', 'content': ['The variance-maximizing initial state is the GHZ-like superposition of the extremal eigenstates:', '|Ψᵢ⟩ = [|λ_max⟩^{⊗n}+e^(iθ)|λ_min⟩^{⊗n}]/√2.', 'For fixed A_w, the corresponding probability-maximizing postselection is proportional to', '−(nλ_min−A_w*)|λ_max⟩^{⊗n}+e^(iθ)(nλ_max−A_w*)|λ_min⟩^{⊗n}.', 'For qubits with a=σ_z and θ=0, the preparation is (|0⟩^{⊗n}+|1⟩^{⊗n})/√2. The paper’s circuit implementation uses CNOTs to prepare and reverse the GHZ correlations.', 'In the fixed-amplification construction A_w≈i/ε, the entangled postselection has Pₛ≈n²ε². This is a factor n larger than Pₛ(n)≈nε² from n independent attempts.'], 'equations': ['|Ψᵢ⟩ = (|λ_max⟩^{⊗n}+e^(iθ)|λ_min⟩^{⊗n})/√2.', '|Ψ_f⟩ ∝ −(nλ_min−A_w*)|λ_max⟩^{⊗n}+e^(iθ)(nλ_max−A_w*)|λ_min⟩^{⊗n}.', 'For qubits: |Ψᵢ⟩ = (|0⟩^{⊗n}+|1⟩^{⊗n})/√2.', 'Fixed A_w≈i/ε: Pₛ(entangled)≈n²ε².', 'Independent reference: Pₛ(n)≈nε².']}, {'section': '7. Appendix-A derivation of the optimal postselection', 'content': ['Decompose |Ψᵢ⟩ into a component parallel to v=(A−A_w)|Ψᵢ⟩ and one orthogonal to it. Since every admissible |Ψ_f⟩ is orthogonal to v, the overlap |⟨Ψ_f|Ψᵢ⟩| is maximized when |Ψ_f⟩ is parallel to the orthogonal component.', 'The unnormalized optimal vector is |Ψᵢ⟩−v⟨v|Ψᵢ⟩/⟨v|v⟩. Substituting v and evaluating its norm yields the exact maximum probability.'], 'equations': ['v = (A−A_w)|Ψᵢ⟩.', '|Ψᵢ⟩ = v[⟨Ψᵢ|(A−A_w*)|Ψᵢ⟩/⟨Ψᵢ|(A−A_w*)(A−A_w)|Ψᵢ⟩] + |Ψᵢ⟩_⊥.', '|Ψ_f,opt⟩ ∝ |Ψᵢ⟩ − (A−A_w)|Ψᵢ⟩ · {⟨Ψᵢ|(A−A_w*)|Ψᵢ⟩}/{⟨Ψᵢ|(A−A_w*)(A−A_w)|Ψᵢ⟩}.', 'Pₛ,max = Var(A)/[⟨A²⟩−2⟨A⟩Re(A_w)+|A_w|²].']}, {'section': '8. Fixed postselection probability and maximum weak value', 'content': ['For a prescribed success probability Pₛ, write the normalized postselection as |Ψ_f⟩ = √Pₛ|Ψᵢ⟩ + √(1−Pₛ)e^(iθ)|Ψᵢ⊥⟩, where ⟨Ψᵢ⊥|Ψᵢ⟩=0.', 'The weak value then separates into its ordinary expectation plus an anomalous term:', 'A_w = ⟨A⟩_{Ψᵢ} + √[(1−Pₛ)/Pₛ] e^(−iθ)⟨Ψᵢ⊥|A|Ψᵢ⟩.', 'The matrix element is maximized by choosing |Ψᵢ⊥⟩ parallel to A|Ψᵢ⟩−|Ψᵢ⟩⟨A⟩, whose norm is √Var(A).', 'Consequently, for Pₛ≪1 and a large anomalous weak value, max|A_w|²≈Var(A)/Pₛ, or max|A_w|≈√[Var(A)/Pₛ]. Since the maximal variance scales as n², the maximal weak-value magnitude scales as n.', 'Thus, at the same success probability as n independent attempts, the entangled protocol can increase A_w by a factor n.'], 'equations': ['|Ψ_f⟩ = √Pₛ|Ψᵢ⟩ + √(1−Pₛ)e^(iθ)|Ψᵢ⊥⟩.', 'A_w = ⟨A⟩_{Ψᵢ} + √[(1−Pₛ)/Pₛ]e^(−iθ)⟨Ψᵢ⊥|A|Ψᵢ⟩.', '|Ψᵢ⊥,opt⟩ ∥ A|Ψᵢ⟩−|Ψᵢ⟩⟨A⟩_{Ψᵢ}.', 'max ⟨Ψᵢ⊥|A|Ψᵢ⟩ = √Var(A)_{Ψᵢ}.', 'max |A_w|² ≈ Var(A)_{Ψᵢ}/Pₛ.', 'max |A_w| ≈ √[Var(A)_{Ψᵢ}/Pₛ].']}, {'section': '9. Quantum Fisher information before postselection', 'content': ['For a pure parameterized state |Φ_g⟩, the quantum Fisher information is I(g)=4⟨∂gΦ_g|∂gΦ_g⟩−4|⟨Φ_g|∂gΦ_g⟩|².', 'For |Φ_g⟩=exp(−igH)|Φ⟩, this reduces to I(g)=4 Var(H)_Φ.', 'With H=A⊗F and an initial product state |Ψᵢ⟩|ϕ⟩, the pre-postselection information is I(g)=4[⟨A²⟩⟨F²⟩−(⟨A⟩⟨F⟩)²]. For an unbiased meter, ⟨F⟩=0, this is 4⟨A²⟩⟨F²⟩.'], 'equations': ['I(g) = 4⟨∂gΦ_g|∂gΦ_g⟩−4|⟨Φ_g|∂gΦ_g⟩|².', 'If |Φ_g⟩=e^(−igH)|Φ⟩, then I(g)=4 Var(H)_Φ.', 'I(g)=4[⟨A²⟩_{Ψᵢ}⟨F²⟩_ϕ−(⟨A⟩_{Ψᵢ}⟨F⟩_ϕ)²].']}, {'section': '10. Information in all postselection outcomes', 'content': ['Measuring the ancillas in an orthonormal basis {|Ψ_f^(k)⟩} produces, in the linear-response regime, meter states |ϕ_k′⟩ proportional to [I−igA_w^(k)F]|ϕ⟩, with probabilities Pₛ^(k)≈|⟨Ψ_f^(k)|Ψᵢ⟩|².', 'The kth weak value is A_w^(k)=⟨Ψ_f^(k)|A|Ψᵢ⟩/⟨Ψ_f^(k)|Ψᵢ⟩.', 'Summing the Fisher information over all d^n outcomes gives approximately 4⟨A²⟩Var(F)−O(g). If ⟨F⟩=0, this agrees with the full premeasurement information up to small corrections. The ancilla measurement itself therefore need not destroy information; discarding outcomes is what removes access to it.'], 'equations': ['|ϕ_k′⟩ ∝ ⟨Ψ_f^(k)|e^(−igA⊗F)|Ψᵢ⟩|ϕ⟩ ≈ [I−igA_w^(k)F]|ϕ⟩.', 'Pₛ^(k)≈|⟨Ψ_f^(k)|Ψᵢ⟩|².', 'A_w^(k)=⟨Ψ_f^(k)|A|Ψᵢ⟩/⟨Ψ_f^(k)|Ψᵢ⟩.', 'Σ_k I^(k)(g) ≈ 4⟨A²⟩_{Ψᵢ}Var(F)_ϕ−O(g).']}, {'section': '11. Information concentrated in one rare postselection', 'content': ['For an unbiased meter and one selected outcome, the leading information is I′(g)≈4Pₛ|A_w|²Var(F), with nonlinear corrections of order |gA_w|²Var(F).', 'Using the fixed-probability optimum Pₛ|A_w|²≈Var(A) gives', 'I′(g)≈η I(g)[1−|gA_w|²Var(F)]≤I(g), where η=Var(A)/⟨A²⟩.', 'If ⟨A⟩=0, then Var(A)=⟨A²⟩ and η=1. Therefore nearly all of the original quantum Fisher information can be concentrated into the rarely postselected meter state, provided g|A_w|√Var(F)≪1.', 'The information not present in that selected state remains distributed among the discarded outcomes and could, in principle, be recovered by analyzing them.'], 'equations': ['I′(g) ≈ 4Pₛ|A_w|²Var(F)[1−|gA_w|²Var(F)] approximately.', 'Pₛ|A_w|² ≈ Var(A).', 'η = Var(A)_{Ψᵢ}/⟨A²⟩_{Ψᵢ}.', 'I′(g) ≈ η I(g)[1−|gA_w|²Var(F)] ≤ I(g).', 'Linear-response condition: g|A_w|√Var(F) ≪ 1.']}, {'section': '12. Optimal σ_z qubit example and Cramér–Rao scaling', 'content': ['For F=a=σ_z and the GHZ-like initial ancilla state, ⟨A⟩=0, ⟨A²⟩=Var(A)=n², Var(F)=1, and η=1.', 'For estimation of g, the paper gives I(g)=4n². The retained information is I′(g)≈4n²[1−|gA_w|²].', 'The resulting quantum Cramér–Rao standard-deviation bound is [I′(g)]^(−1/2)=(1/2n)[1−|gA_w|²]^(−1/2), approaching 1/(2n) in linear response.', 'When the parameter is instead φ with g=φ/2, the appendix gives I(φ)=n² and the corresponding bound 1/n.'], 'equations': ['A = Σ_{k=1}^n σ_z^(k).', '⟨A⟩=0,  ⟨A²⟩=Var(A)=n².', 'I(g)=4n².', 'I′(g)≈4n²[1−|gA_w|²].', 'Δg ≥ [I′(g)]^(−1/2) = (1/2n)[1−|gA_w|²]^(−1/2).', 'For g=φ/2: I(φ)=n² and Δφ≥1/n.']}, {'section': '13. Appendix-C comparison: projector versus σ_z ancilla observable', 'content': ['For the suboptimal choice a=|1⟩⟨1|, the optimal GHZ-like state has ⟨A²⟩=n²/2, ⟨A⟩=n/2, and η=1/2. For φ estimation, I(φ)=n²/2 before postselection, while the selected state carries at most approximately n²/4 in the linear-response regime.', 'At fixed weak value, its success probability behaves as p₁≈n²/(4|A_w|²), and I₁(φ)≈(n²/4)[1−|φA_w/2|²].', 'At fixed probability, the effective weak value is |A_w|≈n/(2√p), and the information remains bounded by n²/4.', 'For the optimal choice a=σ_z, ⟨A²⟩=n², ⟨A⟩=0, and η=1. At fixed weak value, p₁≈n²/|A_w|² and I₁(φ)≈n²[1−|φA_w/2|²].', 'At fixed probability, |A_w|≈n/√p, and I₂(φ)≈n²[1−(φ|A_w|/2)²]≤n². Thus the σ_z construction can nearly retain the full Heisenberg-scaling information.'], 'equations': ['Projector case: I(φ)=n²/2,  η=1/2.', 'Projector, fixed A_w: p₁≈n²/(4|A_w|²).', 'Projector: I₁(φ)≈(n²/4)[1−|φA_w/2|²].', 'Projector, fixed p: |A_w|≈n/(2√p).', 'σ_z case: I(φ)=n²,  η=1.', 'σ_z, fixed A_w: p₁≈n²/|A_w|².', 'σ_z: I₁(φ)≈n²[1−|φA_w/2|²].', 'σ_z, fixed p: |A_w|≈n/√p.']}, {'section': '14. Conditions and final scaling claims', 'content': ['The probability optimization assumes a genuinely anomalous weak value, |A_w|≫|Λ|, while amplification also requires |A_w|<1/g. Since |Λ| grows as n, A_w must remain larger than the n-ancilla spectral range.', 'The qubit appendix states the joint conditions nφ≪1, φ|A_w|≪1, and n≪|A_w|.', 'At fixed A_w, entanglement changes the success probability from the independent scaling O(n) to O(n²), giving a factor-n improvement.', 'At fixed Pₛ, the maximal weak value changes by a factor n because max Var(A)=O(n²).', 'The retained Fisher information scales as n², yielding a standard-deviation bound proportional to 1/n, the optimal entanglement-assisted or Heisenberg scaling for this linear generator.'], 'equations': ['|Λ| ≪ |A_w| < 1/g.', 'nφ ≪ 1,  φ|A_w| ≪ 1,  n ≪ |A_w|.', 'Fixed A_w: Pₛ(entangled)=O(n²), versus Pₛ(independent)=O(n).', 'Fixed Pₛ: |A_w|_max=O(n).', 'I=O(n²), hence Δg or Δφ=O(1/n).']}]\n\nSummary: \nThe paper formulates weak-value amplification through M=⟨Ψ_f|e^(−igA⊗F)|Ψᵢ⟩ and derives the second-order meter response ⟨R⟩≈[2g Im(αA_w)+g²β|A_w|²]/[1+g²σ²|A_w|²]. For n ancillas, A=ΣA_k has a maximal variance n²(λ_max−λ_min)²/4, attained by a GHZ-like superposition of its extremal eigenstates. At fixed weak value, projecting this state optimally gives Pₛ,max≈Var(A)/|A_w|², so the entangled success probability scales as n² instead of the O(n) probability from n independent attempts—a factor-n gain. The optimal postselection is proportional to −(nλ_min−A_w*)|λ_max⟩^{⊗n}+e^(iθ)(nλ_max−A_w*)|λ_min⟩^{⊗n}. Conversely, at fixed Pₛ, max|A_w|²≈Var(A)/Pₛ, so the weak-value magnitude gains a factor n. The Fisher-information calculation gives I′(g)≈ηI(g)[1−|gA_w|²Var(F)], with η=Var(A)/⟨A²⟩. Choosing A with zero mean makes η=1, allowing nearly all of the original information to be concentrated in the rare selected meter state. For GHZ ancillas with A=Σσ_z and F=σ_z, I(g)=4n² and the Cramér–Rao bound approaches 1/(2n), or 1/n for φ when g=φ/2.\n\n"
+              },
+              {
+                "tool_call_id": "call_7cTK8DR2KA6N8yWBJ8fL8cb5",
+                "name": "visit",
+                "content": "The useful information in https://digitalcommons.chapman.edu/context/scs_articles/article/1358/viewcontent/Entanglement_assisted_weak_value_amplification.pdf for user goal Extract exact equations and reasoning throughout the paper for a detailed derivation. as follows: \n\nEvidence in page: \nJavaScript is disabled In order to continue, you need to verify that you're not a robot by solving a CAPTCHA puzzle. The CAPTCHA puzzle requires JavaScript. Enable JavaScript and then reload the page.\n\nSummary: \nNo equations or supporting reasoning are available in the supplied webpage content. The page only displays a JavaScript/CAPTCHA access notice; therefore, it makes no substantive contribution toward a detailed derivation. The paper text or an accessible PDF/HTML version is required.\n\n"
+              },
+              {
+                "tool_call_id": "call_zD2hjvHp11A1pTbVMdRKdloz",
+                "name": "visit",
+                "content": "The useful information in https://link.aps.org/doi/10.1103/PhysRevLett.113.030401 for user goal Extract publication abstract and equations/details if accessible. as follows: \n\nEvidence in page: \n{'title': 'Entanglement-Assisted Weak Value Amplification', 'authors': 'Shengshi Pang, Justin Dressel, and Todd A. Brun', 'publication': 'Physical Review Letters 113, 030401', 'publication_date': '15 July, 2014', 'doi': 'https://doi.org/10.1103/PhysRevLett.113.030401', 'abstract': 'Large weak values have been used to amplify the sensitivity of a linear response signal for detecting changes in a small parameter, which has also enabled a simple method for precise parameter estimation. However, producing a large weak value requires a low postselection probability for an ancilla degree of freedom, which limits the utility of the technique. We propose an improvement to this method that uses entanglement to increase the efficiency. We show that by entangling and postselecting 𝑛 ancillas, the postselection probability can be increased by a factor of 𝑛 while keeping the weak value fixed (compared to 𝑛 uncorrelated attempts with one ancilla), which is the optimal scaling with 𝑛 that is expected from quantum metrology. Furthermore, we show the surprising result that the quantum Fisher information about the detected parameter can be almost entirely preserved in the postselected state, which allows the sensitive estimation to approximately saturate the relevant quantum Cramér-Rao bound. To illustrate this protocol we provide simple quantum circuits that can be implemented using current experimental realizations of three entangled qubits.', 'accessible_equation_details': ['For n entangled and postselected ancillas, the postselection probability increases by a factor of n relative to n uncorrelated one-ancilla attempts, while the weak value remains fixed.', 'This linear scaling in n is described as optimal according to quantum metrology.', 'The postselected state can preserve almost all quantum Fisher information about the parameter, permitting estimation that approximately saturates the relevant quantum Cramér–Rao bound.'], 'access_limitation': 'The page states “Authorization Required.” Article Text, Supplemental Material, and References are subscription-restricted; therefore, explicit equations and their derivations are not available in the provided webpage content.'}\n\nSummary: \nThe paper proposes entanglement-assisted weak-value amplification to overcome the low postselection probability associated with large weak values. Entangling and postselecting n ancillas raises the success probability by a factor of n while preserving the weak value compared with n independent single-ancilla trials, achieving the expected optimal quantum-metrology scaling. The authors also report that nearly all quantum Fisher information can remain in the postselected state, allowing parameter estimation to approximately attain the quantum Cramér–Rao bound, and they outline circuits suitable for three entangled qubits. Explicit equations are not accessible because the article text and supplemental material are behind an authorization barrier.\n\n"
+              }
+            ],
+            "started_at": "2026-08-17 14:20:38.827476+08:00",
+            "finished_at": "2026-08-17 14:30:34.714312+08:00"
+          },
+          {
+            "step_id": 3,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_jvxOSHEWqNn7Ny0svHGXMD5y",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "arXiv 1401.5887 \"alpha\" \"beta\" weak value"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 7712.186047981959,
+              "env_action_ms": 1747.2619300242513,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_jvxOSHEWqNn7Ny0svHGXMD5y",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"arXiv 1401.5887 \\\"alpha\\\" \\\"beta\\\" weak value\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"ncx inhibitor kb-r7943\", \"link\": \"https://www.science.gov/topicpages/n/ncx+inhibitor+kb-r7943\", \"snippet\": \"... (alpha 1 domain) and 5 and 6 (alpha 2 domain). The greatest down ... beta-lactam/beta-lactamase inhibitor combination used to treat serious infections.\", \"position\": 1}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 14:20:38.827476+08:00",
+            "finished_at": "2026-08-17 14:30:34.714312+08:00"
+          },
+          {
+            "step_id": 4,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_ni9v27VrNHSoVAOCpoS4oVqI",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://export.arxiv.org/api/query?id_list=1401.5887",
+                      "goal": "Retrieve metadata and any exact source links."
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 4478.48366497783,
+              "env_action_ms": 10247.38607503241,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_ni9v27VrNHSoVAOCpoS4oVqI",
+                "name": "visit",
+                "content": "The useful information in https://export.arxiv.org/api/query?id_list=1401.5887 for user goal Retrieve metadata and any exact source links. as follows: \n\nEvidence in page: \n{'api_source': 'https://arxiv.org/api/dEqPXnMlggyIZ+qXFaHb6DbI7z0', 'query': 'search_query=&id_list=1401.5887&start=0&max_results=10', 'api_generated_at': '2026-08-17T06:23:23Z', 'arxiv_id': '1401.5887', 'version': 'v1', 'canonical_arxiv_url': 'http://arxiv.org/abs/1401.5887v1', 'title': 'Entanglement-assisted weak value amplification', 'authors': ['Shengshi Pang', 'Justin Dressel', 'Todd A. Brun'], 'published': '2014-01-23T07:47:46Z', 'updated': '2014-01-23T07:47:46Z', 'comments': '5 pages + 6 pages supplement, 5 figures', 'journal_reference': 'Phys. Rev. Lett. 113, 030401 (2014)', 'doi': '10.1103/PhysRevLett.113.030401', 'doi_url': 'https://doi.org/10.1103/PhysRevLett.113.030401', 'abstract': 'Large weak values have been used to amplify the sensitivity of a linear response signal for detecting changes in a small parameter, which has also enabled a simple method for precise parameter estimation. However, producing a large weak value requires a low postselection probability for an ancilla degree of freedom, which limits the utility of the technique. We propose an improvement to this method that uses entanglement to increase the efficiency. We show that by entangling and postselecting $n$ ancillas, the postselection probability can be increased by a factor of $n$ while keeping the weak value fixed (compared to $n$ uncorrelated attempts with one ancilla), which is the optimal scaling with $n$ that is expected from quantum metrology. Furthermore, we show the surprising result that the quantum Fisher information about the detected parameter can be almost entirely preserved in the postselected state, which allows the sensitive estimation to approximately saturate the optimal quantum Cramér-Rao bound. To illustrate this protocol we provide simple quantum circuits that can be implemented using current experimental realizations of three entangled qubits.'}\n\nSummary: \n“Entanglement-assisted weak value amplification” (arXiv:1401.5887v1) was authored by Shengshi Pang, Justin Dressel, and Todd A. Brun and submitted on January 23, 2014. It was published as Phys. Rev. Lett. 113, 030401 (2014), DOI 10.1103/PhysRevLett.113.030401. The work proposes using entangled and postselected ancillas to improve weak-value amplification efficiency, increasing postselection probability by a factor of n while preserving the weak value and nearly all quantum Fisher information. Exact sources are the supplied arXiv API URL, the canonical arXiv record at http://arxiv.org/abs/1401.5887v1, and the DOI record at https://doi.org/10.1103/PhysRevLett.113.030401.\n\n"
+              }
+            ],
+            "started_at": "2026-08-17 14:20:38.827476+08:00",
+            "finished_at": "2026-08-17 14:30:34.714312+08:00"
+          },
+          {
+            "step_id": 5,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_xWQjFW4ugM97Q0grzipE1Xmn",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"2g Im(αAw)\" weak value amplification β"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 7093.6607469921,
+              "env_action_ms": 2310.3089460055344,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_xWQjFW4ugM97Q0grzipE1Xmn",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"2g Im(αAw)\\\" weak value amplification β\", \"type\": \"search\", \"engine\": \"google\"}, \"searchInformation\": {\"didYouMean\": \"\\\"2g I'm(αAw)\\\" weak value amplification β\"}, \"organic\": [], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 14:20:38.827476+08:00",
+            "finished_at": "2026-08-17 14:30:34.714312+08:00"
+          },
+          {
+            "step_id": 6,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_NFjgRyd8zRofyzl5drx2POkP",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "1401.5887 \"FRF\""
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 235840.75291495537,
+              "env_action_ms": 1546.1175899836235,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_NFjgRyd8zRofyzl5drx2POkP",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"1401.5887 \\\"FRF\\\"\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 14:20:38.827476+08:00",
+            "finished_at": "2026-08-17 14:30:34.714312+08:00"
+          },
+          {
+            "step_id": 7,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_Cp6hLOlwuqmTX41wtc9Ekw28",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://ar5iv.labs.arxiv.org/html/1401.5887",
+                      "goal": "Read exact displayed equations, including equation numbers and approximation assumptions."
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 6421.545656048693,
+              "env_action_ms": 60020.75988904107,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_Cp6hLOlwuqmTX41wtc9Ekw28",
+                "name": "visit",
+                "content": "The useful information in https://ar5iv.labs.arxiv.org/html/1401.5887 for user goal Read exact displayed equations, including equation numbers and approximation assumptions. as follows: \n\nEvidence in page: \n[{'section': 'Weak value amplification: interaction and weak value', 'context': 'The ancilla and meter interact impulsively through', 'equations': [{'number': '(1)', 'equation': '\\\\hat H_{\\\\mathrm{int}}=\\\\hbar g\\\\,\\\\hat A\\\\otimes\\\\hat F\\\\,\\\\delta(t-t_0).'}, {'number': '(2)', 'equation': \"\\\\langle\\\\hat R\\\\rangle_{|\\\\phi'\\\\rangle}\\\\approx\\\\frac{2g\\\\,\\\\operatorname{Im}(\\\\alpha A_w)+g^2\\\\beta|A_w|^2}{1+g^2\\\\sigma^2|A_w|^2},\"}, {'number': '(3)', 'equation': 'A_w=\\\\frac{\\\\langle\\\\Psi_f|\\\\hat A|\\\\Psi_i\\\\rangle}{\\\\langle\\\\Psi_f|\\\\Psi_i\\\\rangle}.'}, {'number': '(4)', 'equation': \"\\\\langle\\\\hat R\\\\rangle_{|\\\\phi'\\\\rangle}\\\\approx2g\\\\left[\\\\operatorname{Re}A_w\\\\,\\\\operatorname{Im}\\\\alpha+\\\\operatorname{Im}A_w\\\\,\\\\operatorname{Re}\\\\alpha\\\\right].\"}], 'definitions_and_assumptions': ['\\\\alpha=\\\\langle\\\\hat R\\\\hat F\\\\rangle_{|\\\\phi\\\\rangle}, \\\\beta=\\\\langle\\\\hat F\\\\hat R\\\\hat F\\\\rangle_{|\\\\phi\\\\rangle}, and \\\\sigma^2=\\\\langle\\\\hat F^2\\\\rangle_{|\\\\phi\\\\rangle}.', 'Equation (2) is a second-order, small-g expansion.', 'The initial meter is assumed unbiased: \\\\langle\\\\hat F\\\\rangle_{|\\\\phi\\\\rangle}=\\\\langle\\\\hat R\\\\rangle_{|\\\\phi\\\\rangle}=0.', 'Equation (4) is the linear-response form obtained by neglecting the second-order terms in Eq. (2).']}, {'section': 'Qubit-meter reference example', 'context': 'For |\\\\phi\\\\rangle=|+\\\\rangle and \\\\hat F=\\\\hat R=\\\\hat\\\\sigma_z, one has \\\\alpha=1, \\\\beta=0, and \\\\sigma^2=1, so', 'equations': [{'number': '(5)', 'equation': \"\\\\langle\\\\hat\\\\sigma_z\\\\rangle_{|+'\\\\rangle}\\\\approx\\\\frac{2g\\\\,\\\\operatorname{Im}A_w}{1+g^2|A_w|^2}.\"}], 'definitions_and_assumptions': ['The denominator regularizes the response; useful amplification requires g|A_w|<1.', 'The paper estimates that linear response requires roughly g|A_w|<1/10 and states that experiments typically assume g|A_w|\\\\ll1.', 'For the circuit example, g=\\\\varphi/2 and \\\\hat A=\\\\hat\\\\sigma_z.', 'The ancilla is prepared in |\\\\Psi_i\\\\rangle=|+\\\\rangle and postselected in |\\\\Psi_f\\\\rangle=R_z(2\\\\epsilon)|-\\\\rangle.', 'This gives P_s=\\\\sin^2\\\\epsilon\\\\approx\\\\epsilon^2 and A_w=i\\\\cot\\\\epsilon\\\\approx i/\\\\epsilon.', 'Amplification requires \\\\varphi/2<\\\\epsilon<\\\\pi/4; the stated linear-response range is 5\\\\varphi<\\\\epsilon<\\\\pi/4.']}, {'section': 'Postselection probability and uncorrelated benchmark', 'equations': [{'number': '(6)', 'equation': 'P_s\\\\approx|\\\\langle\\\\Psi_f|\\\\Psi_i\\\\rangle|^2.'}, {'number': '(7)', 'equation': 'P_s(n)=1-(1-P_s)^n\\\\approx nP_s.'}, {'number': '(8)', 'equation': '\\\\hat A=\\\\hat A_1+\\\\cdots+\\\\hat A_n,'}], 'definitions_and_assumptions': ['Equation (6) applies for small g.', 'Equation (7) uses the small-probability condition P_s\\\\ll1.', '\\\\hat A_k=\\\\hat 1\\\\otimes\\\\cdots\\\\otimes\\\\hat a\\\\otimes\\\\cdots\\\\otimes\\\\hat 1, with \\\\hat a acting on the kth ancilla.', 'If \\\\lambda_{\\\\min} and \\\\lambda_{\\\\max} are the extreme eigenvalues of \\\\hat a, then the joint extremes are \\\\Lambda_{\\\\min,\\\\max}=n\\\\lambda_{\\\\min,\\\\max}.']}, {'section': 'Maximum postselection probability', 'context': 'Fixing A_w and |\\\\Psi_i\\\\rangle constrains |\\\\Psi_f\\\\rangle to the subspace orthogonal to (\\\\hat A-A_w)|\\\\Psi_i\\\\rangle. Maximization over that subspace gives', 'equations': [{'number': '(9)', 'equation': '\\\\max_{|\\\\Psi_f\\\\rangle\\\\in\\\\mathcal V^\\\\perp}P_s\\\\approx\\\\frac{\\\\operatorname{Var}(\\\\hat A)_{|\\\\Psi_i\\\\rangle}}{|A_w|^2}.'}, {'number': '(10)', 'equation': '\\\\max_{|\\\\Psi_i\\\\rangle}\\\\operatorname{Var}(\\\\hat A)_{|\\\\Psi_i\\\\rangle}=\\\\frac{n^2}{4}(\\\\lambda_{\\\\max}-\\\\lambda_{\\\\min})^2.'}, {'number': '(11)', 'equation': '|\\\\Psi_i\\\\rangle=\\\\frac{1}{\\\\sqrt2}\\\\left(|\\\\lambda_{\\\\max}\\\\rangle^{\\\\otimes n}+e^{i\\\\theta}|\\\\lambda_{\\\\min}\\\\rangle^{\\\\otimes n}\\\\right).'}, {'number': '(12)', 'equation': '|\\\\Psi_f\\\\rangle\\\\propto-(n\\\\lambda_{\\\\min}-A_w^*)|\\\\lambda_{\\\\max}\\\\rangle^{\\\\otimes n}+e^{i\\\\theta}(n\\\\lambda_{\\\\max}-A_w^*)|\\\\lambda_{\\\\min}\\\\rangle^{\\\\otimes n}.'}], 'definitions_and_assumptions': ['\\\\operatorname{Var}(\\\\hat A)=\\\\langle\\\\hat A^2\\\\rangle-\\\\langle\\\\hat A\\\\rangle^2.', 'Equation (9) assumes that the weak value is much larger than every eigenvalue of the joint observable: |\\\\Lambda|\\\\ll|A_w|<1/g.', 'Because |\\\\Lambda| grows linearly with n, |A_w| must be at least n times larger than the single-ancilla eigenvalue scale.', 'Equation (10) gives quadratic n^2 scaling, versus the linear n scaling of Eq. (7). Thus, at fixed A_w, entanglement improves the success probability by a factor n compared with n independent attempts.', 'For qubit Z observables and fixed A_w\\\\approx i/\\\\epsilon, the circuit discussion gives P_s\\\\approx n^2\\\\epsilon^2, compared with P_s(n)\\\\approx n\\\\epsilon^2.']}, {'section': 'Weak-value scaling at fixed postselection probability', 'equations': [{'number': '(13)', 'equation': '|\\\\Psi_f\\\\rangle=\\\\sqrt{P_s}|\\\\Psi_i\\\\rangle+\\\\sqrt{1-P_s}\\\\,e^{i\\\\theta}|\\\\Psi_i^\\\\perp\\\\rangle.'}, {'number': '(14)', 'equation': 'A_w=\\\\langle\\\\Psi_i|\\\\hat A|\\\\Psi_i\\\\rangle+\\\\sqrt{\\\\frac{1-P_s}{P_s}}\\\\,e^{-i\\\\theta}\\\\langle\\\\Psi_i^\\\\perp|\\\\hat A|\\\\Psi_i\\\\rangle.'}, {'number': '(15)', 'equation': '\\\\max|A_w|\\\\approx\\\\sqrt{\\\\frac{\\\\operatorname{Var}(\\\\hat A)_{|\\\\Psi_i\\\\rangle}}{P_s}}.'}], 'definitions_and_assumptions': ['|\\\\Psi_i^\\\\perp\\\\rangle is any normalized state orthogonal to |\\\\Psi_i\\\\rangle.', 'For large |A_w| and small P_s, the first term in Eq. (14) is neglected.', 'The maximizing orthogonal state is parallel to the component of \\\\hat A|\\\\Psi_i\\\\rangle orthogonal to |\\\\Psi_i\\\\rangle, giving |\\\\langle\\\\Psi_i^\\\\perp|\\\\hat A|\\\\Psi_i\\\\rangle|=\\\\sqrt{\\\\operatorname{Var}(\\\\hat A)}.', 'At fixed P_s, the maximal variance in Eq. (10) makes |A_w| scale linearly with n. The text therefore concludes that the weak value can be increased by a factor n.', \"The webpage's plain-text rendering visually drops the outer square root in Eq. (15); the surrounding derivation and Appendix Eq. (29), which states |A_w|^2\\\\approx\\\\operatorname{Var}(\\\\hat A)/P_s, establish the square-root form shown here.\"]}, {'section': 'Fisher information retained after postselection', 'equations': [{'number': '(16)', 'equation': \"I'(g)\\\\approx\\\\eta I(g)\\\\left[1-|gA_w|^2\\\\operatorname{Var}(\\\\hat F)\\\\right]\\\\le I(g),\"}], 'definitions_and_assumptions': ['\\\\eta=\\\\operatorname{Var}(\\\\hat A)_{|\\\\Psi_i\\\\rangle}/\\\\langle\\\\hat A^2\\\\rangle_{|\\\\Psi_i\\\\rangle}.', 'Equation (16) assumes the linear-response regime g|A_w|\\\\sqrt{\\\\operatorname{Var}(\\\\hat F)}\\\\ll1.', 'It also assumes an unbiased meter, \\\\langle\\\\hat F\\\\rangle_{|\\\\phi\\\\rangle}=0, a fixed P_s\\\\ll1, and a postselection chosen to maximize |A_w|.', '\\\\eta=1 when \\\\langle\\\\hat A\\\\rangle_{|\\\\Psi_i\\\\rangle}=0; then nearly all the original quantum Fisher information is concentrated in the rare postselected state, apart from the small correction |gA_w|^2\\\\operatorname{Var}(\\\\hat F).', 'For \\\\hat F=\\\\hat a=\\\\hat\\\\sigma_z and the GHZ-like state in Eq. (11), \\\\eta=1, \\\\operatorname{Var}(\\\\hat F)=1, and I(g)=4n^2.', \"The corresponding bound stated in the main text is [I'(g)]^{-1/2}=(1/2n)[1-|gA_w|^2]^{-1/2} for estimating g=\\\\varphi/2.\"]}, {'section': 'Appendix A: exact probability before the large-weak-value approximation', 'equations': [{'number': '(18)', 'equation': '|\\\\Psi_f\\\\rangle\\\\propto|\\\\Psi_i\\\\rangle-(\\\\hat A-A_w)|\\\\Psi_i\\\\rangle\\\\frac{\\\\langle\\\\Psi_i|(\\\\hat A-A_w^*)|\\\\Psi_i\\\\rangle}{\\\\langle\\\\Psi_i|(\\\\hat A-A_w^*)(\\\\hat A-A_w)|\\\\Psi_i\\\\rangle}.'}, {'number': '(19)', 'equation': '\\\\max_{|\\\\Psi_f\\\\rangle\\\\in\\\\mathcal V^\\\\perp}P_s=\\\\frac{\\\\operatorname{Var}(\\\\hat A)_{|\\\\Psi_i\\\\rangle}}{\\\\langle\\\\hat A^2\\\\rangle_{|\\\\Psi_i\\\\rangle}-2\\\\langle\\\\hat A\\\\rangle_{|\\\\Psi_i\\\\rangle}\\\\operatorname{Re}A_w+|A_w|^2}.'}], 'definitions_and_assumptions': ['Equation (19) is the exact optimization result within the small-g approximation P_s\\\\approx|\\\\langle\\\\Psi_f|\\\\Psi_i\\\\rangle|^2.', 'Taking |A_w|\\\\gg|\\\\Lambda| reduces Eq. (19) to Eq. (9).']}, {'section': 'Appendix C: quantum Fisher information', 'equations': [{'number': '(21)', 'equation': 'I(g)=4\\\\frac{d\\\\langle\\\\Phi_g|}{dg}\\\\frac{d|\\\\Phi_g\\\\rangle}{dg}-4\\\\left|\\\\frac{d\\\\langle\\\\Phi_g|}{dg}|\\\\Phi_g\\\\rangle\\\\right|^2.'}, {'number': '(22)', 'equation': 'I(g)=4\\\\operatorname{Var}(\\\\hat H)_{|\\\\Phi\\\\rangle}, \\\\qquad |\\\\Phi_g\\\\rangle=e^{-ig\\\\hat H}|\\\\Phi\\\\rangle.'}, {'number': '(23)', 'equation': 'I(g)=4\\\\left[\\\\langle\\\\hat A^2\\\\rangle_{|\\\\Psi_i\\\\rangle}\\\\langle\\\\hat F^2\\\\rangle_{|\\\\phi\\\\rangle}-\\\\left(\\\\langle\\\\hat A\\\\rangle_{|\\\\Psi_i\\\\rangle}\\\\langle\\\\hat F\\\\rangle_{|\\\\phi\\\\rangle}\\\\right)^2\\\\right].'}, {'number': '(24)', 'equation': \"|\\\\phi_k'\\\\rangle\\\\propto\\\\langle\\\\Psi_f^{(k)}|e^{-ig\\\\hat H}|\\\\Psi_i\\\\rangle|\\\\phi\\\\rangle\\\\approx(\\\\hat 1-igA_w^{(k)}\\\\hat F)|\\\\phi\\\\rangle.\"}, {'number': '(25)', 'equation': 'A_w^{(k)}=\\\\frac{\\\\langle\\\\Psi_f^{(k)}|\\\\hat A|\\\\Psi_i\\\\rangle}{\\\\langle\\\\Psi_f^{(k)}|\\\\Psi_i\\\\rangle}.'}, {'number': '(27)', 'equation': '\\\\sum_{k=1}^{d^n}I^{(k)}(g)\\\\approx4\\\\langle\\\\hat A^2\\\\rangle_{|\\\\Psi_i\\\\rangle}\\\\operatorname{Var}(\\\\hat F)_{|\\\\phi\\\\rangle}-O(g).'}, {'number': '(28)', 'equation': 'I^{(1)}(g)\\\\approx4P_s^{(1)}|A_w^{(1)}|^2\\\\left[\\\\operatorname{Var}(\\\\hat F)-|gA_w^{(1)}|^2\\\\langle\\\\hat F^2\\\\rangle^2\\\\right].'}, {'number': '(29)', 'equation': '\\\\max|A_w^{(1)}|^2\\\\approx\\\\frac{1-P_s^{(1)}}{P_s^{(1)}}\\\\operatorname{Var}(\\\\hat A)_{|\\\\Psi_i\\\\rangle}\\\\approx\\\\frac{\\\\operatorname{Var}(\\\\hat A)_{|\\\\Psi_i\\\\rangle}}{P_s^{(1)}}.'}, {'number': '(30)', 'equation': 'I^{(1)}(g)\\\\approx I(g)\\\\left[\\\\frac{\\\\operatorname{Var}(\\\\hat A)_{|\\\\Psi_i\\\\rangle}}{\\\\langle\\\\hat A^2\\\\rangle_{|\\\\Psi_i\\\\rangle}}\\\\right]\\\\left[1-|gA_w^{(1)}|^2\\\\operatorname{Var}(\\\\hat F)\\\\right].'}], 'definitions_and_assumptions': ['Equations (24)–(30) use the linear-response/small-g expansion.', 'Equation (27) shows that summing over all ancilla outcomes preserves the available information up to O(g); with \\\\langle\\\\hat F\\\\rangle=0 it agrees with Eq. (23) to the stated order.', 'Equations (28)–(30) specialize to an unbiased meter, \\\\langle\\\\hat F\\\\rangle=0.', 'Equation (29) additionally assumes P_s^{(1)}\\\\ll1 and a postselection maximizing |A_w^{(1)}|.']}, {'section': 'Appendix C.2.2: optimal qubit-Z example', 'equations': [{'number': '(44)', 'equation': 'I(\\\\varphi)=n^2.'}, {'number': '(45)', 'equation': '\\\\eta=\\\\frac{\\\\operatorname{Var}(\\\\hat A)_{|\\\\Psi_i\\\\rangle}}{\\\\langle\\\\hat A^2\\\\rangle_{|\\\\Psi_i\\\\rangle}}=1.'}, {'number': '(48)', 'equation': 'p_1=\\\\frac{n^2\\\\cos^2(n\\\\varphi/2)+|A_w|^2\\\\sin^2(n\\\\varphi/2)}{n^2+|A_w|^2}\\\\approx\\\\frac{n^2}{n^2+|A_w|^2}\\\\approx n^2|A_w|^{-2}.'}, {'number': '(49)', 'equation': 'I_1(\\\\varphi)\\\\approx n^2\\\\left(1-\\\\left|\\\\frac{\\\\varphi A_w}{2}\\\\right|^2\\\\right)\\\\le n^2.'}, {'number': '(54)', 'equation': '|A_w|=n\\\\sqrt{\\\\frac{1-p}{p}}\\\\approx np^{-1/2}.'}, {'number': '(55)', 'equation': 'I_2(\\\\varphi)\\\\approx p|A_w|^2\\\\left(1-\\\\left[\\\\frac{\\\\varphi|A_w|}{2}\\\\right]^2\\\\right)=n^2\\\\left(1-\\\\left[\\\\frac{n\\\\varphi}{\\\\sqrt p}\\\\right]^2\\\\right)\\\\le n^2.'}], 'definitions_and_assumptions': ['Here \\\\hat a=\\\\hat\\\\sigma_z, \\\\langle\\\\hat A^2\\\\rangle=n^2, and \\\\langle\\\\hat A\\\\rangle=0.', 'The probability approximations in Eq. (48) require n\\\\varphi\\\\ll1 followed by the large-weak-value condition n\\\\ll|A_w|.', 'The final near-saturation result is asserted when n\\\\varphi\\\\ll1, \\\\varphi|A_w|\\\\ll1, and n\\\\ll|A_w|.']}]\n\nSummary: \nThe paper models weak-value amplification with the impulsive interaction in Eq. (1) and the weak value in Eq. (3). In the small-g, unbiased-meter regime, Eq. (2) reduces to the linear response in Eq. (4), with practical operation requiring g|A_w|\\ll1. For n ancillas, maximizing the initial variance gives the GHZ-like state in Eq. (11) and the n^2 variance in Eq. (10). Consequently, at fixed weak value the entangled success probability scales as n^2 rather than the n scaling of independent attempts, yielding a factor-n efficiency improvement; at fixed success probability, Eq. (15) makes the maximal weak value scale as n. Under P_s\\ll1, an unbiased meter, and g|A_w|\\sqrt{\\operatorname{Var}(F)}\\ll1, Eq. (16) shows that the selected state retains a fraction \\eta of the total Fisher information. For Z-observable ancillas, \\eta=1 and I\\propto n^2, so the postselected protocol can nearly attain the quantum Cramér–Rao/Heisenberg scaling despite discarding most outcomes.\n\n"
+              }
+            ],
+            "started_at": "2026-08-17 14:20:38.827476+08:00",
+            "finished_at": "2026-08-17 14:30:34.714312+08:00"
+          },
+          {
+            "step_id": 8,
+            "assistant_content": {
+              "content": "# 1. Weak-value amplification and the meter response\n\nLet the system used for preselection and postselection be called the **ancilla**, and let the readout system be the **meter**. Suppose they interact impulsively through\n\n\\[\n\\hat H_{\\mathrm{int}}\n =\\hbar g\\,\\hat A\\otimes \\hat F\\,\\delta(t-t_0),\n\\]\n\nwhere\n\n- \\(g\\) is the small parameter to be estimated,\n- \\(\\hat A\\) is an ancilla observable,\n- \\(\\hat F\\) generates the response of the meter.\n\nIf the initial joint state is\n\n\\[\n|\\Psi_i\\rangle|\\phi\\rangle,\n\\]\n\nthe state immediately after the interaction is\n\n\\[\n|\\Phi_g\\rangle\n=e^{-ig\\hat A\\otimes\\hat F}|\\Psi_i\\rangle|\\phi\\rangle.\n\\]\n\nPostselecting the ancilla in \\(|\\Psi_f\\rangle\\) produces the unnormalized meter state\n\n\\[\n|\\widetilde\\phi'\\rangle\n=\\langle\\Psi_f|e^{-ig\\hat A\\otimes\\hat F}|\\Psi_i\\rangle|\\phi\\rangle\n\\equiv \\hat M|\\phi\\rangle,\n\\]\n\nwhere\n\n\\[\n\\hat M=\\langle\\Psi_f|e^{-ig\\hat A\\otimes\\hat F}|\\Psi_i\\rangle.\n\\]\n\nThe normalized conditional meter state is\n\n\\[\n|\\phi'\\rangle=\\frac{\\hat M|\\phi\\rangle}\n{\\sqrt{\\langle\\phi|\\hat M^\\dagger\\hat M|\\phi\\rangle}},\n\\]\n\nand the probability of successful postselection is\n\n\\[\nP_s=\\langle\\phi|\\hat M^\\dagger\\hat M|\\phi\\rangle.\n\\]\n\nIn the weak-coupling limit,\n\n\\[\nP_s\\simeq |\\langle\\Psi_f|\\Psi_i\\rangle|^2.\n\\]\n\nThe weak value of \\(\\hat A\\) is\n\n\\[\n\\boxed{\nA_w=\\frac{\\langle\\Psi_f|\\hat A|\\Psi_i\\rangle}\n{\\langle\\Psi_f|\\Psi_i\\rangle}.\n}\n\\]\n\nA large weak value is obtained when the preselected and postselected states are nearly orthogonal.\n\n## 1.1 Second-order expansion\n\nIntroduce the second weak moment\n\n\\[\n(A^2)_w\n=\n\\frac{\\langle\\Psi_f|\\hat A^2|\\Psi_i\\rangle}\n{\\langle\\Psi_f|\\Psi_i\\rangle}.\n\\]\n\nExpanding the measurement operator to second order gives\n\n\\[\n\\hat M\n=\n\\langle\\Psi_f|\\Psi_i\\rangle\n\\left[\n1-igA_w\\hat F\n-\\frac{g^2}{2}(A^2)_w\\hat F^2\n+O(g^3)\n\\right].\n\\]\n\nFor an arbitrary Hermitian meter observable \\(\\hat R\\),\n\n\\[\n\\langle\\hat R\\rangle_{|\\phi'\\rangle}\n=\n\\frac{\\langle\\phi|\\hat M^\\dagger\\hat R\\hat M|\\phi\\rangle}\n{\\langle\\phi|\\hat M^\\dagger\\hat M|\\phi\\rangle}.\n\\]\n\nAssume that the initial meter is unbiased,\n\n\\[\n\\langle\\hat R\\rangle_\\phi=0,\n\\qquad\n\\langle\\hat F\\rangle_\\phi=0.\n\\]\n\nDefine\n\n\\[\n\\alpha=\\langle\\hat R\\hat F\\rangle_\\phi,\n\\qquad\n\\beta=\\langle\\hat F\\hat R\\hat F\\rangle_\\phi,\n\\qquad\n\\sigma^2=\\langle\\hat F^2\\rangle_\\phi.\n\\]\n\nThe complete numerator through second order is\n\n\\[\n\\begin{aligned}\n\\langle\\phi|\\hat M^\\dagger\\hat R\\hat M|\\phi\\rangle\n\\big/|\\langle\\Psi_f|\\Psi_i\\rangle|^2\n={}&\n2g\\,\\operatorname{Im}(\\alpha A_w)\n+g^2|A_w|^2\\beta\n\\\\\n&-\\frac{g^2}{2}\n\\left[\n(A^2)_w\\langle\\hat R\\hat F^2\\rangle_\\phi\n+(A^2)_w^*\\langle\\hat F^2\\hat R\\rangle_\\phi\n\\right]\n+O(g^3),\n\\end{aligned}\n\\]\n\nwhile the denominator is\n\n\\[\n\\begin{aligned}\n\\langle\\phi|\\hat M^\\dagger\\hat M|\\phi\\rangle\n\\big/|\\langle\\Psi_f|\\Psi_i\\rangle|^2\n={}&\n1+g^2\n\\left[\n|A_w|^2-\\operatorname{Re}(A^2)_w\n\\right]\\sigma^2\n+O(g^3).\n\\end{aligned}\n\\]\n\nFor an anomalously large weak value, the terms proportional to \\(|A_w|^2\\) dominate the terms involving \\((A^2)_w\\). Keeping the dominant second-order terms gives\n\n\\[\n\\boxed{\n\\langle\\hat R\\rangle_{|\\phi'\\rangle}\n\\approx\n\\frac{\n2g\\,\\operatorname{Im}(\\alpha A_w)\n+g^2\\beta |A_w|^2\n}{\n1+g^2\\sigma^2|A_w|^2\n}.\n}\n\\]\n\nThe denominator describes the nonlinear saturation that eventually limits the amplification.\n\nIf the second-order terms can be neglected, then\n\n\\[\n\\langle\\hat R\\rangle_{|\\phi'\\rangle}\n\\approx\n2g\\,\\operatorname{Im}(\\alpha A_w).\n\\]\n\nSince\n\n\\[\n\\operatorname{Im}(\\alpha A_w)\n=\n\\operatorname{Re}(A_w)\\operatorname{Im}(\\alpha)\n+\n\\operatorname{Im}(A_w)\\operatorname{Re}(\\alpha),\n\\]\n\nthe linear-response result is\n\n\\[\n\\boxed{\n\\langle\\hat R\\rangle_{|\\phi'\\rangle}\n\\approx\n2g\\left[\n\\operatorname{Re}(A_w)\\operatorname{Im}(\\alpha)\n+\n\\operatorname{Im}(A_w)\\operatorname{Re}(\\alpha)\n\\right].\n}\n\\]\n\nThus the slope of the detector response with respect to \\(g\\) is amplified by \\(A_w\\).\n\nThe relevant validity condition is approximately\n\n\\[\n\\boxed{\ng|A_w|\\sqrt{\\operatorname{Var}(\\hat F)}\\ll 1.\n}\n\\]\n\n### Simple qubit-meter example\n\nFor\n\n\\[\n|\\phi\\rangle=|+\\rangle,\n\\qquad\n\\hat F=\\hat R=\\sigma_z,\n\\]\n\none has\n\n\\[\n\\alpha=1,\\qquad \\beta=0,\\qquad \\sigma^2=1,\n\\]\n\nso\n\n\\[\n\\boxed{\n\\langle\\sigma_z\\rangle_{\\phi'}\n\\approx\n\\frac{2g\\,\\operatorname{Im}A_w}\n{1+g^2|A_w|^2}\n\\approx 2g\\,\\operatorname{Im}A_w\n}\n\\]\n\nin the linear regime.\n\nFor a single ancilla prepared in \\(|+\\rangle\\) and postselected in\n\n\\[\n|\\Psi_f\\rangle\n=\nR_z(2\\epsilon)|-\\rangle\n=\n\\frac{e^{-i\\epsilon}|0\\rangle-e^{i\\epsilon}|1\\rangle}{\\sqrt2},\n\\]\n\nwith \\(\\hat A=\\sigma_z\\),\n\n\\[\nP_s=\\sin^2\\epsilon\\simeq \\epsilon^2,\n\\]\n\nand\n\n\\[\nA_w=i\\cot\\epsilon\\simeq \\frac{i}{\\epsilon}.\n\\]\n\nTherefore\n\n\\[\nP_s|A_w|^2\\simeq 1.\n\\]\n\nThis is the usual tradeoff: a weak value of order \\(1/\\epsilon\\) costs a success probability of order \\(\\epsilon^2\\).\n\n---\n\n# 2. Entanglement-enhanced postselection probability at fixed weak value\n\n## 2.1 Relation between \\(A_w\\) and \\(P_s\\)\n\nFix an initial ancilla state \\(|\\Psi_i\\rangle\\) and a desired weak value \\(A_w\\). The definition of the weak value implies\n\n\\[\n\\langle\\Psi_f|\\hat A|\\Psi_i\\rangle\n=\nA_w\\langle\\Psi_f|\\Psi_i\\rangle,\n\\]\n\nor equivalently,\n\n\\[\n\\boxed{\n\\langle\\Psi_f|(\\hat A-A_w)|\\Psi_i\\rangle=0.\n}\n\\]\n\nThus the postselection state must be orthogonal to\n\n\\[\n|v\\rangle=(\\hat A-A_w)|\\Psi_i\\rangle.\n\\]\n\nThe success probability, in the weak-coupling limit, is\n\n\\[\nP_s\\simeq |\\langle\\Psi_f|\\Psi_i\\rangle|^2.\n\\]\n\nTo maximize this overlap subject to \\(\\langle\\Psi_f|v\\rangle=0\\), choose \\(|\\Psi_f\\rangle\\) parallel to the projection of \\(|\\Psi_i\\rangle\\) onto the subspace orthogonal to \\(|v\\rangle\\):\n\n\\[\n|\\Psi_{f,\\mathrm{opt}}\\rangle\n\\propto\n|\\Psi_i\\rangle\n-\n|v\\rangle\\frac{\\langle v|\\Psi_i\\rangle}{\\langle v|v\\rangle}.\n\\]\n\nSince\n\n\\[\n\\langle v|v\\rangle\n=\n\\langle\\hat A^2\\rangle_i\n-2\\langle\\hat A\\rangle_i\\operatorname{Re}A_w\n+|A_w|^2\n\\]\n\nand\n\n\\[\n|\\langle v|\\Psi_i\\rangle|^2\n=\n|\\langle\\hat A\\rangle_i-A_w^*|^2,\n\\]\n\nthe maximum probability is\n\n\\[\n\\begin{aligned}\nP_{s,\\max}\n&=\n1-\\frac{|\\langle v|\\Psi_i\\rangle|^2}{\\langle v|v\\rangle}\n\\\\\n&=\n\\boxed{\n\\frac{\\operatorname{Var}(\\hat A)_i}\n{\n\\langle\\hat A^2\\rangle_i\n-2\\langle\\hat A\\rangle_i\\operatorname{Re}A_w\n+|A_w|^2\n}\n}.\n\\end{aligned}\n\\]\n\nFor an anomalous weak value much larger than the eigenvalues of \\(\\hat A\\),\n\n\\[\n|A_w|\\gg \\|\\hat A\\|,\n\\]\n\nthis becomes\n\n\\[\n\\boxed{\nP_{s,\\max}\\approx\n\\frac{\\operatorname{Var}(\\hat A)_i}{|A_w|^2}.\n}\n\\]\n\nTherefore, at a fixed large weak value, maximizing the success probability is equivalent to maximizing the variance of the coupling observable in the initial ancilla state.\n\n---\n\n## 2.2 Coupling \\(n\\) ancillas coherently to one meter\n\nLet the meter interact with \\(n\\) ancillas through the collective observable\n\n\\[\n\\boxed{\n\\hat A=\\sum_{k=1}^n\\hat A_k,\n}\n\\]\n\nwhere\n\n\\[\n\\hat A_k\n=\n\\hat 1\\otimes\\cdots\\otimes\n\\hat a\n\\otimes\\cdots\\otimes\\hat 1\n\\]\n\nacts as \\(\\hat a\\) on ancilla \\(k\\).\n\nThe interaction Hamiltonian is\n\n\\[\n\\hat H_{\\mathrm{int}}\n=\n\\hbar g\n\\left(\\sum_{k=1}^n\\hat A_k\\right)\n\\otimes\\hat F\\,\\delta(t-t_0).\n\\]\n\nThe post-interaction joint state is therefore\n\n\\[\n\\boxed{\n|\\Phi_g\\rangle\n=\n\\exp\\left[\n-ig\\left(\\sum_{k=1}^n\\hat A_k\\right)\\otimes\\hat F\n\\right]\n|\\Psi_i\\rangle|\\phi\\rangle.\n}\n\\]\n\nBecause all \\(\\hat A_k\\) commute, the coupling may be implemented either collectively or as a sequence of interactions with the same meter:\n\n\\[\ne^{-ig(\\sum_k\\hat A_k)\\otimes\\hat F}\n=\n\\prod_{k=1}^n\ne^{-ig\\hat A_k\\otimes\\hat F}.\n\\]\n\nThe important point is that the ancillas must be prepared and postselected **jointly**, rather than measured independently.\n\nSuppose \\(\\lambda_{\\min}\\) and \\(\\lambda_{\\max}\\) are the minimum and maximum eigenvalues of \\(\\hat a\\). Then the extremal eigenvalues of the collective operator are\n\n\\[\n\\Lambda_{\\min}=n\\lambda_{\\min},\n\\qquad\n\\Lambda_{\\max}=n\\lambda_{\\max},\n\\]\n\nwith eigenstates\n\n\\[\n|\\Lambda_{\\min}\\rangle=|\\lambda_{\\min}\\rangle^{\\otimes n},\n\\qquad\n|\\Lambda_{\\max}\\rangle=|\\lambda_{\\max}\\rangle^{\\otimes n}.\n\\]\n\nFor any Hermitian operator with spectral range\n\\(\\Lambda_{\\max}-\\Lambda_{\\min}\\), the maximum possible variance is\n\n\\[\n\\max_{|\\Psi_i\\rangle}\\operatorname{Var}(\\hat A)\n=\n\\frac{(\\Lambda_{\\max}-\\Lambda_{\\min})^2}{4}.\n\\]\n\nHence\n\n\\[\n\\boxed{\n\\max_{|\\Psi_i\\rangle}\\operatorname{Var}(\\hat A)\n=\n\\frac{n^2}{4}\n(\\lambda_{\\max}-\\lambda_{\\min})^2.\n}\n\\]\n\nThis maximum is attained by the GHZ-like state\n\n\\[\n\\boxed{\n|\\Psi_i\\rangle\n=\n\\frac{\n|\\lambda_{\\max}\\rangle^{\\otimes n}\n+\ne^{i\\theta}|\\lambda_{\\min}\\rangle^{\\otimes n}\n}{\\sqrt2}.\n}\n\\]\n\nFor this state,\n\n\\[\n\\langle\\hat A\\rangle_i\n=\n\\frac{n}{2}(\\lambda_{\\max}+\\lambda_{\\min}),\n\\]\n\nand\n\n\\[\n\\operatorname{Var}(\\hat A)_i\n=\n\\frac{n^2}{4}(\\lambda_{\\max}-\\lambda_{\\min})^2.\n\\]\n\nUsing the preceding projection argument, an optimal joint postselection state for a specified \\(A_w\\) is\n\n\\[\n\\boxed{\n\\begin{aligned}\n|\\Psi_f\\rangle\\propto{}&\n-\\bigl(n\\lambda_{\\min}-A_w^*\\bigr)\n|\\lambda_{\\max}\\rangle^{\\otimes n}\n\\\\\n&+\ne^{i\\theta}\n\\bigl(n\\lambda_{\\max}-A_w^*\\bigr)\n|\\lambda_{\\min}\\rangle^{\\otimes n}.\n\\end{aligned}\n}\n\\]\n\nSubstitution verifies that\n\n\\[\n\\frac{\\langle\\Psi_f|\\hat A|\\Psi_i\\rangle}\n{\\langle\\Psi_f|\\Psi_i\\rangle}\n=A_w.\n\\]\n\nThe maximum success probability in the anomalous regime is therefore\n\n\\[\n\\boxed{\nP_{s,\\mathrm{ent}}\n\\approx\n\\frac{n^2(\\lambda_{\\max}-\\lambda_{\\min})^2}\n{4|A_w|^2}.\n}\n\\]\n\n## 2.3 Comparison with \\(n\\) independent trials\n\nFor one ancilla, the maximum variance is\n\n\\[\n\\operatorname{Var}(\\hat a)_{\\max}\n=\n\\frac{(\\lambda_{\\max}-\\lambda_{\\min})^2}{4},\n\\]\n\nand hence\n\n\\[\nP_s^{(1)}\n\\approx\n\\frac{(\\lambda_{\\max}-\\lambda_{\\min})^2}\n{4|A_w|^2}.\n\\]\n\nUsing \\(n\\) independent ancillas, the probability that at least one postselection succeeds is\n\n\\[\nP_s^{\\mathrm{ind}}(n)\n=\n1-(1-P_s^{(1)})^n.\n\\]\n\nFor \\(P_s^{(1)}\\ll1\\),\n\n\\[\nP_s^{\\mathrm{ind}}(n)\n\\approx nP_s^{(1)}\n\\approx\n\\frac{n(\\lambda_{\\max}-\\lambda_{\\min})^2}\n{4|A_w|^2}.\n\\]\n\nConsequently,\n\n\\[\n\\boxed{\n\\frac{P_{s,\\mathrm{ent}}}{P_s^{\\mathrm{ind}}(n)}\n\\approx n.\n}\n\\]\n\nThus entangling and jointly postselecting \\(n\\) ancillas increases the postselection probability by a factor \\(n\\) compared with \\(n\\) uncorrelated attempts, while preserving the same weak value.\n\nNotice the two different scalings:\n\n\\[\nP_{s,\\mathrm{ent}}\\sim n^2,\n\\qquad\nP_s^{\\mathrm{ind}}(n)\\sim n.\n\\]\n\nThe factor-\\(n\\) advantage is the ratio of these two probabilities.\n\n---\n\n## 2.4 Explicit qubit construction\n\nTake\n\n\\[\n\\hat a=\\sigma_z,\n\\qquad\n\\hat A=\\sum_{k=1}^n\\sigma_z^{(k)}.\n\\]\n\nThen\n\n\\[\n\\lambda_{\\max}=+1,\\qquad \\lambda_{\\min}=-1,\n\\]\n\nand the optimal initial state is\n\n\\[\n\\boxed{\n|\\Psi_i\\rangle\n=\n\\frac{|0\\rangle^{\\otimes n}+|1\\rangle^{\\otimes n}}{\\sqrt2}.\n}\n\\]\n\nIt satisfies\n\n\\[\n\\langle\\hat A\\rangle_i=0,\n\\qquad\n\\langle\\hat A^2\\rangle_i\n=\n\\operatorname{Var}(\\hat A)_i=n^2.\n\\]\n\nAn optimal postselection state for a prescribed \\(A_w\\) is\n\n\\[\n\\boxed{\n|\\Psi_f\\rangle\n=\n\\frac{\n(n+A_w^*)|0\\rangle^{\\otimes n}\n+\n(n-A_w^*)|1\\rangle^{\\otimes n}\n}{\n\\sqrt{2(n^2+|A_w|^2)}\n}.\n}\n\\]\n\nIt obeys\n\n\\[\n\\frac{\\langle\\Psi_f|\\hat A|\\Psi_i\\rangle}\n{\\langle\\Psi_f|\\Psi_i\\rangle}=A_w,\n\\]\n\nand, at \\(g=0\\),\n\n\\[\n\\boxed{\nP_s\n=\n|\\langle\\Psi_f|\\Psi_i\\rangle|^2\n=\n\\frac{n^2}{n^2+|A_w|^2}.\n}\n\\]\n\nFor \\(|A_w|\\gg n\\),\n\n\\[\nP_s\\approx \\frac{n^2}{|A_w|^2}.\n\\]\n\nIf \\(A_w\\simeq i/\\epsilon\\), then\n\n\\[\nP_{s,\\mathrm{ent}}\\simeq n^2\\epsilon^2.\n\\]\n\nBy contrast, \\(n\\) independent single-ancilla trials give\n\n\\[\nP_s^{\\mathrm{ind}}(n)\\simeq n\\epsilon^2.\n\\]\n\nAgain, the entangled protocol is better by a factor \\(n\\).\n\nThe anomalous-value approximation and linear-response condition require a nonempty window approximately of the form\n\n\\[\n\\boxed{\nn\\ll |A_w|\n\\ll \\frac{1}{g\\sqrt{\\operatorname{Var}(\\hat F)}}.\n}\n\\]\n\nThus increasing \\(n\\) also demands a correspondingly weaker interaction.\n\n---\n\n# 3. Fixed postselection probability: increasing the weak value\n\nWe now reverse the optimization. Keep \\(P_s\\) fixed and maximize \\(|A_w|\\).\n\nAny normalized postselection state with\n\n\\[\n|\\langle\\Psi_f|\\Psi_i\\rangle|^2=P_s\n\\]\n\ncan, after choosing an appropriate overall phase, be written as\n\n\\[\n\\boxed{\n|\\Psi_f\\rangle\n=\n\\sqrt{P_s}\\,|\\Psi_i\\rangle\n+\n\\sqrt{1-P_s}\\,e^{i\\theta}|\\Psi_i^\\perp\\rangle,\n}\n\\]\n\nwhere\n\n\\[\n\\langle\\Psi_i^\\perp|\\Psi_i\\rangle=0.\n\\]\n\nThe weak value is then\n\n\\[\n\\begin{aligned}\nA_w\n&=\n\\frac{\\langle\\Psi_f|\\hat A|\\Psi_i\\rangle}\n{\\langle\\Psi_f|\\Psi_i\\rangle}\n\\\\\n&=\n\\boxed{\n\\langle\\hat A\\rangle_i\n+\n\\sqrt{\\frac{1-P_s}{P_s}}\\,\ne^{-i\\theta}\n\\langle\\Psi_i^\\perp|\\hat A|\\Psi_i\\rangle.\n}\n\\end{aligned}\n\\]\n\nDecompose\n\n\\[\n\\hat A|\\Psi_i\\rangle\n=\n\\langle\\hat A\\rangle_i|\\Psi_i\\rangle\n+\n\\left(\\hat A-\\langle\\hat A\\rangle_i\\right)|\\Psi_i\\rangle.\n\\]\n\nThe second term is orthogonal to \\(|\\Psi_i\\rangle\\), and its squared norm is\n\n\\[\n\\left\\|\n(\\hat A-\\langle\\hat A\\rangle_i)|\\Psi_i\\rangle\n\\right\\|^2\n=\n\\operatorname{Var}(\\hat A)_i.\n\\]\n\nBy the Cauchy–Schwarz inequality,\n\n\\[\n\\left|\n\\langle\\Psi_i^\\perp|\\hat A|\\Psi_i\\rangle\n\\right|\n\\le\n\\sqrt{\\operatorname{Var}(\\hat A)_i}.\n\\]\n\nEquality is obtained for\n\n\\[\n\\boxed{\n|\\Psi_i^\\perp\\rangle\n=\n\\frac{\n(\\hat A-\\langle\\hat A\\rangle_i)|\\Psi_i\\rangle\n}{\n\\sqrt{\\operatorname{Var}(\\hat A)_i}\n}.\n}\n\\]\n\nThe phase \\(\\theta\\) can then be chosen to align the anomalous term with the desired complex direction. In the large-weak-value, small-\\(P_s\\) regime, the ordinary expectation \\(\\langle\\hat A\\rangle_i\\) can be neglected, giving\n\n\\[\n\\boxed{\n|A_w|_{\\max}^2\n\\approx\n\\frac{1-P_s}{P_s}\\operatorname{Var}(\\hat A)_i\n\\approx\n\\frac{\\operatorname{Var}(\\hat A)_i}{P_s}.\n}\n\\]\n\nTherefore,\n\n\\[\n\\boxed{\n|A_w|_{\\max}\n\\approx\n\\sqrt{\\frac{\\operatorname{Var}(\\hat A)_i}{P_s}}.\n}\n\\]\n\nUsing the maximally entangled state,\n\n\\[\n\\operatorname{Var}(\\hat A)_{\\max}\n=\n\\frac{n^2}{4}\n(\\lambda_{\\max}-\\lambda_{\\min})^2,\n\\]\n\nso\n\n\\[\n\\boxed{\n|A_w|_{\\max}\n\\approx\n\\frac{n(\\lambda_{\\max}-\\lambda_{\\min})}\n{2\\sqrt{P_s}}.\n}\n\\]\n\nRelative to a single ancilla at the same success probability, this is a factor-\\(n\\) enhancement.\n\nFor the qubit choice \\(\\hat a=\\sigma_z\\),\n\n\\[\n\\boxed{\n|A_w|_{\\max}\n=\nn\\sqrt{\\frac{1-P_s}{P_s}}\n\\approx \\frac{n}{\\sqrt{P_s}}.\n}\n\\]\n\nA benchmark detail is worth noting: relative to **one** unentangled ancilla, the enhancement at fixed \\(P_s\\) is \\(n\\). Relative to a resource-matched protocol involving \\(n\\) independent attempts and a fixed total probability of at least one success, the corresponding weak-value advantage scales as \\(\\sqrt n\\).\n\n---\n\n# 4. Quantum Fisher information before and after postselection\n\n## 4.1 Fisher information in the complete post-interaction state\n\nFor a pure state \\(|\\Phi_g\\rangle\\), the quantum Fisher information is\n\n\\[\nI(g)\n=\n4\\left[\n\\langle\\partial_g\\Phi_g|\\partial_g\\Phi_g\\rangle\n-\n|\\langle\\Phi_g|\\partial_g\\Phi_g\\rangle|^2\n\\right].\n\\]\n\nHere\n\n\\[\n|\\Phi_g\\rangle\n=\ne^{-ig\\hat A\\otimes\\hat F}\n|\\Psi_i\\rangle|\\phi\\rangle,\n\\]\n\nso\n\n\\[\n\\frac{\\partial}{\\partial g}|\\Phi_g\\rangle\n=\n-i\\hat A\\otimes\\hat F|\\Phi_g\\rangle.\n\\]\n\nSince the generator is independent of \\(g\\),\n\n\\[\n\\boxed{\nI(g)\n=\n4\\,\\operatorname{Var}_{\\Psi_i,\\phi}\n(\\hat A\\otimes\\hat F).\n}\n\\]\n\nFor the initial product state,\n\n\\[\n\\langle\\hat A\\otimes\\hat F\\rangle\n=\n\\langle\\hat A\\rangle_i\\langle\\hat F\\rangle_\\phi\n\\]\n\nand\n\n\\[\n\\langle(\\hat A\\otimes\\hat F)^2\\rangle\n=\n\\langle\\hat A^2\\rangle_i\\langle\\hat F^2\\rangle_\\phi.\n\\]\n\nTherefore\n\n\\[\n\\boxed{\nI(g)\n=\n4\\left[\n\\langle\\hat A^2\\rangle_i\\langle\\hat F^2\\rangle_\\phi\n-\n\\langle\\hat A\\rangle_i^2\\langle\\hat F\\rangle_\\phi^2\n\\right].\n}\n\\]\n\nFor an unbiased meter,\n\n\\[\n\\langle\\hat F\\rangle_\\phi=0,\n\\]\n\nthis simplifies to\n\n\\[\n\\boxed{\nI(g)\n=\n4\\langle\\hat A^2\\rangle_i\n\\operatorname{Var}(\\hat F)_\\phi.\n}\n\\]\n\n---\n\n## 4.2 Information retained in the successful branch\n\nLet\n\n\\[\n|\\chi_g\\rangle\n=\n\\sqrt{P_s(g)}\\,|\\phi'(g)\\rangle\n\\]\n\ndenote the subnormalized successful branch. The meter information retained in this branch is the success-probability-weighted QFI of the normalized conditional state. In the weak-interaction regime,\n\n\\[\n|\\chi_g\\rangle\n\\propto\n\\langle\\Psi_f|\\Psi_i\\rangle\n\\left(1-igA_w\\hat F+\\cdots\\right)|\\phi\\rangle.\n\\]\n\nTo leading order, the conditional meter therefore responds as if its generator were \\(A_w\\hat F\\). For an unbiased meter,\n\n\\[\nI'(g)\n\\approx\n4P_s|A_w|^2\\operatorname{Var}(\\hat F).\n\\]\n\nKeeping the leading nonlinear correction gives\n\n\\[\n\\boxed{\nI'(g)\n\\approx\n4P_s|A_w|^2\n\\left[\n\\operatorname{Var}(\\hat F)\n-\n|gA_w|^2\\langle\\hat F^2\\rangle^2\n\\right].\n}\n\\]\n\nWhen \\(\\langle\\hat F\\rangle=0\\), one has\n\\(\\langle\\hat F^2\\rangle=\\operatorname{Var}(\\hat F)\\), so\n\n\\[\nI'(g)\n\\approx\n4P_s|A_w|^2\\operatorname{Var}(\\hat F)\n\\left[\n1-|gA_w|^2\\operatorname{Var}(\\hat F)\n\\right].\n\\]\n\nFor the probability-maximizing postselection,\n\n\\[\nP_s|A_w|^2\n\\approx\n\\operatorname{Var}(\\hat A)_i.\n\\]\n\nThus\n\n\\[\nI'(g)\n\\approx\n4\\operatorname{Var}(\\hat A)_i\n\\operatorname{Var}(\\hat F)\n\\left[\n1-|gA_w|^2\\operatorname{Var}(\\hat F)\n\\right].\n\\]\n\nComparing this with\n\n\\[\nI(g)=\n4\\langle\\hat A^2\\rangle_i\n\\operatorname{Var}(\\hat F),\n\\]\n\ndefine\n\n\\[\n\\boxed{\n\\eta=\n\\frac{\\operatorname{Var}(\\hat A)_i}\n{\\langle\\hat A^2\\rangle_i}\n=\n1-\\frac{\\langle\\hat A\\rangle_i^2}\n{\\langle\\hat A^2\\rangle_i}.\n}\n\\]\n\nThen\n\n\\[\n\\boxed{\nI'(g)\n\\approx\n\\eta I(g)\n\\left[\n1-|gA_w|^2\\operatorname{Var}(\\hat F)\n\\right]\n\\le I(g).\n}\n\\]\n\nSeveral facts follow immediately:\n\n1. Postselection cannot increase the QFI beyond that in the full joint state.\n2. In general, the successful branch retains the fraction \\(\\eta\\) of the total QFI in the linear regime.\n3. If\n   \\[\n   \\langle\\hat A\\rangle_i=0,\n   \\]\n   then\n   \\[\n   \\eta=1.\n   \\]\n4. Consequently, if\n   \\[\n   g|A_w|\\sqrt{\\operatorname{Var}(\\hat F)}\\ll1,\n   \\]\n   almost all the original QFI can be concentrated into the rare successful events.\n\nThe discarded events are not intrinsically information-free. The information not retained in the selected branch remains distributed among the other postselection outcomes. Indeed, if all outcomes are retained and analyzed, their Fisher informations sum, to leading order, to the QFI of the original post-interaction state.\n\n---\n\n## 4.3 Optimal entangled-qubit example\n\nTake\n\n\\[\n\\hat A=\\sum_{k=1}^n\\sigma_z^{(k)}\n\\]\n\nand\n\n\\[\n|\\Psi_i\\rangle\n=\n\\frac{|0\\rangle^{\\otimes n}+|1\\rangle^{\\otimes n}}{\\sqrt2}.\n\\]\n\nThen\n\n\\[\n\\langle\\hat A\\rangle_i=0,\n\\qquad\n\\langle\\hat A^2\\rangle_i\n=\n\\operatorname{Var}(\\hat A)_i=n^2.\n\\]\n\nFor a meter with\n\n\\[\n\\hat F=\\sigma_z,\\qquad |\\phi\\rangle=|+\\rangle,\n\\]\n\none has\n\n\\[\n\\operatorname{Var}(\\hat F)=1.\n\\]\n\nThe full quantum Fisher information is therefore\n\n\\[\n\\boxed{\nI(g)=4n^2.\n}\n\\]\n\nBecause \\(\\eta=1\\),\n\n\\[\n\\boxed{\nI'(g)\n\\approx\n4n^2\\left(1-|gA_w|^2\\right).\n}\n\\]\n\nThe quantum Cramér–Rao inequality for \\(N\\) repetitions is\n\n\\[\n\\Delta g\n\\ge\n\\frac{1}{\\sqrt{N I'(g)}}.\n\\]\n\nFor one repetition,\n\n\\[\n\\boxed{\n\\Delta g\n\\ge\n\\frac{1}{2n}\n\\frac{1}{\\sqrt{1-|gA_w|^2}}\n\\approx\n\\frac{1}{2n}.\n}\n\\]\n\nThus the protocol exhibits Heisenberg-like \\(1/n\\) scaling.\n\nIf the physical parameter is \\(\\varphi\\), with\n\n\\[\ng=\\frac{\\varphi}{2},\n\\]\n\nthen\n\n\\[\nI(\\varphi)\n=\nI(g)\\left(\\frac{\\partial g}{\\partial\\varphi}\\right)^2\n=\n4n^2\\left(\\frac12\\right)^2\n=n^2,\n\\]\n\nso\n\n\\[\n\\boxed{\n\\Delta\\varphi\\ge\\frac1n\n}\n\\]\n\nin the ideal linear-response limit.\n\n---\n\n# 5. Conclusion\n\nThe main results are:\n\n1. **Weak-value amplification.**  \n   For an unbiased meter, the linear response is\n\n   \\[\n   \\langle\\hat R\\rangle_{\\phi'}\n   \\approx\n   2g\\left[\n   \\operatorname{Re}(A_w)\\operatorname{Im}\\alpha\n   +\n   \\operatorname{Im}(A_w)\\operatorname{Re}\\alpha\n   \\right].\n   \\]\n\n   Hence a large \\(A_w\\) amplifies the detector slope, provided\n\n   \\[\n   g|A_w|\\sqrt{\\operatorname{Var}(\\hat F)}\\ll1.\n   \\]\n\n2. **Postselection probability at fixed \\(A_w\\).**  \n   For a specified anomalous weak value,\n\n   \\[\n   P_{s,\\max}\n   \\approx\n   \\frac{\\operatorname{Var}(\\hat A)}{|A_w|^2}.\n   \\]\n\n   Entangling \\(n\\) ancillas allows\n\n   \\[\n   \\operatorname{Var}(\\hat A)_{\\max}\n   =\n   \\frac{n^2}{4}(\\lambda_{\\max}-\\lambda_{\\min})^2.\n   \\]\n\n   Thus\n\n   \\[\n   P_{s,\\mathrm{ent}}\\sim n^2,\n   \\]\n\n   whereas \\(n\\) independent attempts give only\n\n   \\[\n   P_s^{\\mathrm{ind}}\\sim n.\n   \\]\n\n   Entanglement therefore improves the probability by a factor \\(n\\), without reducing \\(A_w\\).\n\n3. **Weak value at fixed \\(P_s\\).**  \n   At a prescribed low postselection probability,\n\n   \\[\n   |A_w|_{\\max}\n   \\approx\n   \\sqrt{\\frac{\\operatorname{Var}(\\hat A)}{P_s}}.\n   \\]\n\n   The maximum entangled variance yields\n\n   \\[\n   |A_w|_{\\max}\\propto n.\n   \\]\n\n4. **Fisher information.**  \n   The complete post-interaction state contains\n\n   \\[\n   I(g)\n   =\n   4\\langle\\hat A^2\\rangle\n   \\operatorname{Var}(\\hat F)\n   \\]\n\n   for an unbiased meter. The successful branch retains approximately\n\n   \\[\n   I'(g)\n   \\approx\n   \\eta I(g)\n   \\left[\n   1-|gA_w|^2\\operatorname{Var}(\\hat F)\n   \\right],\n   \\qquad\n   \\eta=\\frac{\\operatorname{Var}(\\hat A)}{\\langle\\hat A^2\\rangle}.\n   \\]\n\n   Choosing an initial state with \\(\\langle\\hat A\\rangle=0\\) makes \\(\\eta=1\\), so nearly all available QFI can be concentrated into the successful postselected events.\n\n5. **Optimal scaling.**  \n   For GHZ ancillas and\n   \\(\\hat A=\\sum_k\\sigma_z^{(k)}\\),\n\n   \\[\n   I(g)=4n^2,\n   \\]\n\n   giving a precision scaling\n\n   \\[\n   \\Delta g\\sim \\frac1n.\n   \\]\n\nEntanglement does not create information beyond what is already present in the complete joint state. Its role is to increase the collective generator variance and to concentrate nearly all of the available information into a small, experimentally convenient set of amplified postselected events.\n\n**Primary reference:** S. Pang, J. Dressel, and T. A. Brun, “Entanglement-Assisted Weak Value Amplification,” *Phys. Rev. Lett.* **113**, 030401 (2014), [arXiv:1401.5887](https://arxiv.org/abs/1401.5887).",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 108457.5417470187,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 14:20:38.827476+08:00",
+            "finished_at": "2026-08-17 14:30:34.714312+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 14:20:38.827476+08:00",
+        "finished_at": "2026-08-17 14:30:34.714312+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_research_rubric",
+          "correct": true,
+          "total_score": 9.625,
+          "passing_threshold": 7.0,
+          "rubric_items": [
+            {
+              "item": "Background Theory - WVA procedure",
+              "max_points": 1.5,
+              "awarded_points": 1.5,
+              "reason": "Defines the weak interaction, postselection, and the induced Kraus map M=⟨Ψ_f|e^{-ig A⊗F}|Ψ_i⟩, giving the normalized meter state |φ'⟩ and P_s."
+            },
+            {
+              "item": "Background Theory - Interaction Hamiltonian",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Writes H_int = ħ g A⊗F δ(t−t0), identifying A, F, and g, and noting impulsive coupling."
+            },
+            {
+              "item": "Fisher information (part 1)",
+              "max_points": 0.75,
+              "awarded_points": 0.75,
+              "reason": "Compares QFI I(g) of |Φ_g⟩ to the retained I'(g) in √P_s|φ'⟩, defines η = Var(A)/⟨A^2⟩, and derives I'(g) ≈ η I(g)[1 − |gA_w|^2 Var(F)] ≤ I(g)."
+            },
+            {
+              "item": "Fisher information (part 2)",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "States η=1 when ⟨A⟩=0; concludes nearly all FI can be concentrated in the rare postselected state with small |gA_w|^2Var(F); notes remaining FI resides in discarded outcomes; provides example with F=σ_z giving η=1, Var(F)=1, I(g)=4n^2, and writes the CR bound [I'(g)]^{-1/2}=(1/2n)[1−|gA_w|^2]^{-1/2}."
+            },
+            {
+              "item": "Proof FI - calculations",
+              "max_points": 1.5,
+              "awarded_points": 1.125,
+              "reason": "Does not explicitly enumerate d^n postselection outcomes or per-outcome weak values and FI, but states that FI from all outcomes sums to the total QFI. Derives the k=1 (chosen) branch result: I'(g) ≈ 4 P_s |A_w|^2 Var(F)[1 − |gA_w|^2 Var(F)], and shows that with P_s|A_w|^2≈Var(A) this becomes I'(g)=I(g)[Var(A)/⟨A^2⟩][1−…]. Mentions concentration of FI, the reduction by η and the small nonlinear loss, and the linear-response regime."
+            },
+            {
+              "item": "Proof FI - preliminaries",
+              "max_points": 0.75,
+              "awarded_points": 0.75,
+              "reason": "Writes the pure-state QFI formula I(g)=4(⟨∂Φ_g|∂Φ_g⟩−|⟨Φ_g|∂Φ_g⟩|^2), reduces it to I(g)=4 Var(A⊗F) for the given unitary, notes A is a sum over ancillas, and gives I(g)=4(⟨A^2⟩⟨F^2⟩−(⟨A⟩⟨F⟩)^2)."
+            },
+            {
+              "item": "Entanglement improves efficiency - proof",
+              "max_points": 1.5,
+              "awarded_points": 1.5,
+              "reason": "Explains that multiple (Ψ_i,Ψ_f) pairs can yield the same A_w with different P_s and sets up two-step maximization. Shows ⟨Ψ_f|(A−A_w)|Ψ_i⟩=0 so |Ψ_f⟩∈V^⊥, maximizes P_s to get P_{s,max}≈Var(A)/|A_w|^2 for large |A_w|, then maximizes Var(A) over |Ψ_i⟩ to obtain n^2/4(λ_max−λ_min)^2. Provides the GHZ-like optimal |Ψ_i⟩ and an explicit |Ψ_f⟩ depending on A_w."
+            },
+            {
+              "item": "Summary - main results",
+              "max_points": 0.25,
+              "awarded_points": 0.25,
+              "reason": "Explicitly states that at fixed amplification factor, n entangled ancillas boost the postselection probability by a factor n over n uncorrelated attempts, and that the protocol nearly saturates the QCRB with optimal n-scaling."
+            },
+            {
+              "item": "Summary - efficiency via entanglement",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Considers simultaneous coupling of n entangled ancillas; fairly compares with n independent single-ancilla attempts; states P_s^{(n)}=1−(1−P_s)^n≈nP_s for small P_s; shows entangled scheme attains P_s∝n^2, i.e., a factor-n efficiency gain."
+            },
+            {
+              "item": "Weak value scaling with fixed P_s",
+              "max_points": 1.25,
+              "awarded_points": 1.25,
+              "reason": "Holds P_s fixed and writes |Ψ_f⟩=√P_s|Ψ_i⟩+√(1−P_s) e^{iθ}|Ψ_i^⊥⟩; derives A_w=⟨A⟩+√((1−P_s)/P_s) e^{-iθ}⟨Ψ_i^⊥|A|Ψ_i⟩; identifies the optimal |Ψ_i^⊥⟩ parallel to (A−⟨A⟩)|Ψ_i⟩ to attain |⟨Ψ_i^⊥|A|Ψ_i⟩|=√Var(A); concludes max |A_w|≈√(Var(A)/P_s). Notes the √n enhancement compared to a resource-matched n-independent-attempts benchmark."
+            }
+          ],
+          "summary": "The response correctly sets up weak-value amplification with the impulsive coupling, postselection, and Kraus operator, and derives the meter’s linear and second-order responses. It shows how entangling n ancillas, coupled via A=∑_k a_k, maximizes Var(A)∝n^2, which at fixed A_w yields P_s∝n^2 and thus a factor-n efficiency gain over n independent attempts. Conversely, at fixed P_s it derives max |A_w|≈√(Var(A)/P_s), giving an n-fold enhancement over a single ancilla (or √n over a resource-matched benchmark). The QFI analysis establishes I(g)=4⟨A^2⟩Var(F) and that the successful branch retains I'(g)≈η I(g)[1−|gA_w|^2Var(F)], with η=Var(A)/⟨A^2⟩ and η→1 for ⟨A⟩=0, concentrating nearly all information into the rare successful events and achieving 1/n precision scaling. Minor omissions include not explicitly enumerating the d^n outcome decomposition and per-outcome FI expressions."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 8,
+            "total_tool_calls": 12,
+            "avg_tool_calls_per_step": 1.5,
+            "unique_tool_count": 2,
+            "tool_names": [
+              "search",
+              "search",
+              "search",
+              "search",
+              "visit",
+              "visit",
+              "visit",
+              "search",
+              "visit",
+              "search",
+              "search",
+              "visit"
+            ],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 8,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 8,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 8,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 8,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 8,
+            "mean_ms": 47390.0,
+            "p50_ms": 6757.6,
+            "p90_ms": 146672.5,
+            "p95_ms": 191256.6,
+            "max_ms": 235840.8
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "env_action_ms",
+            "total_steps": 7,
+            "mean_ms": 46983.0,
+            "p50_ms": 10247.4,
+            "p90_ms": 122156.8,
+            "p95_ms": 135200.4,
+            "max_ms": 148244.0
+          },
+          "score": 0
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 14:20:38.827476+08:00",
+            "finished_at": "2026-08-17 14:30:34.714312+08:00",
+            "duration_seconds": 595.89,
+            "total_steps": 8
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 8,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 8,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 8,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 8,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 12,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 12,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0,
+            "num_repeated_tools": 0,
+            "repeated_tools": []
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 1,
+            "total_steps": 8,
+            "most_repeated_tool": "search|search|search|search"
+          },
+          "score": 1
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 8,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

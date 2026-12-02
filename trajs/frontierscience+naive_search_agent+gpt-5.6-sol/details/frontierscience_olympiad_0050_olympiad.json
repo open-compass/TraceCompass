@@ -1,0 +1,295 @@
+{
+  "task_id": "frontierscience_olympiad_0050",
+  "category": "olympiad",
+  "correct": true,
+  "solved_at": 1,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": true,
+      "final_answer": "After mixing, the total volume is\n\n\\[\nV=100\\,\\text{mL}+100\\,\\text{mL}=0.200\\,\\text{L}\n\\]\n\nInitial moles:\n\n\\[\nn_{F^-}=(0.100)(0.250)=0.0250\\ \\text{mol}\n\\]\n\n\\[\nn_{Sr^{2+}}=(0.100)(0.0250)=0.00250\\ \\text{mol}\n\\]\n\nPrecipitation occurs according to\n\n\\[\nSr^{2+}+2F^-\\rightarrow SrF_2(s)\n\\]\n\nPrecipitating all \\(0.00250\\) mol of \\(Sr^{2+}\\) consumes\n\n\\[\n2(0.00250)=0.00500\\ \\text{mol }F^-\n\\]\n\nThus, the excess fluoride concentration is approximately\n\n\\[\n[F^-]=\\frac{0.0250-0.00500}{0.200}=0.100\\ \\text{M}\n\\]\n\nLet \\(s\\) be the equilibrium concentration of dissolved \\(Sr^{2+}\\). Dissolution of \\(SrF_2\\) adds \\(2s\\) fluoride:\n\n\\[\n[Sr^{2+}]=s,\\qquad [F^-]=0.100+2s\n\\]\n\nUsing the solubility product,\n\n\\[\nK_{sp}=[Sr^{2+}][F^-]^2\n\\]\n\n\\[\n4.33\\times10^{-9}=s(0.100+2s)^2\n\\]\n\nSince \\(s\\ll0.100\\),\n\n\\[\ns\\approx\\frac{4.33\\times10^{-9}}{(0.100)^2}\n=4.33\\times10^{-7}\\ \\text{M}\n\\]\n\nThe mass of dissolved strontium is\n\n\\[\nm=(4.33\\times10^{-7})(0.200)(87.6)\n=7.586\\times10^{-6}\\ \\text{g}\n\\]\n\nSince \\(1\\ \\text{g}=10^6\\ \\mu\\text{g}\\),\n\n\\[\nm=7.586\\ \\mu\\text{g}\n\\]\n\nFINAL ANSWER: \\(\\boxed{7.59\\ \\mu\\text{g of }Sr^{2+}}\\)",
+      "ground_truth": "7.59 micrograms.",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "After mixing, the total volume is\n\n\\[\nV=100\\,\\text{mL}+100\\,\\text{mL}=0.200\\,\\text{L}\n\\]\n\nInitial moles:\n\n\\[\nn_{F^-}=(0.100)(0.250)=0.0250\\ \\text{mol}\n\\]\n\n\\[\nn_{Sr^{2+}}=(0.100)(0.0250)=0.00250\\ \\text{mol}\n\\]\n\nPrecipitation occurs according to\n\n\\[\nSr^{2+}+2F^-\\rightarrow SrF_2(s)\n\\]\n\nPrecipitating all \\(0.00250\\) mol of \\(Sr^{2+}\\) consumes\n\n\\[\n2(0.00250)=0.00500\\ \\text{mol }F^-\n\\]\n\nThus, the excess fluoride concentration is approximately\n\n\\[\n[F^-]=\\frac{0.0250-0.00500}{0.200}=0.100\\ \\text{M}\n\\]\n\nLet \\(s\\) be the equilibrium concentration of dissolved \\(Sr^{2+}\\). Dissolution of \\(SrF_2\\) adds \\(2s\\) fluoride:\n\n\\[\n[Sr^{2+}]=s,\\qquad [F^-]=0.100+2s\n\\]\n\nUsing the solubility product,\n\n\\[\nK_{sp}=[Sr^{2+}][F^-]^2\n\\]\n\n\\[\n4.33\\times10^{-9}=s(0.100+2s)^2\n\\]\n\nSince \\(s\\ll0.100\\),\n\n\\[\ns\\approx\\frac{4.33\\times10^{-9}}{(0.100)^2}\n=4.33\\times10^{-7}\\ \\text{M}\n\\]\n\nThe mass of dissolved strontium is\n\n\\[\nm=(4.33\\times10^{-7})(0.200)(87.6)\n=7.586\\times10^{-6}\\ \\text{g}\n\\]\n\nSince \\(1\\ \\text{g}=10^6\\ \\mu\\text{g}\\),\n\n\\[\nm=7.586\\ \\mu\\text{g}\n\\]\n\nFINAL ANSWER: \\(\\boxed{7.59\\ \\mu\\text{g of }Sr^{2+}}\\)",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 27271.73086500261,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "100 mL of a 0.250 M sodium fluoride (`\\( NaF \\)` ) solution is mixed with 100 mL of a 0.0250 M strontium nitrate (`\\( Sr(NO_3)_2 \\)`) solution. Determine the mass of dissolved strontium ions (`\\( Sr^{2+} \\)` ) in micrograms and rounded to two decimal places. The solubility product of strontium fluoride (`\\( SrF_2 \\)` ) is Ksp = `\\( 4.33 × 10^{-9} \\)` . Ignore the hydrolysis of the fluoride ion and consider the possible precipitation of strontium fluoride (`\\( SrF_2 \\)` ).\n\nAtomic Masses: Sr = 87.6, F = 19.0\n\nThink step by step and solve the problem below. At the end of your response, write your final answer on a new line starting with “FINAL ANSWER”. It should be an answer to the question such as providing a number, mathematical expression, formula, or entity name, without any extra commentary or providing multiple answer attempts.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 15:48:29.288060+08:00",
+            "finished_at": "2026-08-17 15:48:56.603143+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 15:48:29.288060+08:00",
+        "finished_at": "2026-08-17 15:48:56.603143+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_olympiad_judge",
+          "correct": true,
+          "reason": "Final answer 7.59 micrograms matches the reference and follows correct Ksp/common-ion calculation."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 1,
+            "total_tool_calls": 0,
+            "avg_tool_calls_per_step": 0.0,
+            "unique_tool_count": 0,
+            "tool_names": [],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 1,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 1,
+            "mean_ms": 27271.7,
+            "p50_ms": 27271.7,
+            "p90_ms": 27271.7,
+            "p95_ms": 27271.7,
+            "max_ms": 27271.7
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {},
+          "error": "no env_action_ms data in trajectory"
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 15:48:29.288060+08:00",
+            "finished_at": "2026-08-17 15:48:56.603143+08:00",
+            "duration_seconds": 27.32,
+            "total_steps": 1
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 0,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_tools": 0,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 0,
+            "total_steps": 1
+          },
+          "score": 0
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

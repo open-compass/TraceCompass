@@ -1,0 +1,295 @@
+{
+  "task_id": "frontierscience_olympiad_0006",
+  "category": "olympiad",
+  "correct": true,
+  "solved_at": 1,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": true,
+      "final_answer": "Let the distances from \\(m\\) to \\(M_1\\) and \\(M_2\\) be\n\n\\[\nr_1=\\sqrt{(x-x_1)^2+y^2},\\qquad\nr_2=\\sqrt{(x-x_2)^2+y^2}.\n\\]\n\nBecause the origin is the center of mass,\n\n\\[\nM_1x_1+M_2x_2=0,\n\\]\n\nand since \\(x_2-x_1=R\\),\n\n\\[\nx_1=-\\frac{M_2}{M_1+M_2}R,\\qquad\nx_2=\\frac{M_1}{M_1+M_2}R.\n\\]\n\nThe two primary masses rotate with angular velocity\n\n\\[\n\\Omega^2=\\frac{G(M_1+M_2)}{R^3}.\n\\]\n\nAt equilibrium in the rotating frame, gravitational and centrifugal accelerations balance:\n\n\\[\n\\Omega^2x\n=\nG M_1\\frac{x-x_1}{r_1^3}\n+\nG M_2\\frac{x-x_2}{r_2^3},\n\\]\n\n\\[\n\\Omega^2y\n=\nG M_1\\frac{y}{r_1^3}\n+\nG M_2\\frac{y}{r_2^3}.\n\\]\n\nSince \\(y>0\\), the second equation can be divided by \\(y\\). Combining it with the first equation and using \\(M_1x_1+M_2x_2=0\\) gives\n\n\\[\nr_1=r_2.\n\\]\n\nThe vertical equilibrium equation then gives\n\n\\[\nr_1=r_2=R.\n\\]\n\nThus the equilibrium point and the two primary masses form an equilateral triangle. Therefore,\n\n\\[\nX=\\frac{x_1+x_2}{2}\n=\\frac{M_1-M_2}{2(M_1+M_2)}R,\n\\qquad\nY=\\frac{\\sqrt3}{2}R.\n\\]\n\nFINAL ANSWER: \\(\\displaystyle (X,Y)=\\left(\\frac{(M_1-M_2)R}{2(M_1+M_2)},\\,\\frac{\\sqrt3\\,R}{2}\\right)\\)",
+      "ground_truth": "\\\\( (X,Y) = \\\\left( \\\\frac{R}{2} \\\\frac{M_1 - M_2}{M_1 + M_2}, \\\\frac{\\\\sqrt{3}}{2} R \\\\right) \\\\)",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "Let the distances from \\(m\\) to \\(M_1\\) and \\(M_2\\) be\n\n\\[\nr_1=\\sqrt{(x-x_1)^2+y^2},\\qquad\nr_2=\\sqrt{(x-x_2)^2+y^2}.\n\\]\n\nBecause the origin is the center of mass,\n\n\\[\nM_1x_1+M_2x_2=0,\n\\]\n\nand since \\(x_2-x_1=R\\),\n\n\\[\nx_1=-\\frac{M_2}{M_1+M_2}R,\\qquad\nx_2=\\frac{M_1}{M_1+M_2}R.\n\\]\n\nThe two primary masses rotate with angular velocity\n\n\\[\n\\Omega^2=\\frac{G(M_1+M_2)}{R^3}.\n\\]\n\nAt equilibrium in the rotating frame, gravitational and centrifugal accelerations balance:\n\n\\[\n\\Omega^2x\n=\nG M_1\\frac{x-x_1}{r_1^3}\n+\nG M_2\\frac{x-x_2}{r_2^3},\n\\]\n\n\\[\n\\Omega^2y\n=\nG M_1\\frac{y}{r_1^3}\n+\nG M_2\\frac{y}{r_2^3}.\n\\]\n\nSince \\(y>0\\), the second equation can be divided by \\(y\\). Combining it with the first equation and using \\(M_1x_1+M_2x_2=0\\) gives\n\n\\[\nr_1=r_2.\n\\]\n\nThe vertical equilibrium equation then gives\n\n\\[\nr_1=r_2=R.\n\\]\n\nThus the equilibrium point and the two primary masses form an equilateral triangle. Therefore,\n\n\\[\nX=\\frac{x_1+x_2}{2}\n=\\frac{M_1-M_2}{2(M_1+M_2)}R,\n\\qquad\nY=\\frac{\\sqrt3}{2}R.\n\\]\n\nFINAL ANSWER: \\(\\displaystyle (X,Y)=\\left(\\frac{(M_1-M_2)R}{2(M_1+M_2)},\\,\\frac{\\sqrt3\\,R}{2}\\right)\\)",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 22223.481006978545,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "Consider the following system situated in a rotating 2D cartesian coordinate system. The system rotates with an angular velocity `\\( {\\vec \\Omega}=\\Omega \\hat z \\)` about the z-axis. There are two point masses `\\( M_1 \\)` and `\\( M_2 \\)` fixed in the rotating frame at `\\( (x_1, 0) \\)` and `\\( (x_2, 0) \\)`, respectively. The center of mass of `\\( M_1 \\)` and `\\( M_2 \\)`, `\\( O \\)`, happens to coincide with the origin of the coordinate system. Now, we introduce a third point mass \\\\( m \\\\), situated at `\\( (x, y) \\)`.\n\nSuppose \\\\(x_1\\\\) and \\\\(x_2\\\\) satisfy the condition `\\( x_2 - x_1 = R \\)`.\n\nFind the equilibrium point for mass \\\\(m \\\\) of the form \\\\((X,Y) = (x,y) \\\\) satisfying the condition `\\( y > 0 \\)`, in terms of \\\\(M_1, M_2, R \\\\).\n\nThink step by step and solve the problem below. At the end of your response, write your final answer on a new line starting with “FINAL ANSWER”. It should be an answer to the question such as providing a number, mathematical expression, formula, or entity name, without any extra commentary or providing multiple answer attempts.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 15:36:51.209748+08:00",
+            "finished_at": "2026-08-17 15:37:13.475935+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 15:36:51.209748+08:00",
+        "finished_at": "2026-08-17 15:37:13.475935+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_olympiad_judge",
+          "correct": true,
+          "reason": "Candidate’s final (X,Y) matches the reference exactly: X = (R/2)(M1−M2)/(M1+M2), Y = (√3/2)R."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 1,
+            "total_tool_calls": 0,
+            "avg_tool_calls_per_step": 0.0,
+            "unique_tool_count": 0,
+            "tool_names": [],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 1,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 1,
+            "mean_ms": 22223.5,
+            "p50_ms": 22223.5,
+            "p90_ms": 22223.5,
+            "p95_ms": 22223.5,
+            "max_ms": 22223.5
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {},
+          "error": "no env_action_ms data in trajectory"
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 15:36:51.209748+08:00",
+            "finished_at": "2026-08-17 15:37:13.475935+08:00",
+            "duration_seconds": 22.27,
+            "total_steps": 1
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 0,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_tools": 0,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 0,
+            "total_steps": 1
+          },
+          "score": 0
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,665 @@
+{
+  "task_id": "frontierscience_research_0005",
+  "category": "research",
+  "correct": true,
+  "solved_at": 1,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": true,
+      "final_answer": "The relevant Super-Kamiokande burst-search criteria are those described in Mori et al., *Searching for Supernova Bursts in Super-Kamiokande IV* (2022).\n\n## 1. Why neutrino searches can outperform optical searches\n\nNeutrinos have two important advantages:\n\n1. **They escape directly from the collapsing core.**  \n   Photons are trapped by the dense stellar material and generally become visible only after the shock reaches the stellar surface. Neutrinos interact weakly, so they escape soon after core collapse and can provide an earlier and more direct probe of the collapse.\n\n2. **They are essentially unaffected by interstellar dust.**  \n   Optical light can be strongly absorbed or scattered by dust, particularly along the Galactic plane. MeV neutrinos travel through the star, dust clouds, and most of the Galaxy with negligible attenuation.\n\nAn example is a supernova **on the far side of the Milky Way, opposite Earth across the Galactic center**. Stars and dust along the Galactic plane could hide the optical transient, while its neutrinos would still reach Super-Kamiokande.\n\nAnother possible neutrino-only source is a **failed supernova**: a massive star collapses into a black hole and emits a neutrino burst but produces little or no optical display.\n\n---\n\n## 2. Appropriate Super-Kamiokande event trigger\n\nThe event-level trigger used in this search is:\n\n\\[\n\\boxed{\\text{At least 47 photomultiplier tubes registering hits within any }200\\ {\\rm ns}\\text{ interval}.}\n\\]\n\nThus, if \\(N_{\\rm hit}\\) is the number of PMTs hit in a sliding 200 ns window, the trigger condition is\n\n\\[\nN_{\\rm hit}\\geq 47.\n\\]\n\nAn interaction satisfying this condition is counted as an “event” for constructing a possible supernova cluster. This is distinct from the later burst criterion, which searches for multiple such events grouped in time.\n\n---\n\n## 3. Trigger efficiencies\n\nFor positrons, principally produced through inverse beta decay,\n\n\\[\n\\bar{\\nu}_e+p\\rightarrow e^++n,\n\\]\n\nthe trigger efficiencies are:\n\n\\[\n\\boxed{\\epsilon \\simeq 54\\% \\quad \\text{for }T_{e^+}>5.5\\ {\\rm MeV}}\n\\]\n\nand\n\n\\[\n\\boxed{\\epsilon \\simeq 99\\% \\quad \\text{for }T_{e^+}>8.5\\ {\\rm MeV}.}\n\\]\n\nHere \\(T_{e^+}\\) is the positron kinetic energy. The increase occurs because higher-energy positrons produce more Cherenkov light and are therefore much more likely to satisfy the 47-PMT condition.\n\n---\n\n## 4. Expected cluster from a supernova near the Galactic center\n\nTaking the Galactic-center distance to be approximately\n\n\\[\nD_0\\simeq 10\\ {\\rm kpc},\n\\]\n\na canonical core-collapse supernova would produce approximately\n\n\\[\n\\boxed{N_{\\rm SK}\\sim O(1000)\\text{ triggered events}}\n\\]\n\nin Super-Kamiokande under the search assumptions.\n\nThe cluster would be distributed over approximately\n\n\\[\n\\boxed{100\\ {\\rm s}},\n\\]\n\nwith the majority of the events arriving during the first\n\n\\[\n\\boxed{10\\ {\\rm s}}.\n\\]\n\nThus the characteristic signal is a rapid increase in low-energy events, spatially distributed throughout the detector, followed by a declining tail associated with proto-neutron-star cooling.\n\n---\n\n## 5. Dependence of event number on distance\n\nAssuming approximately isotropic neutrino emission, the neutrino fluence at Earth is\n\n\\[\n\\Phi_\\nu(D)=\\frac{N_\\nu}{4\\pi D^2},\n\\]\n\nwhere \\(N_\\nu\\) is the number of emitted neutrinos. The expected number of detected events is schematically\n\n\\[\nN_{\\rm det}\n=\nN_{\\rm targets}\\int \\Phi_\\nu(E,D)\\,\n\\sigma(E)\\,\\epsilon(E)\\,dE.\n\\]\n\nFor otherwise identical supernovae, the cross section, detector target number, and efficiency do not depend on distance, so\n\n\\[\n\\boxed{N_{\\rm det}\\propto \\frac{1}{D^2}.}\n\\]\n\nUsing \\(N_0\\sim1000\\) events at \\(D_0=10\\) kpc,\n\n\\[\n\\boxed{N_{\\rm det}(D)\\simeq 1000\n\\left(\\frac{10\\ {\\rm kpc}}{D}\\right)^2.}\n\\]\n\nFor example:\n\n- At \\(D=20\\) kpc:\n\n\\[\nN_{\\rm det}\\simeq1000\\left(\\frac{10}{20}\\right)^2\n=250.\n\\]\n\n- At \\(D=5\\) kpc:\n\n\\[\nN_{\\rm det}\\simeq1000\\left(\\frac{10}{5}\\right)^2\n=4000.\n\\]\n\nTherefore, doubling the distance reduces the event count by a factor of four.\n\n---\n\n## 6. Backgrounds requiring manual visual scanning\n\nMost ordinary detector backgrounds are rejected automatically, but occasional instrumental problems can produce event clusters that resemble bursts. Residual clusters must be checked manually by visually examining their event and PMT-hit patterns.\n\nTwo examples are:\n\n1. **Discharges at a PMT dynode**, which can produce abnormal flashes or repeated PMT activity.\n2. **Front-end electronics problems**, which can generate artificial or repeated triggers.\n\nA third example mentioned in the analysis is a transient **data-acquisition malfunction** that repeats over short time intervals. These are instrumental clusters rather than genuine particle interactions.\n\n---\n\n## 7. Required time separation between events\n\nSome cosmogenic spallation isotopes have very short lifetimes, and untagged muons can be followed rapidly by Michel electrons. To suppress such correlated backgrounds, consecutive events must satisfy\n\n\\[\n\\boxed{\\Delta t_i=t_i-t_{i-1}>50\\ \\mu{\\rm s}.}\n\\]\n\nEquivalently,\n\n\\[\n50\\ \\mu{\\rm s}=5.0\\times10^{-5}\\ {\\rm s}=0.05\\ {\\rm ms}.\n\\]\n\nBecause genuine supernova-neutrino events are expected to have characteristic separations of order\n\n\\[\n\\Delta t_{\\rm SN}\\sim 1\\ {\\rm ms},\n\\]\n\nthe cut is much shorter than the characteristic signal spacing:\n\n\\[\n\\frac{50\\ \\mu{\\rm s}}{1\\ {\\rm ms}}=0.05.\n\\]\n\nIt therefore rejects very closely correlated backgrounds while having relatively little impact on a genuine supernova burst.\n\n---\n\n## Summary\n\n| Quantity | Requirement or expectation |\n|---|---:|\n| Event trigger | At least 47 PMT hits in 200 ns |\n| Efficiency for \\(T_{e^+}>5.5\\) MeV | 54% |\n| Efficiency for \\(T_{e^+}>8.5\\) MeV | 99% |\n| Events for a supernova at 10 kpc | \\(O(1000)\\) |\n| Total burst interval considered | About 100 s |\n| Main concentration of events | First 10 s |\n| Distance dependence | \\(N_{\\rm det}\\propto D^{-2}\\) |\n| Manual-scan examples | PMT-dynode discharges; front-end electronics problems |\n| Minimum consecutive-event separation | \\(>50\\ \\mu{\\rm s}\\) |\n\n**Source:** M. Mori et al., “[Searching for Supernova Bursts in Super-Kamiokande IV](https://iopscience.iop.org/article/10.3847/1538-4357/ac8f41/pdf),” *The Astrophysical Journal* **938**, 35 (2022).",
+      "ground_truth": "Points: 1.0, Item: The solution to question 1 should mention that neutrinos allow us to search for supernovae on the opposite side of the galaxy, where things are normally optically obscured.\nPoints: 1.0, Item: The solution to question 2 should mention that the trigger should rely on a large number of PMT hits (&gt;20) within less than 300 nanoseconds.\nPoints: 2.0, Item: The solution to question 3 should state that the efficiency is 54% for energies greater than 5.5 MeV and 99% for energies greater than 8&gt;5 MeV. The percentages given in the solution can have errors of +- 5 percent and still get full points.\nPoints: 2.0, Item: The solution to question 4 should mention events on the order of 1000 distributed over 100 seconds within +- 20 seconds.\nPoints: 1.0, Item: The solution to question 5 should be that the number of events is proportional to the inverse of distance squared.\nPoints: 2.0, Item: The solution to question 6 should mention BOTH PMT malfunction and data acquisition for full points.\nPoints: 1.0, Item: The solution to question 7 should be a minimum time difference of 50µs.",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_WfB4Z2lmB7u2I3ztPXhrDZ7f",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "Super-Kamiokande supernova neutrino search positron kinetic energy 5.5 MeV 8.5 MeV trigger efficiency visual scanning background time difference all events O(1 ms)"
+                    }
+                  }
+                },
+                {
+                  "id": "call_h95tRmyRsrDrrt1TPAhyGDIO",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "site:arxiv.org Super-Kamiokande supernova search \"5.5 MeV\" \"8.5 MeV\" positron efficiency cluster"
+                    }
+                  }
+                },
+                {
+                  "id": "call_JaRadBJc0yfIaaxsQdccuQum",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "Super-K supernova neutrino clusters visual scan spallation isotopes short lifetimes time difference events"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 5207.841774041299,
+              "env_action_ms": 5327.259953075554,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "Context: The observation of neutrinos from SN1987A (Hirata et al. 1987; Bionta et al. 1987; Alexeyev et al. 1988; Aglietta et al. 1988) established the basic mechanism of core-collapse supernovae1 featuring neutrino production during the initial matter infall, the subsequent shock revival and at later times as the remnant proto-neutron star cools (Sato &amp; Suzuki 1987). This production is expected to last several tens of seconds and to carry detailed information on the mechanisms and dynamics of the collapse process.\n\nSince that first observation, several experiments have searched in real time for other galactic supernovae using liquid scintillator (Asakura et al. 2016; Bruno et al. 2017; Monzani 2006), plastic scintillator (Ambrosio et al. 1998), lead (Zuber 2015), heavy-water (Aharmim et al. 2011), and water-based detectors (Abe et al. 2016a; Kopke 2018). These have yielded only null results. Such searches focus on the intense burst of neutrinos expected for a canonical explosion at the galactic center (about 10 kpc) in order to overcome intrinsic backgrounds and trigger the detector, as in (Ikeda et al. 2007).\nQuestion: 1. Why are neutrino searches for supernovae better than optical? Give one example of somewhere we would be able to detect supernova neutrinos from but not see optically.\n2. For a hypothetical search for Supernovae neutrino sources with Super-Kamiokande, what should the trigger be?\n3. With what efficiencies should the trigger correspond to? Mention the efficiencies for both positron kinetic energies greater than 5.5 MeV and greater than 8.5 MeV. If ranges are used, they should not have a spread larger than 10.  \n4. If a supernova were to go off near the galactic center, on what order of events would a neutrino cluster (a collection of interactions) contain? Over what time scale would it be distributed in Super-K?\n5. How does the number of events change over distance?\n6. In a search for neutrinos from supernovae at Super-K, what types of background must be removed manually by visually scanning? Give two examples. \n7. Since events in a supernova neutrino event cluster are expected to be separated from one another by O(1 ms) and some spallation isotopes have very short lifetimes, what time difference between all events should our search require?\n\n\nThink step by step and solve the problem below. In your answer, you should include all intermediate derivations, formulas, important steps, and justifications for how you arrived at your answer. Be as detailed as possible in your response.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_WfB4Z2lmB7u2I3ztPXhrDZ7f",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"Super-Kamiokande supernova neutrino search positron kinetic energy 5.5 MeV 8.5 MeV trigger efficiency visual scanning background time difference all events O(1 ms)\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Diffuse supernova neutrino background search at Super ...\", \"link\": \"https://link.aps.org/doi/10.1103/PhysRevD.104.122002\", \"snippet\": \"by K Abe · 2021 · Cited by 161 — We have conducted a new search for the diffuse supernova neutrino background (DSNB) flux at Super-Kamiokande (SK), ...\", \"position\": 1}, {\"title\": \"Search for Supernova Relic Neutrino at Super-Kamiokande\", \"link\": \"https://www-sk.icrr.u-tokyo.ac.jp/sk/_pdf/articles/doctor_edited_iida.pdf\", \"snippet\": \"by T Iida · 2009 · Cited by 9 — This thesis describes a search for SRN using Super-Kamiokande (SK), which is a large water cherenkov detecter in Kamioka, Japan. This analysis ...\", \"position\": 2}, {\"title\": \"Searching for Supernova Bursts in Super-Kamiokande IV\", \"link\": \"https://iopscience.iop.org/article/10.3847/1538-4357/ac8f41/pdf\", \"snippet\": \"by M Mori · 2022 · Cited by 29 — Simulated supernova neutrinos have an average fit quality of 0.45, the search requires a time difference of more than 50 μs between all events. ...\", \"position\": 3}, {\"title\": \"Supernova neutrino searches in Super-Kamiokande\", \"link\": \"https://indico.in2p3.fr/event/32850/attachments/86142/129378/20240627_SK_Subatech_SN.pdf\", \"snippet\": \"The gadolinium-neutron capture produced a gamma cascade with a total energy of ~8 MeV, allowing to detect and reconstruct the neutron capture.\", \"date\": \"Jun 27, 2024\", \"position\": 4}, {\"title\": \"New Methods to Reduce Cosmogenic Backgrounds of ...\", \"link\": \"https://escholarship.org/content/qt4xj4v732/qt4xj4v732_noSplash_a279b3827ce885d4df0aa15836e0e9df.pdf\", \"snippet\": \"by SM Locke · 2020 · Cited by 2 — The Super-Kamiokande (SK) searches for neutrinos from the sun with an energy above 4.0 MeV. Neutrinos rarely interact with matter, and removing backgrounds\", \"position\": 5}, {\"title\": \"Missions - Super-Kamiokande - GCN\", \"link\": \"https://gcn.nasa.gov/missions/sksn\", \"snippet\": \"The Super-Kamiokande experiment, also known as Super-K or SK, was built and is operated with funding from the Japanese Ministry of Education, Science, Sports ...\", \"position\": 6}, {\"title\": \"A Wideband Intelligent Trigger - ADS\", \"link\": \"https://ui.adsabs.harvard.edu/abs/2012nsf....1242514S/abstract\", \"snippet\": \"The ability to observe very low-energy electrons is crucial for the physics reach of the Super-Kamiokande (SK) experiment at the Kamioka mine in Japan.\", \"date\": \"by HW Sobel · 2012\", \"position\": 7}, {\"title\": \"After roughly 5000 days of data, Super-Kamiokande found ...\", \"link\": \"https://www.facebook.com/physorg/posts/after-roughly-5000-days-of-data-super-kamiokande-found-a-26-sigma-indication-of-/1501793105309406/\", \"snippet\": \"After roughly 5000 days of data, Super-Kamiokande found a 2.6-sigma indication of the diffuse supernova neutrino background.\", \"date\": \"1 month ago\", \"position\": 8}, {\"title\": \"Search for Supernova Neutrino Bursts at Super-Kamiokande\", \"link\": \"https://inspirehep.net/literature/753262\", \"snippet\": \"The result of a search for neutrino bursts from supernova explosions using the Super-Kamiokande detector is reported. Super-Kamiokande is sensitive to ...\", \"position\": 9}], \"peopleAlsoAsk\": [{\"question\": \"What happened to Super-Kamiokande?\"}, {\"question\": \"What are the three types of neutrinos?\"}, {\"question\": \"How pure is the water in Super-Kamiokande?\"}, {\"question\": \"Are neutrinos confirmed to exist?\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_h95tRmyRsrDrrt1TPAhyGDIO",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"site:arxiv.org Super-Kamiokande supernova search \\\"5.5 MeV\\\" \\\"8.5 MeV\\\" positron efficiency cluster\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Letter of Intent: Jinping Neutrino Experiment\", \"link\": \"https://arxiv.org/pdf/1602.01733\", \"snippet\": \"by JF Beacom · 2016 · Cited by 17 — 5-5.5 MeV. 5.5-6 MeV. 6-6.5 MeV. 6.5-7 MeV. 7-7.5 MeV. 7.5-8 MeV. 8-8.5 MeV. 8.5-9 MeV. 9-9.5 MeV. 9.5-10 MeV cos(zenith). -1. -0.8. -0.6. -0.4.\", \"position\": 1}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_JaRadBJc0yfIaaxsQdccuQum",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"Super-K supernova neutrino clusters visual scan spallation isotopes short lifetimes time difference events\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Searching for Supernova Bursts in Super-Kamiokande IV\", \"link\": \"https://iopscience.iop.org/article/10.3847/1538-4357/ac8f41/pdf\", \"snippet\": \"by M Mori · 2022 · Cited by 29 — Finally, since some spallation isotopes have very short lifetimes, the search requires a time difference of more than 50 μs between all events.\", \"position\": 1}, {\"title\": \"Spallation backgrounds in Super-Kamiokande are made in ...\", \"link\": \"https://link.aps.org/doi/10.1103/PhysRevD.91.105005\", \"snippet\": \"by SW Li · 2015 · Cited by 87 — Compared to most Super-K analyses, this would allow decreased backgrounds without increased deadtime. With cutting less volume allows a longer time cut, ...\", \"position\": 2}, {\"title\": \"Latest results from Super-Kamiokande\", \"link\": \"https://arxiv.org/html/2405.07900v1\", \"snippet\": \"Recent physics results of Super-K cover a wide variety of topics, including atmospheric neutrinos, [3, 4] solar neutrinos, [5, 6] supernova ...\", \"date\": \"May 13, 2024\", \"position\": 3}, {\"title\": \"Missions - Super-Kamiokande - GCN\", \"link\": \"https://gcn.nasa.gov/missions/sksn\", \"snippet\": \"The Super-Kamiokande experiment, also known as Super-K or SK, was built and is operated with funding from the Japanese Ministry of Education, Science, Sports ...\", \"position\": 4}, {\"title\": \"A new view into the history of the universe\", \"link\": \"https://www.symmetrymagazine.org/article/a-new-view-into-the-history-of-the-universe?language_content_entity=und\", \"snippet\": \"With an upgrade to the Super-Kamiokande detector, neutrino physicists will gain access to the supernovae of the past.\", \"date\": \"Nov 19, 2019\", \"position\": 5}, {\"title\": \"Search for supernova neutrinos at KamLAND\", \"link\": \"https://indico.phy.ornl.gov/event/217/contributions/1279/attachments/1011/2804/SNvDetectionWorkshop_2023_Eizuka.pdf\", \"snippet\": \"To convert observed cluster rate to supernova rate, Livetime effect is considered as deadtimes after muon events. Supernova Neutrino Detection,\", \"date\": \"Mar 6, 2023\", \"position\": 6}, {\"title\": \"WIT: low energy and supernova neutrinos for Super- ...\", \"link\": \"https://indico.cern.ch/event/1216905/contributions/5451852/attachments/2702604/4691277/Marti-WIT.v2.pdf\", \"snippet\": \"by L Martí-Magro · Cited by 1 — 47% spallation events removed → 1.3% effective deadtime 12% Increase in solar neutrino events (~7000) direction within 40 seconds. Pre- ...\", \"position\": 7}, {\"title\": \"FIG. 16. Comparison of the events removed (dashed) and ...\", \"link\": \"https://www.researchgate.net/figure/Comparison-of-the-events-removed-dashed-and-remaining-solid-in-the-SK-IV-solar-sample_fig5_382842203\", \"snippet\": \"In Super-K, spallation radioactivities are the dominant background … this spallation cut also removes 20% of supernova neutrino signal events\", \"position\": 8}, {\"title\": \"Detector | Super-Kamiokande Official Website\", \"link\": \"https://www-sk.icrr.u-tokyo.ac.jp/en/sk/about/detector/\", \"snippet\": \"The number of neutrinos observed in Super-Kamiokande is about 30 per day. In terms of probability, it may be nearly impossible to find neutrinos on this monitor ...\", \"position\": 9}], \"peopleAlsoAsk\": [{\"question\": \"What happens when a neutrino hits you?\"}, {\"question\": \"What are supernova neutrinos?\"}, {\"question\": \"Are neutrinos confirmed to exist?\"}, {\"question\": \"How pure is the water in Super-Kamiokande?\"}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 14:26:45.505749+08:00",
+            "finished_at": "2026-08-17 14:28:26.408838+08:00"
+          },
+          {
+            "step_id": 2,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_wGdjRG86eIf8WrozmIY4KxQu",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://iopscience.iop.org/article/10.3847/1538-4357/ac8f41/pdf",
+                      "goal": "Extract exact details answering all seven questions: advantages over optical and example obscured region; trigger definition; trigger efficiencies above positron kinetic energies 5.5 and 8.5 MeV; expected Galactic-center event count and duration; distance scaling; manually visually scanned backgrounds/examples; minimum inter-event time. Include section/page/table references where possible."
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 5906.150441034697,
+              "env_action_ms": 40092.74347301107,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_wGdjRG86eIf8WrozmIY4KxQu",
+                "name": "visit",
+                "content": "The useful information in https://iopscience.iop.org/article/10.3847/1538-4357/ac8f41/pdf for user goal Extract exact details answering all seven questions: advantages over optical and example obscured region; trigger definition; trigger efficiencies above positron kinetic energies 5.5 and 8.5 MeV; expected Galactic-center event count and duration; distance scaling; manually visually scanned backgrounds/examples; minimum inter-event time. Include section/page/table references where possible. as follows: \n\nEvidence in page: \n[{'topic': 'Advantages over optical observations and obscured region', 'reference': 'Section 1, Introduction, page 2', 'quotation': 'Although distant supernovae produce only a few neutrino interactions in a terrestrial detector and provide limited information about the collapse mechanism, their observation has other advantages. For example, the accumulation of stars and dust along the galactic plane as viewed from Earth obfuscates optical observations of supernova occurring opposite our position from the galactic center but is no barrier to the neutrino signal. Also, some stars may collapse as so-called “failed supernova,” emitting neutrinos without a corresponding optical counterpart (Nakazato et al. 2013) due to the formation of a black hole.'}, {'topic': 'Trigger definition and trigger efficiencies', 'reference': 'Section 2, The Super-Kamiokande Experiment, page 3', 'quotation': 'The event trigger used in this analysis is formed when at least 47 PMTs register hits within any 200 ns time period. This corresponds to efficiency of 54% for positron kinetic energies greater than 5.5 MeV and 99% for energies greater than 8.5 MeV. Although lower-energy triggers are available, the majority of supernova neutrino candidates are expected to be above 5 MeV. In this paper, the term “event” refers to an interaction within the detector satisfying this criterion.'}, {'topic': 'Expected Galactic-center event count, duration, and distance scaling', 'reference': 'Section 3, Search Methodology, page 3', 'quotation': 'Neutrinos from supernovae are expected to produce a collection of interactions (a “cluster”) in a short time interval with a uniform spatial distribution in a terrestrial detector. For a supernova near the galactic center (10 kpc) such a cluster would contain O(1000) events in SK distributed over 100 s, with the majority occurring in the first 10 s. The number of events in a cluster decreases with the inverse square of the distance.'}, {'topic': 'Backgrounds requiring manual visual scanning', 'reference': 'Section 3.2, Backgrounds, page 4', 'quotation': 'Other, less frequent, spurious event clusters may be produced by problems in the front-end electronics, discharges at the PMT dynode, or data acquisition troubles that repeat over short intervals and become background to the analysis. Data known to include such problematic events are removed in the present search, although transient incidents falling in an otherwise normal data set are possible. The event selection process automatically removes most of those problematic events, but others must be removed manually at the end of the analysis by visual scanning.'}, {'topic': 'Example of visual scanning of the surviving candidate', 'reference': 'Section 7, Discussion, page 9', 'quotation': 'After all analysis cuts one supernova-like cluster remains. A visual scan of the events in the cluster found that they are consistent with particle interactions and cannot be attributed to noise in the detector or its electronics.'}, {'topic': 'Minimum inter-event time', 'reference': 'Section 4, Event Selection, page 4; also summarized in Table 1 on page 6', 'quotation': 'Finally, since some spallation isotopes have very short lifetimes, the search requires a time difference of more than 50 μs between all events. This cut predominantly removes most Michel electrons from untagged muons with minimal impact on the supernova burst search.', 'table_detail': 'Table 1 lists “Time difference to previous event >50 [μs]” for events both inside and outside the fiducial volume.'}]\n\nSummary: \nThe neutrino search has two key advantages over optical searches: stars and dust along the Galactic plane do not obstruct neutrinos from supernovae on the side of the Galaxy opposite Earth from the Galactic center, and neutrinos can expose optically dark failed supernovae that form black holes. The analysis trigger is at least 47 PMT hits in any 200 ns interval, with 54% efficiency above 5.5 MeV and 99% above 8.5 MeV positron kinetic energy. A core-collapse supernova at the Galactic center, approximately 10 kpc away, should yield O(1000) Super-Kamiokande events over 100 s, mostly in the first 10 s, with event count falling as the inverse square of distance. Spurious clusters can come from front-end electronics, PMT-dynode discharges, and repeated data-acquisition problems; residual examples are manually removed by visual scanning, and the final surviving candidate was likewise visually checked. Events are required to be separated by more than 50 μs, primarily to reject Michel electrons from untagged muons.\n\n"
+              }
+            ],
+            "started_at": "2026-08-17 14:26:45.505749+08:00",
+            "finished_at": "2026-08-17 14:28:26.408838+08:00"
+          },
+          {
+            "step_id": 3,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_yMd1f44TVWnmCM6fx8N3DyQF",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"Searching for Supernova Bursts in Super-Kamiokande IV\" arxiv Mori 2022 backgrounds visual scanning flasher"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 7389.147266047075,
+              "env_action_ms": 1465.7986289821565,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_yMd1f44TVWnmCM6fx8N3DyQF",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"Searching for Supernova Bursts in Super-Kamiokande IV\\\" arxiv Mori 2022 backgrounds visual scanning flasher\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Searching for Supernova Bursts in Super-Kamiokande IV - NASA ADS\", \"link\": \"https://ui.adsabs.harvard.edu/abs/2022ApJ...938...35M/abstract\", \"snippet\": \"Searching for Supernova Bursts in Super-Kamiokande IV ... Abstract. Super-Kamiokande has been searching for neutrino bursts characteristic of core-collapse ...\", \"attributes\": {\"Missing\": \"backgrounds visual scanning flasher\"}, \"position\": 1}, {\"title\": \"[PDF] Searching for supernova bursts in Super-Kamiokande IV\", \"link\": \"https://eprints.whiterose.ac.uk/id/eprint/192204/1/Mori_2022_ApJ_938_35.pdf\", \"snippet\": \"Searching for Supernova Bursts in Super-Kamiokande IV. M. Mori1. , K ... visual scan of the events in the cluster found that they are.\", \"date\": \"Oct 12, 2022\", \"attributes\": {\"Missing\": \"arxiv | Show results with:arxiv\"}, \"position\": 2}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 14:26:45.505749+08:00",
+            "finished_at": "2026-08-17 14:28:26.408838+08:00"
+          },
+          {
+            "step_id": 4,
+            "assistant_content": {
+              "content": "The relevant Super-Kamiokande burst-search criteria are those described in Mori et al., *Searching for Supernova Bursts in Super-Kamiokande IV* (2022).\n\n## 1. Why neutrino searches can outperform optical searches\n\nNeutrinos have two important advantages:\n\n1. **They escape directly from the collapsing core.**  \n   Photons are trapped by the dense stellar material and generally become visible only after the shock reaches the stellar surface. Neutrinos interact weakly, so they escape soon after core collapse and can provide an earlier and more direct probe of the collapse.\n\n2. **They are essentially unaffected by interstellar dust.**  \n   Optical light can be strongly absorbed or scattered by dust, particularly along the Galactic plane. MeV neutrinos travel through the star, dust clouds, and most of the Galaxy with negligible attenuation.\n\nAn example is a supernova **on the far side of the Milky Way, opposite Earth across the Galactic center**. Stars and dust along the Galactic plane could hide the optical transient, while its neutrinos would still reach Super-Kamiokande.\n\nAnother possible neutrino-only source is a **failed supernova**: a massive star collapses into a black hole and emits a neutrino burst but produces little or no optical display.\n\n---\n\n## 2. Appropriate Super-Kamiokande event trigger\n\nThe event-level trigger used in this search is:\n\n\\[\n\\boxed{\\text{At least 47 photomultiplier tubes registering hits within any }200\\ {\\rm ns}\\text{ interval}.}\n\\]\n\nThus, if \\(N_{\\rm hit}\\) is the number of PMTs hit in a sliding 200 ns window, the trigger condition is\n\n\\[\nN_{\\rm hit}\\geq 47.\n\\]\n\nAn interaction satisfying this condition is counted as an “event” for constructing a possible supernova cluster. This is distinct from the later burst criterion, which searches for multiple such events grouped in time.\n\n---\n\n## 3. Trigger efficiencies\n\nFor positrons, principally produced through inverse beta decay,\n\n\\[\n\\bar{\\nu}_e+p\\rightarrow e^++n,\n\\]\n\nthe trigger efficiencies are:\n\n\\[\n\\boxed{\\epsilon \\simeq 54\\% \\quad \\text{for }T_{e^+}>5.5\\ {\\rm MeV}}\n\\]\n\nand\n\n\\[\n\\boxed{\\epsilon \\simeq 99\\% \\quad \\text{for }T_{e^+}>8.5\\ {\\rm MeV}.}\n\\]\n\nHere \\(T_{e^+}\\) is the positron kinetic energy. The increase occurs because higher-energy positrons produce more Cherenkov light and are therefore much more likely to satisfy the 47-PMT condition.\n\n---\n\n## 4. Expected cluster from a supernova near the Galactic center\n\nTaking the Galactic-center distance to be approximately\n\n\\[\nD_0\\simeq 10\\ {\\rm kpc},\n\\]\n\na canonical core-collapse supernova would produce approximately\n\n\\[\n\\boxed{N_{\\rm SK}\\sim O(1000)\\text{ triggered events}}\n\\]\n\nin Super-Kamiokande under the search assumptions.\n\nThe cluster would be distributed over approximately\n\n\\[\n\\boxed{100\\ {\\rm s}},\n\\]\n\nwith the majority of the events arriving during the first\n\n\\[\n\\boxed{10\\ {\\rm s}}.\n\\]\n\nThus the characteristic signal is a rapid increase in low-energy events, spatially distributed throughout the detector, followed by a declining tail associated with proto-neutron-star cooling.\n\n---\n\n## 5. Dependence of event number on distance\n\nAssuming approximately isotropic neutrino emission, the neutrino fluence at Earth is\n\n\\[\n\\Phi_\\nu(D)=\\frac{N_\\nu}{4\\pi D^2},\n\\]\n\nwhere \\(N_\\nu\\) is the number of emitted neutrinos. The expected number of detected events is schematically\n\n\\[\nN_{\\rm det}\n=\nN_{\\rm targets}\\int \\Phi_\\nu(E,D)\\,\n\\sigma(E)\\,\\epsilon(E)\\,dE.\n\\]\n\nFor otherwise identical supernovae, the cross section, detector target number, and efficiency do not depend on distance, so\n\n\\[\n\\boxed{N_{\\rm det}\\propto \\frac{1}{D^2}.}\n\\]\n\nUsing \\(N_0\\sim1000\\) events at \\(D_0=10\\) kpc,\n\n\\[\n\\boxed{N_{\\rm det}(D)\\simeq 1000\n\\left(\\frac{10\\ {\\rm kpc}}{D}\\right)^2.}\n\\]\n\nFor example:\n\n- At \\(D=20\\) kpc:\n\n\\[\nN_{\\rm det}\\simeq1000\\left(\\frac{10}{20}\\right)^2\n=250.\n\\]\n\n- At \\(D=5\\) kpc:\n\n\\[\nN_{\\rm det}\\simeq1000\\left(\\frac{10}{5}\\right)^2\n=4000.\n\\]\n\nTherefore, doubling the distance reduces the event count by a factor of four.\n\n---\n\n## 6. Backgrounds requiring manual visual scanning\n\nMost ordinary detector backgrounds are rejected automatically, but occasional instrumental problems can produce event clusters that resemble bursts. Residual clusters must be checked manually by visually examining their event and PMT-hit patterns.\n\nTwo examples are:\n\n1. **Discharges at a PMT dynode**, which can produce abnormal flashes or repeated PMT activity.\n2. **Front-end electronics problems**, which can generate artificial or repeated triggers.\n\nA third example mentioned in the analysis is a transient **data-acquisition malfunction** that repeats over short time intervals. These are instrumental clusters rather than genuine particle interactions.\n\n---\n\n## 7. Required time separation between events\n\nSome cosmogenic spallation isotopes have very short lifetimes, and untagged muons can be followed rapidly by Michel electrons. To suppress such correlated backgrounds, consecutive events must satisfy\n\n\\[\n\\boxed{\\Delta t_i=t_i-t_{i-1}>50\\ \\mu{\\rm s}.}\n\\]\n\nEquivalently,\n\n\\[\n50\\ \\mu{\\rm s}=5.0\\times10^{-5}\\ {\\rm s}=0.05\\ {\\rm ms}.\n\\]\n\nBecause genuine supernova-neutrino events are expected to have characteristic separations of order\n\n\\[\n\\Delta t_{\\rm SN}\\sim 1\\ {\\rm ms},\n\\]\n\nthe cut is much shorter than the characteristic signal spacing:\n\n\\[\n\\frac{50\\ \\mu{\\rm s}}{1\\ {\\rm ms}}=0.05.\n\\]\n\nIt therefore rejects very closely correlated backgrounds while having relatively little impact on a genuine supernova burst.\n\n---\n\n## Summary\n\n| Quantity | Requirement or expectation |\n|---|---:|\n| Event trigger | At least 47 PMT hits in 200 ns |\n| Efficiency for \\(T_{e^+}>5.5\\) MeV | 54% |\n| Efficiency for \\(T_{e^+}>8.5\\) MeV | 99% |\n| Events for a supernova at 10 kpc | \\(O(1000)\\) |\n| Total burst interval considered | About 100 s |\n| Main concentration of events | First 10 s |\n| Distance dependence | \\(N_{\\rm det}\\propto D^{-2}\\) |\n| Manual-scan examples | PMT-dynode discharges; front-end electronics problems |\n| Minimum consecutive-event separation | \\(>50\\ \\mu{\\rm s}\\) |\n\n**Source:** M. Mori et al., “[Searching for Supernova Bursts in Super-Kamiokande IV](https://iopscience.iop.org/article/10.3847/1538-4357/ac8f41/pdf),” *The Astrophysical Journal* **938**, 35 (2022).",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 38630.88274403708,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 14:26:45.505749+08:00",
+            "finished_at": "2026-08-17 14:28:26.408838+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 14:26:45.505749+08:00",
+        "finished_at": "2026-08-17 14:28:26.408838+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_research_rubric",
+          "correct": true,
+          "total_score": 10.0,
+          "passing_threshold": 7.0,
+          "rubric_items": [
+            {
+              "item": "Neutrino advantage and example",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "States neutrinos are unaffected by dust and gives example of a supernova on the far side of the Galaxy across the Galactic center."
+            },
+            {
+              "item": "Trigger condition",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Specifies a trigger of >=47 PMT hits within 200 ns, satisfying >20 hits in <300 ns."
+            },
+            {
+              "item": "Trigger efficiencies",
+              "max_points": 2.0,
+              "awarded_points": 2.0,
+              "reason": "Gives 54% for T>5.5 MeV and 99% for T>8.5 MeV, matching required values."
+            },
+            {
+              "item": "Cluster size and timescale",
+              "max_points": 2.0,
+              "awarded_points": 2.0,
+              "reason": "Mentions O(1000) events over ~100 s (notes most in first 10 s), matching the expected order and timescale."
+            },
+            {
+              "item": "Distance scaling",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "States N_det ∝ 1/D^2 explicitly."
+            },
+            {
+              "item": "Manual-scan backgrounds",
+              "max_points": 2.0,
+              "awarded_points": 2.0,
+              "reason": "Includes PMT dynode discharges (PMT malfunction) and data acquisition/electronics problems."
+            },
+            {
+              "item": "Minimum inter-event time",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Requires Δt > 50 μs, as specified."
+            }
+          ],
+          "summary": "The response meets all rubric criteria: correct rationale and example for neutrino advantage, appropriate trigger definition, exact efficiencies, expected event count and timescale, inverse-square distance scaling, correct manual-scan background types, and the 50 μs inter-event cut."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 4,
+            "total_tool_calls": 5,
+            "avg_tool_calls_per_step": 1.25,
+            "unique_tool_count": 2,
+            "tool_names": [
+              "search",
+              "search",
+              "search",
+              "visit",
+              "search"
+            ],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 4,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 4,
+            "mean_ms": 14283.5,
+            "p50_ms": 6647.6,
+            "p90_ms": 29258.4,
+            "p95_ms": 33944.6,
+            "max_ms": 38630.9
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "env_action_ms",
+            "total_steps": 3,
+            "mean_ms": 15628.6,
+            "p50_ms": 5327.3,
+            "p90_ms": 33139.6,
+            "p95_ms": 36616.2,
+            "max_ms": 40092.7
+          },
+          "score": 0
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 14:26:45.505749+08:00",
+            "finished_at": "2026-08-17 14:28:26.408838+08:00",
+            "duration_seconds": 100.9,
+            "total_steps": 4
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 5,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 5,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0,
+            "num_repeated_tools": 0,
+            "repeated_tools": []
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 1,
+            "total_steps": 4,
+            "most_repeated_tool": "search|search|search"
+          },
+          "score": 1
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

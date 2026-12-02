@@ -1,0 +1,1031 @@
+{
+  "task_id": "frontierscience_research_0044",
+  "category": "research",
+  "correct": true,
+  "solved_at": 1,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": true,
+      "final_answer": "## Overall identification of the pathway\n\nThe observations are most consistent with the following pathway:\n\n\\[\n\\text{PI3K} \\rightarrow \\text{AKT (Protein 1)}\n\\rightarrow \\text{ACLY activation (Protein 2)}\n\\]\n\nACLY then catalyzes:\n\n\\[\n\\text{Citrate}+\\text{CoA}+\\text{ATP}\n\\rightarrow\n\\text{Acetyl-CoA}+\\text{Oxaloacetate}+\\text{ADP}+P_i\n\\]\n\nTherefore:\n\n- **Protein 1:** AKT/PKB  \n- **Protein 2:** ATP-citrate lyase, **ACLY**\n- **Cofactor 1:** coenzyme A, **CoA**\n- **Metabolite 1:** **acetyl-CoA**\n- **Protein 3 family:** pantothenate kinases, **PANK1–PANK4**\n- Relevant inhibitory family member: **PANK4**\n\n---\n\n# Part 1\n\n## Part 1A. Why does Protein 2 inhibition decrease Metabolite 1 but increase Cofactor 1?\n\nProtein 2 is most likely **ACLY**, Cofactor 1 is **CoA**, and Metabolite 1 is **acetyl-CoA**.\n\nACLY consumes free CoA to generate acetyl-CoA:\n\n\\[\n\\text{Citrate}+\\text{CoA}+\\text{ATP}\n\\xrightarrow{\\mathrm{ACLY}}\n\\text{Acetyl-CoA}+\\text{Oxaloacetate}+\\text{ADP}+P_i\n\\]\n\nWhen ACLY is inhibited:\n\n1. **Acetyl-CoA production falls**, explaining the depletion of Metabolite 1.\n2. **CoA is no longer consumed efficiently by ACLY**, so the free CoA pool accumulates.\n3. The decline in acetyl-CoA may also reduce feedback inhibition of the active pantothenate kinases, particularly PANK1–PANK3. That can increase de novo CoA synthesis and augment the CoA accumulation.\n\nThus, the apparently unexpected increase in Cofactor 1 is a combination of:\n\n\\[\n\\downarrow\\text{CoA consumption}\n+\n\\downarrow\\text{acetyl-CoA feedback inhibition}\n\\rightarrow\n\\uparrow\\text{free CoA}\n\\]\n\nThis interpretation is directly consistent with experiments in which ACLY inhibition decreased total acetyl-CoA but strongly increased total and newly synthesized CoA.\n\n---\n\n## Part 1B. What is Protein 1?\n\nProtein 1 is most likely **AKT**, also called **protein kinase B**.\n\n### Metabolic evidence\n\nAKT phosphorylates and stimulates ACLY, thereby promoting cytosolic acetyl-CoA formation:\n\n\\[\n\\text{AKT activation}\n\\rightarrow\n\\text{ACLY phosphorylation/activation}\n\\rightarrow\n\\uparrow\\text{acetyl-CoA}\n\\]\n\nTherefore, catalytic inhibition of AKT would be expected to reduce ACLY activity and lower acetyl-CoA.\n\n### Transcriptomic evidence\n\nThe RNA-sequencing signatures also fit AKT inhibition:\n\n- **Decreased glycolysis:** AKT normally promotes glucose uptake and glycolytic metabolism.\n- **Decreased oxidative phosphorylation:** AKT supports mitochondrial metabolism and biosynthetic growth.\n- **Decreased unfolded protein response:** AKT supports protein synthesis and growth-associated stress-response programs, partly through—but not exclusively through—mTORC1.\n- **Increased p53 and apoptosis:** AKT normally promotes survival and antagonizes several pro-apoptotic mechanisms.\n- **Increased TGF-β-associated signatures:** Loss of AKT-driven proliferation can uncover cytostatic or differentiation-associated TGF-β programs.\n\nThese signatures are not uniquely diagnostic of AKT by themselves, but together with direct activation of ACLY, they strongly indicate **AKT rather than a generic metabolic kinase**.\n\nA more complete upstream pathway is:\n\n\\[\n\\text{Growth factor/insulin}\n\\rightarrow\n\\text{PI3K}\n\\rightarrow\n\\text{AKT}\n\\rightarrow\n\\text{ACLY and PANK regulation}\n\\]\n\n---\n\n## Part 1C. Why do Protein 3 family members have different effects on CoA abundance?\n\nProtein 3 refers to the **pantothenate kinase/PANK family**.\n\nThe canonical de novo CoA pathway begins with:\n\n\\[\n\\text{Pantothenate}+\\text{ATP}\n\\xrightarrow{\\mathrm{PANK}}\n4'\\text{-phosphopantothenate}+\\text{ADP}\n\\]\n\nThis is the first committed and generally rate-controlling step in CoA biosynthesis.\n\n### Active PANK family members\n\n- **PANK1**\n- **PANK2**\n- **PANK3**\n\nThese are catalytically active pantothenate kinases and generally promote CoA synthesis. Consequently:\n\n\\[\n\\downarrow\\text{PANK1/2/3 activity}\n\\rightarrow\n\\downarrow\\text{CoA synthesis}\n\\]\n\n### Why PANK4 behaves differently\n\n**PANK4 is a noncanonical family member.** Its pantothenate-kinase domain has lost conventional kinase activity during evolution. Instead, PANK4 contains a functional **DUF89 metabolite-phosphatase domain**.\n\nPANK4 can dephosphorylate CoA-pathway intermediates, especially \\(4'\\)-phosphopantetheine:\n\n\\[\n4'\\text{-phosphopantetheine}\n\\xrightarrow{\\mathrm{PANK4}}\n\\text{dephosphorylated product}\n\\]\n\nThis diverts or reverses flux through CoA biosynthesis. Therefore:\n\n\\[\n\\text{PANK4 activity}\n\\rightarrow\n\\downarrow\\text{CoA synthesis}\n\\]\n\nwhereas:\n\n\\[\n\\text{PANK4 loss/inhibition}\n\\rightarrow\n\\uparrow\\text{CoA synthesis}\n\\]\n\nAKT phosphorylates PANK4 at Thr406 and weakens its suppressive function:\n\n\\[\n\\text{AKT}\\rightarrow\\text{PANK4 phosphorylation}\n\\rightarrow\n\\downarrow\\text{PANK4 suppression}\n\\rightarrow\n\\uparrow\\text{CoA synthesis}\n\\]\n\n### Additional reasons for isoform-specific variation\n\nThe measured effect of each PANK also depends on:\n\n- Subcellular localization:\n  - PANK1/PANK3 are largely cytosolic.\n  - PANK2 is enriched in mitochondria and can also be detected in the nucleus.\n  - PANK4 is predicted to be predominantly cytosolic.\n- Tissue-specific expression.\n- Feedback inhibition by CoA and acyl-CoAs.\n- Compensation between PANK1, PANK2 and PANK3.\n- Whether the family member is an active kinase or, as with PANK4, a metabolite phosphatase/pseudokinase.\n\n---\n\n## Part 1D. Which protein family and family member produce the knockout phenotype?\n\nThe family is the **pantothenate kinase family**, and the member is **PANK2**.\n\nThe reported phenotype of a **Pank2-null mouse** includes:\n\n- Approximately **20% lower body weight**\n- Growth retardation\n- Retinal degeneration/retinopathy\n- Azoospermia and male infertility\n\nPANK2 is a mitochondrial pantothenate kinase involved in the first regulatory step of CoA synthesis. In humans, pathogenic variants in **PANK2** cause pantothenate kinase-associated neurodegeneration, or **PKAN**.\n\nThus:\n\n\\[\n\\boxed{\\text{Protein family = PANK family; knockout member = PANK2}}\n\\]\n\nThe phenotype closely matches the published Pank2-knockout model (Kuo et al., *Human Molecular Genetics*, 2005; [PubMed](https://pubmed.ncbi.nlm.nih.gov/15525657/)).\n\n---\n\n## Part 1E. What is Protein 2?\n\nProtein 2 is **ATP-citrate lyase**, abbreviated **ACLY**.\n\nACLY is a direct metabolic target of AKT and produces cytosolic acetyl-CoA:\n\n\\[\n\\boxed{\n\\text{Citrate}+\\text{CoA}+\\text{ATP}\n\\xrightarrow{\\mathrm{ACLY}}\n\\text{Acetyl-CoA}+\\text{Oxaloacetate}+\\text{ADP}+P_i\n}\n\\]\n\nThe evidence is:\n\n- AKT activates ACLY through phosphorylation.\n- ACLY inhibition lowers acetyl-CoA.\n- Because ACLY consumes CoA, its inhibition increases free CoA.\n- Lower acetyl-CoA also relieves feedback inhibition of de novo CoA synthesis.\n\nTherefore:\n\n\\[\n\\boxed{\\text{Protein 2 = ACLY}}\n\\]\n\n---\n\n## Part 1G. Which protein should be inhibited to increase Metabolite 1 pools?\n\nThe most logical target is **PANK4**.\n\nPANK4 is a negative regulator of CoA synthesis:\n\n\\[\n\\text{PANK4}\n\\dashv\n\\text{CoA synthesis}\n\\]\n\nConsequently:\n\n\\[\n\\text{PANK4 inhibition}\n\\rightarrow\n\\uparrow\\text{CoA supply}\n\\rightarrow\n\\text{potentially }\\uparrow\\text{acetyl-CoA and other acyl-CoAs}\n\\]\n\nThis differs fundamentally from inhibiting PANK1, PANK2 or PANK3, which would ordinarily decrease CoA synthesis.\n\nA qualification is important: increasing CoA supply does not guarantee that every cell will show the same increase in total acetyl-CoA. Acetyl-CoA production also requires an active acetyl-CoA-producing enzyme such as ACLY, ACSS2 or the pyruvate dehydrogenase system, along with an appropriate carbon substrate. Nevertheless, among the proteins described here, **PANK4 is the rational inhibitory target** for increasing the available CoA and acetyl-CoA pool.\n\n\\[\n\\boxed{\\text{Inhibit PANK4}}\n\\]\n\n---\n\n# Part 2\n\n## Part 2A. What target protein/pathway produced the CoA changes?\n\nThe most likely target is **PI3K**, specifically class I PI3K signaling, with **AKT as the principal downstream effector**.\n\nThe experimental logic is:\n\n\\[\n\\text{Insulin}\n\\rightarrow\n\\text{PI3K}\n\\rightarrow\n\\text{AKT}\n\\rightarrow\n\\uparrow\\text{de novo CoA synthesis}\n\\]\n\nNew CoA can subsequently be incorporated into multiple acyl-CoAs:\n\n\\[\n\\text{CoA}+\\text{acyl group}\n\\rightarrow\n\\text{acyl-CoA}\n\\]\n\nTherefore, PI3K inhibition reduces newly synthesized:\n\n- Acetyl-CoA\n- HMG-CoA\n- (Iso)butyryl-CoA\n- Succinyl-CoA\n\nAKT inhibition produces a similar, although sometimes less complete, effect because AKT is a major—but not necessarily the only—PI3K effector regulating CoA synthesis.\n\nThus, if the question refers to the directly stimulated/inhibited pathway in the experiment:\n\n\\[\n\\boxed{\\text{Target = PI3K}}\n\\]\n\nIf it asks for the main protein kinase transmitting the effect downstream:\n\n\\[\n\\boxed{\\text{Downstream effector = AKT}}\n\\]\n\n### Why this is not simply an amino-acid limitation\n\nThese acyl-CoAs have different possible carbon sources:\n\n- HMG-CoA can receive carbon from leucine, ketogenesis or the mevalonate pathway.\n- Isobutyryl-CoA is associated with valine catabolism.\n- Succinyl-CoA can receive carbon from several amino acids or from the TCA cycle.\n- Acetyl-CoA has carbohydrate, lipid and amino-acid sources.\n\nA coordinated decline across all these species, without corresponding limitation of the amino-acid precursors, points to limitation of their **shared CoA component**, rather than independent depletion of every acyl-group precursor.\n\nIn the relevant isotope-tracing experiment, labeled vitamin B5 marks the common CoA backbone. It does not specifically label the acyl carbon. Thus, the result demonstrates reduced production and use of newly synthesized CoA, not reduced amino-acid catabolism per se.\n\n---\n\n## Part 2B. What stimulant could have been used?\n\nA feasible and likely stimulant is **insulin**.\n\nInsulin activates the pathway as follows:\n\n\\[\n\\text{Insulin}\n\\rightarrow\n\\text{insulin receptor}\n\\rightarrow\n\\text{IRS proteins}\n\\rightarrow\n\\text{class I PI3K}\n\\rightarrow\n\\text{PIP}_3\n\\rightarrow\n\\text{AKT activation}\n\\]\n\nActivated AKT then promotes CoA synthesis through regulation of PANK proteins, especially inhibition of PANK4’s suppressive effect, and promotes acetyl-CoA production through ACLY.\n\nA representative experimental setup would be:\n\n- Serum/growth-factor deprivation to establish low basal signaling.\n- Insulin stimulation, for example \\(100\\ \\text{nM}\\).\n- PI3K inhibition using a compound such as GDC-0941/pictilisib or GDC-0032/taselisib.\n- Alternatively, AKT inhibitors such as GDC-0068/ipatasertib or MK-2206 could test the downstream kinase.\n\nIGF-1 and EGF are also possible stimulants, but insulin is the most directly supported answer.\n\n\\[\n\\boxed{\\text{Stimulant = insulin}}\n\\]\n\n---\n\n## Part 2C. What is the first non-wet-lab step to identify the downstream mechanism?\n\nThe first step would be a **bioinformatic kinase-substrate motif screen of the CoA-biosynthesis enzymes**.\n\nBecause PI3K is primarily a lipid kinase, the researchers would first identify its likely protein-kinase effector, **AKT**, and then examine CoA-pathway proteins for AKT phosphorylation motifs.\n\nThe canonical AKT substrate motif is approximately:\n\n\\[\n\\mathrm{R-X-R-X-X-S/T}\n\\]\n\nwhere:\n\n- \\(R\\) is arginine,\n- \\(X\\) is any amino acid,\n- \\(S/T\\) is the candidate phosphorylated serine or threonine.\n\n### Suggested computational workflow\n\n1. **Assemble the CoA-biosynthetic pathway proteins**, including:\n   - PANK1–PANK4\n   - PPCS\n   - PPCDC\n   - COASY\n   - Relevant CoA-utilizing enzymes\n\n2. **Retrieve protein sequences** from UniProt or NCBI.\n\n3. **Search for AKT consensus motifs** using a program such as:\n   - Scansite\n   - GPS\n   - NetPhos/kinase-specific prediction tools\n\n4. **Check evolutionary conservation** of candidate sites with a multiple-sequence alignment.\n\n5. **Cross-reference phosphoproteomic databases**, especially:\n   - PhosphoSitePlus\n   - PRIDE\n   - CPTAC phosphoproteomic datasets\n\n6. **Prioritize candidates** that:\n   - Carry a strong AKT motif,\n   - Have an experimentally observed phosphorylation site,\n   - Are expressed in the cell model,\n   - Are positioned in the CoA-synthesis pathway,\n   - Show PI3K/AKT-responsive phosphorylation in existing datasets.\n\nThis analysis identifies PANK proteins as candidates. In the published PI3K–CoA work, motif prediction and phosphosite evidence nominated **PANK1, PANK2 and PANK4**, and subsequent experiments established direct AKT phosphorylation of PANK2 and PANK4. Particularly important was:\n\n\\[\n\\text{AKT}\\xrightarrow{\\text{phosphorylation at Thr406}}\\text{PANK4}\n\\]\n\nwhich weakens PANK4-mediated suppression of CoA synthesis.\n\nWet-lab validation would follow with immunoprecipitation, phosphosite mutagenesis, in-vitro kinase assays and isotope tracing, but the first non-wet-lab step is:\n\n\\[\n\\boxed{\\text{Scan CoA-pathway proteins for conserved AKT substrate motifs and known phosphosites}}\n\\]\n\n---\n\n# Final answer table\n\n| Item | Most likely identity |\n|---|---|\n| Protein 1 | **AKT/PKB** |\n| Protein 2 | **ATP-citrate lyase, ACLY** |\n| Cofactor 1 | **Coenzyme A, CoA** |\n| Metabolite 1 | **Acetyl-CoA** |\n| Protein 3 family | **Pantothenate kinases, PANK1–PANK4** |\n| Protein 3 member suppressing CoA synthesis | **PANK4** |\n| Knockout producing low weight, retinal degeneration and azoospermia | **PANK2 knockout** |\n| Protein to inhibit to increase CoA/possibly acetyl-CoA pools | **PANK4** |\n| Part 2 inhibited pathway | **PI3K, acting largely through AKT** |\n| Part 2 stimulant | **Insulin** |\n| First computational step | **AKT-motif and phosphosite screening of CoA-pathway proteins** |\n\nThe central model is:\n\n\\[\n\\boxed{\n\\text{Insulin}\n\\rightarrow\n\\text{PI3K}\n\\rightarrow\n\\text{AKT}\n\\begin{cases}\n\\rightarrow \\text{ACLY activation}\\rightarrow \\text{acetyl-CoA}\\\\\n\\rightarrow \\text{PANK4 phosphorylation}\\rightarrow \\uparrow\\text{CoA synthesis}\n\\end{cases}\n}\n\\]\n\nThis integrates the metabolomic, transcriptomic, mouse-genetic and short-chain acyl-CoA observations.",
+      "ground_truth": "Points: 1.0, Item: Part 1A. Give point if answer states that this could have been due to decreased conversion of Cofactor1 into Metabolite 1 and decreased feedback inhibition of Cofactor1 synthesis from Metabolite 1.\nPoints: 1.0, Item: Part 1B. Given point if states Akt is Protein 1 and acknowledges catalytic activity.\nPoints: 1.0, Item: Part 1C. Give point if answer mentions they are paralogue genes.\nPoints: 1.0, Item: Part 1D. Give point if properly identifies PANK as the protein family.\nPoints: 1.0, Item: Part 1D. Give point if properly identifies PANK2 as the protein whose knockout leads to that phenotype.\nPoints: 1.0, Item: Part 1E. Give point if states Protein 2 is ACLY.\nPoints: 1.0, Item: Part 1G. Give point if mentions  specifically PANK 4 of the Protein 3 subfamily as a potential target.\nPoints: 1.0, Item: Part 2A. Give point if identifies Akt or a PI3K related protein as the protein of interest due the ability of this pathway to be both stimulated and inhibited.\nPoints: 1.0, Item: Part 2B. Give point if insulin or an agonist of the PI3K pathway is stated.\nPoints: 1.0, Item: Part 2C. Give point if suggests looking at Akt (or PI3K) related substrate motifs in the sequence of the target.",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_XPCPhR1J64VOeEYYQWG8EqYv",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "Pank2 knockout mouse 20% body weight retinopathy azoospermia"
+                    }
+                  }
+                },
+                {
+                  "id": "call_576G3ILEXqzzFipuhNr1Vb6d",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "pantothenate kinase family MYC downstream CoA cancer"
+                    }
+                  }
+                },
+                {
+                  "id": "call_AwbL4Ky6VMHZYFNDq34towYS",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "MYC inhibition RNA sequencing oxidative phosphorylation glycolysis unfolded protein response p53 apoptosis TGF beta signaling signatures"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 11805.414513975848,
+              "env_action_ms": 10523.672341078054,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "Context: As cancer cells divide at a faster rate than standard cells, they are required to up-regulate their metabolism to survive. Many oncogenic proteins regulate vital pathways to produce metabolic building blocks. Whereas loss of this regulation with the oncogenic change typically leads to increased production of downstream metabolites. Understanding how to target the metabolic pathways cancer cells up-regulate to rapidly divide is an attractive area of research, and has built on the ideas of combination therapies to target multiple metabolic pathways specific to the cancer, leading to cell death.\nQuestion: Part 1. You have a pathway simply represented as Protein 1 -> increase in Protein 2 function -> addition of Cofactor1 -> Metabolite 1. You find that inhibiting Protein 2 leads to an expected decrease in Metabolite 1, but an increase in Cofactor1 pool. Catalytic inhibition of Protein 1 also leads to a decrease in Metabolite 1. \n\nPart 1A. What is a likely reason for the depletion of Metabolite 1 and an unexpected increase in Cofactor1 pools? \n\nPart 1B. In addition to the metabolomics in the pathway above, you decide to target Protein 1 in a separate experiment. Inhibiting this protein and then performing RNA sequencing identifies a number of gene signatures. Among a number of hits, we see a decrease in oxidative phosphorylation and glycolysis, unfolded protein response and an increase in the p53 pathway, apoptosis, and TGF-Beta signaling signatures. Given this information, what might Protein 1 be?\n\nPart 1C. The researchers found a third member of the equation above (named Protein 3). This evolutionarily conserved protein family is downstream of protein 1 and has varying effects on Cofactor1 abundance of the cell. What might be the reasoning for the variation in the effects of Protein 3 on Cofactor1?\n\nPart 1D. In order to test the pathway, the researchers decided to create a -/- knockout mouse for one of the family members of Protein 3. To their surprise, they discover the mice exhibit several distinct phenotypes, including 20% loss of body weight, mild retinopathy, and azoospermia. What protein family might this be considering these phenotypes? And which member of the family is likely leading to this phenotype?\n\nPart 1E. Based on the information above, which protein might Protein 2 be? \n\nPart 1G. Given the information above, if researchers wanted to utilize small molecules to grow pools of Metabolite 1, which protein would they inhibit?  \n\nPart 2. Cells were stimulated and inhibited in two separate sample groups by targeting a specific pathway in order to look at changes in CoAs and short-chain acyl-CoAs. After, the cells were harvested and the inhibited treatment group showed a decrease in HMG-CoA, Acetyl-CoA, (Iso)butyryl-CoA, and Succinyl-CoA metabolism, compared to the stimulated group. It is important to note that this is not due to direct limitation or impact on amino acid precursors.\nPart 2A. What target protein might have led to these shifts in CoA metabolism? \nPart 2B. What would be a feasible stimulant that might have been used in this experiment?\n\nPart 2C. The researchers believe that the effects seen in CoA and short-chain acyl-CoAs are downstream of the stimulated or inhibited protein. Using non-wet lab techniques and knowing a potential target, what is the first step the researchers might take?\n\nThink step by step and solve the problem below. In your answer, you should include all intermediate derivations, formulas, important steps, and justifications for how you arrived at your answer. Be as detailed as possible in your response.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_XPCPhR1J64VOeEYYQWG8EqYv",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"Pank2 knockout mouse 20% body weight retinopathy azoospermia\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Deficiency of pantothenate kinase 2 (Pank2) in mice leads to retinal ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2117329/\", \"snippet\": \"We demonstrate that a defect in Pank2 causes growth retardation, azoospermia and retinal degeneration. As Pank2 is targeted to the mitochondria, these ...\", \"position\": 1}, {\"title\": \"Deficiency of pantothenate kinase 2 (Pank2) in mice leads to ... - UniProt\", \"link\": \"https://www.uniprot.org/citations/15525657\", \"snippet\": \"Pank2 mice are 20% decreased in weight when compared with their wild-type littermates; both the retina and the spermatozoa.\", \"date\": \"Jan 1, 2005\", \"position\": 2}, {\"title\": \"Deficiency of pantothenate kinase 2 ( Pank2 ) in mice leads to retinal ...\", \"link\": \"https://academic.oup.com/hmg/article-abstract/14/1/49/2355783\", \"snippet\": \"Deficiency of pantothenate kinase 2 ( Pank2 ) in mice leads to retinal degeneration and azoospermia ... Pank2 mice are 20% decreased in weight when compared with ...\", \"position\": 3}, {\"title\": \"Characterization of the Pank2-/- mouse retinal phenotype as a pre ...\", \"link\": \"https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0326866\", \"snippet\": \"As a disease model, Pank2-/- mice manifest a robust constellation of abnormalities that align strongly with key features of PKAN in humans.\", \"date\": \"Jun 24, 2025\", \"position\": 4}, {\"title\": \"A pantothenate kinase-deficient mouse model reveals a gene ...\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S0925443920300028\", \"snippet\": \"However, gene inactivation of Pank2 in mice did not result in brain pathology nor impaired movement, but azoospermia was evident and male mice were infertile [ ...\", \"position\": 5}, {\"title\": \"PANK2: The Pantothenate Kinase That Causes Neurodegeneration ...\", \"link\": \"https://oftalmic.com/PANK2.html\", \"snippet\": \"The Pank2-knockout mouse, developed by Kuo and colleagues [792], shows retinal degeneration and azoospermia, providing a mammalian model for PKAN.\", \"position\": 6}, {\"title\": \"[PDF] The PanK2 Genes of Mouse and Human Specify Proteins - OSTI\", \"link\": \"https://www.osti.gov/servlets/purl/926600\", \"snippet\": \"only retinal 291 degeneration is common between some of the PKAN patients and Pank2 knockout mice, the knockout mice exhibit azoospermia (20).\", \"position\": 7}, {\"title\": \"Deprivation of pantothenic acid elicits a movement disorder and ... - PMC\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2099457/\", \"snippet\": \"We demonstrated that a defect in Pank2 causes growth retardation, azoospermia and retinal degeneration; however, the mutant failed to exhibit the movement ...\", \"position\": 8}, {\"title\": \"Targeting the Pank2 gene for deletion in mice. ( A ) A selection...\", \"link\": \"https://www.researchgate.net/figure/Targeting-the-Pank2-gene-for-deletion-in-mice-A-A-selection-cassette-containing-cDNA_fig1_229427851\", \"snippet\": \"The Pank2 −/− animals had normal lifespan and did not have a movement disorder but instead exhibited retinal degeneration and azoospermia. Brain CoA ...\", \"position\": 9}, {\"title\": \"[PDF] REVIEWS - Redesigning therapies for pantothenate kinase–associated ...\", \"link\": \"https://www.jbc.org/article/S0021-9258(22)00017-5/pdf\", \"snippet\": \"Recent research has focused pri- marily on two models: mice with a whole-body knockout of. PANK2 and mice with targeted disruption of PANK2 ...\", \"date\": \"Sep 20, 2021\", \"position\": 10}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_576G3ILEXqzzFipuhNr1Vb6d",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"pantothenate kinase family MYC downstream CoA cancer\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Pantothenate Kinases as Collateral Lethality Targets in ...\", \"link\": \"https://gsbs.uth.edu/academics/assets/forms/Candidacy-Example-Proposal-1.pdf\", \"snippet\": \"PANK1 passenger deletions occur along with the tumor suppressor PTEN in many cancer types, and most prominently in GBM (1.1%) and prostate adenocarcinoma (~8%).\", \"position\": 1}, {\"title\": \"Pantothenate Kinase 1 Inhibits the Progression of ... - PMC\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8898371/\", \"snippet\": \"by Y Zi · 2022 · Cited by 13 — PANK1 controls the synthesis of CoA, thereby controlling the ratio of CoA to acetyl-CoA and exerting an important effect on global metabolism. Systemic knockout ...\", \"position\": 2}, {\"title\": \"PANK3 Gene - Ma'ayan Lab – Computational Systems Biology\", \"link\": \"https://maayanlab.cloud/Harmonizome/gene/PANK3\", \"snippet\": \"Pantothenate kinase is a key regulatory enzyme in the biosynthesis of coenzyme A (CoA) in bacteria and mammalian cells.\", \"position\": 3}, {\"title\": \"Renal coenzyme A (CoA) production from VB5 fuels stem ...\", \"link\": \"https://www.nature.com/articles/s41467-026-71716-1\", \"snippet\": \"We show that, in the MTs, Myc boosts renal CoA production by directly upregulating the pantothenate kinase Fbl (human PANK1-3 ortholog) and ...\", \"date\": \"by T Miao · 2026\", \"position\": 4}, {\"title\": \"Renal Coenzyme A (CoA) Production Fuels Stem Cell ...\", \"link\": \"https://www.biorxiv.org/content/biorxiv/early/2025/08/11/2025.08.08.669325.full.pdf\", \"snippet\": \"MYC and genes within the CoA-isoprenoid axis 29 display strong association with clinical outcomes in human cancers.\", \"date\": \"by T Miao · 2025\", \"position\": 5}, {\"title\": \"PANK1 - GDC Data Portal - National Cancer Institute\", \"link\": \"https://portal.gdc.cancer.gov/genes/ENSG00000152782\", \"snippet\": \"This gene encodes a member of the pantothenate kinase family. Pantothenate kinases are key regulatory enzymes in the biosynthesis of coenzyme A (CoA).\", \"position\": 6}, {\"title\": \"Information on EC 2.7.1.33 - pantothenate kinase\", \"link\": \"https://www.brenda-enzymes.org/enzyme.php?ecno=2.7.1.33\", \"snippet\": \"Novel mutation in the PANK2 gene leads to pantothenate kinase-associated neurodegeneration in a Pakistani family ... CoA carboxylase and pantothenate kinase in ...\", \"position\": 7}, {\"title\": \"Collaboration yields possible treatment for rare ...\", \"link\": \"https://www.stjude.org/media-resources/news-releases/2018-medicine-science-news/collaboration-yields-possible-treatment-for-rare-neurodegenerative-disorder.html\", \"snippet\": \"PKAN is thought to occur when neurons lack an adequate supply of the molecule coenzyme A (CoA), preventing them from functioning normally.\", \"date\": \"Oct 23, 2018\", \"position\": 8}, {\"title\": \"Pantothenate kinase\", \"link\": \"https://en.wikipedia.org/wiki/Pantothenate_kinase\", \"snippet\": \"Pantothenate kinase (EC 2.7.1.33, PanK; CoaA) is the first enzyme in the Coenzyme A (CoA) biosynthetic pathway. It phosphorylates pantothenate (vitamin B 5) ...\", \"position\": 9}], \"peopleAlsoAsk\": [{\"question\": \"What diseases are linked to kinase dysfunction?\"}, {\"question\": \"What diseases are linked to protein kinase mutations?\"}, {\"question\": \"Is vitamin B5 involved in the formation of acetyl-CoA?\"}], \"relatedSearches\": [{\"query\": \"Pantothenate kinase family myc downstream coa cancer treatment\"}, {\"query\": \"Pantothenate kinase family myc downstream coa cancer prognosis\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_AwbL4Ky6VMHZYFNDq34towYS",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"MYC inhibition RNA sequencing oxidative phosphorylation glycolysis unfolded protein response p53 apoptosis TGF beta signaling signatures\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Global inhibition with specific activation: how p53 and MYC ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5657607/\", \"snippet\": \"Taken together, our findings show that p53-dependent reduction of MYC diverts cellular resources toward stress-response pathways and away from other pathways ...\", \"position\": 1}, {\"title\": \"MYC on the Path to Cancer - ScienceDirect.com\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S0092867412002966\", \"snippet\": \"The MYC oncogene contributes to the genesis of many human cancers. of genes involved in glycolysis, p53-dependent apoptosis\", \"date\": \"Mar 30, 2012\", \"position\": 2}, {\"title\": \"[PDF] Analysis of p53 and c-MYC, two key transcription factors involved in ...\", \"link\": \"https://edoc.ub.uni-muenchen.de/10559/1/Jung_Peter.pdf\", \"snippet\": \"TGF-β/Smad-mediated induction of p21 and may represent a candidate mediator of resistance to TGF-β signaling caused by de-regulation of c-MYC.\", \"date\": \"Feb 7, 2008\", \"position\": 3}, {\"title\": \"p53 - Society for Developmental Biology\", \"link\": \"https://www.sdbonline.org/sites/fly/hjmuller/p53-1.htm\", \"snippet\": \"Myc-regulated miRNAs modulate p53 expression and impact animal survival under nutrient deprivation. regulates cell growth, proliferation and ...\", \"date\": \"Feb 5, 2025\", \"position\": 4}, {\"title\": \"[PDF] Landscape of Genetic Alterations Underlying Hallmark Signature ...\", \"link\": \"https://unclineberger.org/peroulab/wp-content/uploads/sites/1008/2024/01/TP53-CNAs-drive-metabolic-reprogramming-McClure-CANRESCOMM-2023.pdf\", \"snippet\": \"The hallmark signatures based on gene expression capture core cancer processes. Through a pan-cancer analysis, we describe the overview of.\", \"position\": 5}, {\"title\": \"c-myc transcriptional activity: Topics by Science.gov\", \"link\": \"https://www.science.gov/topicpages/c/c-myc+transcriptional+activity\", \"snippet\": \"The oncogenic transcription factor c-Myc causes transformation and tumorigenesis, but it can also induce apoptotic cell death.\", \"position\": 6}, {\"title\": \"MYC MYC proto-oncogene, bHLH transcription factor [ (human)] - NCBI\", \"link\": \"https://www.ncbi.nlm.nih.gov/gene/4609\", \"snippet\": \"This gene is a proto-oncogene and encodes a nuclear phosphoprotein that plays a role in cell cycle progression, apoptosis and cellular transformation.\", \"position\": 7}, {\"title\": \"[PDF] MYC Induces Immunotherapy and IFNg Resistance Through ...\", \"link\": \"https://ontop-md.co.il/wp-content/uploads/2025/04/B1.113-1.pdf\", \"snippet\": \"Thus, RNA-seq was complemen- tary to our proteomic profiling, and the increased depth of coverage allowed us to better assess immune-related and lowly expressed ...\", \"position\": 8}, {\"title\": \"C-MYC Signaling Pathway - Creative Diagnostics\", \"link\": \"https://www.creative-diagnostics.com/c-myc-signaling-pathway.htm\", \"snippet\": \"An overview of the C-MYC signaling pathway, introduction, the function of pathway and clinical significance.\", \"position\": 9}, {\"title\": \"(PDF) Gene expression signature of c-MYC-immortalized human ...\", \"link\": \"https://www.researchgate.net/publication/51458680_Gene_expression_signature_of_c-MYC-immortalized_human_fibroblasts_reveals_loss_of_growth_inhibitory_response_to_TGF\", \"snippet\": \"The results demonstrate loss of sensitivity of iMYC cells to activation of TGFβ signaling upon ligand addition. Furthermore, we show that aberrant regulation of ...\", \"position\": 10}], \"relatedSearches\": [{\"query\": \"MYC gene\"}, {\"query\": \"Myc oncogene full form\"}, {\"query\": \"MYC pathway\"}, {\"query\": \"Myc DNA sequence\"}, {\"query\": \"MYC protein\"}, {\"query\": \"MYC function\"}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:23:13.355788+08:00",
+            "finished_at": "2026-08-17 15:26:59.145842+08:00"
+          },
+          {
+            "step_id": 2,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_YkW7Y4I6GPr5Hl8U2UUUjKQy",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"HMG-CoA\" \"(Iso)butyryl-CoA\" \"Succinyl-CoA\" stimulated inhibited"
+                    }
+                  }
+                },
+                {
+                  "id": "call_floSvK6Om9srjjIZ6187LJkM",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"CoA and short-chain acyl-CoAs\" stimulated inhibited"
+                    }
+                  }
+                },
+                {
+                  "id": "call_EAS5KHhGYeJLHkfYnuHUOkL4",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "mTOR pantothenate kinase PANK CoA abundance phosphorylation"
+                    }
+                  }
+                },
+                {
+                  "id": "call_sKVr3X2LBNI1Pg7LukLK5KeG",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "kinase regulates PANK2 PANK3 CoA mTOR"
+                    }
+                  }
+                },
+                {
+                  "id": "call_sZFbZHrWgvVZAHXDIf3T983t",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "oncogenic kinase PANK family downstream coenzyme A abundance"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 11022.71186595317,
+              "env_action_ms": 10709.456897981,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_YkW7Y4I6GPr5Hl8U2UUUjKQy",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"HMG-CoA\\\" \\\"(Iso)butyryl-CoA\\\" \\\"Succinyl-CoA\\\" stimulated inhibited\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Dynamic protein deacetylation is a limited carbon source for acetyl ...\", \"link\": \"https://www.biorxiv.org/content/10.1101/2022.12.28.522149v1.full-text\", \"snippet\": \"(F-H) Same as in (E) but for (F) (iso)butyryl-CoA, (G) HMG-CoA and (H) succinyl-CoA. N=7 across two independent experiments. (I-J) ...\", \"date\": \"Dec 29, 2022\", \"position\": 1}, {\"title\": \"[PDF] Dynamic protein deacetylation is a limited carbon source for acetyl ...\", \"link\": \"https://www.biorxiv.org/content/10.1101/2022.12.28.522149v1.full.pdf\", \"snippet\": \"... (iso)butyryl-CoA, (G) HMG-CoA and (H) succinyl-CoA. N=7 across two. 673 independent experiments. (I-J) Measurement of extracellular (I) 12C ...\", \"date\": \"Dec 29, 2022\", \"position\": 2}, {\"title\": \"PI3K drives the de novo synthesis of coenzyme A from vitamin B5\", \"link\": \"https://www.researchgate.net/publication/362295564_PI3K_drives_the_de_novo_synthesis_of_coenzyme_A_from_vitamin_B5\", \"snippet\": \"... stimulated PI3K signalling for growth and ... HMG-CoA [M + 4]. (Iso)butyryl-CoA [M + 4]. Malonyl-CoA [M + 4]. Propionyl-CoA [M + 4]. Succinyl-CoA ...\", \"date\": \"Jul 27, 2022\", \"position\": 3}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_floSvK6Om9srjjIZ6187LJkM",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"CoA and short-chain acyl-CoAs\\\" stimulated inhibited\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Methods for measuring CoA and CoA derivatives in biological ...\", \"link\": \"https://portlandpress.com/biochemsoctrans/article/42/4/1107/68881/Methods-for-measuring-CoA-and-CoA-derivatives-in\", \"snippet\": \"Unesterified CoA and short-chain acyl-CoAs are most commonly quantified after acid deproteinization of samples, usually with ice-cold PCA ...\", \"date\": \"Aug 11, 2014\", \"position\": 1}, {\"title\": \"CR reprograms acetyl‐CoA metabolism and induces long‐ ...\", \"link\": \"https://onlinelibrary.wiley.com/doi/full/10.1111/acel.13266\", \"snippet\": \"by V Mezhnina · 2020 · Cited by 35 — Acetyl-CoA and short-chain acyl-CoAs were also increased in CR. CR did not affect the expression of CPT1 and upregulated the expression of ...\", \"position\": 2}, {\"title\": \"PI3K drives the de novo synthesis of coenzyme A from vitamin ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9352595/\", \"snippet\": \"by CC Dibble · 2022 · Cited by 116 — Pharmacological inhibition of AKT significantly reduced insulin-stimulated ... Metabolites (including CoA and short-chain acyl-CoAs) were extracted in 1.7 ...\", \"position\": 3}, {\"title\": \"PI3K–AKT signalling stimulates de novo CoA synthesis a ...\", \"link\": \"https://www.researchgate.net/figure/PI3K-AKT-signalling-stimulates-de-novo-CoA-synthesis-a-The-CoA-de-novo-synthesis_fig1_362295564\", \"snippet\": \"d, Acid-extracted CoA and short-chain acyl-CoAs with the cells and conditions as described in b, except with 4 h treatments and labelling. e, Radioactive ¹⁴C- ...\", \"position\": 4}, {\"title\": \"Article Chemical Knockout of Pantothenate Kinase Reveals ...\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S1074552107000439\", \"snippet\": \"by YM Zhang · 2007 · Cited by 165 — Free CoA and short-chain acyl-CoAs, such as acetyl-CoA and malonyl-CoA, were acid soluble. The supernatant was split into two tubes, one for free CoA ...\", \"position\": 5}, {\"title\": \"Brita Ngum Che PhD Thesis\", \"link\": \"https://pure.au.dk/ws/files/48672662/Brita_Ngum_Che_s_PHD_Thesis.pdf\", \"snippet\": \",8 dimethylnonanoyl CoA and short-chain acyl-CoAs [179]. These products of peroxisomal β-oxidation are either hydrolyzed to acids (route 1) or esterified to ...\", \"position\": 6}, {\"title\": \"In vivo studies on the mechanism of methylene ... - Portland Press\", \"link\": \"https://portlandpress.com/Toolbox/DownloadCombinedArticleAndSupplmentPdf?resourceId=49969&multimediaId=694341&pdfUrl=%2Fport%2Fcontent_public%2Fjournal%2Fbiochemj%2F475%2F6%2F10.1042_bcj20180063%2F2%2Fbcj-2018-0063.pdf\", \"snippet\": \"experiment, free CoA and short-chain acyl-CoAs through C8 were all decreased, including acetyl-CoA. (Figure 2C-E), while long-chain acyl-CoAs C16 and C18 ...\", \"position\": 7}, {\"title\": \"Integration of metabolomic and transcriptomic analyses ...\", \"link\": \"https://www.biorxiv.org/content/10.1101/2024.09.17.613577.full\", \"snippet\": \"by J An · 2024 · Cited by 2 — Levels of free coenzyme A (CoA) and short chain acyl CoAs were assayed by a previously described targeted tandem mass spectrometry method.\", \"position\": 8}, {\"title\": \"Determination of short-chain coenzyme A compounds by ...\", \"link\": \"https://www.researchgate.net/publication/19913871_Determination_of_short-chain_coenzyme_A_compounds_by_reverse-phase_high-performance_liquid_chromatography\", \"snippet\": \"A rapid and reliable method was developed to quantify brain concentrations of coenzyme A (CoA) and short-chain acyl-CoAs having chain length < or = 4 carbon ...\", \"position\": 9}], \"peopleAlsoAsk\": [{\"question\": \"What are the symptoms of short chain acyl-CoA dehydrogenase deficiency (SCAD)?\"}, {\"question\": \"What are the disorders associated with beta oxidation?\"}, {\"question\": \"What does acyl-CoA mean?\"}, {\"question\": \"What is the treatment for SCADD?\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_EAS5KHhGYeJLHkfYnuHUOkL4",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"mTOR pantothenate kinase PANK CoA abundance phosphorylation\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Pantothenate kinase 4 controls skeletal muscle substrate metabolism\", \"link\": \"https://www.nature.com/articles/s41467-024-55036-w\", \"snippet\": \"The family of pantothenate kinases are known to phosphorylate pantothenate to form 4'-phosphopantothenate, the first and rate-limiting step in ...\", \"date\": \"Jan 2, 2025\", \"position\": 1}, {\"title\": \"Pantothenate kinase regulation of the intracellular ... - PubMed - NIH\", \"link\": \"https://pubmed.ncbi.nlm.nih.gov/10625688/\", \"snippet\": \"Pantothenate kinase (PanK) is the key regulatory enzyme in the CoA biosynthetic pathway in bacteria and is thought to play a similar role in ...\", \"date\": \"Jan 14, 2000\", \"position\": 2}, {\"title\": \"Pantothenate Kinase - an overview | ScienceDirect Topics\", \"link\": \"https://www.sciencedirect.com/topics/biochemistry-genetics-and-molecular-biology/pantothenate-kinase\", \"snippet\": \"Pantothenate kinase is an essential regulatory enzyme in coenzyme A (CoA) biosynthesis, catalyzing the phosphorylation of pantothenate (vitamin B5), N- ...\", \"position\": 3}, {\"title\": \"Pantothenate kinase - Wikipedia\", \"link\": \"https://en.wikipedia.org/wiki/Pantothenate_kinase\", \"snippet\": \"Pantothenate kinase (EC 2.7.1.33, PanK; CoaA) is the first enzyme in the Coenzyme A (CoA) biosynthetic pathway. It phosphorylates pantothenate (vitamin B 5) ...\", \"position\": 4}, {\"title\": \"Pantothenate Kinase Regulation of the Intracellular Concentration of ...\", \"link\": \"https://www.jbc.org/article/S0021-9258(18)31260-2/fulltext\", \"snippet\": \"Pantothenate was the most abundant pathway component (42.8%) in normal cells providing clear evidence that pantothenate phosphorylation was a ...\", \"date\": \"Jan 14, 2000\", \"position\": 5}, {\"title\": \"Pantothenate Kinase Activation Restores Brain Coenzyme A in a ...\", \"link\": \"https://jpet.aspetjournals.org/article/S0022-3565(24)17147-9/pdf\", \"snippet\": \"Pantothenate kinase-associated neurodegeneration (PKAN) is characterized by a motor disorder with combinations of dystonia, parkinsonism, and spasticity,\", \"position\": 6}, {\"title\": \"Activation of human mitochondrial pantothenate kinase 2 by ... - PNAS\", \"link\": \"https://www.pnas.org/doi/10.1073/pnas.0607621104\", \"snippet\": \"Human PanK2 is proposed to localize in the IMS of mitochondria, where it phosphorylates pantothenate (Pan) to form 4′-phosphopantothenate (P-Pan).\", \"position\": 7}, {\"title\": \"PANK | Pantothenate Kinase - MedChemExpress\", \"link\": \"https://www.medchemexpress.com/us/en/Targets/pank.html?srsltid=AfmBOoqLFGb1VNUGkAo8waLuS_4zX0T5ibilX52hTya7Lai7o34dz1OD\", \"snippet\": \"Pantothenate kinase (PanK) catalyzes the reaction between pantothenate (vitamin B5) and ATP to produce 4'-phosphopantothenate, the first step in the synthesis ...\", \"position\": 8}, {\"title\": \"coaX - Type III pantothenate kinase - Limnospira fusiformis PMC 851.14\", \"link\": \"https://www.uniprot.org/uniprotkb/A0ABU9EE27/entry\", \"snippet\": \"Function. function. Catalyzes the phosphorylation of pantothenate (Pan), the first step in CoA biosynthesis. automatic annotation. Caution. The sequence shown ...\", \"position\": 9}, {\"title\": \"Regulation of CoA biosynthesis. The vitamin pantothenate is transported...\", \"link\": \"https://www.researchgate.net/figure/Regulation-of-CoA-biosynthesis-The-vitamin-pantothenate-is-transported-into-cells-and_fig8_12688024\", \"snippet\": \"Regulation of CoA biosynthesis. The vitamin pantothenate is transported into cells and phosphorylated by pantothenate kinase yielding 4-phosphopantothenate.\", \"position\": 10}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_sKVr3X2LBNI1Pg7LukLK5KeG",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"kinase regulates PANK2 PANK3 CoA mTOR\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"A therapeutic approach to pantothenate kinase associated ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6199309/\", \"snippet\": \"by LK Sharma · 2018 · Cited by 118 — Pantothenate kinase (PANK) is a metabolic enzyme that regulates cellular coenzyme A (CoA) levels. There are three human PANK genes, and ...\", \"position\": 1}, {\"title\": \"PANK2-mediated de novo CoA synthesis is required for ...\", \"link\": \"https://www.biorxiv.org/content/10.1101/2025.10.07.680981v1.full-text\", \"snippet\": \"Pantothenate phosphorylation by pantothenate kinase (PANK) represents the first step in the de novo synthesis of Coenzyme A (CoA). Humans have 4 ...\", \"date\": \"Oct 7, 2025\", \"position\": 2}, {\"title\": \"Pantothenate kinase\", \"link\": \"https://en.wikipedia.org/wiki/Pantothenate_kinase\", \"snippet\": \"The regulation of pantothenate kinase is essential to controlling the intracellular CoA concentration. PanK2 is the most strongly inhibited, with an IC50 of ...\", \"position\": 3}, {\"title\": \"Pantothenate kinase-2 (Pank2) silencing causes cell ...\", \"link\": \"https://www.sciencedirect.com/science/article/abs/pii/S0969996110001063\", \"snippet\": \"by M Poli · 2010 · Cited by 63 — Pantothenate kinase 2 (Pank2) is a mitochondrial enzyme that catalyses the first regulatory step of Coenzyme A synthesis and that is responsible for a ...\", \"position\": 4}, {\"title\": \"Pantothenate kinase isoforms as collateral lethality targets ...\", \"link\": \"https://gsbs.uth.edu/academics/assets/forms/Candidacy-Example-Slides-1.pdf\", \"snippet\": \"kinases are rate limiting factors in coenzyme. A regulates a multitude of essential cellular functions. PANK3 is redundant with PANK1 β and therefore ...\", \"position\": 5}, {\"title\": \"PANK3 Gene - Ma'ayan Lab – Computational Systems Biology\", \"link\": \"https://maayanlab.cloud/Harmonizome/gene/PANK3\", \"snippet\": \"Pantothenate kinase is a key regulatory enzyme in the biosynthesis of coenzyme A (CoA) in bacteria and mammalian cells. It catalyzes the first committed step\", \"position\": 6}, {\"title\": \"PZ-2891 Offers New Therapeutic Option for Pantothenate ...\", \"link\": \"https://www.ajmc.com/view/pz2891-offers-new-therapeutic-option-for-pantothenate-kinaseassociated-neurodegeneration\", \"snippet\": \"Pantothenate kinase is the rate-controlling step for CoA; by working as an orthosteric inhibitor at high concentrations and an allosteric ...\", \"date\": \"Nov 2, 2018\", \"position\": 7}, {\"title\": \"Pantothenate kinase 4 controls skeletal muscle substrate ...\", \"link\": \"https://www.nature.com/articles/s41467-024-55036-w\", \"snippet\": \"by A Miranda-Cervantes · 2025 · Cited by 15 — We found that PanK4 regulates SkM acetyl-CoA levels, fatty acid oxidation capacity in oxidative muscle and glucose uptake in glycolytic muscle.\", \"position\": 8}, {\"title\": \"PANK | Pantothenate Kinase\", \"link\": \"https://www.medchemexpress.com/us/en/Targets/pank.html?srsltid=AfmBOopS8vWrj8rszP7gzzaSLPp7aYg3LAOMgYwNw7EJijIGP4v71IaG\", \"snippet\": \"Pantothenate kinase-IN-2 is a pantothenate kinase inhibitor with IC50 values of 92 nM for PanK2, 70 nM for PanK1β, and 25 nM for PanK3. Pantothenate kinase-IN-2 ...\", \"position\": 9}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_sZFbZHrWgvVZAHXDIf3T983t",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"oncogenic kinase PANK family downstream coenzyme A abundance\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Article Chemical Knockout of Pantothenate Kinase Reveals ...\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S1074552107000439\", \"snippet\": \"by YM Zhang · 2007 · Cited by 165 — Pantothenate kinase (PanK) none of the enzymes downstream of PanK in the CoA biosynthetic pathway was induced.\", \"position\": 1}, {\"title\": \"Pantothenate Kinase 1 Is Required to Support the Metabolic ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2885419/\", \"snippet\": \"by R Leonardi · 2010 · Cited by 127 — Coenzyme A (CoA) biosynthesis is regulated by the pantothenate kinases (PanK), of which there are four active isoforms. The PanK1 isoform is ...\", \"position\": 2}, {\"title\": \"Pantothenate Kinase Regulation of the Intracellular ...\", \"link\": \"https://www.jbc.org/article/S0021-9258(18)31260-2/fulltext\", \"snippet\": \"by CO Rock · 2000 · Cited by 270 — Pantothenate kinase (PanK) is the key regulatory enzyme in the CoA biosynthetic pathway in bacteria and is thought to play a similar role in ...\", \"position\": 3}, {\"title\": \"Coenzyme A precursors flow from mother to zygote and ...\", \"link\": \"https://www.cell.com/molecular-cell/fulltext/S1097-2765(22)00440-3\", \"snippet\": \"by Y Yu · 2022 · Cited by 25 — ... CoA precursors downstream of the PanK enzymatic step. These maternal factors are stable, long-lasting, and distributed widely to individual ...\", \"position\": 4}, {\"title\": \"Pantothenate kinase 4 controls skeletal muscle substrate ...\", \"link\": \"https://www.nature.com/articles/s41467-024-55036-w\", \"snippet\": \"by A Miranda-Cervantes · 2025 · Cited by 15 — PanK4 belongs to the family of pantothenate kinases (PanK1-4) that regulate the biosynthesis of coenzyme A (CoA), a pivotal coenzyme required ...\", \"position\": 5}, {\"title\": \"PANK1 Gene - Ma'ayan Lab – Computational Systems Biology\", \"link\": \"https://maayanlab.cloud/Harmonizome/gene/PANK1\", \"snippet\": \"PANK1 encodes a pantothenate kinase isoform that catalyzes the first, rate‐limiting step in coenzyme A (CoA) biosynthesis—a critical pathway for energy ...\", \"position\": 6}, {\"title\": \"Regulation of CoA biosynthesis. The vitamin pantothenate ...\", \"link\": \"https://www.researchgate.net/figure/Regulation-of-CoA-biosynthesis-The-vitamin-pantothenate-is-transported-into-cells-and_fig8_12688024\", \"snippet\": \"Pantothenate kinase (PanK) is the key regulatory enzyme in the CoA biosynthetic pathway in bacteria and is thought to play a similar role in mammalian cells. ...\", \"position\": 7}, {\"title\": \"Pantothenate kinase\", \"link\": \"https://en.wikipedia.org/wiki/Pantothenate_kinase\", \"snippet\": \"Pantothenate kinase (EC 2.7.1.33, PanK; CoaA) is the first enzyme in the Coenzyme A (CoA) biosynthetic pathway. It phosphorylates pantothenate (vitamin B 5) ...\", \"position\": 8}, {\"title\": \"PPARα controls the intracellular coenzyme A concentration ...\", \"link\": \"https://www.jlr.org/article/S0022-2275(20)31917-9/fulltext\", \"snippet\": \"by G Ramaswamy · 2004 · Cited by 87 — Pantothenate kinase (PanK) is thought to catalyze the first rate-limiting step in CoA biosynthesis. The full-length cDNA encoding the human PanK1α protein ...\", \"position\": 9}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:23:13.355788+08:00",
+            "finished_at": "2026-08-17 15:26:59.145842+08:00"
+          },
+          {
+            "step_id": 3,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_M4XfsYiGuoGfIXARQGxLk13h",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9352595/",
+                      "goal": "Identify exact stimulated and inhibited pathway/protein, stimulant and inhibitor, effects on HMG-CoA acetyl-CoA isobutyryl-CoA and succinyl-CoA, direct amino precursor caveat, and computational first step to find downstream mechanism."
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 3601.3167729834095,
+              "env_action_ms": 46438.7457940029,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_M4XfsYiGuoGfIXARQGxLk13h",
+                "name": "visit",
+                "content": "The useful information in https://pmc.ncbi.nlm.nih.gov/articles/PMC9352595/ for user goal Identify exact stimulated and inhibited pathway/protein, stimulant and inhibitor, effects on HMG-CoA acetyl-CoA isobutyryl-CoA and succinyl-CoA, direct amino precursor caveat, and computational first step to find downstream mechanism. as follows: \n\nEvidence in page: \n[{'topic': 'Stimulated pathway, stimulant and inhibitor', 'context': '“Cells were treated with insulin to acutely stimulate PI3K signalling in the presence or absence of a PI3K inhibitor... In addition to inducing changes in known PI3K-regulated metabolic pathways, we observed that PI3K inhibition increased the concentration of pantothenate, an essential nutrient that is also known as vitamin B5 (VB5). VB5 is uniquely used in combination with cysteine and ATP for de novo biosynthesis of the cofactor CoA.”', 'figure_conditions': '“Insulin (100 nM) and PI3K inhibitor (GDC-0941 or GDC-0032; 2 μM) treatments with concurrent 13C3 15N1-VB5 labelling (3 h), preceded by serum/growth factor deprivation (18 h) and inhibitor pretreatment (15 min) in MCF10A cells.”'}, {'topic': 'Effect of PI3K stimulation and inhibition on CoA and acetyl-CoA', 'context': '“In cells deprived of serum and growth factors (to minimize PI3K signalling) and incubated with 13C3 15N1-VB5, insulin activated PI3K as indicated by AKT phosphorylation and substantially increased the abundance of newly synthesized (labelled) CoA and acetyl-CoA after 3–5 h... Pharmacological inhibition of PI3K completely blocked the insulin-induced increase in labelled CoA and acetyl-CoA abundance, while increasing labelled VB5 abundance... Thus, PI3K signalling stimulates an increase in the abundance of CoA and acetyl-CoA synthesized de novo from VB5.”'}, {'topic': 'Effects on HMG-CoA, acetyl-CoA, isobutyryl-CoA and succinyl-CoA', 'context': 'Fig. 1d used “acid-extracted CoA and short-chain acyl-CoAs” under insulin stimulation with or without PI3K inhibition, with four hours of treatment and 13C3 15N1-VB5 labelling. The accompanying result states: “Moreover, CoA synthesized in a PI3K-dependent manner was used to form multiple short-chain acyl-CoAs.” Accordingly, insulin/PI3K activation increased newly synthesized M+4 acetyl-CoA and the measured M+4 short-chain acyl-CoA pools, including HMG-CoA, isobutyryl-CoA and succinyl-CoA, whereas PI3K inhibition prevented or reduced those insulin-dependent increases. The article text supplied here does not provide numerical effect sizes for the individual Fig. 1d metabolites.', 'measurement_definition': '“For b–d, f and g, metabolites were measured using LC–MS/MS and normalized to protein; labelled metabolites (mass + 4 [M + 4]); fractional abundance is [M + 4]/total.”'}, {'topic': 'AKT as the principal downstream effector and exact inhibited protein activity', 'context': '“One of the primary effectors of PI3K in its regulation of metabolism is the protein kinase AKT. Pharmacological inhibition of AKT significantly reduced insulin-stimulated CoA synthesis and increased VB5 accumulation, albeit to a lesser extent than PI3K inhibition, suggesting that regulation of CoA synthesis downstream of PI3K is multifaceted... These results indicate that AKT activation is sufficient to stimulate CoA synthesis and expand total CoA pools downstream of PI3K.”', 'additional_controls': 'AKT was inhibited with GDC-0068 or MK-2206. Inhibition of mTORC1 with rapamycin did not abolish AKT-stimulated CoA synthesis, and ACLY inhibition did not eliminate the sensitivity of CoA synthesis to AKT inhibition.'}, {'topic': 'Mechanistic protein target', 'context': '“We identify pantothenate kinase 2 (PANK2) and PANK4 as substrates of the PI3K effector kinase AKT... the minimally characterized but highly conserved PANK4 is a rate-limiting suppressor of CoA synthesis through its metabolite phosphatase activity. Phosphorylation of PANK4 by AKT relieves this suppression.”', 'site_and_consequence': '“Together, these data demonstrate that PANK4 suppresses CoA synthesis and AKT-mediated phosphorylation of Thr406 attenuates this function of PANK4 with the net effect of promoting CoA synthesis and cell proliferation.”', 'phosphatase_mechanism': 'PANK4 phosphatase activity depended on Asp623 and Asp659 and was greater toward 4′-phosphopantetheine than toward 4′-phosphopantothenate under the tested in-vitro conditions.'}, {'topic': 'Direct amino-precursor caveat', 'context': '“Diagram of heavy isotope (13C3 15N1)-labelled Vitamin B5 (VB5) tracing into CoA and acyl-CoAs. Labelled carbon (blue), nitrogen (red). Labelled VB5, CoA, and acyl-CoAs are all native mass + 4 [M+4].”', 'interpretation': 'Because the M+4 label originates in vitamin B5 and is retained in the common CoA moiety, these experiments show synthesis and use of newly made CoA but do not identify the direct precursor of each acyl group. Isobutyryl-CoA is commonly associated with valine catabolism; HMG-CoA can arise from leucine catabolism as well as ketogenesis or the mevalonate pathway; succinyl-CoA can receive amino-acid carbon through valine, isoleucine, methionine or threonine catabolism but also through the TCA cycle; and acetyl-CoA has numerous carbohydrate, lipid and amino-acid sources. Acyl-carbon-specific tracers, such as labelled candidate amino acids, would be required to assign those sources directly.'}, {'topic': 'Computational first step used to identify the downstream mechanism', 'context': '“Next, we determined whether any enzymes of the CoA synthesis pathway fit the criteria of an AKT substrate. Full AKT substrate consensus motifs (RXRXXS/T, in which R is arginine; X is any amino acid; and S/T is phosphorylated serine or threonine) were identified only on the pantothenate kinase family members PANK1, PANK2 and PANK4.”', 'figure_context': '“Enzymes of the CoA synthesis pathway that are candidate AKT substrates. Amino acid residues that fall within low- to high-quality AKT substrate motifs according to the kinase–substrate prediction program Scansite, and that are reported to be phosphorylated in the phosphoproteomic database Phosphosite are listed.”', 'result': 'The computational screen nominated PANK1, PANK2 and PANK4; subsequent immunoprecipitation and kinase assays showed PI3K–AKT-dependent phosphorylation of PANK2 and PANK4, with direct AKT sites at PANK2 Ser169/Ser189 and PANK4 Thr406.'}]\n\nSummary: \nInsulin (100 nM) stimulated class I PI3K–AKT signalling, which increased de novo synthesis of CoA from vitamin B5 and increased newly synthesized acetyl-CoA, HMG-CoA, isobutyryl-CoA, succinyl-CoA and other short-chain acyl-CoAs. PI3K inhibition with GDC-0941 or GDC-0032 (2 μM) blocked these insulin-dependent increases; AKT inhibitors also reduced CoA synthesis, while mTORC1 inhibition did not abolish it. Mechanistically, AKT directly phosphorylates PANK4 at Thr406, relieving PANK4’s phosphatase-dependent suppression of CoA synthesis. A crucial caveat is that 13C3 15N1-vitamin B5 labels the shared CoA moiety, not the acyl carbon, so the experiment cannot prove which amino acid directly supplied any acyl group. The authors’ first computational mechanistic step was to scan CoA-biosynthetic enzymes for AKT RXRXXS/T motifs using Scansite and confirm known phosphorylation through PhosphoSite, which led to PANK2 and PANK4 as candidate AKT substrates.\n\n"
+              }
+            ],
+            "started_at": "2026-08-17 15:23:13.355788+08:00",
+            "finished_at": "2026-08-17 15:26:59.145842+08:00"
+          },
+          {
+            "step_id": 4,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_hNnfWkSbUffbSmF0AJRjnDsF",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9352595/",
+                      "goal": "Extract evidence relevant to AKT-ACLY-CoA-acetyl-CoA pathway, transcriptomic signatures after AKT inhibition, roles of PANK1-4 in increasing or suppressing CoA, and whether PANK4 inhibition raises acetyl-CoA."
+                    }
+                  }
+                },
+                {
+                  "id": "call_jDmVsiBTgpOdUe53TfRKQTYk",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "AKT inhibition decrease oxidative phosphorylation glycolysis unfolded protein response increase p53 apoptosis TGF beta hallmark RNA seq"
+                    }
+                  }
+                },
+                {
+                  "id": "call_fefPU1viPcAVs0EhgtbhdK5u",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "AKT phosphorylates ACLY CoA citrate acetyl-CoA reaction inhibition free CoA increase"
+                    }
+                  }
+                },
+                {
+                  "id": "call_iB7SEzVojoaKgGU9gdEx3cRH",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "PANK4 knockout inhibition increases CoA acetyl-CoA PANK4 suppressor phosphatase"
+                    }
+                  }
+                },
+                {
+                  "id": "call_eVYk9CdiAbTowJT1FstRDObx",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2117329/",
+                      "goal": "Verify exact Pank2 knockout mouse phenotypes: body weight, retinopathy/retinal degeneration, azoospermia, and mechanistic family identity."
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 22210.849021037575,
+              "env_action_ms": 64896.02049801033,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_hNnfWkSbUffbSmF0AJRjnDsF",
+                "name": "visit",
+                "content": "The useful information in https://pmc.ncbi.nlm.nih.gov/articles/PMC9352595/ for user goal Extract evidence relevant to AKT-ACLY-CoA-acetyl-CoA pathway, transcriptomic signatures after AKT inhibition, roles of PANK1-4 in increasing or suppressing CoA, and whether PANK4 inhibition raises acetyl-CoA. as follows: \n\nEvidence in page: \n[{'topic': 'Overall PI3K–AKT–PANK4–CoA model', 'section': 'Abstract', 'text': 'Here, using mass-spectrometry-based metabolomics and isotope tracing, we show that PI3K signalling stimulates the de novo synthesis of one of the most pivotal metabolic cofactors: coenzyme A (CoA). CoA is the major carrier of activated acyl groups in cells and is synthesized from cysteine, ATP and the essential nutrient vitamin B5 (also known as pantothenate). We identify pantothenate kinase 2 (PANK2) and PANK4 as substrates of the PI3K effector kinase AKT. Although PANK2 is known to catalyse the rate-determining first step of CoA synthesis, we find that the minimally characterized but highly conserved PANK4 is a rate-limiting suppressor of CoA synthesis through its metabolite phosphatase activity. Phosphorylation of PANK4 by AKT relieves this suppression. Ultimately, the PI3K–PANK4 axis regulates the abundance of acetyl-CoA and other acyl-CoAs, CoA-dependent processes such as lipid metabolism and proliferation.'}, {'topic': 'PI3K and AKT increase de novo CoA and acetyl-CoA synthesis', 'section': 'PI3K and AKT stimulate CoA synthesis', 'text': 'In cells deprived of serum and growth factors (to minimize PI3K signalling) and incubated with 13C315N1-VB5, insulin activated PI3K as indicated by AKT phosphorylation and substantially increased the abundance of newly synthesized (labelled) CoA and acetyl-CoA after 3–5 h. Pharmacological inhibition of PI3K completely blocked the insulin-induced increase in labelled CoA and acetyl-CoA abundance, while increasing labelled VB5 abundance. The growth factors IGF-1 and EGF also stimulated an increase in labelled CoA and acetyl-CoA abundance and, in EGF-stimulated cells, PI3K inhibition blocked this increase without affecting MEK–ERK activation. In the absence of growth factors, expression of a cancer-derived, constitutively active point mutant (H1047R) of PI3Kα was sufficient to increase labelled CoA and acetyl-CoA abundance. Thus, PI3K signalling stimulates an increase in the abundance of CoA and acetyl-CoA synthesized de novo from VB5.'}, {'topic': 'Evidence that the change reflects de novo synthesis rather than altered CoA use or degradation', 'section': 'PI3K and AKT stimulate CoA synthesis', 'text': 'Prelabelled pools of CoA and acetyl-CoA did not expand in response to insulin, whereas PI3K signalling responded normally. Moreover, CoA synthesized in a PI3K-dependent manner was used to form multiple short-chain acyl-CoAs. As an orthogonal approach for monitoring CoA synthesis, we pulse-labelled cells with radiolabelled 14C-VB5 and then chased in medium lacking VB5 to deplete free, unincorporated 14C-VB5. Stable radiolabel incorporation was insulin-responsive and PI3K-dependent, supporting our MS measurements. Together, these data demonstrate that the PI3K-stimulated accumulation of newly synthesized CoA requires increased de novo synthesis and is not primarily due to effects on CoA deacylation, usage or degradation.'}, {'topic': 'AKT is sufficient and mTORC1 is not required', 'section': 'PI3K and AKT stimulate CoA synthesis', 'text': 'Pharmacological inhibition of AKT significantly reduced insulin-stimulated CoA synthesis and increased VB5 accumulation, albeit to a lesser extent than PI3K inhibition, suggesting that regulation of CoA synthesis downstream of PI3K is multifaceted. Under growth-factor-free conditions, cells inducibly expressing a cancer-derived constitutively active point mutant (E17K) of AKT exhibited increased AKT-dependent CoA synthesis relative to cells expressing wild-type (WT) AKT. This long-term, constitutive activation of AKT also increased the total pool sizes of CoA and acetyl-CoA. Downstream of AKT, mechanistic target of rapamycin complex 1 (mTORC1) and its substrate ribosomal protein S6 kinase (S6K) are important metabolic regulators. However, pharmacological inhibition of mTORC1 did not abolish AKT-stimulated CoA synthesis. These results indicate that AKT activation is sufficient to stimulate CoA synthesis and expand total CoA pools downstream of PI3K.'}, {'topic': 'Relationship between AKT, ACLY, CoA and acetyl-CoA', 'section': 'PI3K and AKT stimulate CoA synthesis; Fig. 1g and Extended Data Fig. 4c', 'text': 'AKT phosphorylates and stimulates the activity of ATP citrate lyase (ACLY), the enzyme that produces acetyl-CoA from citrate and CoA. To test whether this mechanism mediates the effects of AKT on CoA synthesis, AKT(E17K)-expressing cells were treated with a specific ACLY inhibitor before heavy VB5 labelling. ACLY inhibition reduced total acetyl-CoA pools as expected, but greatly increased both total and newly synthesized CoA pools without affecting AKT-dependent phosphorylation of ACLY. This accumulation of free CoA is probably due to both decreased conversion to acetyl-CoA and decreased feedback inhibition of CoA synthesis by acetyl-CoA, which potently inhibits the pantothenate kinases. Although total acetyl-CoA abundance decreased with ACLY inhibition, fractional labelling of acetyl-CoA increased, probably due to the activity of other acetyl-CoA-producing enzymes. Even with ACLY inhibition, CoA synthesis remained sensitive to AKT inhibition. These results demonstrate that AKT regulates CoA synthesis upstream of its established regulation of ACLY.'}, {'topic': 'PANK family functions and AKT substrates', 'section': 'PANK2 and PANK4 are AKT substrates', 'text': 'Of the four vertebrate PANK paralogues, PANK1 (α and β isoforms), PANK2 and PANK3 are catalytically active pantothenate kinases that produce 4′-phosphopantothenate in the first and rate-determining step of CoA synthesis. In mammals, these PANKs localize to multiple compartments, including the cytosol (PANK1/3), nucleus (PANK1/2) and the intermembrane space of the mitochondria (PANK2). The lesser-studied paralogue PANK4, which is predicted to be cytosolic, is devoid of pantothenate kinase activity and is not known to regulate de novo CoA synthesis.'}, {'topic': 'Direct phosphorylation of PANK2 and PANK4 by AKT', 'section': 'PANK2 and PANK4 are AKT substrates; Fig. 2', 'text': 'Using an antibody that specifically recognizes phosphorylated AKT substrate motifs, we detected insulin-stimulated, PI3K-dependent phosphorylation of immunopurified endogenous PANK2 and PANK4, but not PANK1. PANK2 and PANK4 phosphorylation stimulated by insulin, IGF-1 or AKT(E17K) expression in the absence of growth factors was blocked after AKT inhibition but not after mTORC1 inhibition. Purified AKT directly phosphorylated immunopurified wild-type PANK2 and PANK4 in vitro, and this phosphorylation was abrogated by mutating PANK2 Ser169 and Ser189 and PANK4 Thr406 to alanine. Thus, in parallel with its effects on CoA synthesis, AKT phosphorylates PANK2 and PANK4 within well-conserved AKT substrate motifs.'}, {'topic': 'Roles of PANK1–PANK4 in promoting or suppressing CoA synthesis', 'section': 'PANK4 suppresses CoA synthesis; Fig. 3a–c', 'text': 'First, using a specific inhibitor, we established that blocking PANK kinase activity abolishes AKT-stimulated CoA synthesis. PANK kinase inhibition was also sufficient to cause a substantial accumulation of VB5. We next used short interfering RNA (siRNA)-mediated knockdowns to individually deplete PANK1, PANK2 and PANK4 in AKTp.E17K/+ knock-in MCF10A cells. PANK1 or PANK2 depletion trended towards reducing CoA synthesis, but PANK4 depletion unexpectedly increased CoA synthesis. Similar results were obtained in SUM159 and MDA-MB-468 cells cultured in FBS. In PANK2-KO cells and derivative lines stably reconstituted with PANK2, we were unable to detect consistent differences in CoA synthesis and abundance under various conditions, precluding further study of PANK2 in this context. These results are probably due to compensation by PANK1/3. However, as with our PANK4-knockdown cells, PANK4-KO cells exhibited increased CoA synthesis.'}, {'topic': 'Effect of AKT phosphorylation of PANK4', 'section': 'PANK4 suppresses CoA synthesis; Fig. 3d–f', 'text': 'We stably reconstituted PANK4-KO cells with wild-type PANK4, phosphorylation-deficient PANK4 (T406A) or phosphomimetic PANK4 (T406E). CoA synthesis was reduced after re-expression of wild-type PANK4 and further reduced after re-expression of PANK4(T406A), indicating that this unphosphorylated mutant has an enhanced ability to suppress CoA synthesis. To dissociate PANK4-mediated regulation of CoA synthesis from downstream CoA usage by ACLY and feedback inhibition of PANK1–3 by acetyl-CoA, we inhibited ACLY in PANK4-KO cells expressing PANK4(T406A) or PANK4(T406E). The accumulation of total CoA observed with ACLY inhibition was reduced by PANK4(T406A), while the suppressive effect of PANK4(T406E) was significantly impaired. Together, these data demonstrate that PANK4 suppresses CoA synthesis and AKT-mediated phosphorylation of Thr406 attenuates this function of PANK4 with the net effect of promoting CoA synthesis and cell proliferation.'}, {'topic': 'Mechanism of PANK4-mediated suppression', 'section': 'PANK4 functions as a phosphatase; Fig. 4', 'text': 'Evolutionary mutations have rendered the PANK4 kinase domain inactive in amniotes. However, PANK4 possesses a second, minimally characterized domain belonging to the DUF89 family of metal-dependent metabolite phosphatases. In the presence of excess substrate, the activity of PANK4 was considerably higher towards 4′-phosphopantetheine (the third CoA synthesis intermediate) than towards 4′-phosphopantothenate (the first CoA synthesis intermediate). Stable re-expression of wild-type and phosphatase-dead mutants (D623A and D659A) of PANK4 in both MCF10A and SUM159 PANK4-KO cell lines revealed that the ability of PANK4 to inhibit CoA synthesis is completely dependent on its phosphatase activity. Out of 226 polar metabolites measured, CoA exhibited the greatest consistent PANK4 phosphatase-dependent decrease in abundance.'}, {'topic': 'Consequences of PANK4 activity for acetyl-CoA-dependent processes', 'section': 'PANK4 functions as a phosphatase and Discussion', 'text': 'PANK4 significantly alters the cellular lipid profile in a manner that is dependent on its phosphatase activity and phosphorylation state. PANK4-expressing cells exhibited a phosphatase-activity-dependent decrease in oxygen consumption, indicating impaired mitochondrial respiration, and a reduction in histone acetylation, which is dependent on nuclear acetyl-CoA. The ability of PANK4 to suppress cell proliferation, colony formation and tumorigenesis was completely dependent on its phosphatase activity. The Discussion states: “Our results also reveal a specific cellular function for the highly conserved PANK4, which we propose directly limits the rate of CoA synthesis through its metabolite phosphatase activity against 4′-phosphopantetheine and possibly other related substrates.”'}, {'topic': 'Whether PANK4 inhibition raises acetyl-CoA', 'section': 'Interpretation of the reported experiments', 'text': 'The paper directly shows that PANK4 knockdown or knockout increases de novo CoA synthesis and that the PI3K–PANK4 axis regulates acetyl-CoA abundance. It also measures labelled CoA species, including acetyl-CoA, in the relevant isotope-tracing experiments. However, it does not report a selective pharmacological PANK4 inhibitor, and the prose does not make a clean, standalone claim that acute PANK4 inhibition necessarily increases the total acetyl-CoA pool. The strongest direct conclusion is that loss of PANK4 relieves suppression of CoA synthesis, thereby increasing CoA supply and affecting acetyl-CoA/acyl-CoA-dependent metabolism. Total acetyl-CoA can additionally be constrained by ACLY and other CoA-utilizing pathways.'}, {'topic': 'Transcriptomic signatures after AKT inhibition', 'section': 'Not present', 'text': 'No RNA-seq, gene-expression profiling, transcriptomic enrichment analysis or transcriptomic signature after AKT inhibition is presented. AKT inhibitor experiments assess isotope-labelled metabolites, total metabolite pools, phosphorylation and immunoblot readouts. Therefore, this webpage provides no evidence from which to extract an AKT-inhibition transcriptomic signature.'}]\n\nSummary: \nThe study supports a pathway in which PI3K activates AKT, and AKT increases de novo CoA production independently of mTORC1. This regulation lies upstream of ACLY: ACLY consumes CoA and citrate to make acetyl-CoA, whereas ACLY inhibition lowers total acetyl-CoA but causes free CoA to accumulate; AKT-dependent CoA synthesis remains detectable when ACLY is inhibited. PANK1, PANK2 and PANK3 are active pantothenate kinases that promote the first, rate-limiting step of CoA synthesis, although PANK2 loss was compensated by other paralogues in these cells. PANK4 is different: it is a pseudo-pantothenate kinase and a DUF89 metabolite phosphatase that suppresses CoA synthesis, probably by dephosphorylating 4′-phosphopantetheine. AKT directly phosphorylates PANK4 at Thr406, weakening this suppressive function and thereby promoting CoA synthesis, acetyl-CoA/acyl-CoA metabolism and proliferation. PANK4 knockdown or knockout increases CoA synthesis, but the article does not test a selective PANK4 inhibitor or definitively establish that acute PANK4 inhibition always raises total acetyl-CoA; it more directly establishes increased CoA supply and effects on acetyl-CoA-dependent processes. No transcriptomic signature after AKT inhibition is reported.\n\n"
+              },
+              {
+                "tool_call_id": "call_jDmVsiBTgpOdUe53TfRKQTYk",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"AKT inhibition decrease oxidative phosphorylation glycolysis unfolded protein response increase p53 apoptosis TGF beta hallmark RNA seq\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"The Impact of Oxidative Stress and AKT Pathway on Cancer ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9495789/\", \"snippet\": \"by JP Shiau · 2022 · Cited by 99 — Oxidative stress and AKT serine-threonine kinase (AKT) are responsible for regulating several cell functions of cancer cells.\", \"position\": 1}, {\"title\": \"Reactive oxygen species in cancer: Mechanistic insights ...\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S1355814525000537\", \"snippet\": \"by D Tan · 2025 · Cited by 57 — TIGAR, the TP-53-tempted glycolysis and apoptosis regulator, is a pivotal focus of the p53 protein, involved in regulating metabolism and managing ROS. TIGAR ...\", \"position\": 2}, {\"title\": \"Mutant p53-Associated Molecular Mechanisms of ROS ...\", \"link\": \"https://www.mdpi.com/2218-273X/10/3/361\", \"snippet\": \"by M Cordani · 2020 · Cited by 156 — In a recent work, we demonstrated that mutant p53 proteins sustain mTOR signaling, which was able to suppress Beclin-1 phosphorylation resulting in the ...\", \"position\": 3}, {\"title\": \"Stress Response\", \"link\": \"https://www.sdbonline.org/sites/fly/aimain/6stress.htm\", \"snippet\": \"This study reports an essential role of Tnks in regulating JNK signaling. As an initial hint, adult Tnks mutants are more sensitive to oxidative hindered\", \"position\": 4}, {\"title\": \"Landscape of Genetic Alterations Underlying Hallmark ...\", \"link\": \"https://unclineberger.org/peroulab/wp-content/uploads/sites/1008/2024/01/TP53-CNAs-drive-metabolic-reprogramming-McClure-CANRESCOMM-2023.pdf\", \"snippet\": \"The hallmark signatures based on gene expression capture core cancer processes. leading to deregulated p53-mediated apoptosis,\", \"position\": 5}, {\"title\": \"p53 engagement is a hallmark of an unfolded protein ...\", \"link\": \"https://elifesciences.org/reviewed-preprints/105021\", \"snippet\": \"This paper presents useful findings that misfolded proteins in the nucleus can impair proteasomal degradation and activate p53.\", \"date\": \"by JH Park · 2025\", \"position\": 6}, {\"title\": \"Akt Pathway | Thermo Fisher Scientific - CL\", \"link\": \"https://www.thermofisher.com/us/en/home/life-science/antibodies/antibodies-learning-center/antibodies-resource-library/cell-signaling-pathways/akt-signaling-pathway.html\", \"snippet\": \"The Akt signaling pathway is involved with inhibiting cell apoptosis and stimulating cell proliferation following the activation of Akt/PKB (v-Akt Murine ...\", \"position\": 7}, {\"title\": \"\\\"CHANGES IN EXPRESSION OF AKT PATHWAY PROTEINS ...\", \"link\": \"https://open.clemson.edu/all_theses/1198/\", \"snippet\": \"by K Schalkoff · 2011 · Cited by 1 — Significantly higher levels of AKT and phosphorylated AKT were seen in untreated cells, indicating the inhibitory effect the rG3 protein has on this pathway.\", \"position\": 8}, {\"title\": \"Proteomic Analysis of the Unfolded Protein Response in ...\", \"link\": \"https://ses.library.usyd.edu.au/bitstream/handle/2123/32119/sykes_ek_thesis%20%281%29.pdf?sequence=1&isAllowed=y\", \"snippet\": \"The study contributes to our knowledge of melanoma biology by elucidating the broad impact of the UPR on several cellular pathways and ...\", \"date\": \"by EK Sykes · 2023\", \"position\": 9}], \"peopleAlsoAsk\": [{\"question\": \"What foods activate p53?\"}, {\"question\": \"Is p53 positive good or bad?\"}, {\"question\": \"What is the role of AKT in cancer?\"}, {\"question\": \"Can a p53 mutation be reversed?\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_fefPU1viPcAVs0EhgtbhdK5u",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"AKT phosphorylates ACLY CoA citrate acetyl-CoA reaction inhibition free CoA increase\", \"type\": \"search\", \"engine\": \"google\"}, \"searchInformation\": {\"showingResultsFor\": \"AKT phosphorylates ACYL CoA citrate acetyl-CoA reaction inhibition free CoA increase\"}, \"organic\": [{\"title\": \"Review Acetyl Coenzyme A: A Central Metabolite and Second Messenger\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S1550413115002260\", \"snippet\": \"Acetyl-CoA is not only the product of multiple catabolic reactions, but also one of the central substrates for anabolic metabolism. For ...\", \"date\": \"Jun 2, 2015\", \"position\": 1}, {\"title\": \"The Pathophysiological Role of CoA - PMC - NIH\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7731229/\", \"snippet\": \"acetyl-CoA is the central and most important metabolite and forms an intersection between the anabolic and catabolic pathways\", \"position\": 2}, {\"title\": \"Acetate Revisited: A Key Biomolecule at the Nexus of Metabolism ...\", \"link\": \"https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2020.580167/full\", \"snippet\": \"In adipose tissue, insulin activates AKT, which in turn phosphorylates ACLY on serine 454, leading to ACLY activation and increased acetyl-CoA ...\", \"date\": \"Nov 12, 2020\", \"position\": 3}, {\"title\": \"Clinical Biochemistry Lecture 8: Integration Part 2 Flashcards - Quizlet\", \"link\": \"https://quizlet.com/395024206/clinical-biochemistry-lecture-8-integration-part-2-flash-cards/\", \"snippet\": \"- Phosphorylation via AMPPK inhibits the aggregation of acetyl-CoA carboxylase, makes it less sensitive to citrate. - Therefore more citrate is needed to get an ...\", \"position\": 4}, {\"title\": \"Synthesis of Fatty Acids - The Medical Biochemistry Page\", \"link\": \"https://themedicalbiochemistrypage.org/synthesis-of-fatty-acids/\", \"snippet\": \"Acetyl-CoA enters the cytoplasm in the form of citrate ・ acetyl-CoA ・ lyase reaction. Citrate triggers the polymerization of ACC1 which leads to significant ...\", \"position\": 5}, {\"title\": \"Regulation and use of the TCA cycle (aka citric acid cycle, Krebs cycle ...\", \"link\": \"https://www.instagram.com/reel/C5UeNNuubld/?hl=en\", \"snippet\": \"Acetyl-CoA loses electrons that get captured by the electron carriers NADH & FADH₂, which enter oxidative phosphorylation to cash in those ...\", \"date\": \"Apr 3, 2024\", \"position\": 6}, {\"title\": \"Role of CoA and acetyl-CoA in regulating cardiac fatty acid and ...\", \"link\": \"https://portlandpress.com/biochemsoctrans/article/42/4/1043/68828/Role-of-CoA-and-acetyl-CoA-in-regulating-cardiac\", \"snippet\": \"Akt/protein kinase B is an important component of the insulin signalling pathway. It is well known that Akt is controlled by phosphorylation.\", \"date\": \"Aug 11, 2014\", \"position\": 7}, {\"title\": \"Molecular Targets and Small Molecules Modulating Acetyl ...\", \"link\": \"https://pubs.acs.org/aptsfn/article/8/1/36/3761716/Molecular-Targets-and-Small-Molecules-Modulating\", \"snippet\": \"The increased levels of acetyl-CoA determine the catalytic activity and substrate specificity of HAT enzymes and lead to optimal HAT activity. ( ...\", \"date\": \"Dec 18, 2024\", \"position\": 8}, {\"title\": \"Acetyl Coenzyme A: A Central Metabolite and Second Messenger\", \"link\": \"https://www.cell.com/cell-metabolism/fulltext/S1550-4131(15)00226-0\", \"snippet\": \"Here, we discuss the ability of acetyl-CoA to regulate adaptive responses to homeostatic perturbations by controlling the equilibrium between ...\", \"date\": \"Jun 2, 2015\", \"position\": 9}, {\"title\": \"The Physiological and Pathological Role of Acyl-CoA Oxidation\", \"link\": \"https://encyclopedia.pub/entry/50552\", \"snippet\": \"Moreover, an increase in citrate, isocitrate, and malate production associated with free ... CoA in a reaction catalyzed by acetyl-CoA ...\", \"date\": \"Oct 20, 2023\", \"position\": 10}], \"relatedSearches\": [{\"query\": \"Acetyl-CoA structure\"}, {\"query\": \"Acetyl-CoA Formula\"}, {\"query\": \"What is sh in coa sh\"}, {\"query\": \"Acetyl coa how many carbons\"}, {\"query\": \"Acetate to acetyl CoA mechanism\"}, {\"query\": \"CoA sh full form\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_iB7SEzVojoaKgGU9gdEx3cRH",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"PANK4 knockout inhibition increases CoA acetyl-CoA PANK4 suppressor phosphatase\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"PI3K-PANK4: a new target for de novo synthesis of coenzyme A - PMC - NIH\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9633907/\", \"snippet\": \"PI3K-PANK4 axis inhibits CoA and Acetyl-CoA synthesis. 1, thereby increasing CoA synthesis. reduced CoA production and inhibited cell growth.\", \"date\": \"Nov 4, 2022\", \"position\": 1}, {\"title\": \"Pantothenate kinase 4 controls lipid synthesis for T-cell proliferation by ...\", \"link\": \"https://www.nature.com/articles/s41392-025-02385-7\", \"snippet\": \"PANK4 has been identified as a phosphatase with a pseudokinase domain.23 PANK4 negatively regulates CoA synthesis by dephosphorylating … ...\", \"date\": \"Sep 18, 2025\", \"position\": 2}, {\"title\": \"PanK4 Identified as a Regulator of Glucose and Lipid Meta | DZD\", \"link\": \"https://www.dzd-ev.de/en/press/press-releases/press-releases-2025/pank4-identified-as-a-regulator-of-glucose-and-lipid-meta\", \"snippet\": \"The absence of PanK4 led to a significant increase in acetyl-CoA, which impaired the regulation of fatty acid oxidation and glucose metabolism.\", \"position\": 3}, {\"title\": \"Pantothenate Kinase - an overview | ScienceDirect Topics\", \"link\": \"https://www.sciencedirect.com/topics/biochemistry-genetics-and-molecular-biology/pantothenate-kinase\", \"snippet\": \"PANK4, which lacks pantothenate kinase activity, is a rate-limiting suppressor of CoA synthesis via its phosphatase activity targeting 4′-phosphopantetheine [ ...\", \"position\": 4}, {\"title\": \"Pantothenate kinase 4 controls skeletal muscle substrate metabolism\", \"link\": \"https://www.springermedizin.de/pantothenate-kinase-4-controls-skeletal-muscle-substrate-metabol/52700798\", \"snippet\": \"Instead PanK4 may rather antagonize the production of CoA by acting as a phosphatase . ... We were intrigued by a ~100% increase in SkM acetyl-CoA in PanK4 mKO ...\", \"position\": 5}, {\"title\": \"PANK4 suppresses CoA synthesis and phosphorylation of PANK4 ...\", \"link\": \"https://www.researchgate.net/figure/PANK4-suppresses-CoA-synthesis-and-phosphorylation-of-PANK4-Thr406-reduces-this_fig3_362295564\", \"snippet\": \"PANK4 suppresses CoA synthesis and phosphorylation of PANK4. Pank4 knockout reversed these changes: negatively regulates CoA biosynthesis via its phosphatase ...\", \"position\": 6}, {\"title\": \"PANK4 gene Pantothenate Kinase 4 (Inactive) - GeneCards\", \"link\": \"https://www.genecards.org/card/PANK4\", \"snippet\": \"PANK4 encodes a damage-control phosphatase that participates in coenzyme A (CoA) metabolism by hydrolyzing 4'-phosphopantetheine and its oxidized derivatives.\", \"position\": 7}, {\"title\": \"[PDF] Pantothenate kinase isoforms as collateral lethality targets in ...\", \"link\": \"https://gsbs.uth.edu/academics/assets/forms/Candidacy-Example-Slides-1.pdf\", \"snippet\": \"Pantothenate kinases are rate limiting factors in coenzyme. PANK4 (catalytically inactive) Test the effect of a pan-PANK inhibitor and. Constitutive and ...\", \"position\": 8}, {\"title\": \"Pantothenate Kinase 4 controls efficient skeletal muscle energy ...\", \"link\": \"https://www.biorxiv.org/content/10.1101/2023.08.14.551603v1\", \"snippet\": \"As proof of principle, we show that an increase in muscle PanK4 lowers SkM acetyl-CoA and increases SkM glucose utilization. Our findings ...\", \"date\": \"Aug 14, 2023\", \"position\": 9}, {\"title\": \"[PDF] Understanding the glycemic role of pantothenate kinase 4 (PanK4) in ...\", \"link\": \"https://publishup.uni-potsdam.de/opus4-ubp/files/67439/miranda_cervantes_diss.pdf\", \"snippet\": \"regulated by feedback inhibition by CoA or CoA thioesters. While PanK proteins share a homologous C-terminal catalytic domain, they differ in their N ...\", \"position\": 10}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_eVYk9CdiAbTowJT1FstRDObx",
+                "name": "visit",
+                "content": "The useful information in https://pmc.ncbi.nlm.nih.gov/articles/PMC2117329/ for user goal Verify exact Pank2 knockout mouse phenotypes: body weight, retinopathy/retinal degeneration, azoospermia, and mechanistic family identity. as follows: \n\nEvidence in page: \nChecking your browser before accessing pmc.ncbi.nlm.nih.gov ...\nClick here if you are not automatically redirected after 5 seconds.\n\nSummary: \nThe provided content cannot verify Pank2 knockout mouse phenotypes—including body weight, retinopathy or retinal degeneration, azoospermia—or PANK2's mechanistic family identity. The actual PMC article content or a direct accessible copy is required.\n\n"
+              }
+            ],
+            "started_at": "2026-08-17 15:23:13.355788+08:00",
+            "finished_at": "2026-08-17 15:26:59.145842+08:00"
+          },
+          {
+            "step_id": 5,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_JIkwRvIhu36r0odwyetXVpwy",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "PubMed Deficiency pantothenate kinase 2 mice 20% weight azoospermia retinal degeneration 2005"
+                    }
+                  }
+                },
+                {
+                  "id": "call_PegrHbewxicMFsVURoixlc8U",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "ATP citrate lyase reaction citrate CoA ATP acetyl-CoA oxaloacetate equation"
+                    }
+                  }
+                },
+                {
+                  "id": "call_TjKdahm5wm0BFn239nBofEm8",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "PI3K AKT PANK4 Scansite Phosphosite AKT substrate motif RXRXXS T"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 11159.608750953339,
+              "env_action_ms": 4893.912069033831,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_JIkwRvIhu36r0odwyetXVpwy",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"PubMed Deficiency pantothenate kinase 2 mice 20% weight azoospermia retinal degeneration 2005\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Deficiency of pantothenate kinase 2 (Pank2) in mice ... - PubMed\", \"link\": \"https://pubmed.ncbi.nlm.nih.gov/15525657/\", \"snippet\": \"by YM Kuo · 2005 · Cited by 178 — Deficiency of pantothenate kinase 2 (Pank2) in mice leads to retinal degeneration and azoospermia Hum Mol Genet. 2005 Jan 1;14(1):49-57. mice are 20% decreased ...\", \"position\": 1}, {\"title\": \"Deficiency of pantothenate kinase 2 (Pank2) in mice leads to ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2117329/\", \"snippet\": \"by YM Kuo · 2004 · Cited by 178 — We demonstrate that a defect in Pank2 causes growth retardation, azoospermia and retinal degeneration. As Pank2 is targeted to the mitochondria, these ...\", \"position\": 2}, {\"title\": \"Deprivation of pantothenic acid elicits a movement disorder ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2099457/\", \"snippet\": \"by YM Kuo · 2007 · Cited by 74 — Deficiency of pantothenate kinase 2 (Pank2) in mice leads to retinal degeneration and azoospermia. Hum Mol Genet. 2005;14:49–57. doi: 10.1093/hmg/ddi005 ...\", \"position\": 3}, {\"title\": \"Deficiency of pantothenate kinase 2 ( Pank2 ) in mice leads to ...\", \"link\": \"https://academic.oup.com/hmg/article-abstract/14/1/49/2355783\", \"snippet\": \"by YM Kuo · 2005 · Cited by 178 — Pank2 mice are 20% decreased in weight when compared with their wild-type littermates; however, dysphagia was not apparent. Immunohistochemistry shows staining ...\", \"position\": 4}, {\"title\": \"Pantothenate kinase-associated neurodegeneration - PMC\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3510755/\", \"snippet\": \"by D Brunetti · 2012 · Cited by 126 — Deficiency of pantothenate kinase 2 (Pank2) in mice leads to retinal degeneration and azoospermia. Hum. Mol. Genet. 2005;14:49–57. doi: 10.1093/hmg/ddi005 ...\", \"position\": 5}, {\"title\": \"Deprivation of pantothenic acid elicits a movement disorder ...\", \"link\": \"https://pubmed.ncbi.nlm.nih.gov/17429753/\", \"snippet\": \"by YM Kuo · 2007 · Cited by 74 — Deprivation of pantothenic acid elicits a movement disorder and azoospermia in a mouse model of pantothenate kinase-associated neurodegeneration · Authors.\", \"position\": 6}, {\"title\": \"Characterization of the Pank2-/- mouse retinal phenotype as a ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC12186889/\", \"snippet\": \"by GLN Su · 2025 · Cited by 1 — Deficiency of pantothenate kinase 2 (Pank2) in mice leads to retinal degeneration and azoospermia. Hum Mol Genet. 2005;14(1):49–57. doi ...\", \"position\": 7}, {\"title\": \"Pantothenate Kinase-Associated Neurodegeneration (PKAN)\", \"link\": \"https://www.ncbi.nlm.nih.gov/books/NBK430689/\", \"snippet\": \"by RMD Asuncion · 2025 · Cited by 4 — This rare neurodegenerative disorder involves progressive extrapyramidal dysfunction (eg, dystonia, rigidity, choreoathetosis), iron ...\", \"position\": 8}, {\"title\": \"Pantothenate kinase-associated neurodegeneration\", \"link\": \"https://medlineplus.gov/genetics/condition/pantothenate-kinase-associated-neurodegeneration/\", \"snippet\": \"Pantothenate kinase-associated neurodegeneration (formerly called Hallervorden-Spatz syndrome) is a disorder of the nervous system.\", \"date\": \"Jun 29, 2021\", \"position\": 9}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_PegrHbewxicMFsVURoixlc8U",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"ATP citrate lyase reaction citrate CoA ATP acetyl-CoA oxaloacetate equation\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"ATP Citrate Lyase - an overview | ScienceDirect Topics\", \"link\": \"https://www.sciencedirect.com/topics/neuroscience/atp-citrate-lyase\", \"snippet\": \"ATP citrate lyase is an enzyme that plays a crucial role in converting citrate into acetyl-CoA and oxaloacetate, initiating the cellular fatty acid synthesis ...\", \"position\": 1}, {\"title\": \"Molecular Basis for Acetyl-CoA Production by ATP-Citrate Lyase\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8436250/\", \"snippet\": \"ATP-citrate lyase (ACLY) synthesizes cytosolic acetyl-CoA, a fundamental cellular building block. Accordingly, aberrant ACLY activity is observed in many ...\", \"position\": 2}, {\"title\": \"On the Catalytic Mechanism of Human ATP Citrate Lyase - ACS Publications\", \"link\": \"https://pubs.acs.org/bichaw/article/51/25/5198/1668656/On-the-Catalytic-Mechanism-of-Human-ATP-Citrate\", \"snippet\": \"ATP citrate lyase (ACL) catalyzes an ATP-dependent biosynthetic reaction which produces acetyl-coenzyme A and oxaloacetate from citrate and ...\", \"date\": \"Jun 4, 2012\", \"position\": 3}, {\"title\": \"MetaCyc oxaloacetate + acetyl-CoA + ADP + phosphate - BioCyc\", \"link\": \"https://biocyc.org/META/NEW-IMAGE?object=ATP-CITRATE-PRO-S--LYASE-RXN\", \"snippet\": \"Equation oxaloacetate + acetyl-CoA + ADP + phosphate ← citrate + coenzyme A + ATP Enzymes : ATP-citrate lyase -CoA biosynthesis from citrate\", \"position\": 4}, {\"title\": \"The ATP-citrate Lyase (ACLY) Project\", \"link\": \"https://tonglab.biology.columbia.edu/Research/acly.shtml\", \"snippet\": \"ATP-citrate lyase (ACLY) catalyzes the ATP-dependent conversion of citrate and CoA to oxaloacetate and acetyl-CoA. It is one of the major sources of cytosolic ...\", \"position\": 5}, {\"title\": \"Reaction rxn33091 - ModelSEED\", \"link\": \"https://modelseed.org/biochem/reactions/rxn33091\", \"snippet\": \"ATP-citrate (pro-S-)-lyase Equation ATP + CoA + Citrate <=> ADP + Phosphate + Acetyl-CoA + Oxaloacetate. ATP can proceed in both forward and reverse directions.\", \"position\": 6}, {\"title\": \"Acetate oxidation to CO2 via a citric acid cycle involving an ATP-citrate ...\", \"link\": \"https://link.springer.com/article/10.1007/BF00414812\", \"snippet\": \"CoA and ATP :CoA:oxaloacetate:ADP=1:1:1:1. The use of an ATP-citrate lyase in the citric acid cycle enables D. postgatei to couple the oxidation of acetate to ...\", \"position\": 7}, {\"title\": \"KEGG REACTION: R00351 - genome.jp\", \"link\": \"https://www.genome.jp/dbget-bin/www_bget?R00351+RP00177+RC00067\", \"snippet\": \"Name. acetyl-CoA:oxaloacetate C-acetyltransferase (thioester-hydrolysing) · Definition. Citrate + CoA <=> Acetyl-CoA + H2O + Oxaloacetate · Equation. C00158 + ...\", \"position\": 8}, {\"title\": \"Solved One product of the ATP-citrate lyase reaction is O | Chegg.com\", \"link\": \"https://www.chegg.com/homework-help/questions-and-answers/one-product-atp-citrate-lyase-reaction-o-atp-o-isocitrate-o-acetyl-coa-o-citrate-q130920167\", \"snippet\": \"The reaction involves the cleavage of citrate into acetyl-CoA and oxaloacetate. ... \\\\(\\\\ce{Citrate + ATP + CoA → Acetyl-CoA + ADP + Pᵢ + ...\", \"date\": \"Jan 17, 2024\", \"position\": 9}, {\"title\": \"A novel direct homogeneous assay for ATP citrate lyase[S]\", \"link\": \"https://www.jlr.org/article/S0022-2275(20)30722-7/fulltext\", \"snippet\": \"ATP citrate lyase (ACL) is a cytosolic enzyme that catalyzes the synthesis of acetyl-CoA and oxaloacetate using citrate, CoA, and ATP as substrates and Mg2+ ...\", \"position\": 10}], \"relatedSearches\": [{\"query\": \"ATP citrate lyase inhibitor\"}, {\"query\": \"Atp citrate lyase location\"}, {\"query\": \"Atp citrate lyase pathway\"}, {\"query\": \"Citrate lyase mechanism\"}, {\"query\": \"Citrate lyase vs citrate synthase\"}, {\"query\": \"ATP citrate synthase\"}, {\"query\": \"Acetyl-CoA carboxylase\"}, {\"query\": \"Structure of ATP citrate lyase and the origin of citrate synthase in the Krebs cycle\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_TjKdahm5wm0BFn239nBofEm8",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"PI3K AKT PANK4 Scansite Phosphosite AKT substrate motif RXRXXS T\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"AKT/PKB Signaling: Navigating the Network - PMC - NIH\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5546324/\", \"snippet\": \"AKT activation occurs downstream of phosphoinositide 3-kinase (PI3K), a lipid kinase linked to cellular transformation and the insulin response\", \"position\": 1}, {\"title\": \"PI3K / Akt Signaling - Cell Signaling Technology\", \"link\": \"https://www.cellsignal.com/pathways/pathways-akt-signaling?srsltid=AfmBOorApTPwJjQgM_2b-aptg9wLO9scBdWDOMxwUKwacOFpV0KADfwg\", \"snippet\": \"There are three highly related isoforms of Akt (Akt1, Akt2 and Akt3), which phosphorylate substrates containing the consensus phosphorylation motif RxRxxS/T.\", \"position\": 2}, {\"title\": \"Akt Signaling Pathway - Boster Biological Technology\", \"link\": \"https://www.bosterbio.com/pathway-maps/cell-signaling/akt-signaling-pathway?srsltid=AfmBOoqVVBtxTFzGR1gPlmsbw5Pr6z2v5iVdLRSqK5A9VqcX2rNAYtyf\", \"snippet\": \"There are three highly related Akt subtypes (Akt1, Akt2, and Akt3) that phosphorylate substrates containing the common phosphorylation motif of RxRxxS/T. Akt ...\", \"position\": 3}, {\"title\": \"Akt Pathway | Thermo Fisher Scientific - CL\", \"link\": \"https://www.thermofisher.com/us/en/home/life-science/antibodies/antibodies-learning-center/antibodies-resource-library/cell-signaling-pathways/akt-signaling-pathway.html\", \"snippet\": \"Explore the Akt pathway that mediates apoptosis and cell proliferation. Find antibodies to detect target proteins, including Akt, p70 S6K, CREB, and p53.\", \"position\": 4}, {\"title\": \"New Insights into Protein Kinase B/Akt Signaling: Role of Localized ...\", \"link\": \"https://www.mdpi.com/2072-6694/10/3/78\", \"snippet\": \"Akt phosphorylates its substrates primarily at a specific Akt consensus phosphorylation motif RXRXXS/T that is followed at preference by a large hydrophobic ...\", \"position\": 5}, {\"title\": \"Akt/PKB signaling pathway - Wikipedia\", \"link\": \"https://en.wikipedia.org/wiki/Akt/PKB_signaling_pathway\", \"snippet\": \"The Akt signaling pathway or PI3K-Akt signaling pathway is a signal transduction pathway that promotes survival and growth in response to extracellular signals.\", \"position\": 6}, {\"title\": \"Phosphorylation of AKT: a Mutational Analysis. - Oncotarget\", \"link\": \"https://www.oncotarget.com/article/293/text/\", \"snippet\": \"The T450D mutation in wild-type and in myristylated AKT leads to an enhanced phosphorylation of the S6 ribosomal protein, presumably mediated by an upregulation ...\", \"position\": 7}, {\"title\": \"Scansite 4: Home\", \"link\": \"https://scansite4.mit.edu/\", \"snippet\": \"Scansite searches for motifs within proteins that are likely to be phosphorylated by specific protein kinases or bind to domains such as SH2 domains, ...\", \"position\": 8}, {\"title\": \"AKT/PI3K Signaling Pathway - Rockland Immunochemicals\", \"link\": \"https://www.rockland.com/resources/akt-pi3k-signaling-pathway/?srsltid=AfmBOoomzs50epyXlRsFvE8H46qMUCy2SuzzGX27MmghevSQmVHyVpb_\", \"snippet\": \"The AKT pathway is an attractive target for developing anti-cancer drugs as some experimental cancer drugs (AKT inhibitors e.g., Perifosine; mTOR inhibitors ...\", \"position\": 9}, {\"title\": \"AKT/PKB Signaling: Navigating Downstream - PMC - NIH\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2756685/\", \"snippet\": \"Demonstration of direct in vitro phosphorylation of a candidate R-X-R-X-X-S/T site by Akt is a necessary step in defining an Akt substrate.\", \"date\": \"Jun 6, 2007\", \"position\": 10}], \"relatedSearches\": [{\"query\": \"PI3K AKT pathway full name\"}, {\"query\": \"PI3K/AKT signaling pathway\"}, {\"query\": \"PI3K/AKT/mTOR pathway\"}, {\"query\": \"AKT signaling pathway full form\"}, {\"query\": \"Simple pi3k akt pathway\"}, {\"query\": \"AKT/PKB signaling pathway\"}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:23:13.355788+08:00",
+            "finished_at": "2026-08-17 15:26:59.145842+08:00"
+          },
+          {
+            "step_id": 6,
+            "assistant_content": {
+              "content": "## Overall identification of the pathway\n\nThe observations are most consistent with the following pathway:\n\n\\[\n\\text{PI3K} \\rightarrow \\text{AKT (Protein 1)}\n\\rightarrow \\text{ACLY activation (Protein 2)}\n\\]\n\nACLY then catalyzes:\n\n\\[\n\\text{Citrate}+\\text{CoA}+\\text{ATP}\n\\rightarrow\n\\text{Acetyl-CoA}+\\text{Oxaloacetate}+\\text{ADP}+P_i\n\\]\n\nTherefore:\n\n- **Protein 1:** AKT/PKB  \n- **Protein 2:** ATP-citrate lyase, **ACLY**\n- **Cofactor 1:** coenzyme A, **CoA**\n- **Metabolite 1:** **acetyl-CoA**\n- **Protein 3 family:** pantothenate kinases, **PANK1–PANK4**\n- Relevant inhibitory family member: **PANK4**\n\n---\n\n# Part 1\n\n## Part 1A. Why does Protein 2 inhibition decrease Metabolite 1 but increase Cofactor 1?\n\nProtein 2 is most likely **ACLY**, Cofactor 1 is **CoA**, and Metabolite 1 is **acetyl-CoA**.\n\nACLY consumes free CoA to generate acetyl-CoA:\n\n\\[\n\\text{Citrate}+\\text{CoA}+\\text{ATP}\n\\xrightarrow{\\mathrm{ACLY}}\n\\text{Acetyl-CoA}+\\text{Oxaloacetate}+\\text{ADP}+P_i\n\\]\n\nWhen ACLY is inhibited:\n\n1. **Acetyl-CoA production falls**, explaining the depletion of Metabolite 1.\n2. **CoA is no longer consumed efficiently by ACLY**, so the free CoA pool accumulates.\n3. The decline in acetyl-CoA may also reduce feedback inhibition of the active pantothenate kinases, particularly PANK1–PANK3. That can increase de novo CoA synthesis and augment the CoA accumulation.\n\nThus, the apparently unexpected increase in Cofactor 1 is a combination of:\n\n\\[\n\\downarrow\\text{CoA consumption}\n+\n\\downarrow\\text{acetyl-CoA feedback inhibition}\n\\rightarrow\n\\uparrow\\text{free CoA}\n\\]\n\nThis interpretation is directly consistent with experiments in which ACLY inhibition decreased total acetyl-CoA but strongly increased total and newly synthesized CoA.\n\n---\n\n## Part 1B. What is Protein 1?\n\nProtein 1 is most likely **AKT**, also called **protein kinase B**.\n\n### Metabolic evidence\n\nAKT phosphorylates and stimulates ACLY, thereby promoting cytosolic acetyl-CoA formation:\n\n\\[\n\\text{AKT activation}\n\\rightarrow\n\\text{ACLY phosphorylation/activation}\n\\rightarrow\n\\uparrow\\text{acetyl-CoA}\n\\]\n\nTherefore, catalytic inhibition of AKT would be expected to reduce ACLY activity and lower acetyl-CoA.\n\n### Transcriptomic evidence\n\nThe RNA-sequencing signatures also fit AKT inhibition:\n\n- **Decreased glycolysis:** AKT normally promotes glucose uptake and glycolytic metabolism.\n- **Decreased oxidative phosphorylation:** AKT supports mitochondrial metabolism and biosynthetic growth.\n- **Decreased unfolded protein response:** AKT supports protein synthesis and growth-associated stress-response programs, partly through—but not exclusively through—mTORC1.\n- **Increased p53 and apoptosis:** AKT normally promotes survival and antagonizes several pro-apoptotic mechanisms.\n- **Increased TGF-β-associated signatures:** Loss of AKT-driven proliferation can uncover cytostatic or differentiation-associated TGF-β programs.\n\nThese signatures are not uniquely diagnostic of AKT by themselves, but together with direct activation of ACLY, they strongly indicate **AKT rather than a generic metabolic kinase**.\n\nA more complete upstream pathway is:\n\n\\[\n\\text{Growth factor/insulin}\n\\rightarrow\n\\text{PI3K}\n\\rightarrow\n\\text{AKT}\n\\rightarrow\n\\text{ACLY and PANK regulation}\n\\]\n\n---\n\n## Part 1C. Why do Protein 3 family members have different effects on CoA abundance?\n\nProtein 3 refers to the **pantothenate kinase/PANK family**.\n\nThe canonical de novo CoA pathway begins with:\n\n\\[\n\\text{Pantothenate}+\\text{ATP}\n\\xrightarrow{\\mathrm{PANK}}\n4'\\text{-phosphopantothenate}+\\text{ADP}\n\\]\n\nThis is the first committed and generally rate-controlling step in CoA biosynthesis.\n\n### Active PANK family members\n\n- **PANK1**\n- **PANK2**\n- **PANK3**\n\nThese are catalytically active pantothenate kinases and generally promote CoA synthesis. Consequently:\n\n\\[\n\\downarrow\\text{PANK1/2/3 activity}\n\\rightarrow\n\\downarrow\\text{CoA synthesis}\n\\]\n\n### Why PANK4 behaves differently\n\n**PANK4 is a noncanonical family member.** Its pantothenate-kinase domain has lost conventional kinase activity during evolution. Instead, PANK4 contains a functional **DUF89 metabolite-phosphatase domain**.\n\nPANK4 can dephosphorylate CoA-pathway intermediates, especially \\(4'\\)-phosphopantetheine:\n\n\\[\n4'\\text{-phosphopantetheine}\n\\xrightarrow{\\mathrm{PANK4}}\n\\text{dephosphorylated product}\n\\]\n\nThis diverts or reverses flux through CoA biosynthesis. Therefore:\n\n\\[\n\\text{PANK4 activity}\n\\rightarrow\n\\downarrow\\text{CoA synthesis}\n\\]\n\nwhereas:\n\n\\[\n\\text{PANK4 loss/inhibition}\n\\rightarrow\n\\uparrow\\text{CoA synthesis}\n\\]\n\nAKT phosphorylates PANK4 at Thr406 and weakens its suppressive function:\n\n\\[\n\\text{AKT}\\rightarrow\\text{PANK4 phosphorylation}\n\\rightarrow\n\\downarrow\\text{PANK4 suppression}\n\\rightarrow\n\\uparrow\\text{CoA synthesis}\n\\]\n\n### Additional reasons for isoform-specific variation\n\nThe measured effect of each PANK also depends on:\n\n- Subcellular localization:\n  - PANK1/PANK3 are largely cytosolic.\n  - PANK2 is enriched in mitochondria and can also be detected in the nucleus.\n  - PANK4 is predicted to be predominantly cytosolic.\n- Tissue-specific expression.\n- Feedback inhibition by CoA and acyl-CoAs.\n- Compensation between PANK1, PANK2 and PANK3.\n- Whether the family member is an active kinase or, as with PANK4, a metabolite phosphatase/pseudokinase.\n\n---\n\n## Part 1D. Which protein family and family member produce the knockout phenotype?\n\nThe family is the **pantothenate kinase family**, and the member is **PANK2**.\n\nThe reported phenotype of a **Pank2-null mouse** includes:\n\n- Approximately **20% lower body weight**\n- Growth retardation\n- Retinal degeneration/retinopathy\n- Azoospermia and male infertility\n\nPANK2 is a mitochondrial pantothenate kinase involved in the first regulatory step of CoA synthesis. In humans, pathogenic variants in **PANK2** cause pantothenate kinase-associated neurodegeneration, or **PKAN**.\n\nThus:\n\n\\[\n\\boxed{\\text{Protein family = PANK family; knockout member = PANK2}}\n\\]\n\nThe phenotype closely matches the published Pank2-knockout model (Kuo et al., *Human Molecular Genetics*, 2005; [PubMed](https://pubmed.ncbi.nlm.nih.gov/15525657/)).\n\n---\n\n## Part 1E. What is Protein 2?\n\nProtein 2 is **ATP-citrate lyase**, abbreviated **ACLY**.\n\nACLY is a direct metabolic target of AKT and produces cytosolic acetyl-CoA:\n\n\\[\n\\boxed{\n\\text{Citrate}+\\text{CoA}+\\text{ATP}\n\\xrightarrow{\\mathrm{ACLY}}\n\\text{Acetyl-CoA}+\\text{Oxaloacetate}+\\text{ADP}+P_i\n}\n\\]\n\nThe evidence is:\n\n- AKT activates ACLY through phosphorylation.\n- ACLY inhibition lowers acetyl-CoA.\n- Because ACLY consumes CoA, its inhibition increases free CoA.\n- Lower acetyl-CoA also relieves feedback inhibition of de novo CoA synthesis.\n\nTherefore:\n\n\\[\n\\boxed{\\text{Protein 2 = ACLY}}\n\\]\n\n---\n\n## Part 1G. Which protein should be inhibited to increase Metabolite 1 pools?\n\nThe most logical target is **PANK4**.\n\nPANK4 is a negative regulator of CoA synthesis:\n\n\\[\n\\text{PANK4}\n\\dashv\n\\text{CoA synthesis}\n\\]\n\nConsequently:\n\n\\[\n\\text{PANK4 inhibition}\n\\rightarrow\n\\uparrow\\text{CoA supply}\n\\rightarrow\n\\text{potentially }\\uparrow\\text{acetyl-CoA and other acyl-CoAs}\n\\]\n\nThis differs fundamentally from inhibiting PANK1, PANK2 or PANK3, which would ordinarily decrease CoA synthesis.\n\nA qualification is important: increasing CoA supply does not guarantee that every cell will show the same increase in total acetyl-CoA. Acetyl-CoA production also requires an active acetyl-CoA-producing enzyme such as ACLY, ACSS2 or the pyruvate dehydrogenase system, along with an appropriate carbon substrate. Nevertheless, among the proteins described here, **PANK4 is the rational inhibitory target** for increasing the available CoA and acetyl-CoA pool.\n\n\\[\n\\boxed{\\text{Inhibit PANK4}}\n\\]\n\n---\n\n# Part 2\n\n## Part 2A. What target protein/pathway produced the CoA changes?\n\nThe most likely target is **PI3K**, specifically class I PI3K signaling, with **AKT as the principal downstream effector**.\n\nThe experimental logic is:\n\n\\[\n\\text{Insulin}\n\\rightarrow\n\\text{PI3K}\n\\rightarrow\n\\text{AKT}\n\\rightarrow\n\\uparrow\\text{de novo CoA synthesis}\n\\]\n\nNew CoA can subsequently be incorporated into multiple acyl-CoAs:\n\n\\[\n\\text{CoA}+\\text{acyl group}\n\\rightarrow\n\\text{acyl-CoA}\n\\]\n\nTherefore, PI3K inhibition reduces newly synthesized:\n\n- Acetyl-CoA\n- HMG-CoA\n- (Iso)butyryl-CoA\n- Succinyl-CoA\n\nAKT inhibition produces a similar, although sometimes less complete, effect because AKT is a major—but not necessarily the only—PI3K effector regulating CoA synthesis.\n\nThus, if the question refers to the directly stimulated/inhibited pathway in the experiment:\n\n\\[\n\\boxed{\\text{Target = PI3K}}\n\\]\n\nIf it asks for the main protein kinase transmitting the effect downstream:\n\n\\[\n\\boxed{\\text{Downstream effector = AKT}}\n\\]\n\n### Why this is not simply an amino-acid limitation\n\nThese acyl-CoAs have different possible carbon sources:\n\n- HMG-CoA can receive carbon from leucine, ketogenesis or the mevalonate pathway.\n- Isobutyryl-CoA is associated with valine catabolism.\n- Succinyl-CoA can receive carbon from several amino acids or from the TCA cycle.\n- Acetyl-CoA has carbohydrate, lipid and amino-acid sources.\n\nA coordinated decline across all these species, without corresponding limitation of the amino-acid precursors, points to limitation of their **shared CoA component**, rather than independent depletion of every acyl-group precursor.\n\nIn the relevant isotope-tracing experiment, labeled vitamin B5 marks the common CoA backbone. It does not specifically label the acyl carbon. Thus, the result demonstrates reduced production and use of newly synthesized CoA, not reduced amino-acid catabolism per se.\n\n---\n\n## Part 2B. What stimulant could have been used?\n\nA feasible and likely stimulant is **insulin**.\n\nInsulin activates the pathway as follows:\n\n\\[\n\\text{Insulin}\n\\rightarrow\n\\text{insulin receptor}\n\\rightarrow\n\\text{IRS proteins}\n\\rightarrow\n\\text{class I PI3K}\n\\rightarrow\n\\text{PIP}_3\n\\rightarrow\n\\text{AKT activation}\n\\]\n\nActivated AKT then promotes CoA synthesis through regulation of PANK proteins, especially inhibition of PANK4’s suppressive effect, and promotes acetyl-CoA production through ACLY.\n\nA representative experimental setup would be:\n\n- Serum/growth-factor deprivation to establish low basal signaling.\n- Insulin stimulation, for example \\(100\\ \\text{nM}\\).\n- PI3K inhibition using a compound such as GDC-0941/pictilisib or GDC-0032/taselisib.\n- Alternatively, AKT inhibitors such as GDC-0068/ipatasertib or MK-2206 could test the downstream kinase.\n\nIGF-1 and EGF are also possible stimulants, but insulin is the most directly supported answer.\n\n\\[\n\\boxed{\\text{Stimulant = insulin}}\n\\]\n\n---\n\n## Part 2C. What is the first non-wet-lab step to identify the downstream mechanism?\n\nThe first step would be a **bioinformatic kinase-substrate motif screen of the CoA-biosynthesis enzymes**.\n\nBecause PI3K is primarily a lipid kinase, the researchers would first identify its likely protein-kinase effector, **AKT**, and then examine CoA-pathway proteins for AKT phosphorylation motifs.\n\nThe canonical AKT substrate motif is approximately:\n\n\\[\n\\mathrm{R-X-R-X-X-S/T}\n\\]\n\nwhere:\n\n- \\(R\\) is arginine,\n- \\(X\\) is any amino acid,\n- \\(S/T\\) is the candidate phosphorylated serine or threonine.\n\n### Suggested computational workflow\n\n1. **Assemble the CoA-biosynthetic pathway proteins**, including:\n   - PANK1–PANK4\n   - PPCS\n   - PPCDC\n   - COASY\n   - Relevant CoA-utilizing enzymes\n\n2. **Retrieve protein sequences** from UniProt or NCBI.\n\n3. **Search for AKT consensus motifs** using a program such as:\n   - Scansite\n   - GPS\n   - NetPhos/kinase-specific prediction tools\n\n4. **Check evolutionary conservation** of candidate sites with a multiple-sequence alignment.\n\n5. **Cross-reference phosphoproteomic databases**, especially:\n   - PhosphoSitePlus\n   - PRIDE\n   - CPTAC phosphoproteomic datasets\n\n6. **Prioritize candidates** that:\n   - Carry a strong AKT motif,\n   - Have an experimentally observed phosphorylation site,\n   - Are expressed in the cell model,\n   - Are positioned in the CoA-synthesis pathway,\n   - Show PI3K/AKT-responsive phosphorylation in existing datasets.\n\nThis analysis identifies PANK proteins as candidates. In the published PI3K–CoA work, motif prediction and phosphosite evidence nominated **PANK1, PANK2 and PANK4**, and subsequent experiments established direct AKT phosphorylation of PANK2 and PANK4. Particularly important was:\n\n\\[\n\\text{AKT}\\xrightarrow{\\text{phosphorylation at Thr406}}\\text{PANK4}\n\\]\n\nwhich weakens PANK4-mediated suppression of CoA synthesis.\n\nWet-lab validation would follow with immunoprecipitation, phosphosite mutagenesis, in-vitro kinase assays and isotope tracing, but the first non-wet-lab step is:\n\n\\[\n\\boxed{\\text{Scan CoA-pathway proteins for conserved AKT substrate motifs and known phosphosites}}\n\\]\n\n---\n\n# Final answer table\n\n| Item | Most likely identity |\n|---|---|\n| Protein 1 | **AKT/PKB** |\n| Protein 2 | **ATP-citrate lyase, ACLY** |\n| Cofactor 1 | **Coenzyme A, CoA** |\n| Metabolite 1 | **Acetyl-CoA** |\n| Protein 3 family | **Pantothenate kinases, PANK1–PANK4** |\n| Protein 3 member suppressing CoA synthesis | **PANK4** |\n| Knockout producing low weight, retinal degeneration and azoospermia | **PANK2 knockout** |\n| Protein to inhibit to increase CoA/possibly acetyl-CoA pools | **PANK4** |\n| Part 2 inhibited pathway | **PI3K, acting largely through AKT** |\n| Part 2 stimulant | **Insulin** |\n| First computational step | **AKT-motif and phosphosite screening of CoA-pathway proteins** |\n\nThe central model is:\n\n\\[\n\\boxed{\n\\text{Insulin}\n\\rightarrow\n\\text{PI3K}\n\\rightarrow\n\\text{AKT}\n\\begin{cases}\n\\rightarrow \\text{ACLY activation}\\rightarrow \\text{acetyl-CoA}\\\\\n\\rightarrow \\text{PANK4 phosphorylation}\\rightarrow \\uparrow\\text{CoA synthesis}\n\\end{cases}\n}\n\\]\n\nThis integrates the metabolomic, transcriptomic, mouse-genetic and short-chain acyl-CoA observations.",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 63048.06826199638,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 15:23:13.355788+08:00",
+            "finished_at": "2026-08-17 15:26:59.145842+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 15:23:13.355788+08:00",
+        "finished_at": "2026-08-17 15:26:59.145842+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_research_rubric",
+          "correct": true,
+          "total_score": 9.0,
+          "passing_threshold": 7.0,
+          "rubric_items": [
+            {
+              "item": "Part 1A: Reason for Metabolite1↓ and Cofactor1↑",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Explained decreased conversion of Cofactor1 to Metabolite1 due to ACLY inhibition and relief of feedback inhibition on CoA synthesis from lower acetyl-CoA."
+            },
+            {
+              "item": "Part 1B: Identify Protein 1",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Identified Protein 1 as AKT and discussed effects of catalytic inhibition on downstream metabolism."
+            },
+            {
+              "item": "Part 1C: Variation due to paralogue genes",
+              "max_points": 1.0,
+              "awarded_points": 0.0,
+              "reason": "Discussed isoform-specific differences and PANK4’s noncanonical role but did not explicitly state they are paralogue genes."
+            },
+            {
+              "item": "Part 1D: Identify Protein 3 family",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Correctly identified Protein 3 as the PANK (pantothenate kinase) family."
+            },
+            {
+              "item": "Part 1D: Identify knockout member",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Correctly identified PANK2 knockout as causing weight loss, retinopathy, and azoospermia."
+            },
+            {
+              "item": "Part 1E: Identify Protein 2",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Correctly identified Protein 2 as ACLY."
+            },
+            {
+              "item": "Part 1G: Inhibition target to increase Metabolite 1",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Proposed inhibiting PANK4 to increase CoA and thereby potentially increase acetyl-CoA."
+            },
+            {
+              "item": "Part 2A: Target protein for CoA shifts",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Identified PI3K/AKT pathway as the target that can be stimulated and inhibited to cause the observed shifts."
+            },
+            {
+              "item": "Part 2B: Feasible stimulant",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Named insulin as an appropriate stimulant of the PI3K/AKT pathway."
+            },
+            {
+              "item": "Part 2C: First computational step",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Suggested scanning target sequences for AKT substrate motifs and cross-referencing phosphosite databases."
+            }
+          ],
+          "summary": "Strong, detailed answer correctly identified AKT, ACLY, PANK family (including PANK2 phenotype and PANK4 as inhibitory target), and the PI3K/AKT pathway with insulin stimulation. Only miss was not explicitly stating that Protein 3 members are paralogue genes in Part 1C. Total: 9/10."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 6,
+            "total_tool_calls": 17,
+            "avg_tool_calls_per_step": 2.8333,
+            "unique_tool_count": 2,
+            "tool_names": [
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "visit",
+              "visit",
+              "search",
+              "search",
+              "search",
+              "visit",
+              "search",
+              "search",
+              "search"
+            ],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 6,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 6,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 6,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 6,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 6,
+            "mean_ms": 20474.7,
+            "p50_ms": 11482.5,
+            "p90_ms": 42629.5,
+            "p95_ms": 52838.8,
+            "max_ms": 63048.1
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "env_action_ms",
+            "total_steps": 5,
+            "mean_ms": 27492.4,
+            "p50_ms": 10709.5,
+            "p90_ms": 57513.1,
+            "p95_ms": 61204.6,
+            "max_ms": 64896.0
+          },
+          "score": 0
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 15:23:13.355788+08:00",
+            "finished_at": "2026-08-17 15:26:59.145842+08:00",
+            "duration_seconds": 225.79,
+            "total_steps": 6
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 6,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 6,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 6,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 6,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 17,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 17,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0,
+            "num_repeated_tools": 0,
+            "repeated_tools": []
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 1,
+            "total_steps": 6,
+            "most_repeated_tool": "search|search|search"
+          },
+          "score": 1
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 6,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

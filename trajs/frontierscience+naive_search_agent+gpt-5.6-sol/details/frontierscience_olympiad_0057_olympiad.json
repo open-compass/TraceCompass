@@ -1,0 +1,295 @@
+{
+  "task_id": "frontierscience_olympiad_0057",
+  "category": "olympiad",
+  "correct": true,
+  "solved_at": 1,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": true,
+      "final_answer": "In acidic solution, permanganate oxidizes Fe²⁺ according to:\n\n\\[\n\\mathrm{MnO_4^- + 5Fe^{2+} + 8H^+ \\rightarrow Mn^{2+} + 5Fe^{3+} + 4H_2O}\n\\]\n\n1. Moles of \\(\\mathrm{KMnO_4}\\):\n\n\\[\nn=0.0200\\ \\mathrm{mol\\,L^{-1}}\\times0.0375\\ \\mathrm{L}\n=7.50\\times10^{-4}\\ \\mathrm{mol}\n\\]\n\n2. Total moles of iron atoms:\n\n\\[\nn_{\\mathrm{Fe,total}}=5(7.50\\times10^{-4})\n=3.75\\times10^{-3}\\ \\mathrm{mol}\n\\]\n\nLet \\(x\\) be the moles of metallic Fe and \\(y\\) the moles of \\(\\mathrm{Fe_2O_3}\\). Then:\n\n\\[\nx+2y=0.00375\n\\]\n\nUsing \\(M_{\\mathrm{Fe}}=55.845\\) g/mol and \\(M_{\\mathrm{Fe_2O_3}}=159.687\\) g/mol:\n\n\\[\n55.845x+159.687y=0.225\n\\]\n\nSolving gives:\n\n\\[\ny=3.2463\\times10^{-4}\\ \\mathrm{mol},\\qquad\nx=3.1007\\times10^{-3}\\ \\mathrm{mol}\n\\]\n\nThus, the masses are:\n\n\\[\nm_{\\mathrm{Fe}}=55.845x=0.17316\\ \\mathrm{g}\n\\]\n\n\\[\nm_{\\mathrm{Fe_2O_3}}=159.687y=0.05184\\ \\mathrm{g}\n\\]\n\nTherefore:\n\n\\[\n\\%\\,\\mathrm{Fe}=\\frac{0.17316}{0.225}\\times100=76.96\\%\n\\]\n\n\\[\n\\%\\,\\mathrm{Fe_2O_3}=\\frac{0.05184}{0.225}\\times100=23.04\\%\n\\]\n\nFINAL ANSWER: Fe = 76.96%; Fe₂O₃ = 23.04%",
+      "ground_truth": "76.89% elemental iron (Fe) and 23.11% iron(III) oxide (Fe₂O₃).",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "In acidic solution, permanganate oxidizes Fe²⁺ according to:\n\n\\[\n\\mathrm{MnO_4^- + 5Fe^{2+} + 8H^+ \\rightarrow Mn^{2+} + 5Fe^{3+} + 4H_2O}\n\\]\n\n1. Moles of \\(\\mathrm{KMnO_4}\\):\n\n\\[\nn=0.0200\\ \\mathrm{mol\\,L^{-1}}\\times0.0375\\ \\mathrm{L}\n=7.50\\times10^{-4}\\ \\mathrm{mol}\n\\]\n\n2. Total moles of iron atoms:\n\n\\[\nn_{\\mathrm{Fe,total}}=5(7.50\\times10^{-4})\n=3.75\\times10^{-3}\\ \\mathrm{mol}\n\\]\n\nLet \\(x\\) be the moles of metallic Fe and \\(y\\) the moles of \\(\\mathrm{Fe_2O_3}\\). Then:\n\n\\[\nx+2y=0.00375\n\\]\n\nUsing \\(M_{\\mathrm{Fe}}=55.845\\) g/mol and \\(M_{\\mathrm{Fe_2O_3}}=159.687\\) g/mol:\n\n\\[\n55.845x+159.687y=0.225\n\\]\n\nSolving gives:\n\n\\[\ny=3.2463\\times10^{-4}\\ \\mathrm{mol},\\qquad\nx=3.1007\\times10^{-3}\\ \\mathrm{mol}\n\\]\n\nThus, the masses are:\n\n\\[\nm_{\\mathrm{Fe}}=55.845x=0.17316\\ \\mathrm{g}\n\\]\n\n\\[\nm_{\\mathrm{Fe_2O_3}}=159.687y=0.05184\\ \\mathrm{g}\n\\]\n\nTherefore:\n\n\\[\n\\%\\,\\mathrm{Fe}=\\frac{0.17316}{0.225}\\times100=76.96\\%\n\\]\n\n\\[\n\\%\\,\\mathrm{Fe_2O_3}=\\frac{0.05184}{0.225}\\times100=23.04\\%\n\\]\n\nFINAL ANSWER: Fe = 76.96%; Fe₂O₃ = 23.04%",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 21072.210101992823,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "A 0.225 g sample of partially oxidized iron (Fe and Fe2O3) is completely dissolved in acid, and all the dissolved iron is reduced to Fe2+. The sample is then titrated with 0.02 M KMnO4. The volume of KMnO4 used to reach the equivalence point was 37.5 mL.\n\nCalculate the composition of the sample, expressed as the percentage of Fe and the percentage of Fe2O3. Round each to two decimal places.\n\nThink step by step and solve the problem below. At the end of your response, write your final answer on a new line starting with “FINAL ANSWER”. It should be an answer to the question such as providing a number, mathematical expression, formula, or entity name, without any extra commentary or providing multiple answer attempts.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 15:49:33.770835+08:00",
+            "finished_at": "2026-08-17 15:49:54.887905+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 15:49:33.770835+08:00",
+        "finished_at": "2026-08-17 15:49:54.887905+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_olympiad_judge",
+          "correct": true,
+          "reason": "Used correct MnO4−:Fe2+ stoichiometry (1:5) and mass balance to solve for Fe and Fe2O3; results (76.96% Fe, 23.04% Fe2O3) agree with the reference within rounding."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 1,
+            "total_tool_calls": 0,
+            "avg_tool_calls_per_step": 0.0,
+            "unique_tool_count": 0,
+            "tool_names": [],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 1,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 1,
+            "mean_ms": 21072.2,
+            "p50_ms": 21072.2,
+            "p90_ms": 21072.2,
+            "p95_ms": 21072.2,
+            "max_ms": 21072.2
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {},
+          "error": "no env_action_ms data in trajectory"
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 15:49:33.770835+08:00",
+            "finished_at": "2026-08-17 15:49:54.887905+08:00",
+            "duration_seconds": 21.12,
+            "total_steps": 1
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 0,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_tools": 0,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 0,
+            "total_steps": 1
+          },
+          "score": 0
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

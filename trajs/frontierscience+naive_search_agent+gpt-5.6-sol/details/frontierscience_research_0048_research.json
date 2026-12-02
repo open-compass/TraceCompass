@@ -1,0 +1,687 @@
+{
+  "task_id": "frontierscience_research_0048",
+  "category": "research",
+  "correct": true,
+  "solved_at": 1,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": true,
+      "final_answer": "## Overall strategy\n\nThe cleanest approach is to adapt **Golgi immunoprecipitation (Golgi-IP)** to a Cre-dependent mouse. The student would:\n\n1. Generate a conditional **Rosa26-LSL-GolgiTAG** mouse expressing the Golgi membrane protein **TMEM115 fused to 3×HA** only after Cre recombination.\n2. Cross this reporter separately to astrocyte-, microglia-, oligodendrocyte-, and neuron-specific Cre drivers.\n3. Introduce the disease-model allele into each cross.\n4. Rapidly dissect the brain region of interest.\n5. Homogenize the fresh tissue under isotonic conditions and immunopurify HA-tagged Golgi with anti-HA magnetic beads.\n6. Measure:\n   - proteins by quantitative LC–MS/MS proteomics,\n   - lipids by C18 LC–MS lipidomics,\n   - polar metabolites by HILIC LC–MS metabolomics.\n7. Compare disease and control Golgi preparations within each cell type and brain region.\n\nThe core principle is:\n\n\\[\n\\text{Cell-type specificity}=\\text{Cre driver specificity}\n\\]\n\nand\n\n\\[\n\\text{Organelle specificity}=\\text{TMEM115-3×HA localization}+\n\\text{anti-HA Golgi immunopurification}.\n\\]\n\nThis avoids dissociating and sorting cells, procedures that can activate microglia, damage neuronal processes, alter Golgi organization, and change metabolite and lipid concentrations.\n\n---\n\n# 1. Construct a conditional GolgiTAG mouse\n\n## 1.1 Choice of Golgi affinity tag\n\nGolgi-IP was originally developed using:\n\n\\[\n\\text{GolgiTAG}=\\text{TMEM115}-3\\times\\text{HA}.\n\\]\n\nTMEM115 is an integral Golgi membrane protein. Its C terminus is exposed to the cytoplasm, so a C-terminal 3×HA tag is accessible to anti-HA magnetic beads after gentle homogenization.\n\nThe cassette should preferably contain:\n\n\\[\n\\text{CAG promoter}-\\text{loxP-STOP-loxP}-\\text{TMEM115}-3\\times\\text{HA}\n-\\text{poly(A)}.\n\\]\n\nIt is targeted to the mouse **Rosa26 safe-harbor locus**. Before Cre recombination, transcription terminates in the STOP cassette. After Cre-mediated excision:\n\n\\[\n\\text{Rosa26}^{LSL-GolgiTAG}\n\\xrightarrow{\\text{Cre}}\n\\text{Rosa26}^{GolgiTAG},\n\\]\n\nand TMEM115-3×HA is expressed only in Cre-positive cells.\n\nA weaker promoter or endogenous Rosa26 promoter may be considered if CAG-driven expression disrupts Golgi function. The final expression level must be high enough for purification but low enough to avoid Golgi fragmentation or altered trafficking.\n\n## 1.2 Targeting strategy\n\nThe knock-in can be made by CRISPR/Cas9-mediated homologous recombination in C57BL/6J zygotes or by embryonic stem-cell targeting.\n\nThe donor vector should contain:\n\n- 5′ Rosa26 homology arm;\n- CAG or Rosa26 promoter;\n- loxP-flanked transcriptional STOP cassette;\n- mouse or human TMEM115 coding sequence;\n- flexible linker, if needed;\n- three tandem HA epitopes;\n- polyadenylation sequence;\n- 3′ Rosa26 homology arm.\n\nThe STOP cassette should contain several strong transcriptional termination sequences to minimize Cre-independent leakiness.\n\n## 1.3 Founder screening\n\nPotential founders should be evaluated using:\n\n1. **5′ junction PCR**;\n2. **3′ junction PCR**;\n3. PCR spanning the unrecombined LSL cassette;\n4. long-range PCR across the inserted allele;\n5. sequencing of TMEM115, linker, and 3×HA junctions;\n6. copy-number analysis, such as ddPCR;\n7. off-target analysis of the most likely CRISPR sites.\n\nA Southern blot or long-read sequencing can verify that the cassette is intact and not randomly integrated.\n\nFounders are bred to wild-type C57BL/6J mice to establish germline transmission. The line should be backcrossed sufficiently or compared using littermate controls on the same genetic background.\n\n---\n\n# 2. Select the cell-type-specific Cre drivers\n\nFour independent cohorts should be generated. It is generally preferable not to place all four Cre drivers in the same animal because simultaneous expression would label Golgi from all four cell types and destroy cell-type resolution.\n\n## 2.1 Astrocytes\n\nPreferred adult-inducible option:\n\n\\[\n\\text{Aldh1l1-CreERT2}\n\\]\n\nAlternative:\n\n\\[\n\\text{GFAP-Cre or GFAP-CreERT2}.\n\\]\n\nAldh1l1-CreERT2 is often preferable because GFAP is expressed in neural progenitors, reactive astrocytes, and some neural stem cells. Constitutive GFAP-Cre can therefore label non-astrocytic descendants.\n\nThe resulting genotype is:\n\n\\[\n\\text{Disease};\\text{Aldh1l1-CreERT2}^{+};\n\\text{Rosa26}^{LSL-GolgiTAG/+}.\n\\]\n\n## 2.2 Microglia\n\nPossible drivers include:\n\n\\[\n\\text{Cx3cr1-CreERT2}\n\\]\n\nor a more microglia-restricted driver such as:\n\n\\[\n\\text{Tmem119-CreERT2}\n\\quad\\text{or}\\quad\n\\text{P2ry12-CreERT2}.\n\\]\n\nCx3cr1 is also expressed in peripheral monocytes and macrophages. With Cx3cr1-CreERT2, adult mice can be treated with tamoxifen and then allowed a washout period. Short-lived peripheral monocytes are replaced, whereas long-lived brain microglia remain recombined.\n\nThe student must nevertheless check whether the disease causes recruitment of recombined peripheral macrophages into the brain.\n\n## 2.3 Oligodendrocytes\n\nFor mature oligodendrocytes:\n\n\\[\n\\text{Plp1-CreERT2}\n\\quad\\text{or}\\quad\n\\text{Cnp-Cre}.\n\\]\n\nFor the broader oligodendrocyte lineage:\n\n\\[\n\\text{Olig2-Cre}.\n\\]\n\nOlig2-Cre can label progenitors and some non-oligodendrocyte developmental populations. Therefore, the choice depends on whether the question concerns:\n\n- mature myelinating oligodendrocytes: Plp1-CreERT2;\n- all oligodendrocyte-lineage cells: Olig2-Cre;\n- oligodendrocyte precursor cells: Pdgfra-CreERT2.\n\n## 2.4 Neurons\n\nUseful drivers include:\n\n\\[\n\\text{Syn1-Cre}\n\\]\n\nfor broad neurons or:\n\n\\[\n\\text{Camk2a-Cre/CreERT2}\n\\]\n\nfor forebrain excitatory neurons.\n\nIf the student wants all major neuronal populations, Syn1-Cre is more inclusive. If the disease affects a particular neuronal subtype, a subtype-specific Cre should be used—for example DAT-Cre for dopaminergic neurons or Vglut1-Cre for selected glutamatergic neurons.\n\nA previous cell-type-specific organelle-purification study used **Syn1-Cre, Gfap-Cre, Olig2-Cre, and Cx3cr1-Cre** to label neuronal, astrocytic, oligodendrocytic, and microglial organelles, respectively. The same genetic logic can be adapted from LysoTag to GolgiTAG.\n\n---\n\n# 3. Introduce the disease-model allele\n\nBecause the disease model was not specified, two designs are possible.\n\n## 3.1 Global disease allele\n\nIf the mutation is germline or globally expressed, cross the disease-model mouse with the GolgiTAG line and then with each Cre driver.\n\nFor example:\n\n\\[\n\\text{Disease}^{+/-};\\text{GolgiTAG}^{LSL/+}\n\\times\n\\text{Cre}^{+/-}\n\\]\n\ncan produce:\n\n- disease; Cre-positive; GolgiTAG-positive experimental mice;\n- wild-type; Cre-positive; GolgiTAG-positive controls;\n- disease; Cre-negative; GolgiTAG-positive mock-IP controls;\n- wild-type; Cre-negative; GolgiTAG-positive mock-IP controls.\n\nIf the three independently segregating alleles are each heterozygous with a probability of \\(1/2\\), the expected probability of a particular three-locus combination is approximately:\n\n\\[\nP=\\left(\\frac12\\right)^3=\\frac18.\n\\]\n\nActual yield depends on whether the disease allele is dominant, recessive, homozygous viable, or sex-linked.\n\n## 3.2 Conditional disease allele\n\nIf the pathogenic allele is Cre-dependent or the normal gene is floxed, the same Cre can:\n\n1. induce the disease defect in the selected cell type, and\n2. activate GolgiTAG in that cell type.\n\nFor example:\n\n\\[\n\\text{Gene}^{flox/flox};\n\\text{CreERT2}^{+};\n\\text{Rosa26}^{LSL-GolgiTAG/+}.\n\\]\n\nAfter tamoxifen:\n\n\\[\n\\text{Gene deletion}+\\text{GolgiTAG expression}\n\\]\n\noccur in the same cells. This directly links the altered Golgi composition to the cell-autonomous defect.\n\nControls must include:\n\n- floxed gene without Cre;\n- Cre-positive GolgiTAG mice without the disease allele;\n- vehicle-treated CreERT2 mice;\n- disease and control animals receiving identical tamoxifen regimens.\n\n---\n\n# 4. Induce recombination and validate specificity\n\n## 4.1 Tamoxifen induction\n\nFor CreERT2 lines, induce recombination in adult mice after normal brain development—for example, at 6–10 weeks. The exact dose and schedule must be optimized for each driver rather than assumed to be interchangeable.\n\nAll experimental and control animals should receive the same:\n\n- tamoxifen dose;\n- route;\n- treatment duration;\n- recovery interval.\n\nThe student should wait long enough for:\n\n- Cre-mediated recombination;\n- GolgiTAG expression and Golgi targeting;\n- clearance of tamoxifen;\n- replacement of peripheral monocytes when using Cx3cr1-CreERT2.\n\n## 4.2 Reporter validation before omics\n\nBefore processing a large cohort, cross each driver to a standard Rosa26 fluorescent reporter or detect GolgiTAG directly by anti-HA immunostaining.\n\nBrain sections should be stained for HA and cell markers.\n\n| Cell type | Positive markers |\n|---|---|\n| Astrocytes | ALDH1L1, SOX9, S100β, GFAP |\n| Microglia | IBA1, TMEM119, P2RY12 |\n| Oligodendrocytes | OLIG2, SOX10, CC1/APC, PLP1 |\n| Neurons | NeuN/RBFOX3, MAP2 |\n\nGolgi colocalization should be tested using:\n\n- GM130/GOLGA2 or ACBD3 for cis-Golgi;\n- Golgin-97/GOLGA1 or TGN46 for trans-Golgi.\n\nFor a cell marker \\(C\\), HA signal \\(H\\), and Golgi marker \\(G\\), useful measures include:\n\n\\[\n\\text{Cell-type specificity}\n=\n\\frac{N(H^+C^+)}{N(H^+)}\\times100\\%\n\\]\n\nand\n\n\\[\n\\text{Coverage}\n=\n\\frac{N(H^+C^+)}{N(C^+)}\\times100\\%.\n\\]\n\nGolgi localization can be quantified by Pearson or Manders colocalization coefficients between HA and GM130/TGN46.\n\nThe student must also demonstrate that GolgiTAG expression does not cause:\n\n- Golgi fragmentation;\n- ER stress;\n- altered cell number;\n- gliosis;\n- major behavioral abnormalities;\n- changes in the whole-tissue proteome by itself.\n\n---\n\n# 5. Experimental design\n\nFor every cell type and brain region, at minimum compare:\n\n\\[\n\\text{Disease, GolgiTAG}^{+}\n\\quad \\text{versus} \\quad\n\\text{Control, GolgiTAG}^{+}.\n\\]\n\nAdditional controls are essential:\n\n1. **Cre-negative GolgiTAG mouse:** estimates nonspecific bead binding and tag leakiness.\n2. **Cre-positive but GolgiTAG-negative mouse:** another mock-IP control.\n3. **Whole-region input:** determines whether a change is Golgi-specific or merely reflects total tissue abundance.\n4. **No-antibody or irrelevant-IgG beads:** evaluates bead and antibody background.\n5. **Disease-free littermates:** controls genetic background.\n6. **GolgiTAG-only controls:** tests effects of tag expression.\n\nA suitable factorial design is:\n\n\\[\n2\\ \\text{disease states}\n\\times4\\ \\text{cell types}\n\\times R\\ \\text{regions}\n\\times2\\ \\text{sexes}.\n\\]\n\nFor five regions, that is:\n\n\\[\n2\\times4\\times5\\times2=80\n\\]\n\nexperimental strata before biological replication. With six independent animals per stratum:\n\n\\[\n80\\times6=480\n\\]\n\nanimals, which may be impractical. The student should therefore define regions and primary hypotheses in advance and conduct power calculations. Low-abundance cell types or small regions may require pooling, but each independent pool—not each mouse within a pool—is one biological replicate.\n\nRandomization and blinded sample processing should be used. Samples from disease and control animals must be distributed across dissection days, LC–MS batches, columns, and instrument acquisition order.\n\n---\n\n# 6. Obtain region-specific material\n\nGolgiTAG gives **cell-type specificity**, not anatomical specificity by itself. Anatomical specificity is obtained by dissecting the desired region before Golgi-IP.\n\nPossible regions include:\n\n- cerebral cortex;\n- hippocampus;\n- striatum;\n- thalamus;\n- hypothalamus;\n- cerebellum;\n- corpus callosum;\n- substantia nigra;\n- spinal cord.\n\n## 6.1 Dissection\n\nMice should be euthanized rapidly at the same circadian time and under the same feeding conditions. Metabolites are especially sensitive to anesthesia, ischemia, diet, and time of day.\n\nThe brain is removed immediately and placed on an ice-cold dissection surface. Using a brain matrix and an anatomical atlas, each region is isolated reproducibly. Meninges and large blood vessels should be removed.\n\nRegions should not be frozen before native Golgi isolation because freeze–thawing disrupts membranes and releases luminal metabolites. Fresh tissue should be processed immediately.\n\nIf the region is very small, the student may:\n\n- combine matching bilateral regions from the same mouse;\n- pool a predefined number of mice for one biological replicate;\n- use a more sensitive mass spectrometry workflow.\n\nHowever, pooling animals does not increase the statistical \\(n\\). For example, six pools containing three mice each represent:\n\n\\[\nn=6,\\quad \\text{not }n=18.\n\\]\n\n## 6.2 Regional verification\n\nAdjacent tissue sections should be retained for histology. Region identity can be verified with anatomical landmarks and region-specific markers.\n\nThe dissection should be performed in the same way for all genotypes because differences in white-matter content, cell density, or lesion extent can otherwise masquerade as molecular differences.\n\n---\n\n# 7. Rapid immunopurification of cell-specific Golgi\n\nThe published cell-culture Golgi-IP method captures TMEM115-3×HA organelles in approximately 10 minutes. Brain tissue requires optimization, but the principles are the same.\n\n## 7.1 Homogenization\n\nPlace fresh tissue in a prechilled glass Dounce homogenizer containing cold isotonic potassium-supplemented PBS or another validated isotonic organelle buffer.\n\nA typical starting condition is approximately:\n\n\\[\n5\\text{–}10\\ \\mu\\text{L buffer per mg tissue},\n\\]\n\nwith the final ratio empirically optimized.\n\nUse gentle, reproducible Dounce strokes. Excessive homogenization can disrupt Golgi stacks, whereas insufficient homogenization reduces recovery.\n\nA small fraction, for example 2.5–5%, should be retained as the whole-region input.\n\n## 7.2 Low-speed clarification\n\nCentrifuge the homogenate at approximately:\n\n\\[\n1{,}000\\times g,\\quad 2\\ \\text{min},\\quad 4^\\circ\\text{C}.\n\\]\n\nThis removes nuclei, intact cells, and large debris while leaving membrane organelles in the supernatant.\n\nThe supernatant contains Golgi, ER, mitochondria, lysosomes, endosomes, and vesicles. Cell-type and Golgi specificity are introduced by anti-HA capture, not by this centrifugation step.\n\n## 7.3 Anti-HA capture\n\nAdd prewashed anti-HA magnetic beads to the cleared supernatant. A published starting condition is approximately 100 µL of 25% bead slurry per preparation, although the bead amount must be scaled to tissue mass and GolgiTAG abundance.\n\nIncubate:\n\n\\[\n5\\text{–}15\\ \\text{min at }4^\\circ\\text{C}\n\\]\n\nwith gentle rotation.\n\nCollect beads on a magnet for about 30 seconds and rapidly wash them three times with ice-cold isotonic buffer.\n\nThe workflow should remain short because prolonged processing causes:\n\n- metabolite leakage;\n- enzymatic conversion;\n- lipid oxidation;\n- proteolysis;\n- dissociation of peripheral Golgi proteins.\n\nProtease and phosphatase inhibitors can be used for proteomics, but a parallel inhibitor-free or MS-compatible workflow may be preferable for metabolomics because some inhibitor cocktails introduce interfering small molecules. Separate aliquots or matched regional preparations may therefore be needed for the three omics platforms.\n\n---\n\n# 8. Validate Golgi recovery and purity\n\nBefore expensive mass spectrometry, bead-bound material, input, unbound material, and mock IP should be analyzed by immunoblotting.\n\n## 8.1 Expected positive markers\n\n- TMEM115 or HA;\n- GM130/GOLGA2;\n- ACBD3;\n- Golgin-97/GOLGA1;\n- TGN46;\n- MAN2A1.\n\n## 8.2 Contamination markers\n\n| Compartment | Marker |\n|---|---|\n| ER | Calreticulin, calnexin |\n| Mitochondria | TOM20, VDAC, HSP60 |\n| Lysosome | LAMP1, cathepsin B |\n| Endosome | EEA1, RAB5 |\n| Plasma membrane | Na\\(^+\\)/K\\(^+\\)-ATPase |\n| Nucleus | Histone H3, lamin |\n| Cytosol | Tubulin, GAPDH |\n\nFor marker \\(i\\), enrichment is:\n\n\\[\nE_i=\n\\frac{I_{i,\\mathrm{IP}}/I_{\\mathrm{HA,IP}}}\n     {I_{i,\\mathrm{input}}/I_{\\mathrm{HA,input}}},\n\\]\n\nor, if equal protein loading is possible:\n\n\\[\nE_i=\\frac{I_{i,\\mathrm{IP}}}{I_{i,\\mathrm{input}}}.\n\\]\n\nA useful capture-efficiency estimate is:\n\n\\[\n\\text{Capture efficiency}\n=\n\\frac{I_{\\mathrm{Golgi\\ marker,\\ IP}}}\n{I_{\\mathrm{Golgi\\ marker,\\ IP}}+\nI_{\\mathrm{Golgi\\ marker,\\ unbound}}}\n\\times100\\%.\n\\]\n\nThe original Golgi-IP study reported approximately 18% recovery by GM130 measurement in cultured cells; brain-region recovery must be measured independently.\n\nElectron microscopy can determine whether the preparation contains intact ministacks, cisternae, and Golgi-derived vesicles. Golgi-IP should be interpreted as enrichment of Golgi membranes and associated vesicles, not necessarily purification of uniformly intact whole Golgi stacks.\n\n---\n\n# 9. Proteomic measurement\n\n## 9.1 Sample preparation\n\nGolgi-bound proteins can be solubilized from the beads in approximately 2% SDS or another MS-compatible lysis solution.\n\nSuggested workflow:\n\n1. reduce disulfide bonds with DTT or TCEP;\n2. alkylate cysteines with iodoacetamide or chloroacetamide;\n3. perform S-Trap or SP3 cleanup;\n4. digest with Lys-C and trypsin;\n5. desalt peptides;\n6. add indexed retention-time standards;\n7. analyze by nanoLC–MS/MS.\n\nData-independent acquisition, preferably on a high-resolution Orbitrap, is appropriate because it produces fewer missing values than conventional data-dependent acquisition.\n\nTMT multiplexing is an alternative when sample amount is adequate, although ratio compression and batch bridging must be addressed.\n\n## 9.2 Protein quantification\n\nFor protein \\(p\\), cell type \\(c\\), region \\(r\\), and disease state \\(d\\), define normalized abundance:\n\n\\[\nA_{p,c,r,d}\n=\n\\log_2\\left(\n\\frac{\\text{MS intensity}_{p,c,r,d}}\n{\\text{normalization factor}_{c,r,d}}\n\\right).\n\\]\n\nThe disease effect is:\n\n\\[\n\\Delta_{p,c,r}\n=\n\\overline{A}_{p,c,r,\\mathrm{disease}}\n-\n\\overline{A}_{p,c,r,\\mathrm{control}}.\n\\]\n\nThus:\n\n\\[\n\\log_2FC_{p,c,r}=\\Delta_{p,c,r}\n\\]\n\nand:\n\n\\[\nFC_{p,c,r}=2^{\\Delta_{p,c,r}}.\n\\]\n\nFor example, \\(\\log_2FC=1\\) means a twofold increase, whereas \\(\\log_2FC=-1\\) means a twofold decrease.\n\nA protein should be called Golgi-associated only if it is enriched over mock IP:\n\n\\[\n\\log_2\n\\left(\n\\frac{A_{\\mathrm{GolgiTAG\\ IP}}}\n{A_{\\mathrm{mock\\ IP}}}\n\\right)>T\n\\]\n\nwith an appropriate FDR threshold.\n\n---\n\n# 10. Lipidomic measurement\n\nLipids are extracted from a separate bead aliquot using a validated biphasic method such as methyl-tert-butyl ether or chloroform/methanol extraction.\n\nClass-specific isotope-labeled internal standards should be added **before extraction** to measure extraction and ionization efficiency.\n\nImportant Golgi lipid classes include:\n\n- phosphatidylcholine;\n- phosphatidylethanolamine;\n- phosphatidylinositol;\n- phosphatidylserine;\n- sphingomyelin;\n- ceramides;\n- hexosylceramides;\n- dihexosylceramides;\n- gangliosides;\n- cholesterol and cholesteryl esters.\n\nUse reverse-phase C18 LC–MS in positive and negative ion modes. Lipid identities should be assigned using:\n\n- accurate precursor mass;\n- retention time;\n- class-specific fragments;\n- acyl-chain fragments;\n- authentic standards where available.\n\nFor lipid \\(j\\), isotope-dilution quantification is:\n\n\\[\nn_j=\n\\frac{I_j}{I_{\\mathrm{IS}}}\n\\times n_{\\mathrm{IS}}\n\\times RF_j,\n\\]\n\nwhere:\n\n- \\(I_j\\) is analyte peak area;\n- \\(I_{\\mathrm{IS}}\\) is internal-standard peak area;\n- \\(n_{\\mathrm{IS}}\\) is the known amount of internal standard;\n- \\(RF_j\\) is the experimentally determined response factor.\n\nNormalize to a Golgi recovery measure, such as TMEM115-3×HA, GM130, or total Golgi protein:\n\n\\[\n\\text{Normalized lipid abundance}\n=\n\\frac{n_j}{\\text{Golgi recovery metric}}.\n\\]\n\nNormalization only to tissue mass is inadequate because different regions and cell types have different cell abundance and IP efficiency.\n\n---\n\n# 11. Metabolomic measurement\n\nPolar metabolites should be extracted rapidly from another bead aliquot with cold aqueous organic solvent, commonly methanol/acetonitrile/water, containing isotope-labeled standards.\n\nUse HILIC LC–MS because many Golgi metabolites are polar and charged.\n\nParticularly relevant Golgi metabolites include:\n\n- UDP-glucose/UDP-galactose;\n- UDP-GlcNAc/UDP-GalNAc;\n- UDP-glucuronate;\n- GDP-mannose;\n- CMP-sialic acid;\n- phosphocholine;\n- glycerophosphocholine;\n- glutathione.\n\nSome isomeric nucleotide sugars cannot be distinguished by precursor mass alone. Chromatographic separation and authentic standards are required. For example:\n\n\\[\n\\text{UDP-glucose and UDP-galactose}\n\\]\n\nhave the same nominal and exact mass but different structures.\n\nQuantification follows:\n\n\\[\nC_x=\n\\frac{I_x}{I_{\\mathrm{IS}}}\n\\times C_{\\mathrm{IS}}\n\\times RF_x.\n\\]\n\nFor absolute measurements, a calibration curve should be used:\n\n\\[\n\\frac{I_x}{I_{\\mathrm{IS}}}\n=\nmC_x+b,\n\\]\n\nso:\n\n\\[\nC_x=\n\\frac{\\frac{I_x}{I_{\\mathrm{IS}}}-b}{m}.\n\\]\n\nBecause IP does not reliably define the internal Golgi volume, it is usually safer to report:\n\n- amount per IP;\n- amount per unit HA or Golgi marker;\n- amount per milligram of recovered Golgi protein;\n\nrather than claiming an intraluminal molar concentration.\n\n---\n\n# 12. Distinguish Golgi-specific dysregulation from total cellular changes\n\nA disease-associated increase in a Golgi protein may arise from:\n\n1. increased total cellular abundance;\n2. increased transport to or retention in the Golgi;\n3. altered Golgi abundance or size;\n4. improved IP efficiency;\n5. contamination.\n\nTherefore, both IP and input must be measured.\n\nDefine the Golgi partitioning index:\n\n\\[\nP_{i,c,r,d}\n=\n\\log_2\n\\left(\n\\frac{\\text{Golgi-IP abundance}_{i,c,r,d}}\n{\\text{input abundance}_{i,c,r,d}}\n\\right).\n\\]\n\nThe disease-related change in partitioning is:\n\n\\[\n\\Delta P_{i,c,r}\n=\nP_{i,c,r,\\mathrm{disease}}\n-\nP_{i,c,r,\\mathrm{control}}.\n\\]\n\nInterpretation:\n\n- IP increased and input increased similarly: likely total-expression change;\n- IP increased while input is unchanged: altered Golgi localization or retention;\n- input increased but IP does not: reduced Golgi partitioning;\n- all Golgi markers increase together: possible increased Golgi mass or better recovery;\n- analyte increases only in mock IP: nonspecific background rather than Golgi enrichment.\n\n---\n\n# 13. Statistical analysis\n\nA mixed-effects model is appropriate:\n\n\\[\nY=\n\\beta_0+\n\\beta_1D+\n\\beta_2C+\n\\beta_3R+\n\\beta_4S+\n\\beta_5(D\\times C)+\n\\beta_6(D\\times R)+\n\\beta_7(C\\times R)+\n\\beta_8(D\\times C\\times R)\n+u_{\\mathrm{litter}}+\nu_{\\mathrm{batch}}+\n\\epsilon,\n\\]\n\nwhere:\n\n- \\(D\\) = disease state;\n- \\(C\\) = cell type;\n- \\(R\\) = brain region;\n- \\(S\\) = sex;\n- \\(u_{\\mathrm{litter}}\\) = random litter effect;\n- \\(u_{\\mathrm{batch}}\\) = random processing or MS-batch effect.\n\nThe interaction:\n\n\\[\nD\\times C\n\\]\n\ntests whether the disease effect is cell-type-specific.\n\nThe interaction:\n\n\\[\nD\\times C\\times R\n\\]\n\ntests whether a disease effect is specific to both a cell type and anatomical region.\n\nBecause thousands of analytes are tested, \\(P\\)-values must be adjusted, usually with Benjamini–Hochberg:\n\n\\[\nq_i=\n\\min_{j\\geq i}\n\\left(\n\\frac{m}{j}p_{(j)}\n\\right),\n\\]\n\nwhere \\(m\\) is the number of tests and \\(p_{(j)}\\) is the \\(j\\)-th ordered \\(P\\)-value.\n\nA practical discovery criterion might be:\n\n\\[\n|\\log_2FC|\\geq 0.58\n\\]\n\nfor at least a 1.5-fold change, together with:\n\n\\[\nq<0.05.\n\\]\n\nEffect size, confidence intervals, reproducibility, and Golgi enrichment should all be considered; an arbitrary fold cutoff alone is insufficient.\n\n---\n\n# 14. Orthogonal validation\n\nSelected findings should be validated by methods independent of discovery MS.\n\n### Proteins\n\n- immunoblotting of Golgi-IP and input;\n- immunofluorescence colocalization with Golgi markers;\n- targeted PRM or SRM mass spectrometry;\n- enzyme assays for Golgi glycosyltransferases;\n- glycoproteomics to test functional consequences.\n\n### Lipids\n\n- targeted LC–MS/MS with authentic standards;\n- thin-layer chromatography for abundant classes;\n- imaging mass spectrometry where spatial information is required;\n- fluorescent lipid probes, with caution because they may perturb trafficking.\n\n### Metabolites\n\n- targeted isotope-dilution LC–MS;\n- authentic-standard retention times;\n- MS/MS spectral matching;\n- stable-isotope tracing, such as \\(^{13}\\)C-glucose or \\(^{13}\\)C-glutamine, to distinguish altered abundance from altered flux.\n\nFor example, the fractional labeling of metabolite \\(M\\) is:\n\n\\[\nf_{\\mathrm{labeled}}\n=\n\\frac{\\sum_{k=1}^{n}I_{M+k}}\n{\\sum_{k=0}^{n}I_{M+k}},\n\\]\n\nafter correcting for natural isotope abundance.\n\n---\n\n# 15. Important limitations\n\n1. **Cre specificity is not absolute.** Each driver must be validated in the disease condition, because injury can change promoter activity.\n2. **TMEM115-3×HA may perturb Golgi physiology.** Expression level and Golgi morphology must be checked.\n3. **Golgi-IP captures mixed Golgi material.** It may include intact cisternae, fragmented stacks, and Golgi-derived transport vesicles.\n4. **It does not resolve cis-, medial-, and trans-Golgi compartments.** Separate compartment-specific baits would be required for that question.\n5. **Small regions may not provide sufficient material.** Pooling may be necessary but reduces animal-level resolution.\n6. **Metabolites can leak or turn over during processing.** Dissection and purification must be rapid, cold, and identical across groups.\n7. **Relative abundance is not the same as intraluminal concentration.** Golgi volume is generally unknown.\n8. **Cell abundance may change in disease.** Normalization to HA or Golgi recovery and histological cell counts is required.\n9. **Microglial isolation is especially sensitive to inflammation.** Cx3cr1-driven labeling can include infiltrating macrophages.\n10. **Anatomical resolution comes from dissection, not the tag.** Whole-brain Golgi-IP cannot identify where a change occurred.\n\n---\n\n## Final experimental genotypes\n\nThe four principal disease cohorts would be:\n\n\\[\n\\begin{aligned}\n&\\textbf{Astrocytes: } \n\\text{Disease};\\text{Aldh1l1-CreERT2};\n\\text{Rosa26}^{LSL-TMEM115-3HA/+}\\\\\n&\\textbf{Microglia: } \n\\text{Disease};\\text{Tmem119-CreERT2 or Cx3cr1-CreERT2};\n\\text{Rosa26}^{LSL-TMEM115-3HA/+}\\\\\n&\\textbf{Oligodendrocytes: } \n\\text{Disease};\\text{Plp1-CreERT2 or Olig2-Cre};\n\\text{Rosa26}^{LSL-TMEM115-3HA/+}\\\\\n&\\textbf{Neurons: } \n\\text{Disease};\\text{Syn1-Cre};\n\\text{Rosa26}^{LSL-TMEM115-3HA/+}.\n\\end{aligned}\n\\]\n\nMatched disease-free littermates with the same Cre and GolgiTAG alleles are the primary controls. Cre-negative mice provide mock-IP controls.\n\nIn summary, the student would combine **Cre-dependent genetic tagging, anatomical microdissection, rapid native Golgi immunopurification, and quantitative multi-omics**. Comparing Golgi-IP with both mock IP and whole-region input makes it possible to identify proteins, lipids, and metabolites that are genuinely dysregulated in the Golgi of a particular cell type and brain region, rather than merely changed in the tissue as a whole.\n\n### Key methodological sources\n\n- [Golgi-IP: TMEM115-3×HA purification and multimodal Golgi analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC10193996/)\n- [Cell-type-specific organelle tagging in neurons, astrocytes, oligodendrocytes, and microglia](https://pmc.ncbi.nlm.nih.gov/articles/PMC11507716/)\n- [Aldh1l1-CreERT2 targeting of adult astrocytes](https://pmc.ncbi.nlm.nih.gov/articles/PMC5265728/)",
+      "ground_truth": "Points: 0.25, Item: Answer includes Syn1 as an example of neuron Cre.\nPoints: 0.5, Item: Answer mentions an example of a Golgi Tag such as Tmem115-3XHA.\nPoints: 1.0, Item: Answer mentions Golgi immunopurification as the main method to pull down Golgi from specific cell types from the brain.\nPoints: 0.25, Item: Answer mentions lipidomics as a method to identify lipids in cell type specific golgi regions.\nPoints: 0.25, Item: Answer mentions metabolomics as a method to identify metabolites in cell type specific golgi regions.\nPoints: 0.25, Item: Answer mentions proteomics as a method to identify proteins in cell type specific golgi regions. This should only score when proteomics is mentioned under measuring of golgi proteins from specific cell types.\nPoints: 1.0, Item: Answer mentions that other non golgi organelle markers should be blotted for or measured to confirm no contamination during Golgi purification ocurred.\nPoints: 0.25, Item: Answer mentions that specific astrocyte Cre mice should be obtained and gives an example.\nPoints: 0.25, Item: Answer mentions that specific microglia Cre mice should be obtained and gives an example.\nPoints: 0.25, Item: Answer mentions that specific neuron Cre mice should be obtained and gives an example.\nPoints: 0.25, Item: Answer mentions that specific oligodendrocyte Cre mice should be obtained and gives an example.\nPoints: 1.0, Item: Answer mentions that the first thing to do is to generate Golgi Tag reporter mice by crossing the Reporter mouse to the Golgi Tag mouse.\nPoints: 1.0, Item: Answer mentions that triple transgenic mice will be generated.\nPoints: 1.0, Item: Answer specifically states that the \"Reporter-Golgi tag mouse\" should be crossed with the specific cre mice to obtain the cell type specific Golgi mice to triple transgenic mice. Answer is wrong if \"Reporter-Golgi mouse\" is not included.\nPoints: 0.5, Item: Answer states that an immunofluorescence assay can be used to confirm the presence of the reporter.\nPoints: 1.0, Item: Answer states that for Golgi content to be measured, their transgenic mice must have the Golgi Tag after generation.\nPoints: 0.5, Item: Answer states that reporter mice must be obtained and gives an example.\nPoints: 0.5, Item: Answer states that western blot and other technique(s) can be used to confirm presence of the \"Golgi tag\". Tag must be part of answer.",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_8rmCHIS62Y7RIsl3PosvOwyF",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "cell type specific Golgi proteomics lipidomics metabolomics mice GolgiTag Cre astrocytes microglia oligodendrocytes neurons"
+                    }
+                  }
+                },
+                {
+                  "id": "call_gi6DE1ZBC3cYB5PjWVUF0MoD",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "Golgi-IP mice TMEM115 3xHA Cre dependent cell type specific Golgi immunoprecipitation"
+                    }
+                  }
+                },
+                {
+                  "id": "call_DLHQR7glmOjR4JmNEwuj7bdA",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "mouse cell type specific Golgi immunoprecipitation astrocyte microglia neuron oligodendrocyte Golgi proteome"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 16580.795242975,
+              "env_action_ms": 5324.647886038292,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "Context: Certain diseases arise due to cell type-specific defects, mutation, or dysregulation of proteins, metabolites, and lipids.\nQuestion: A student was interested in studying specific Golgi proteins, lipids, and metabolites that are unregulated specifically in astrocytes (a), microglia (b), oligodendrocytes (c), and neurons (d) in a mouse model. Describe in detail how the student will generate these mice and measure these contents in the specific regions.\n\nThink step by step and solve the problem below. In your answer, you should include all intermediate derivations, formulas, important steps, and justifications for how you arrived at your answer. Be as detailed as possible in your response.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_8rmCHIS62Y7RIsl3PosvOwyF",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"cell type specific Golgi proteomics lipidomics metabolomics mice GolgiTag Cre astrocytes microglia oligodendrocytes neurons\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Cell-type resolved protein atlas of brain lysosomes ...\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S0092867425014254\", \"snippet\": \"by A Ghoochani · 2026 · Cited by 21 — Here, we report a quantitative protein atlas of lysosomes from mouse neurons, astrocytes, oligodendrocytes, and microglia.\", \"position\": 1}, {\"title\": \"Cell-Type Resolved Protein Atlas of Brain Lysosomes ... - PMC\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11507716/\", \"snippet\": \"by A Ghoochani · 2024 · Cited by 21 — To isolate intact lysosomes from the four major brain cell types—neurons, astrocytes, oligodendrocytes, and microglia, we utilized our transgenic mouse model ...\", \"position\": 2}, {\"title\": \"Lipidome and proteome of astrocyte and microglia ApoE ...\", \"link\": \"https://www.jlr.org/article/S0022-2275(26)00026-X/fulltext\", \"snippet\": \"by MR Strickland · 2026 · Cited by 3 — Proteomics revealed that astrocyte ApoE lipoproteins were enriched in proteins involved in glucose metabolism and acute phase response.\", \"position\": 3}, {\"title\": \"Endolysosomal processing of neuron-derived signaling ...\", \"link\": \"https://www.nature.com/articles/s41467-025-60402-3\", \"snippet\": \"by JN Bhupana · 2025 · Cited by 11 — During neuronal stress, lipids are transferred from neurons to astrocytes, stored in lipid droplets (LDs). Microglia exhibit high catabolic ...\", \"position\": 4}, {\"title\": \"Lipid profiles of neurons & glia cells\", \"link\": \"https://www.lipotype.com/lipidomics-applications/lipids-of-neurons-glia-cells/?srsltid=AfmBOord7th1QvjDeX7-jqM2Nn_i7eLNHGxv-H0VF3WwWxcu7DqDnDVo\", \"snippet\": \"They applied lipidomics analysis to differentiate the lipid composition of neurons and different glia cell types, including astrocytes, oligodendrocytes, and ...\", \"position\": 5}, {\"title\": \"Metabolic Enzyme Alterations and Astrocyte Dysfunction in ...\", \"link\": \"https://www.mcponline.org/article/S1535-9476(21)00152-3/fulltext\", \"snippet\": \"by MR Heaven · 2022 · Cited by 17 — This study also revealed that GFAPTg;Gfap+/R236H mice exhibit changes in other cell types beyond astrocytes, including Ugt8 deficits in oligodendrocytes and ...\", \"position\": 6}, {\"title\": \"A Transcriptome Database for Astrocytes, Neurons, and ...\", \"link\": \"https://medica-musc.researchcommons.org/cgi/viewcontent.cgi?article=1145&context=facarticles\", \"snippet\": \"by JD Cahoy · 2008 · Cited by 3826 — The top 40 cell-type-specific genes expressed by astrocytes (green bar), neurons (yellow bar), and oligo- dendrocytes (red bar) are depicted.\", \"position\": 7}, {\"title\": \"Golgi-IP, a novel tool for multimodal analysis of ...\", \"link\": \"https://parkinsonsroadmap.org/report/golgi-ip-a-novel-tool-for-multimodal-analysis-of-golgi-molecular-content/\", \"snippet\": \"Using high-resolution mass spectrometry, we demonstrate that our approach allows the unbiased characterization of the Golgi proteome, metabolome, and lipidome.\", \"position\": 8}, {\"title\": \"Brain cell type specific proteomics approach to discover ...\", \"link\": \"https://www.frontiersin.org/journals/molecular-neuroscience/articles/10.3389/fnmol.2023.1215425/full\", \"snippet\": \"by M Sangster · 2023 · Cited by 9 — Here, we set out to reconstitute the proteomic profiles of whole cortical tissue and freshly isolated neurons, neural stem cells, oligodendrocytes, microglia, ...\", \"position\": 9}], \"relatedSearches\": [{\"query\": \"LysoTag mice\"}, {\"query\": \"SLC45A1\"}, {\"query\": \"Monther Abu-Remaileh\"}, {\"query\": \"Monther abu remaileh google scholar\"}, {\"query\": \"Human protein Atlas\"}, {\"query\": \"Structure of the lysosomal kicstor gator1 samtor nutrient sensing supercomplex\"}, {\"query\": \"Lysosomal proteomics\"}, {\"query\": \"CLN3 is required for the clearance of glycerophosphodiesters from lysosomes\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_gi6DE1ZBC3cYB5PjWVUF0MoD",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"Golgi-IP mice TMEM115 3xHA Cre dependent cell type specific Golgi immunoprecipitation\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Golgi-IP, a novel tool for multimodal analysis of Golgi molecular content\", \"link\": \"https://parkinsonsroadmap.org/report/golgi-ip-a-novel-tool-for-multimodal-analysis-of-golgi-molecular-content/\", \"snippet\": \"The authors develop a method for the rapid capture of intact Golgi via Golgi immunoprecipitation. Using high-resolution mass spectrometry, the approach ...\", \"position\": 1}, {\"title\": \"Golgi-IP, a tool for multimodal analysis of Golgi molecular content - PMC\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10193996/\", \"snippet\": \"Although the exact function of TMEM115 is not known, it interacts with the conserved oligomeric Golgi complex that is essential for the localization of Golgi- ...\", \"position\": 2}, {\"title\": \"Golgi-IP, a novel tool for multimodal analysis of Golgi molecular content\", \"link\": \"https://www.biorxiv.org/content/10.1101/2022.11.22.517583v1\", \"snippet\": \"By fusing the Golgi resident protein TMEM115 to three tandem HA epitopes (GolgiTAG), we purified the Golgi using Golgi-IP with minimal ...\", \"date\": \"Nov 23, 2022\", \"position\": 3}, {\"title\": \"[PDF] Introducing GolgiTAG to Cells and Immunoprecipitation of Golgi V.1\", \"link\": \"https://www.protocols.io/view/introducing-golgitag-to-cells-and-immunoprecipitat-6qpvrdjrogmk/v1.pdf\", \"snippet\": \"This method relies on the immunoprecipitation, in phosphate buffer, of HA tagged integral membrane protein of the Golgi complex, TMEM115.\", \"date\": \"Jul 13, 2022\", \"position\": 4}, {\"title\": \"Summary-Paper 52 - Sardana Lab - Cornell University\", \"link\": \"https://sardanalab.vet.cornell.edu/blog/paper52\", \"snippet\": \"Golgi-IP, a tool for multimodal analysis of Golgi molecular content. Bait used: uncharacterized Golgi membrane protein TMEM115-3xHA (yeast homolog YOL107W).\", \"position\": 5}, {\"title\": \"Proteomic data reported in doi.org/10.1073/pnas.2219953120 ...\", \"link\": \"https://parkinsonsroadmap.org/report/proteomic-data-reported-in-doi-org-10-1073-pnas-2219953120-golgi-ip-a-tool-for-multimodal-analysis-of-golgi-molecular-content/\", \"snippet\": \"The authors develop a method for the rapid capture of intact Golgi via Golgi immunoprecipitation. ... HEK293 TMEM115-3xHA GolgiTAG (CVCL_C8A6). Cell line ...\", \"position\": 6}, {\"title\": \"[PDF] Introducing GolgiTAG to Cells and Immunoprecipitation of Golgi V.2\", \"link\": \"https://www.researchgate.net/publication/375017806_Introducing_GolgiTAG_to_Cells_and_Immunoprecipitation_of_Golgi_v2/fulltext/653baec30426ef6369e35505/Introducing-GolgiTAG-to-Cells-and-Immunoprecipitation-of-Golgi-v2.pdf\", \"snippet\": \"This method relies on the immunoprecipitation, in phosphate buffer, of HA-tagged integral membrane protein of the Golgi complex, TMEM115.\", \"date\": \"Oct 25, 2023\", \"position\": 7}, {\"title\": \"TMEM115 is an integral membrane protein of the Golgi complex ... - PMC\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4077589/\", \"snippet\": \"TMEM115 is enriched in the Golgi cisternae. Co-immunoprecipitation and in vitro binding experiments reveals that TMEM115 interacts with the COG complex, and ...\", \"position\": 8}, {\"title\": \"TMEM115 gene Transmembrane Protein 115 - GeneCards\", \"link\": \"https://www.genecards.org/card/TMEM115\", \"snippet\": \"TMEM115 encodes a transmembrane protein that functions in retrograde vesicle-mediated transport from the Golgi apparatus to the endoplasmic reticulum.\", \"position\": 9}, {\"title\": \"[PDF] Cell Type-Specific Manipulation with GFP-Dependent Cre Recombinase\", \"link\": \"https://dash.harvard.edu/bitstreams/7312037d-d4b1-6bd4-e053-0100007fdf3b/download\", \"snippet\": \"Here we report the creation of a method that exploits. GFP for gene manipulation, Cre Recombinase Dependent on GFP (CRE-DOG), a split component system that uses ...\", \"position\": 10}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_DLHQR7glmOjR4JmNEwuj7bdA",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"mouse cell type specific Golgi immunoprecipitation astrocyte microglia neuron oligodendrocyte Golgi proteome\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Cell type-specific biotin labeling in vivo resolves regional ...\", \"link\": \"https://www.nature.com/articles/s41467-022-30623-x\", \"snippet\": \"by S Rayaprolu · 2022 · Cited by 118 — Cell type-specific biotin labeling in vivo resolves regional neuronal and astrocyte proteomic differences in mouse brain. We describe a mouse ...\", \"position\": 1}, {\"title\": \"Cell type– and brain region–resolved mouse brain proteome\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7116867/\", \"snippet\": \"by K Sharma · 2015 · Cited by 932 — We started with primary cell culture and confirmed the intact morphology and purity of cultured oligodendrocytes, astrocytes, microglia, cortical and cerebellar ...\", \"position\": 2}, {\"title\": \"Human neural cell type‐specific extracellular vesicle ...\", \"link\": \"https://isevjournals.onlinelibrary.wiley.com/doi/10.1002/jev2.12183\", \"snippet\": \"Novel cell type-specific EV protein markers were then identified for the excitatory neurons (ATP1A3, NCAM1), astrocytes (LRP1, ITGA6), microglia ...\", \"date\": \"Jan 13, 2022\", \"position\": 3}, {\"title\": \"The glial cell-specific proteome\", \"link\": \"https://www.proteinatlas.org/humanproteome/single+cell/single+cell+type/glial+cells\", \"snippet\": \"The analysis includes several glial cell types, including astrocytes and microglia where both cell type shapes include a portion of neuropil (mix of neuronal ...\", \"position\": 4}, {\"title\": \"Cell-type Specific Extracellular Vesicles in Mouse Brain\", \"link\": \"https://www.biorxiv.org/content/10.64898/2025.12.12.693760v1.full-text\", \"snippet\": \"Our study provides a detailed comparative proteomic characterization of brain cell-type specific EVs,\", \"date\": \"Dec 14, 2025\", \"position\": 5}, {\"title\": \"Human iPSC-derived glial cells\", \"link\": \"https://www.bit.bio/products/glial-cells\", \"snippet\": \"We offer iPSC-derived human glial cells, including astrocytes, microglia, oligodendrocytes, and associated precursor cells for research and drug discovery.\", \"position\": 6}, {\"title\": \"Ch. 8: Organization of Cell Types | McGovern Medical School\", \"link\": \"https://med.uth.edu/nba/nso/s1_cellular-molecular/ch-8-organization-of-cell-types/\", \"snippet\": \"These have been further sub-categorized into Golgi type II cells that are small neurons, usually interneurons, and Golgi type I cells that are large multipolar ...\", \"position\": 7}, {\"title\": \"The Golgi Outpost Protein TPPP Nucleates Microtubules ...\", \"link\": \"https://www.cell.com/cell/fulltext/S0092-8674(19)30913-4\", \"snippet\": \"by M Fu · 2019 · Cited by 151 — Here, we show that oligodendrocytes contain Golgi outposts, an organelle that can function as an acentrosomal microtubule-organizing center ( ...\", \"position\": 8}, {\"title\": \"Glia derives from the greek word for glue, but in reality they do ...\", \"link\": \"https://www.instagram.com/reel/DWrbzBEANti/\", \"snippet\": \"Glia derives from the greek word for glue, but in reality they do so much more than provide structural support.\", \"date\": \"4 months ago\", \"position\": 9}], \"relatedSearches\": [{\"query\": \"Astrocyte and neuron subproteomes and obsessive compulsive disorder mechanisms\"}, {\"query\": \"Tubroid\"}, {\"query\": \"miniTurboID\"}, {\"query\": \"Turnoid\"}, {\"query\": \"Chemico genetic discovery of astrocytic control of inhibition in vivo\"}, {\"query\": \"Turboid bacteria\"}, {\"query\": \"TurboID-based proximity labeling\"}, {\"query\": \"TurboID assay\"}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:27:47.889967+08:00",
+            "finished_at": "2026-08-17 15:31:15.167504+08:00"
+          },
+          {
+            "step_id": 2,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_RBTTSBBcDdqqsXDvkizIM3SD",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10193996/",
+                      "goal": "Extract exact GolgiTAG construct, Golgi-IP protocol, buffers, timing, validation, proteomics metabolomics lipidomics methods and limitations."
+                    }
+                  }
+                },
+                {
+                  "id": "call_Dkd3DkMS7ZONO9v0d66LdX64",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11507716/",
+                      "goal": "Extract strategy for Cre-dependent organelle-tag mouse generation and four brain-cell-specific Cre lines for neurons astrocytes oligodendrocytes microglia, including controls and brain region isolation."
+                    }
+                  }
+                },
+                {
+                  "id": "call_tF9N6ZZRDOW3xVBExwlRYcP1",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "Cre driver lines astrocyte Aldh1l1-CreERT2 microglia Cx3cr1-CreERT2 oligodendrocyte Plp1-CreERT2 neuron Syn1-Cre mouse specificity"
+                    }
+                  }
+                },
+                {
+                  "id": "call_egOHeFoKHdQcJbNKLHFuC7kU",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "Rosa26 LSL GolgiTag mouse TMEM115 3HA Cre dependent"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 10887.277635978535,
+              "env_action_ms": 108073.46776500344,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_RBTTSBBcDdqqsXDvkizIM3SD",
+                "name": "visit",
+                "content": "The useful information in https://pmc.ncbi.nlm.nih.gov/articles/PMC10193996/ for user goal Extract exact GolgiTAG construct, Golgi-IP protocol, buffers, timing, validation, proteomics metabolomics lipidomics methods and limitations. as follows: \n\nEvidence in page: \n{'GolgiTAG_construct': {'extracted_details': ['GolgiTAG is human TMEM115 fused at its C terminus to three tandem HA epitopes: TMEM115-3×HA.', 'TMEM115 is a Golgi-specific integral membrane protein whose N and C termini face the cytoplasm; therefore, the C-terminal 3×HA tag is cytoplasmically accessible for anti-HA capture.', 'The construct was expressed stably in HEK293 cells by viral transfection, followed by puromycin selection.', 'The control line expressed the empty backbone retaining the puromycin-resistance region and 3×HA peptide, designated ControlTAG.', 'Endogenous TMEM115 was estimated at approximately 80,000 copies per HEK293 cell.'], 'original_context': ['To develop an analogous approach to isolate intact Golgi, we generated a fusion protein comprised of the Golgi-specific transmembrane protein, TMEM115 (21, 22), whose N- and C-termini face the cytoplasm, fused to three tandem HA-epitopes at its C terminus (TMEM115-3×HA; referred to as GolgiTAG) (Fig. 1A). Although the exact function of TMEM115 is not known, it interacts with the conserved oligomeric Golgi complex that is essential for the localization of Golgi-resident enzymes and the tethering of transport vesicles to the Golgi (23). Endogenous TMEM115 has an estimated copy number of ~80,000 in HEK293 cells (Methods).', 'To immunopurify the Golgi from human cells, we generated human embryonic kidney cells (HEK293) stably expressing the GolgiTAG (Fig. 1 A and B). As a control, we generated HEK293 cells stably expressing the empty backbone vector used to express the GolgiTAG, which retains the region encoding for the puromycin resistance and the 3×HA peptide (ControlTAG).', 'HEK293 cells (The American Type Culture Collection (ATCC). Cat# CRL-1573, RRID:CVCL_0045) were virally transfected with constructs expressing either TMEM115-3×HA (GolgiTAG) or 3×HA (ControlTAG) and positive cells were selected in a puromycin-selection media.']}, 'Golgi_IP_protocol': {'stepwise_protocol': ['Grow stable GolgiTAG or ControlTAG HEK293 cells in 15-cm dishes to 100% confluency.', 'Resuspend cells in 1 mL cold isotonic potassium-supplemented phosphate-buffered saline, abbreviated KPBS.', 'Homogenize using a glass Dounce homogenizer. The figure legend specifies 25 upward/downward strokes; approximately 55% of cells were lysed under this condition.', 'Clear the homogenate at 1,000 × g for 2 min at 4 °C.', 'Collect the organelle-containing supernatant and transfer it to a clean 1.5-mL Eppendorf tube containing 100 µL of a 25% slurry of anti-HA magnetic beads, Thermo Fisher Cat. 88837.', 'Incubate at 4 °C for 5 min with constant gentle shaking.', 'Place the tube on a magnet for 30 s and remove the supernatant.', 'Wash the bead-bound material three times with cold KPBS.', 'Resuspend the beads in a solubilization buffer appropriate to the downstream proteomic, metabolomic, lipidomic, imaging, or flow-cytometric application.', 'The optimized procedure takes approximately 10 min from live cells to isolated Golgi.'], 'original_context': ['After validating the localization of the GolgiTAG, we next homogenized GolgiTAG and ControlTAG HEK293 cells in isotonic potassium-supplemented phosphate-buffer saline (KPBS) and performed an anti-HA immunoprecipitation of the Golgi using magnetic beads (Fig. 1D and Methods). We estimated that approximately 55% of HEK293 cells were homogenized after 25 strokes in a Glass Dounce homogenizer (Fig. 1E). To minimize the leakage of metabolites and the degradation of labile content, the Golgi-IP was optimized to take ~10 min to isolate Golgi, starting with live cells.', 'GolgiTAG cells from a 15-cm diameter dish were resuspended in 1 mL KPBS and the number of cells was determined using a cell counter. The cells were then homogenized in glass Douncer with 25 upward/downward strokes and the total number of the remaining cells was counted.', 'Cells stably expressing GolgiTAG or ControlTAG cultured in 15 cm diameter dishes to 100% confluency were homogenized in KPBS using glass Dounce homogenizer. Homogenates were cleared of debris by centrifugation at 1,000 × g for 2 min at 4 °C. The supernatant which contains cellular organelles was collected and transferred to a clean 1.5 mL Eppendorf tube containing 100 µL of 25% slurry of anti-HA magnetic bead (Thermo Fisher. Cat# 88837). The mixture was incubated at 4 °C for 5 min ensuring constant gentle shaking. After incubation, the tube containing the mixture was placed on a magnet for 30 s and the supernatant was removed. The beads were washed 3 times with cold KPBS and then resuspended in a solubilization buffer depending on downstream application.'], 'protocol_links': ['Stable lines and Golgi-IP: 10.17504/protocols.io.6qpvrdjrogmk/v1', 'Post-IP flow cytometry: 10.17504/protocols.io.e6nvwk1d2vmk/v1', 'Immunofluorescence: 10.17504/protocols.io.q26g74qpkgwz/v1', 'TEM preparation: 10.17504/protocols.io.x54v9y9nqg3e/v1']}, 'buffers_and_reagents': {'reported_on_page': ['KPBS: described only as isotonic potassium-supplemented phosphate-buffered saline. The webpage does not provide its component concentrations or pH.', 'Anti-HA magnetic beads: Thermo Fisher Cat. 88837, used as 100 µL of a 25% slurry.', 'Proteomics solubilization buffer: 2% (w/v) sodium dodecyl sulfate, SDS.', 'GolgiTracker validation: 5 µM BODIPY FL C5-Ceramide for 30 min at 37 °C; DMSO was the vehicle control.', 'Immunofluorescence perturbation: 30 µM nocodazole for 1 h at 37 °C.', 'TEM: bead-bound samples were fixed and embedded in Durcupan resin, Sigma Cat. 44611, sectioned, and contrasted with aqueous uranyl acetate and Reynolds lead citrate.', 'Metabolomics used isotopically labeled amino acids for internal standardization.'], 'not_reported_on_page': ['Exact KPBS formulation, concentrations, and pH.', 'Cell-detachment and initial wash details.', 'The identities and compositions of downstream metabolite and lipid extraction or solubilization buffers.', 'Wash volumes and durations.', 'Detailed LC gradients, flow rates, injection volumes, source settings, mass ranges, collision energies, and complete database-search parameters.']}, 'timing': {'reported_times': ['Approximately 10 min total from live cells to isolated Golgi.', 'Dounce homogenization: 25 upward/downward strokes; no elapsed time stated.', 'Debris-clearing centrifugation: 2 min at 1,000 × g and 4 °C.', 'Anti-HA capture: 5 min at 4 °C with gentle shaking.', 'Magnetic separation: 30 s.', 'Three cold-KPBS washes; wash duration not stated.', 'GolgiTracker pretreatment: 30 min at 37 °C.', 'Nocodazole treatment: 1 h at 37 °C.', 'HeLa transfection for localization assays: 24 h; primary- and secondary-antibody incubations were each 1 h at room temperature.']}, 'validation': {'localization_and_morphology': ['Immunofluorescence showed GolgiTAG colocalization with ACBD3, GM130/GOLGA2, and Golgin97/GOLGA1, representing Golgi cisternae, cis-Golgi network, and trans-Golgi network markers.', 'GolgiTAG expression did not cause visible Golgi fragmentation.'], 'purity_and_specificity': ['Golgi proteins GM130, GOLGIN97, and ACBD3 were enriched in GolgiTAG immunoprecipitates.', 'Markers of ER, mitochondria, cytosol, and lysosomes—calreticulin, HSP60, tubulin, and LAMP1—were depleted.', 'ControlTAG immunoprecipitates showed no corresponding enrichment.', 'The immunoblot result was reproduced in three independent biological experiments performed on different days.'], 'intactness_and_capture_efficiency': ['GolgiTracker was retained in GolgiTAG-derived immunoprecipitates but not ControlTAG immunoprecipitates, supporting retention of Golgi-associated lipid/metabolite content.', 'Flow cytometry recorded 50,000 events per sample and analyzed bead-associated FITC 530-nm fluorescence.', 'Quantification of GM130 indicated an approximately 18% Golgi-IP efficiency.', 'TEM showed cisternae-like structures, vesicle-like structures, and at least one intact Golgi ministack.'], 'omics_level_validation': ['Proteomic principal-component and correlation analyses separated GolgiTAG IPs from ControlTAG IPs and whole-cell samples.', 'Expression of TMEM115-3×HA did not produce major changes in the global cellular proteome, including UPR, CHOP, and ISR-associated proteins.', 'Golgi proteins were more enriched than verified lysosomal, endosomal, mitochondrial, ribosomal, and nuclear proteins.', 'The abundant cytosolic metabolite lactate was not enriched in GolgiTAG IPs.', 'Whole-cell levels of enriched UDP species were similar in GolgiTAG and ControlTAG cells, indicating that enrichment was compartment-specific rather than caused by altered total abundance.', 'In SLC35A2-knockout cells, Golgi UDP-hexose decreased while whole-cell UDP-hexose did not; re-expression of wild-type SLC35A2 rescued the Golgi pool.'], 'original_context': ['Immunofluorescence microscopy confirmed that the GolgiTAG colocalizes with markers of the Golgi cisternae (ACBD3), cis-Golgi network (GM130/GOLGA2), and the trans-Golgi network (Golgin97/GOLGA1) (Fig. 1C). Of importance, the expression of the tag did not cause Golgi fragmentation.', 'Immunoblot analyses of the bead-bound fraction revealed that GM130, GOLGIN97, and ACBD3 Golgi proteins were enriched in the immunoprecipitates (IPs) from GolgiTAG cells compared to markers for ER (calreticulin), mitochondria (HSP60), cytosol (tubulin), and lysosomes (LAMP1), which were depleted. No enrichment was observed in IPs from ControlTAG cells. Similar results were obtained in 3 independent experiments.', 'We determined the efficiency of the Golgi-IP to be around 18%, by quantifying immunoprecipitation of the Golgi protein GM130.', 'Finally, representative transmission electron micrographs of the bound fraction showed that our preparation contained a mixture of cisternae-like structures likely from disrupted ministacks and some vesicle-like structures, that are possibly Golgi ministacks and/or vesicles derived from the Golgi. An intact Golgi ministack is also shown.']}, 'proteomics_methods_and_results': {'methods': ['Samples: whole-cell lysates and GolgiTAG or ControlTAG anti-HA immunoprecipitates; n = 6.', 'Bead slurry was solubilized in 2% (w/v) SDS.', \"Proteins underwent S-Trap-assisted on-column tryptic digestion; the webpage renders this once as 'S-Tap-assisted'.\", 'Peptides were analyzed using an Orbitrap Exploris 480 mass spectrometer with a 50-cm C18 column.', 'Experimental samples were acquired in data-independent acquisition mode using variable isolation-window schemes.', 'A pooled peptide digest was deeply fractionated and analyzed in data-dependent acquisition mode to generate a spectral library.', 'Raw data were processed in Spectronaut against a human UniProt database; output tables were analyzed and visualized in Perseus.', 'Detailed protocols: 10.17504/protocols.io.bs3tngnn and 10.17504/protocols.io.kxygxzrokv8j/v1.'], 'analysis_and_results': ['Approximately 7,000 proteins were detected.', 'A curated reference list contained 1,363 previously annotated Golgi proteins.', 'GolgiTAG IP versus ControlTAG IP: 527 proteins were at least twofold enriched with an adjusted P value based on a 1% permutation-based FDR; 360 were previously reported Golgi-associated proteins and 167 were not in the curated Golgi list.', 'GolgiTAG IP versus GolgiTAG whole-cell lysate: 463 proteins met at least twofold enrichment and the 1% permutation-based FDR criterion.', 'Of 115 predicted secretory proteins with signal peptides, 83 were enriched and 32 were detected but not enriched.', 'Examples included ACBD3 5.3-fold, GM130/GOLGA2 7.8-fold, Golgin-97/GOLGA1 7.5-fold, B3GALT6 13.1-fold, SDF4 11.2-fold, GOLGA4 4.9-fold, Rab29 1.8-fold, Rab1B 2.7-fold, MAN2A1 8.9-fold, MAN2A2 10.9-fold, and FAM20C 5.7-fold.', 'Localization follow-up supported SLC39A9/ZIP9, TM9SF1, KIAA2013, and CCDC126 as Golgi-associated proteins. DIPK1A, C5orf22, TMEM219, and ABHD13 did not strongly colocalize with GCC185 in the overexpression assay.']}, 'metabolomics_methods_and_results': {'methods': ['Polar metabolites were profiled by LC/MS using a pHILIC column and an ID-X Tribrid mass spectrometer.', 'Pooled samples were used for data-dependent MS/MS acquisition.', 'Unbiased differential analysis was performed with Compound Discoverer, integrating local and online databases.', 'Isotopically labeled amino acids were used for internal standardization.', 'GolgiTAG versus ControlTAG untargeted analysis used n = 4 and Benjamini-Hochberg correction at 5% FDR.', \"The SLC35A2 targeted experiment used n = 3 and one-way ANOVA with Tukey's HSD post hoc test; other targeted comparisons used two-tailed unpaired t tests.\", 'Detailed protocols: 10.17504/protocols.io.36wgqj3p3vk5/v1 and 10.17504/protocols.io.n2bvj83exgk5/v1.'], 'results': ['UDP-hexose-uronate, UDP-N-acetyl-hexosamine, and UDP-hexose were enriched 20.9-fold, 10.9-fold, and 9.2-fold, respectively, in GolgiTAG IPs relative to ControlTAG IPs.', 'These UDP species were not correspondingly changed at the whole-cell level.', 'Lactate was not enriched, providing a negative control for cytosolic contamination.', 'Other enriched metabolites included phosphocreatine, glutathione, phosphocholine, and glycerophosphocholine.', 'SLC35A2 knockout significantly reduced Golgi-associated UDP-hexose without changing its whole-cell level, and wild-type SLC35A2 add-back rescued the Golgi pool.', 'UDP-N-acetyl-hexosamine also decreased after SLC35A2 loss, but the study could not definitively distinguish direct transport by SLC35A2 from metabolic coupling.']}, 'lipidomics_methods_and_results': {'methods': ['Lipids were profiled by LC/MS using a C18 column and an ID-X Tribrid mass spectrometer.', 'Unbiased differential analysis used LipidSearch and Compound Discoverer.', 'Normalization used constant-median normalization after blank exclusion.', 'GolgiTAG versus ControlTAG analysis used n = 6 and Benjamini-Hochberg correction at 5% FDR.', 'Detailed protocols: 10.17504/protocols.io.5qpvor3dbv4o/v1 and 10.17504/protocols.io.3byl4jq6jlo5/v1.'], 'results': ['The top Golgi-enriched lipid species were primarily phospholipids: phosphatidylcholine, followed by phosphatidylinositol and phosphatidylserine.', 'PC, PI, and PS together constituted more than 90% of the top 50 enriched Golgi lipids.', 'Golgi-enriched phosphatides were slightly more unsaturated, but the difference was not statistically significant.', 'Glycosphingolipids were enriched, including hexosylceramides, dihexosylceramides, and monosialodihexosylgangliosides.']}, 'limitations': {'directly_demonstrated_or_acknowledged': ['The isolation is incomplete: only approximately 55% of cells were homogenized after 25 Dounce strokes, and GM130-based capture efficiency was approximately 18%.', 'The preparation is heterogeneous rather than uniformly intact. TEM showed disrupted cisternae-like material, vesicle-like structures, and only an example of an intact ministack.', 'Golgi purity is high but not absolute. Of 167 enriched proteins not present in the curated Golgi list, manual annotation identified 42 putative ER proteins and 55 proteins associated with endosomes, lysosomes, or centrioles.', 'Some proteomic candidates failed Golgi colocalization testing, including DIPK1A, C5orf22, TMEM219, and ABHD13.', 'The method was optimized to reduce leakage and degradation, but the page does not directly quantify metabolite leakage, degradation, or recovery.', 'The meaning of the SLC35A2-dependent UDP-N-acetyl-hexosamine decrease remains unresolved: it may reflect direct transport or metabolic coupling.'], 'scope_and_interpretive_limitations': ['The principal multimodal maps were generated from engineered, stably transfected HEK293 cells, so performance and molecular composition may differ in primary cells, other cell types, tissues, or disease models.', 'GolgiTAG is an overexpressed fusion protein. Although no major proteome changes or Golgi fragmentation were detected, subtler effects on Golgi trafficking, composition, or physiology were not excluded.', 'Several localization validations used transient overexpression of C-terminally HA-tagged proteins in HeLa cells rather than endogenous tagging or endogenous-protein antibodies.', 'Because the Golgi exchanges cargo and membranes with ER, endosomes, lysosomes, and transport vesicles, enrichment does not by itself prove stable Golgi residency.', 'The preparation may contain Golgi-derived transport vesicles as well as ministacks, so the measured molecular content is not necessarily specific to one Golgi cisterna or subcompartment.', 'The reported metabolomics and lipidomics are mainly relative-enrichment analyses, not absolute concentration measurements within the Golgi lumen or membrane.', 'The webpage alone is not sufficient for exact reproduction because the full KPBS recipe, extraction-buffer compositions, LC gradients, and instrument parameters are deferred to the SI Appendix and protocols.io.']}, 'data_availability': ['Proteome: ProteomeXchange/PRIDE PXD038046.', 'Metabolome and lipidome: MetaboLights MTBLS6511.', 'Supporting raw data and scripts: Zenodo 10.5281/zenodo.7347506 and 10.5281/zenodo.7656899.', 'Plasmids generated at the MRC Protein Phosphorylation and Ubiquitylation Unit may be requested through https://mrcppureagents.dundee.ac.uk/.']}\n\nSummary: \nGolgi-IP uses a stably expressed TMEM115-3×HA construct whose cytoplasm-facing C-terminal HA tags permit rapid anti-HA capture of Golgi material. Confluent 15-cm HEK293 cultures are homogenized in 1 mL cold KPBS with 25 Dounce strokes, cleared at 1,000 × g for 2 min at 4 °C, incubated with 100 µL of 25% anti-HA magnetic-bead slurry for 5 min at 4 °C, magnetized for 30 s, washed three times in cold KPBS, and resuspended for downstream analysis; the total isolation takes about 10 min. Validation included colocalization with cis- and trans-Golgi markers, absence of overt fragmentation or global proteome disruption, depletion of ER, mitochondrial, cytosolic, and lysosomal markers, GolgiTracker retention, approximately 18% GM130-based recovery, and TEM visualization of cisternae, vesicles, and an intact ministack. Proteomics used 2% SDS, S-Trap tryptic digestion, a 50-cm C18 column, Orbitrap Exploris 480 DIA acquisition, a pooled DDA spectral library, Spectronaut, and Perseus. Metabolomics used pHILIC-ID-X LC/MS, Compound Discoverer, pooled DDA MS/MS, and isotope-labeled amino-acid standards; lipidomics used C18-ID-X LC/MS, LipidSearch/Compound Discoverer, and constant-median normalization. The main limitations are incomplete homogenization and capture, heterogeneous and partly disrupted Golgi material, possible ER/endosomal/lysosomal or transport-vesicle carryover, use of engineered HEK293 cells and overexpression-based localization assays, relative rather than absolute omics measurements, and omission of exact KPBS and extraction-buffer compositions from the webpage itself.\n\n"
+              },
+              {
+                "tool_call_id": "call_Dkd3DkMS7ZONO9v0d66LdX64",
+                "name": "visit",
+                "content": "The useful information in https://pmc.ncbi.nlm.nih.gov/articles/PMC11507716/ for user goal Extract strategy for Cre-dependent organelle-tag mouse generation and four brain-cell-specific Cre lines for neurons astrocytes oligodendrocytes microglia, including controls and brain region isolation. as follows: \n\nEvidence in page: \n[{'topic': 'Cre-dependent organelle-tag strategy and four cell-specific Cre lines', 'text': 'To isolate intact lysosomes from the four major brain cell types—neurons, astrocytes, oligodendrocytes, and microglia, we utilized our transgenic mouse model encoding the TMEM192–3xHA fusion protein (LysoTag) integrated into the Rosa26 locus downstream of a lox-stop-lox (LSL) cassette13 (Figure 1A). By crossing the LysoTag mice with those expressing Cre recombinase under cell-type-specific promoters: Syn1 for neurons17,18, Gfap for astrocytes19,20, Olig2 for oligodendrocytes21, and Cx3cr1 for microglia22,23, we generated mice that express the LysoTag in each brain cell type (Figure 1B). We confirmed that the LysoTag correctly localized to lysosomes in each cell type (Figures 1B, S1A). We then established and validated an efficient LysoIP protocol for the isolation of cell-type specific lysosomes (Figure S1B)7,13.'}, {'topic': 'Exact mouse lines and stock numbers', 'text': 'To induce LysoTag expression specifically in each of the four major brain cell types, Rosa26;lox-stop-lox-TMEM192-3×HA mice13 were crossed with mice expressing Cre recombinase driven by specific promoters: neuronal-specific promoter Syn1 (B6.Cg-Tg(Syn1-Cre)671Jxm/J, Stock No: 3966), astrocyte-specific promoter Gfap (B6.Cg-Tg(Gfap-Cre)77.6Mvs/2J, Stock No: 24098), oligodendrocyte-specific promoter Olig2 (B6.129-Olig2tm1.1(Cre)Wdr/J, Stock No: 25567) and microglia-specific promoter Cx3cr1 (B6J.B6N(Cg)-Cx3cr1tm1.1(Cre)Jung/J, Stock No: 25524). All Cre-driver mice were purchased from The Jackson Laboratory.'}, {'topic': 'LysoIP control and proteomic validation', 'text': 'Building on these results, we determined the proteomic landscape of purified lysosomes and the corresponding whole brain input lysates using label free data independent acquisition (DIA)-based mass spectrometry. As expected, we observed significant enrichment of known lysosomal proteins in the immunoprecipitates (IPs) from all the Cre lines compared to those from mockIP, derived from a mouse that does not express the LysoTag (Figures 1C, S1C, Tables S1A, S1D). Altogether, these results demonstrate that the LysoIP using a cell-type specific LysoTag system enables the isolation of lysosomes from different brain cell types without the need for prior cell sorting.'}, {'topic': 'Whole-brain positive comparator and classifier controls', 'text': 'To avoid arbitrary cut-offs that could be influenced by IP efficiency or cell-type abundance, we applied a data-driven strategy based on the enrichment calculated from each Cre line, including whole-brain LysoIP (CMV-Cre)(Figure S2A). First, we calculated for each protein an enrichment score by comparing its levels in the LysoIP to that in the control mockIP dataset. Second, we applied a classifier based on well-defined core lysosomal proteins as the positive set (Table S1B), and nuclear chromatin-associated proteins as the negative set (Table S1C, see methods for details).'}, {'topic': 'Whole-brain collection and lysosome isolation', 'text': 'Whole brains were collected on an ice-cold plastic dish from mice after euthanasia (2–3 months old mice, mixed gender). Fresh brain tissue was used immediately without freezing, following steps similar to the original LysoIP protocol7,13. Each mouse was processed separately to ensure rapid isolation of lysosomes using pre-chilled equipment and buffers prepared in Optima LC/MS water. Each brain was gently homogenized in 950 µl phosphate-buffered saline (PBS, pH ~7.4) containing Complete EDTA-free Protease Inhibitor Cocktail (Roche). The homogenization was done with 25 strokes in 2 ml homogenizer. The liquid fraction was then transferred to a 2 ml tube, and 25 µl (equivalent to 2.5% of the total tissue) was reserved for further processing of the whole brain fraction. To minimize contamination from the pellet in the next step, an additional 1 ml of PBS with Protease Inhibitor Cocktail was added to the tube. The homogenate was centrifuged at 1000 g for 2 min at 4°C. The supernatant, containing cellular organelles including lysosomes, was incubated with 100 µl of pre-washed anti-HA magnetic beads (Thermo Fisher Scientific) in PBS (with Protease Inhibitor Cocktail) on a gentle rotator shaker for 15 min at 4°C. Immunoprecipitates were washed three times with 1 ml PBS (with Protease Inhibitor Cocktail) on a DynaMag Spin Magnet.'}, {'topic': 'Organelle-purity and input controls', 'text': 'To confirm successful lysosomal protein precipitation, 2 µl and 10 µl of whole brain or cell samples and IP, respectively, were used for immunoblotting to detect LAMP1 and Cathepsin B (lysosomal markers), Golgin-97 (Golgi marker), Calreticulin (Endoplasmic reticulum marker), and VDAC (mitochondrial marker).'}, {'topic': 'Cortex and primary cortical-neuron isolation', 'text': 'Mouse cortical neurons were isolated from E16-17 mouse embryos following a protocol adapted from76. Following euthanasia, the amniotic sacs were removed from the pregnant mouse and placed on a sterile, ice-cold dissection dish. The embryos were decapitated, and brains were dissected under a microscope. The cortices were isolated and transferred to a cold 1x DM solution. Meninges were carefully removed, and cortices were collected for dissociation. Cortices were digested in a papain/DNAse mixture (Sigma) for 10 min at 37°C. The tissue was then washed with Neurobasal complete (NBc) media, and dissociated using a P1000 pipette, and filtered through a 0.4 µm cell strainer to remove undissociated tissue.'}, {'topic': 'Neuron-specific LysoTag in Slc45a1 experimental crosses', 'text': 'To generate neuron-specific LysoTag expression in Slc45a1+/+ or Slc45a1-/- mice, we crossed Slc45a1+/-; Syn1-Cre+/- mice with Slc45a1+/-;LysoTag (homozygous) mice.'}]\n\nSummary: \nThe strategy uses a conditional lysosomal tag allele, Rosa26-LSL-TMEM192-3×HA (LysoTag): Cre-mediated removal of the lox-stop-lox cassette activates HA-tagged lysosomal TMEM192 in the selected cell type, allowing rapid anti-HA immunopurification of intact lysosomes without prior cell sorting. The four drivers are Syn1-Cre for neurons (JAX 003966), Gfap-Cre for astrocytes (JAX 024098), Olig2-Cre for oligodendrocytes (JAX 025567), and Cx3cr1-Cre for microglia (JAX 025524). Key controls include mockIP from a mouse not expressing LysoTag, corresponding whole-brain input lysates, whole-brain CMV-Cre LysoIP as a comparator, core lysosomal proteins as classifier positives, nuclear chromatin proteins as negatives, and immunoblots for lysosomal enrichment versus Golgi, ER, and mitochondrial contamination. For atlas production, fresh whole brains from individual 2–3-month-old mixed-sex mice were homogenized and subjected to anti-HA LysoIP, with 2.5% retained as whole-brain input. When a defined brain region was required, cortices were dissected— including E16–17 embryonic cortices for primary cortical-neuron cultures—with meninges removed before papain/DNase dissociation.\n\n"
+              },
+              {
+                "tool_call_id": "call_tF9N6ZZRDOW3xVBExwlRYcP1",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"Cre driver lines astrocyte Aldh1l1-CreERT2 microglia Cx3cr1-CreERT2 oligodendrocyte Plp1-CreERT2 neuron Syn1-Cre mouse specificity\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Inducible targeting of CNS astrocytes in Aldh1l1-CreERT2 BAC ... - PMC\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5265728/\", \"snippet\": \"Aldh1l1-CreERT2 mice are a useful tool for studying astrocytes in neurovascular coupling, brain metabolism, synaptic plasticity and other ...\", \"date\": \"Dec 30, 2016\", \"position\": 1}, {\"title\": \"023748 - Aldh1l1-Cre Strain Details - The Jackson Laboratory\", \"link\": \"https://www.jax.org/strain/023748\", \"snippet\": \"This strain enables tissue-specific excision of floxed genomic segments in astrocytes as well as some oligodendrocytes and neurons.\", \"date\": \"Dec 24, 2025\", \"position\": 2}, {\"title\": \"Astrocyte Specificity and Coverage of hGFAP-CreERT2 [Tg(GFAP-Cre ...\", \"link\": \"https://www.en-journal.org/journal/view.html?uid=447\", \"snippet\": \"These results indicate that hGFAP-CreERT2 mouse line has the highest astrocyte specificity and high astrocyte coverage with over 70% of ...\", \"date\": \"Dec 28, 2018\", \"position\": 3}, {\"title\": \"Distribution of Aldh1L1-CreER T2 Recombination in Astrocytes ...\", \"link\": \"https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2021.713077/full\", \"snippet\": \"In sum, Aldh1L1-CreERT2 mice showed a high recombination efficiency and specificity in niche astrocytes indicating that this mouse line is very ...\", \"date\": \"Sep 6, 2021\", \"position\": 4}, {\"title\": \"Neuroscience Mouse Models | Catalog + Generation | ITL\", \"link\": \"https://www.genetargeting.com/neuroscience-mouse-models/\", \"snippet\": \"Aldh1l1 Cre Astrocytes. Common neural Cre drivers include. CX3CR1-Cre (microglia). Inducible CreERT2 systems enable temporal control.\", \"position\": 5}, {\"title\": \"Expression Patterns of Inducible Cre Recombinase Driven by Differential ...\", \"link\": \"https://pubmed.ncbi.nlm.nih.gov/31828740/\", \"snippet\": \"We generated a new astrocyte-specific Aldh1l1-CreERT2 knock-in mouse line and compared the expression pattern of Cre recombinase between this and five widely- ...\", \"position\": 6}, {\"title\": \"Expression Patterns of Inducible Cre Recombinase Driven by Differential ...\", \"link\": \"https://www.academia.edu/130120526/Expression_Patterns_of_Inducible_Cre_Recombinase_Driven_by_Differential_Astrocyte_Specific_Promoters_in_Transgenic_Mouse_Lines\", \"snippet\": \"We generated a new astrocyte-specific Aldh1l1-CreERT2 knock-in mouse line and compared the expression pattern of Cre recombinase between this and five widely- ...\", \"position\": 7}, {\"title\": \"[PDF] PCR Genotyping Aldh1l1-BAC-CreERT2 - WYTHE LAB\", \"link\": \"https://wythelab.squarespace.com/s/Aldh1l1_BAC_CreERT2.pdf\", \"snippet\": \"New transgenic mouse lines for selectively targeting astrocytes and for studying calcium signals in astrocyte processes in situ and in vivo.\", \"position\": 8}, {\"title\": \"Cre driver mouse lines - genOway\", \"link\": \"https://www.genoway.com/product/catalog-categories/cre-driver-mouse-lines\", \"snippet\": \"Cre driver mouse lines. Inducible Cre mouse lines enabling tissue- and cell-specific genetic recombination when combined with floxed alleles. Gng4-CreERT2 mouse ...\", \"position\": 9}, {\"title\": \"Perinatal loss of galactosylceramidase in both oligodendrocytes and ...\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S1525001624003228\", \"snippet\": \"To investigate the role of glial GALC, we crossed the recently developed Galc-floxed mouse model to cell-specific Cre drivers: Aldh1l1-Cre/ERT2 ...\", \"date\": \"Jul 3, 2024\", \"position\": 10}], \"relatedSearches\": [{\"query\": \"Cx3cr1-Cre macrophage\"}, {\"query\": \"Aldh1l1-Cre/ERT2\"}, {\"query\": \"Cx3cr1 Cre/ERT2\"}, {\"query\": \"Cx3cr1 Cre JAX\"}, {\"query\": \"Aldh1l1-Cre mice\"}, {\"query\": \"Cx3cr1 creert2 jung\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_egOHeFoKHdQcJbNKLHFuC7kU",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"Rosa26 LSL GolgiTag mouse TMEM115 3HA Cre dependent\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Assessing leaky expression of Cre-dependent DNA constructs ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC13107033/\", \"snippet\": \"by T Nakashiba · 2026 · Cited by 1 — Cre-dependent DNA construct knocked into the ROSA26 locus, a safe harbor site in the mouse genome, enabling the detection of single cells in ...\", \"position\": 1}, {\"title\": \"029633 - Rosa26-CAGs-LSL-RIK knock-in Strain Details\", \"link\": \"https://www.jax.org/strain/029633\", \"snippet\": \"These mice are a Cre recombinase-dependent, Tet-On and fluorescent tool strain ・ they allow dox-conditional expression of TRE ・ can provide ...\", \"date\": \"Apr 29, 2026\", \"position\": 2}, {\"title\": \"TMEM115 gene Transmembrane Protein 115\", \"link\": \"https://www.genecards.org/card/TMEM115\", \"snippet\": \"TMEM115 encodes a transmembrane protein that functions in retrograde vesicle-mediated transport from the Golgi apparatus to the endoplasmic reticulum.\", \"position\": 3}, {\"title\": \"How to genotype Cre-mediated recombination events in ...\", \"link\": \"https://www.researchgate.net/post/How-to-genotype-Cre-mediated-recombination-events-in-ROSA26-pCAG-LSL-KI-mice\", \"snippet\": \"How to genotype Cre-mediated recombination events in ROSA26-pCAG-LSL KI mice? Hello,. I am using a mice line which is a cross product of Sun1 ...\", \"date\": \"Apr 21, 2020\", \"position\": 4}, {\"title\": \"NOD/ShiLtJ-Gt(ROSA)26Sor em1(CAG-cas9*,-EGFP)Dvs / ...\", \"link\": \"https://www.jax.org/strain/027891\", \"snippet\": \"The Rosa26CAG-LSL-Cas9-P2A-EGFP knock-in allele (RCL-Cas9-EGFP) allows Cre recombinase-dependent expression of CRISPR associated protein 9 (cas9) ...\", \"position\": 5}, {\"title\": \"Variable Cre Recombination Efficiency in Placentas of ...\", \"link\": \"https://www.mdpi.com/2073-4409/12/16/2096\", \"snippet\": \"by P Anamthathmakula · 2023 · Cited by 10 — However, a recent study has revealed that there is varying Cyp19-Cre activity in two Rosa26 mouse reporter lines. The Cyp19-Cre activity was ...\", \"position\": 6}, {\"title\": \"Home - Australian Phenome Bank\", \"link\": \"https://db.pb.apf.edu.au/phenbank/strain.html?id=5505\", \"snippet\": \"Chromosome, 6. Affected Gene Symbol, Gt(ROSA)26Sor. Genetic alteration of gene: The sleeping beauty transposase, sb11, preceded by a ...\", \"date\": \"May 12, 2011\", \"position\": 7}, {\"title\": \"TMEM115 - Transmembrane protein 115\", \"link\": \"https://www.uniprot.org/uniprotkb/Q12893/entry\", \"snippet\": \"May play a role in retrograde transport of proteins from the Golgi to the endoplasmic reticulum. May indirectly play a role in protein glycosylation in the ...\", \"position\": 8}, {\"title\": \"Novel ROSA26 Cre-reporter Knock-in C57BL/6N Mice ... - PMC\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4160954/\", \"snippet\": \"by Y Hasegawa · 2013 · Cited by 78 — The endogenous ROSA26 promoter was able to ubiquitously drive expression of the exogenous lacZ gene through Cre-mediated excision of the floxed stopper element.\", \"position\": 9}], \"peopleAlsoAsk\": [{\"question\": \"What is a CRE transgenic mouse?\"}, {\"question\": \"Where is the ROSA26 locus?\"}, {\"question\": \"What is the difference between Cre and CreERT2?\"}, {\"question\": \"What is a CRE recombinase?\"}], \"relatedSearches\": [{\"query\": \"ROSA26 Cre mice\"}, {\"query\": \"ROSA26 locus mouse chromosome\"}, {\"query\": \"Lsl luc\"}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:27:47.889967+08:00",
+            "finished_at": "2026-08-17 15:31:15.167504+08:00"
+          },
+          {
+            "step_id": 3,
+            "assistant_content": {
+              "content": "## Overall strategy\n\nThe cleanest approach is to adapt **Golgi immunoprecipitation (Golgi-IP)** to a Cre-dependent mouse. The student would:\n\n1. Generate a conditional **Rosa26-LSL-GolgiTAG** mouse expressing the Golgi membrane protein **TMEM115 fused to 3×HA** only after Cre recombination.\n2. Cross this reporter separately to astrocyte-, microglia-, oligodendrocyte-, and neuron-specific Cre drivers.\n3. Introduce the disease-model allele into each cross.\n4. Rapidly dissect the brain region of interest.\n5. Homogenize the fresh tissue under isotonic conditions and immunopurify HA-tagged Golgi with anti-HA magnetic beads.\n6. Measure:\n   - proteins by quantitative LC–MS/MS proteomics,\n   - lipids by C18 LC–MS lipidomics,\n   - polar metabolites by HILIC LC–MS metabolomics.\n7. Compare disease and control Golgi preparations within each cell type and brain region.\n\nThe core principle is:\n\n\\[\n\\text{Cell-type specificity}=\\text{Cre driver specificity}\n\\]\n\nand\n\n\\[\n\\text{Organelle specificity}=\\text{TMEM115-3×HA localization}+\n\\text{anti-HA Golgi immunopurification}.\n\\]\n\nThis avoids dissociating and sorting cells, procedures that can activate microglia, damage neuronal processes, alter Golgi organization, and change metabolite and lipid concentrations.\n\n---\n\n# 1. Construct a conditional GolgiTAG mouse\n\n## 1.1 Choice of Golgi affinity tag\n\nGolgi-IP was originally developed using:\n\n\\[\n\\text{GolgiTAG}=\\text{TMEM115}-3\\times\\text{HA}.\n\\]\n\nTMEM115 is an integral Golgi membrane protein. Its C terminus is exposed to the cytoplasm, so a C-terminal 3×HA tag is accessible to anti-HA magnetic beads after gentle homogenization.\n\nThe cassette should preferably contain:\n\n\\[\n\\text{CAG promoter}-\\text{loxP-STOP-loxP}-\\text{TMEM115}-3\\times\\text{HA}\n-\\text{poly(A)}.\n\\]\n\nIt is targeted to the mouse **Rosa26 safe-harbor locus**. Before Cre recombination, transcription terminates in the STOP cassette. After Cre-mediated excision:\n\n\\[\n\\text{Rosa26}^{LSL-GolgiTAG}\n\\xrightarrow{\\text{Cre}}\n\\text{Rosa26}^{GolgiTAG},\n\\]\n\nand TMEM115-3×HA is expressed only in Cre-positive cells.\n\nA weaker promoter or endogenous Rosa26 promoter may be considered if CAG-driven expression disrupts Golgi function. The final expression level must be high enough for purification but low enough to avoid Golgi fragmentation or altered trafficking.\n\n## 1.2 Targeting strategy\n\nThe knock-in can be made by CRISPR/Cas9-mediated homologous recombination in C57BL/6J zygotes or by embryonic stem-cell targeting.\n\nThe donor vector should contain:\n\n- 5′ Rosa26 homology arm;\n- CAG or Rosa26 promoter;\n- loxP-flanked transcriptional STOP cassette;\n- mouse or human TMEM115 coding sequence;\n- flexible linker, if needed;\n- three tandem HA epitopes;\n- polyadenylation sequence;\n- 3′ Rosa26 homology arm.\n\nThe STOP cassette should contain several strong transcriptional termination sequences to minimize Cre-independent leakiness.\n\n## 1.3 Founder screening\n\nPotential founders should be evaluated using:\n\n1. **5′ junction PCR**;\n2. **3′ junction PCR**;\n3. PCR spanning the unrecombined LSL cassette;\n4. long-range PCR across the inserted allele;\n5. sequencing of TMEM115, linker, and 3×HA junctions;\n6. copy-number analysis, such as ddPCR;\n7. off-target analysis of the most likely CRISPR sites.\n\nA Southern blot or long-read sequencing can verify that the cassette is intact and not randomly integrated.\n\nFounders are bred to wild-type C57BL/6J mice to establish germline transmission. The line should be backcrossed sufficiently or compared using littermate controls on the same genetic background.\n\n---\n\n# 2. Select the cell-type-specific Cre drivers\n\nFour independent cohorts should be generated. It is generally preferable not to place all four Cre drivers in the same animal because simultaneous expression would label Golgi from all four cell types and destroy cell-type resolution.\n\n## 2.1 Astrocytes\n\nPreferred adult-inducible option:\n\n\\[\n\\text{Aldh1l1-CreERT2}\n\\]\n\nAlternative:\n\n\\[\n\\text{GFAP-Cre or GFAP-CreERT2}.\n\\]\n\nAldh1l1-CreERT2 is often preferable because GFAP is expressed in neural progenitors, reactive astrocytes, and some neural stem cells. Constitutive GFAP-Cre can therefore label non-astrocytic descendants.\n\nThe resulting genotype is:\n\n\\[\n\\text{Disease};\\text{Aldh1l1-CreERT2}^{+};\n\\text{Rosa26}^{LSL-GolgiTAG/+}.\n\\]\n\n## 2.2 Microglia\n\nPossible drivers include:\n\n\\[\n\\text{Cx3cr1-CreERT2}\n\\]\n\nor a more microglia-restricted driver such as:\n\n\\[\n\\text{Tmem119-CreERT2}\n\\quad\\text{or}\\quad\n\\text{P2ry12-CreERT2}.\n\\]\n\nCx3cr1 is also expressed in peripheral monocytes and macrophages. With Cx3cr1-CreERT2, adult mice can be treated with tamoxifen and then allowed a washout period. Short-lived peripheral monocytes are replaced, whereas long-lived brain microglia remain recombined.\n\nThe student must nevertheless check whether the disease causes recruitment of recombined peripheral macrophages into the brain.\n\n## 2.3 Oligodendrocytes\n\nFor mature oligodendrocytes:\n\n\\[\n\\text{Plp1-CreERT2}\n\\quad\\text{or}\\quad\n\\text{Cnp-Cre}.\n\\]\n\nFor the broader oligodendrocyte lineage:\n\n\\[\n\\text{Olig2-Cre}.\n\\]\n\nOlig2-Cre can label progenitors and some non-oligodendrocyte developmental populations. Therefore, the choice depends on whether the question concerns:\n\n- mature myelinating oligodendrocytes: Plp1-CreERT2;\n- all oligodendrocyte-lineage cells: Olig2-Cre;\n- oligodendrocyte precursor cells: Pdgfra-CreERT2.\n\n## 2.4 Neurons\n\nUseful drivers include:\n\n\\[\n\\text{Syn1-Cre}\n\\]\n\nfor broad neurons or:\n\n\\[\n\\text{Camk2a-Cre/CreERT2}\n\\]\n\nfor forebrain excitatory neurons.\n\nIf the student wants all major neuronal populations, Syn1-Cre is more inclusive. If the disease affects a particular neuronal subtype, a subtype-specific Cre should be used—for example DAT-Cre for dopaminergic neurons or Vglut1-Cre for selected glutamatergic neurons.\n\nA previous cell-type-specific organelle-purification study used **Syn1-Cre, Gfap-Cre, Olig2-Cre, and Cx3cr1-Cre** to label neuronal, astrocytic, oligodendrocytic, and microglial organelles, respectively. The same genetic logic can be adapted from LysoTag to GolgiTAG.\n\n---\n\n# 3. Introduce the disease-model allele\n\nBecause the disease model was not specified, two designs are possible.\n\n## 3.1 Global disease allele\n\nIf the mutation is germline or globally expressed, cross the disease-model mouse with the GolgiTAG line and then with each Cre driver.\n\nFor example:\n\n\\[\n\\text{Disease}^{+/-};\\text{GolgiTAG}^{LSL/+}\n\\times\n\\text{Cre}^{+/-}\n\\]\n\ncan produce:\n\n- disease; Cre-positive; GolgiTAG-positive experimental mice;\n- wild-type; Cre-positive; GolgiTAG-positive controls;\n- disease; Cre-negative; GolgiTAG-positive mock-IP controls;\n- wild-type; Cre-negative; GolgiTAG-positive mock-IP controls.\n\nIf the three independently segregating alleles are each heterozygous with a probability of \\(1/2\\), the expected probability of a particular three-locus combination is approximately:\n\n\\[\nP=\\left(\\frac12\\right)^3=\\frac18.\n\\]\n\nActual yield depends on whether the disease allele is dominant, recessive, homozygous viable, or sex-linked.\n\n## 3.2 Conditional disease allele\n\nIf the pathogenic allele is Cre-dependent or the normal gene is floxed, the same Cre can:\n\n1. induce the disease defect in the selected cell type, and\n2. activate GolgiTAG in that cell type.\n\nFor example:\n\n\\[\n\\text{Gene}^{flox/flox};\n\\text{CreERT2}^{+};\n\\text{Rosa26}^{LSL-GolgiTAG/+}.\n\\]\n\nAfter tamoxifen:\n\n\\[\n\\text{Gene deletion}+\\text{GolgiTAG expression}\n\\]\n\noccur in the same cells. This directly links the altered Golgi composition to the cell-autonomous defect.\n\nControls must include:\n\n- floxed gene without Cre;\n- Cre-positive GolgiTAG mice without the disease allele;\n- vehicle-treated CreERT2 mice;\n- disease and control animals receiving identical tamoxifen regimens.\n\n---\n\n# 4. Induce recombination and validate specificity\n\n## 4.1 Tamoxifen induction\n\nFor CreERT2 lines, induce recombination in adult mice after normal brain development—for example, at 6–10 weeks. The exact dose and schedule must be optimized for each driver rather than assumed to be interchangeable.\n\nAll experimental and control animals should receive the same:\n\n- tamoxifen dose;\n- route;\n- treatment duration;\n- recovery interval.\n\nThe student should wait long enough for:\n\n- Cre-mediated recombination;\n- GolgiTAG expression and Golgi targeting;\n- clearance of tamoxifen;\n- replacement of peripheral monocytes when using Cx3cr1-CreERT2.\n\n## 4.2 Reporter validation before omics\n\nBefore processing a large cohort, cross each driver to a standard Rosa26 fluorescent reporter or detect GolgiTAG directly by anti-HA immunostaining.\n\nBrain sections should be stained for HA and cell markers.\n\n| Cell type | Positive markers |\n|---|---|\n| Astrocytes | ALDH1L1, SOX9, S100β, GFAP |\n| Microglia | IBA1, TMEM119, P2RY12 |\n| Oligodendrocytes | OLIG2, SOX10, CC1/APC, PLP1 |\n| Neurons | NeuN/RBFOX3, MAP2 |\n\nGolgi colocalization should be tested using:\n\n- GM130/GOLGA2 or ACBD3 for cis-Golgi;\n- Golgin-97/GOLGA1 or TGN46 for trans-Golgi.\n\nFor a cell marker \\(C\\), HA signal \\(H\\), and Golgi marker \\(G\\), useful measures include:\n\n\\[\n\\text{Cell-type specificity}\n=\n\\frac{N(H^+C^+)}{N(H^+)}\\times100\\%\n\\]\n\nand\n\n\\[\n\\text{Coverage}\n=\n\\frac{N(H^+C^+)}{N(C^+)}\\times100\\%.\n\\]\n\nGolgi localization can be quantified by Pearson or Manders colocalization coefficients between HA and GM130/TGN46.\n\nThe student must also demonstrate that GolgiTAG expression does not cause:\n\n- Golgi fragmentation;\n- ER stress;\n- altered cell number;\n- gliosis;\n- major behavioral abnormalities;\n- changes in the whole-tissue proteome by itself.\n\n---\n\n# 5. Experimental design\n\nFor every cell type and brain region, at minimum compare:\n\n\\[\n\\text{Disease, GolgiTAG}^{+}\n\\quad \\text{versus} \\quad\n\\text{Control, GolgiTAG}^{+}.\n\\]\n\nAdditional controls are essential:\n\n1. **Cre-negative GolgiTAG mouse:** estimates nonspecific bead binding and tag leakiness.\n2. **Cre-positive but GolgiTAG-negative mouse:** another mock-IP control.\n3. **Whole-region input:** determines whether a change is Golgi-specific or merely reflects total tissue abundance.\n4. **No-antibody or irrelevant-IgG beads:** evaluates bead and antibody background.\n5. **Disease-free littermates:** controls genetic background.\n6. **GolgiTAG-only controls:** tests effects of tag expression.\n\nA suitable factorial design is:\n\n\\[\n2\\ \\text{disease states}\n\\times4\\ \\text{cell types}\n\\times R\\ \\text{regions}\n\\times2\\ \\text{sexes}.\n\\]\n\nFor five regions, that is:\n\n\\[\n2\\times4\\times5\\times2=80\n\\]\n\nexperimental strata before biological replication. With six independent animals per stratum:\n\n\\[\n80\\times6=480\n\\]\n\nanimals, which may be impractical. The student should therefore define regions and primary hypotheses in advance and conduct power calculations. Low-abundance cell types or small regions may require pooling, but each independent pool—not each mouse within a pool—is one biological replicate.\n\nRandomization and blinded sample processing should be used. Samples from disease and control animals must be distributed across dissection days, LC–MS batches, columns, and instrument acquisition order.\n\n---\n\n# 6. Obtain region-specific material\n\nGolgiTAG gives **cell-type specificity**, not anatomical specificity by itself. Anatomical specificity is obtained by dissecting the desired region before Golgi-IP.\n\nPossible regions include:\n\n- cerebral cortex;\n- hippocampus;\n- striatum;\n- thalamus;\n- hypothalamus;\n- cerebellum;\n- corpus callosum;\n- substantia nigra;\n- spinal cord.\n\n## 6.1 Dissection\n\nMice should be euthanized rapidly at the same circadian time and under the same feeding conditions. Metabolites are especially sensitive to anesthesia, ischemia, diet, and time of day.\n\nThe brain is removed immediately and placed on an ice-cold dissection surface. Using a brain matrix and an anatomical atlas, each region is isolated reproducibly. Meninges and large blood vessels should be removed.\n\nRegions should not be frozen before native Golgi isolation because freeze–thawing disrupts membranes and releases luminal metabolites. Fresh tissue should be processed immediately.\n\nIf the region is very small, the student may:\n\n- combine matching bilateral regions from the same mouse;\n- pool a predefined number of mice for one biological replicate;\n- use a more sensitive mass spectrometry workflow.\n\nHowever, pooling animals does not increase the statistical \\(n\\). For example, six pools containing three mice each represent:\n\n\\[\nn=6,\\quad \\text{not }n=18.\n\\]\n\n## 6.2 Regional verification\n\nAdjacent tissue sections should be retained for histology. Region identity can be verified with anatomical landmarks and region-specific markers.\n\nThe dissection should be performed in the same way for all genotypes because differences in white-matter content, cell density, or lesion extent can otherwise masquerade as molecular differences.\n\n---\n\n# 7. Rapid immunopurification of cell-specific Golgi\n\nThe published cell-culture Golgi-IP method captures TMEM115-3×HA organelles in approximately 10 minutes. Brain tissue requires optimization, but the principles are the same.\n\n## 7.1 Homogenization\n\nPlace fresh tissue in a prechilled glass Dounce homogenizer containing cold isotonic potassium-supplemented PBS or another validated isotonic organelle buffer.\n\nA typical starting condition is approximately:\n\n\\[\n5\\text{–}10\\ \\mu\\text{L buffer per mg tissue},\n\\]\n\nwith the final ratio empirically optimized.\n\nUse gentle, reproducible Dounce strokes. Excessive homogenization can disrupt Golgi stacks, whereas insufficient homogenization reduces recovery.\n\nA small fraction, for example 2.5–5%, should be retained as the whole-region input.\n\n## 7.2 Low-speed clarification\n\nCentrifuge the homogenate at approximately:\n\n\\[\n1{,}000\\times g,\\quad 2\\ \\text{min},\\quad 4^\\circ\\text{C}.\n\\]\n\nThis removes nuclei, intact cells, and large debris while leaving membrane organelles in the supernatant.\n\nThe supernatant contains Golgi, ER, mitochondria, lysosomes, endosomes, and vesicles. Cell-type and Golgi specificity are introduced by anti-HA capture, not by this centrifugation step.\n\n## 7.3 Anti-HA capture\n\nAdd prewashed anti-HA magnetic beads to the cleared supernatant. A published starting condition is approximately 100 µL of 25% bead slurry per preparation, although the bead amount must be scaled to tissue mass and GolgiTAG abundance.\n\nIncubate:\n\n\\[\n5\\text{–}15\\ \\text{min at }4^\\circ\\text{C}\n\\]\n\nwith gentle rotation.\n\nCollect beads on a magnet for about 30 seconds and rapidly wash them three times with ice-cold isotonic buffer.\n\nThe workflow should remain short because prolonged processing causes:\n\n- metabolite leakage;\n- enzymatic conversion;\n- lipid oxidation;\n- proteolysis;\n- dissociation of peripheral Golgi proteins.\n\nProtease and phosphatase inhibitors can be used for proteomics, but a parallel inhibitor-free or MS-compatible workflow may be preferable for metabolomics because some inhibitor cocktails introduce interfering small molecules. Separate aliquots or matched regional preparations may therefore be needed for the three omics platforms.\n\n---\n\n# 8. Validate Golgi recovery and purity\n\nBefore expensive mass spectrometry, bead-bound material, input, unbound material, and mock IP should be analyzed by immunoblotting.\n\n## 8.1 Expected positive markers\n\n- TMEM115 or HA;\n- GM130/GOLGA2;\n- ACBD3;\n- Golgin-97/GOLGA1;\n- TGN46;\n- MAN2A1.\n\n## 8.2 Contamination markers\n\n| Compartment | Marker |\n|---|---|\n| ER | Calreticulin, calnexin |\n| Mitochondria | TOM20, VDAC, HSP60 |\n| Lysosome | LAMP1, cathepsin B |\n| Endosome | EEA1, RAB5 |\n| Plasma membrane | Na\\(^+\\)/K\\(^+\\)-ATPase |\n| Nucleus | Histone H3, lamin |\n| Cytosol | Tubulin, GAPDH |\n\nFor marker \\(i\\), enrichment is:\n\n\\[\nE_i=\n\\frac{I_{i,\\mathrm{IP}}/I_{\\mathrm{HA,IP}}}\n     {I_{i,\\mathrm{input}}/I_{\\mathrm{HA,input}}},\n\\]\n\nor, if equal protein loading is possible:\n\n\\[\nE_i=\\frac{I_{i,\\mathrm{IP}}}{I_{i,\\mathrm{input}}}.\n\\]\n\nA useful capture-efficiency estimate is:\n\n\\[\n\\text{Capture efficiency}\n=\n\\frac{I_{\\mathrm{Golgi\\ marker,\\ IP}}}\n{I_{\\mathrm{Golgi\\ marker,\\ IP}}+\nI_{\\mathrm{Golgi\\ marker,\\ unbound}}}\n\\times100\\%.\n\\]\n\nThe original Golgi-IP study reported approximately 18% recovery by GM130 measurement in cultured cells; brain-region recovery must be measured independently.\n\nElectron microscopy can determine whether the preparation contains intact ministacks, cisternae, and Golgi-derived vesicles. Golgi-IP should be interpreted as enrichment of Golgi membranes and associated vesicles, not necessarily purification of uniformly intact whole Golgi stacks.\n\n---\n\n# 9. Proteomic measurement\n\n## 9.1 Sample preparation\n\nGolgi-bound proteins can be solubilized from the beads in approximately 2% SDS or another MS-compatible lysis solution.\n\nSuggested workflow:\n\n1. reduce disulfide bonds with DTT or TCEP;\n2. alkylate cysteines with iodoacetamide or chloroacetamide;\n3. perform S-Trap or SP3 cleanup;\n4. digest with Lys-C and trypsin;\n5. desalt peptides;\n6. add indexed retention-time standards;\n7. analyze by nanoLC–MS/MS.\n\nData-independent acquisition, preferably on a high-resolution Orbitrap, is appropriate because it produces fewer missing values than conventional data-dependent acquisition.\n\nTMT multiplexing is an alternative when sample amount is adequate, although ratio compression and batch bridging must be addressed.\n\n## 9.2 Protein quantification\n\nFor protein \\(p\\), cell type \\(c\\), region \\(r\\), and disease state \\(d\\), define normalized abundance:\n\n\\[\nA_{p,c,r,d}\n=\n\\log_2\\left(\n\\frac{\\text{MS intensity}_{p,c,r,d}}\n{\\text{normalization factor}_{c,r,d}}\n\\right).\n\\]\n\nThe disease effect is:\n\n\\[\n\\Delta_{p,c,r}\n=\n\\overline{A}_{p,c,r,\\mathrm{disease}}\n-\n\\overline{A}_{p,c,r,\\mathrm{control}}.\n\\]\n\nThus:\n\n\\[\n\\log_2FC_{p,c,r}=\\Delta_{p,c,r}\n\\]\n\nand:\n\n\\[\nFC_{p,c,r}=2^{\\Delta_{p,c,r}}.\n\\]\n\nFor example, \\(\\log_2FC=1\\) means a twofold increase, whereas \\(\\log_2FC=-1\\) means a twofold decrease.\n\nA protein should be called Golgi-associated only if it is enriched over mock IP:\n\n\\[\n\\log_2\n\\left(\n\\frac{A_{\\mathrm{GolgiTAG\\ IP}}}\n{A_{\\mathrm{mock\\ IP}}}\n\\right)>T\n\\]\n\nwith an appropriate FDR threshold.\n\n---\n\n# 10. Lipidomic measurement\n\nLipids are extracted from a separate bead aliquot using a validated biphasic method such as methyl-tert-butyl ether or chloroform/methanol extraction.\n\nClass-specific isotope-labeled internal standards should be added **before extraction** to measure extraction and ionization efficiency.\n\nImportant Golgi lipid classes include:\n\n- phosphatidylcholine;\n- phosphatidylethanolamine;\n- phosphatidylinositol;\n- phosphatidylserine;\n- sphingomyelin;\n- ceramides;\n- hexosylceramides;\n- dihexosylceramides;\n- gangliosides;\n- cholesterol and cholesteryl esters.\n\nUse reverse-phase C18 LC–MS in positive and negative ion modes. Lipid identities should be assigned using:\n\n- accurate precursor mass;\n- retention time;\n- class-specific fragments;\n- acyl-chain fragments;\n- authentic standards where available.\n\nFor lipid \\(j\\), isotope-dilution quantification is:\n\n\\[\nn_j=\n\\frac{I_j}{I_{\\mathrm{IS}}}\n\\times n_{\\mathrm{IS}}\n\\times RF_j,\n\\]\n\nwhere:\n\n- \\(I_j\\) is analyte peak area;\n- \\(I_{\\mathrm{IS}}\\) is internal-standard peak area;\n- \\(n_{\\mathrm{IS}}\\) is the known amount of internal standard;\n- \\(RF_j\\) is the experimentally determined response factor.\n\nNormalize to a Golgi recovery measure, such as TMEM115-3×HA, GM130, or total Golgi protein:\n\n\\[\n\\text{Normalized lipid abundance}\n=\n\\frac{n_j}{\\text{Golgi recovery metric}}.\n\\]\n\nNormalization only to tissue mass is inadequate because different regions and cell types have different cell abundance and IP efficiency.\n\n---\n\n# 11. Metabolomic measurement\n\nPolar metabolites should be extracted rapidly from another bead aliquot with cold aqueous organic solvent, commonly methanol/acetonitrile/water, containing isotope-labeled standards.\n\nUse HILIC LC–MS because many Golgi metabolites are polar and charged.\n\nParticularly relevant Golgi metabolites include:\n\n- UDP-glucose/UDP-galactose;\n- UDP-GlcNAc/UDP-GalNAc;\n- UDP-glucuronate;\n- GDP-mannose;\n- CMP-sialic acid;\n- phosphocholine;\n- glycerophosphocholine;\n- glutathione.\n\nSome isomeric nucleotide sugars cannot be distinguished by precursor mass alone. Chromatographic separation and authentic standards are required. For example:\n\n\\[\n\\text{UDP-glucose and UDP-galactose}\n\\]\n\nhave the same nominal and exact mass but different structures.\n\nQuantification follows:\n\n\\[\nC_x=\n\\frac{I_x}{I_{\\mathrm{IS}}}\n\\times C_{\\mathrm{IS}}\n\\times RF_x.\n\\]\n\nFor absolute measurements, a calibration curve should be used:\n\n\\[\n\\frac{I_x}{I_{\\mathrm{IS}}}\n=\nmC_x+b,\n\\]\n\nso:\n\n\\[\nC_x=\n\\frac{\\frac{I_x}{I_{\\mathrm{IS}}}-b}{m}.\n\\]\n\nBecause IP does not reliably define the internal Golgi volume, it is usually safer to report:\n\n- amount per IP;\n- amount per unit HA or Golgi marker;\n- amount per milligram of recovered Golgi protein;\n\nrather than claiming an intraluminal molar concentration.\n\n---\n\n# 12. Distinguish Golgi-specific dysregulation from total cellular changes\n\nA disease-associated increase in a Golgi protein may arise from:\n\n1. increased total cellular abundance;\n2. increased transport to or retention in the Golgi;\n3. altered Golgi abundance or size;\n4. improved IP efficiency;\n5. contamination.\n\nTherefore, both IP and input must be measured.\n\nDefine the Golgi partitioning index:\n\n\\[\nP_{i,c,r,d}\n=\n\\log_2\n\\left(\n\\frac{\\text{Golgi-IP abundance}_{i,c,r,d}}\n{\\text{input abundance}_{i,c,r,d}}\n\\right).\n\\]\n\nThe disease-related change in partitioning is:\n\n\\[\n\\Delta P_{i,c,r}\n=\nP_{i,c,r,\\mathrm{disease}}\n-\nP_{i,c,r,\\mathrm{control}}.\n\\]\n\nInterpretation:\n\n- IP increased and input increased similarly: likely total-expression change;\n- IP increased while input is unchanged: altered Golgi localization or retention;\n- input increased but IP does not: reduced Golgi partitioning;\n- all Golgi markers increase together: possible increased Golgi mass or better recovery;\n- analyte increases only in mock IP: nonspecific background rather than Golgi enrichment.\n\n---\n\n# 13. Statistical analysis\n\nA mixed-effects model is appropriate:\n\n\\[\nY=\n\\beta_0+\n\\beta_1D+\n\\beta_2C+\n\\beta_3R+\n\\beta_4S+\n\\beta_5(D\\times C)+\n\\beta_6(D\\times R)+\n\\beta_7(C\\times R)+\n\\beta_8(D\\times C\\times R)\n+u_{\\mathrm{litter}}+\nu_{\\mathrm{batch}}+\n\\epsilon,\n\\]\n\nwhere:\n\n- \\(D\\) = disease state;\n- \\(C\\) = cell type;\n- \\(R\\) = brain region;\n- \\(S\\) = sex;\n- \\(u_{\\mathrm{litter}}\\) = random litter effect;\n- \\(u_{\\mathrm{batch}}\\) = random processing or MS-batch effect.\n\nThe interaction:\n\n\\[\nD\\times C\n\\]\n\ntests whether the disease effect is cell-type-specific.\n\nThe interaction:\n\n\\[\nD\\times C\\times R\n\\]\n\ntests whether a disease effect is specific to both a cell type and anatomical region.\n\nBecause thousands of analytes are tested, \\(P\\)-values must be adjusted, usually with Benjamini–Hochberg:\n\n\\[\nq_i=\n\\min_{j\\geq i}\n\\left(\n\\frac{m}{j}p_{(j)}\n\\right),\n\\]\n\nwhere \\(m\\) is the number of tests and \\(p_{(j)}\\) is the \\(j\\)-th ordered \\(P\\)-value.\n\nA practical discovery criterion might be:\n\n\\[\n|\\log_2FC|\\geq 0.58\n\\]\n\nfor at least a 1.5-fold change, together with:\n\n\\[\nq<0.05.\n\\]\n\nEffect size, confidence intervals, reproducibility, and Golgi enrichment should all be considered; an arbitrary fold cutoff alone is insufficient.\n\n---\n\n# 14. Orthogonal validation\n\nSelected findings should be validated by methods independent of discovery MS.\n\n### Proteins\n\n- immunoblotting of Golgi-IP and input;\n- immunofluorescence colocalization with Golgi markers;\n- targeted PRM or SRM mass spectrometry;\n- enzyme assays for Golgi glycosyltransferases;\n- glycoproteomics to test functional consequences.\n\n### Lipids\n\n- targeted LC–MS/MS with authentic standards;\n- thin-layer chromatography for abundant classes;\n- imaging mass spectrometry where spatial information is required;\n- fluorescent lipid probes, with caution because they may perturb trafficking.\n\n### Metabolites\n\n- targeted isotope-dilution LC–MS;\n- authentic-standard retention times;\n- MS/MS spectral matching;\n- stable-isotope tracing, such as \\(^{13}\\)C-glucose or \\(^{13}\\)C-glutamine, to distinguish altered abundance from altered flux.\n\nFor example, the fractional labeling of metabolite \\(M\\) is:\n\n\\[\nf_{\\mathrm{labeled}}\n=\n\\frac{\\sum_{k=1}^{n}I_{M+k}}\n{\\sum_{k=0}^{n}I_{M+k}},\n\\]\n\nafter correcting for natural isotope abundance.\n\n---\n\n# 15. Important limitations\n\n1. **Cre specificity is not absolute.** Each driver must be validated in the disease condition, because injury can change promoter activity.\n2. **TMEM115-3×HA may perturb Golgi physiology.** Expression level and Golgi morphology must be checked.\n3. **Golgi-IP captures mixed Golgi material.** It may include intact cisternae, fragmented stacks, and Golgi-derived transport vesicles.\n4. **It does not resolve cis-, medial-, and trans-Golgi compartments.** Separate compartment-specific baits would be required for that question.\n5. **Small regions may not provide sufficient material.** Pooling may be necessary but reduces animal-level resolution.\n6. **Metabolites can leak or turn over during processing.** Dissection and purification must be rapid, cold, and identical across groups.\n7. **Relative abundance is not the same as intraluminal concentration.** Golgi volume is generally unknown.\n8. **Cell abundance may change in disease.** Normalization to HA or Golgi recovery and histological cell counts is required.\n9. **Microglial isolation is especially sensitive to inflammation.** Cx3cr1-driven labeling can include infiltrating macrophages.\n10. **Anatomical resolution comes from dissection, not the tag.** Whole-brain Golgi-IP cannot identify where a change occurred.\n\n---\n\n## Final experimental genotypes\n\nThe four principal disease cohorts would be:\n\n\\[\n\\begin{aligned}\n&\\textbf{Astrocytes: } \n\\text{Disease};\\text{Aldh1l1-CreERT2};\n\\text{Rosa26}^{LSL-TMEM115-3HA/+}\\\\\n&\\textbf{Microglia: } \n\\text{Disease};\\text{Tmem119-CreERT2 or Cx3cr1-CreERT2};\n\\text{Rosa26}^{LSL-TMEM115-3HA/+}\\\\\n&\\textbf{Oligodendrocytes: } \n\\text{Disease};\\text{Plp1-CreERT2 or Olig2-Cre};\n\\text{Rosa26}^{LSL-TMEM115-3HA/+}\\\\\n&\\textbf{Neurons: } \n\\text{Disease};\\text{Syn1-Cre};\n\\text{Rosa26}^{LSL-TMEM115-3HA/+}.\n\\end{aligned}\n\\]\n\nMatched disease-free littermates with the same Cre and GolgiTAG alleles are the primary controls. Cre-negative mice provide mock-IP controls.\n\nIn summary, the student would combine **Cre-dependent genetic tagging, anatomical microdissection, rapid native Golgi immunopurification, and quantitative multi-omics**. Comparing Golgi-IP with both mock IP and whole-region input makes it possible to identify proteins, lipids, and metabolites that are genuinely dysregulated in the Golgi of a particular cell type and brain region, rather than merely changed in the tissue as a whole.\n\n### Key methodological sources\n\n- [Golgi-IP: TMEM115-3×HA purification and multimodal Golgi analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC10193996/)\n- [Cell-type-specific organelle tagging in neurons, astrocytes, oligodendrocytes, and microglia](https://pmc.ncbi.nlm.nih.gov/articles/PMC11507716/)\n- [Aldh1l1-CreERT2 targeting of adult astrocytes](https://pmc.ncbi.nlm.nih.gov/articles/PMC5265728/)",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 99987.47583600925,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 15:27:47.889967+08:00",
+            "finished_at": "2026-08-17 15:31:15.167504+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 15:27:47.889967+08:00",
+        "finished_at": "2026-08-17 15:31:15.167504+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_research_rubric",
+          "correct": true,
+          "total_score": 8.0,
+          "passing_threshold": 7.0,
+          "rubric_items": [
+            {
+              "item": "Syn1 neuron Cre example",
+              "max_points": 0.25,
+              "awarded_points": 0.25,
+              "reason": "Explicitly lists Syn1-Cre as a neuron driver."
+            },
+            {
+              "item": "Golgi tag example (TMEM115-3xHA)",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Defines GolgiTAG as TMEM115-3×HA and uses it throughout."
+            },
+            {
+              "item": "Golgi immunopurification as main method",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Centers the approach on Golgi-IP via anti-HA to pull down Golgi from brain tissue."
+            },
+            {
+              "item": "Lipidomics for Golgi lipids",
+              "max_points": 0.25,
+              "awarded_points": 0.25,
+              "reason": "Describes LC–MS lipidomics for lipids from purified Golgi."
+            },
+            {
+              "item": "Metabolomics for Golgi metabolites",
+              "max_points": 0.25,
+              "awarded_points": 0.25,
+              "reason": "Details HILIC LC–MS metabolomics for Golgi metabolites."
+            },
+            {
+              "item": "Proteomics for Golgi proteins",
+              "max_points": 0.25,
+              "awarded_points": 0.25,
+              "reason": "Uses quantitative LC–MS/MS proteomics on Golgi-IP material."
+            },
+            {
+              "item": "Check contamination with non-Golgi markers",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Lists multiple non-Golgi organelle markers (ER, mitochondria, lysosome, etc.) for immunoblot purity checks."
+            },
+            {
+              "item": "Astrocyte Cre example",
+              "max_points": 0.25,
+              "awarded_points": 0.25,
+              "reason": "Provides Aldh1l1-CreERT2 and GFAP-Cre as astrocyte drivers."
+            },
+            {
+              "item": "Microglia Cre example",
+              "max_points": 0.25,
+              "awarded_points": 0.25,
+              "reason": "Provides Cx3cr1-CreERT2, Tmem119-CreERT2, and P2ry12-CreERT2."
+            },
+            {
+              "item": "Neuron Cre example",
+              "max_points": 0.25,
+              "awarded_points": 0.25,
+              "reason": "Gives Syn1-Cre and Camk2a-Cre."
+            },
+            {
+              "item": "Oligodendrocyte Cre example",
+              "max_points": 0.25,
+              "awarded_points": 0.25,
+              "reason": "Provides Plp1-CreERT2, Cnp-Cre, and Olig2-Cre."
+            },
+            {
+              "item": "First step: cross Reporter mouse with Golgi Tag mouse",
+              "max_points": 1.0,
+              "awarded_points": 0.0,
+              "reason": "Proposes generating a Rosa26-LSL-GolgiTAG by knock-in and crossing to Cre, but does not mention crossing a separate Reporter mouse with a Golgi Tag mouse as the first step."
+            },
+            {
+              "item": "Triple transgenic mice will be generated",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Explicitly discusses combining disease allele, Cre, and GolgiTAG (three loci) and the 1/8 yield, implying triple transgenics."
+            },
+            {
+              "item": "Cross 'Reporter-Golgi tag mouse' with Cre to get triple transgenics",
+              "max_points": 1.0,
+              "awarded_points": 0.0,
+              "reason": "Does not mention a 'Reporter-Golgi tag mouse' or crossing it with Cre; uses GolgiTAG directly."
+            },
+            {
+              "item": "Immunofluorescence to confirm reporter",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Recommends anti-HA immunostaining and/or crossing to a Rosa26 fluorescent reporter to validate expression."
+            },
+            {
+              "item": "Golgi tag must be present to measure contents",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "States Cre-dependent expression of TMEM115-3×HA is necessary and then uses anti-HA capture for measurements."
+            },
+            {
+              "item": "Obtain reporter mice and give an example",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Suggests crossing to a standard Rosa26 fluorescent reporter for validation (serves as an example reporter line)."
+            },
+            {
+              "item": "Western blot to confirm presence of the Golgi tag",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Calls for immunoblotting (Western blot) for HA/TMEM115 and other markers on IP material."
+            }
+          ],
+          "summary": "The response thoroughly describes a Cre-dependent TMEM115-3×HA Golgi-IP strategy, with appropriate cell-type Cre drivers (including Syn1), region-specific dissection, and multi-omics (proteomics, lipidomics, metabolomics). It emphasizes purity controls with non-Golgi markers and validation by immunofluorescence and immunoblotting. It also outlines generating triple-locus (disease, Cre, GolgiTAG) animals. It does not mention creating a 'Reporter-Golgi tag' mouse or crossing such a line with Cre, which costs points per the rubric. Overall score: 8.0/10."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 3,
+            "total_tool_calls": 7,
+            "avg_tool_calls_per_step": 2.3333,
+            "unique_tool_count": 2,
+            "tool_names": [
+              "search",
+              "search",
+              "search",
+              "visit",
+              "visit",
+              "search",
+              "search"
+            ],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 3,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 3,
+            "mean_ms": 42485.2,
+            "p50_ms": 16580.8,
+            "p90_ms": 83306.1,
+            "p95_ms": 91646.8,
+            "max_ms": 99987.5
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "env_action_ms",
+            "total_steps": 2,
+            "mean_ms": 56699.1,
+            "p50_ms": 56699.1,
+            "p90_ms": 97798.6,
+            "p95_ms": 102936.0,
+            "max_ms": 108073.5
+          },
+          "score": 0
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 15:27:47.889967+08:00",
+            "finished_at": "2026-08-17 15:31:15.167504+08:00",
+            "duration_seconds": 207.28,
+            "total_steps": 3
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 7,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 7,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0,
+            "num_repeated_tools": 0,
+            "repeated_tools": []
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 1,
+            "total_steps": 3,
+            "most_repeated_tool": "search|search|search"
+          },
+          "score": 1
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "task_id": "frontierscience_olympiad_0039",
+  "category": "olympiad",
+  "correct": true,
+  "solved_at": 1,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": true,
+      "final_answer": "Let the nuclei be located at \\(0\\) and \\(R\\). The Coulomb potential energy of the four charges is\n\n\\[\nV_C=\\frac{e^2}{4\\pi\\epsilon_0}\n\\left[\n\\frac1R+\\frac{1}{R+x_2-x_1}\n-\\frac{1}{R-x_1}\n-\\frac{1}{R+x_2}\n\\right].\n\\]\n\nFor \\(|x_1|,|x_2|\\ll R\\), expanding to second order gives\n\n\\[\nV_C\\simeq -\\frac{2e^2}{4\\pi\\epsilon_0R^3}x_1x_2.\n\\]\n\nUsing\n\n\\[\nx_1x_2=\\frac{x_+^2-x_-^2}{2},\n\\]\n\nthe total potential becomes\n\n\\[\nV=\\frac12kx_+^2+\\frac12kx_-^2\n-\\frac{e^2}{4\\pi\\epsilon_0R^3}x_+^2\n+\\frac{e^2}{4\\pi\\epsilon_0R^3}x_-^2.\n\\]\n\nTherefore,\n\n\\[\nk_+=k-\\frac{2e^2}{4\\pi\\epsilon_0R^3},\n\\qquad\nk_-=k+\\frac{2e^2}{4\\pi\\epsilon_0R^3}.\n\\]\n\nDefine\n\n\\[\n\\eta=\\frac{2e^2}{4\\pi\\epsilon_0kR^3}.\n\\]\n\nSince \\(\\omega_0=\\sqrt{k/m}\\),\n\n\\[\n\\omega_\\pm=\\omega_0\\sqrt{1\\mp\\eta}.\n\\]\n\nThus,\n\n\\[\nE=\\frac{\\hbar\\omega_0}{2}\n\\left(\\sqrt{1-\\eta}+\\sqrt{1+\\eta}\\right).\n\\]\n\nFor \\(|\\eta|\\ll1\\),\n\n\\[\n\\sqrt{1-\\eta}+\\sqrt{1+\\eta}\n=2-\\frac{\\eta^2}{4}+O(\\eta^4),\n\\]\n\nso\n\n\\[\nE-E_0=-\\frac{\\hbar\\omega_0}{8}\\eta^2\n=-\\frac{\\hbar\\omega_0}{8}\n\\left(\\frac{2e^2}{4\\pi\\epsilon_0kR^3}\\right)^2.\n\\]\n\nUsing \\(k=m\\omega_0^2\\),\n\n\\[\n\\Delta V=-\\frac{1}{R^6}\n\\frac{\\hbar e^4}{32\\pi^2\\epsilon_0^2m^2\\omega_0^3}.\n\\]\n\nFINAL ANSWER \\(\\displaystyle C=\\frac{\\hbar e^4}{32\\pi^2\\epsilon_0^2m^2\\omega_0^3}\\)",
+      "ground_truth": "`\\( C=\\frac{\\hbar}{8m^2\\omega_0^3}\\Bigg(\\frac{e^2}{2\\pi\\varepsilon_0}\\Bigg)^2 \\) `",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "Let the nuclei be located at \\(0\\) and \\(R\\). The Coulomb potential energy of the four charges is\n\n\\[\nV_C=\\frac{e^2}{4\\pi\\epsilon_0}\n\\left[\n\\frac1R+\\frac{1}{R+x_2-x_1}\n-\\frac{1}{R-x_1}\n-\\frac{1}{R+x_2}\n\\right].\n\\]\n\nFor \\(|x_1|,|x_2|\\ll R\\), expanding to second order gives\n\n\\[\nV_C\\simeq -\\frac{2e^2}{4\\pi\\epsilon_0R^3}x_1x_2.\n\\]\n\nUsing\n\n\\[\nx_1x_2=\\frac{x_+^2-x_-^2}{2},\n\\]\n\nthe total potential becomes\n\n\\[\nV=\\frac12kx_+^2+\\frac12kx_-^2\n-\\frac{e^2}{4\\pi\\epsilon_0R^3}x_+^2\n+\\frac{e^2}{4\\pi\\epsilon_0R^3}x_-^2.\n\\]\n\nTherefore,\n\n\\[\nk_+=k-\\frac{2e^2}{4\\pi\\epsilon_0R^3},\n\\qquad\nk_-=k+\\frac{2e^2}{4\\pi\\epsilon_0R^3}.\n\\]\n\nDefine\n\n\\[\n\\eta=\\frac{2e^2}{4\\pi\\epsilon_0kR^3}.\n\\]\n\nSince \\(\\omega_0=\\sqrt{k/m}\\),\n\n\\[\n\\omega_\\pm=\\omega_0\\sqrt{1\\mp\\eta}.\n\\]\n\nThus,\n\n\\[\nE=\\frac{\\hbar\\omega_0}{2}\n\\left(\\sqrt{1-\\eta}+\\sqrt{1+\\eta}\\right).\n\\]\n\nFor \\(|\\eta|\\ll1\\),\n\n\\[\n\\sqrt{1-\\eta}+\\sqrt{1+\\eta}\n=2-\\frac{\\eta^2}{4}+O(\\eta^4),\n\\]\n\nso\n\n\\[\nE-E_0=-\\frac{\\hbar\\omega_0}{8}\\eta^2\n=-\\frac{\\hbar\\omega_0}{8}\n\\left(\\frac{2e^2}{4\\pi\\epsilon_0kR^3}\\right)^2.\n\\]\n\nUsing \\(k=m\\omega_0^2\\),\n\n\\[\n\\Delta V=-\\frac{1}{R^6}\n\\frac{\\hbar e^4}{32\\pi^2\\epsilon_0^2m^2\\omega_0^3}.\n\\]\n\nFINAL ANSWER \\(\\displaystyle C=\\frac{\\hbar e^4}{32\\pi^2\\epsilon_0^2m^2\\omega_0^3}\\)",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 26657.907107961364,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "Consider two neutral atoms separated by a distance `\\( R \\)`. Since they are electrically neutral, there is no force between them in the absence of perturbations. However, if one of the atoms is slightly polarized, a very weak attractive force emerges between the two atoms. Here, we assume that both atoms consist of a positively charged nucleus `\\( (+e) \\)` fixed in place and an electron `\\( (-e) \\)` with mass `\\( m \\)`, connected to the nucleus by springs with spring constant `\\( k \\)`. We further assume that the electrons are constrained to move along the line connecting the two atoms, with displacements `\\( x_1 \\)` and `\\( x_2 \\)`, respectively. When $x_1 > 0,$ the electron of the first atom is closer to atom 2 than the nucleus of the first atom is. When $x_2 > 0,$ the electron of the second atom is further away from the first atom than the nucleus of the second atom is. The elastic potential energy of the two springs can be written as `\\( \\frac{1}{2} kx_1^2 \\)` and `\\( \\frac{1}{2} kx_2^2 \\)`.\n\nThe Hamiltonian of this system is\n`\\( H=\\left[\\frac{p_+^2}{2m}+\\frac{1}{2}k_+x_+^2\\right]+\\left[\\frac{p_-^2}{2m}+\\frac{1}{2}k_-x_-^2\\right] \\), where \\( x_{\\pm}=\\frac{1}{\\sqrt{2}}\\biggl(x_{1}\\pm x_{2}\\biggr) \\)` and `\\( p_{\\pm}=\\frac{1}{\\sqrt{2}}\\biggl(p_{1}\\pm p_{2}\\biggr) \\)`, where \\\\(p_1\\\\) and \\\\(p_2\\\\) are the momenta of the two electrons respectively.\n\nThe system can be considered as undergoing simple harmonic oscillations with two degrees of freedom, `\\( x_+ \\)` and `\\( x_− \\)`, each with an angular frequency `\\( \\omega_{\\pm}=\\sqrt{k_{\\pm}/m} \\)`. The ground state energy of this system is given by:\n\n`\\( E =\\frac{1}{2}\\hbar\\Big(\\omega_{+}+\\omega_{-}\\Big) \\)`\n\nWe define the ground state energy when the Coulomb potential energy is absent as `\\( E_0=\\hbar\\omega_0 \\)`, where `\\( \\omega_0=\\sqrt{\\frac{k}{m}} \\)`.\n\nBy assuming `\\( \\left|k_{+}-k\\right|\\ll k \\)`, and proving that:\n\n`\\( \\Delta V\\equiv E-E_0\\approx-\\frac{C}{R^6} \\)`\n\nderive the expression for the constant `\\( C \\) using only the terms \\(\\hbar, m, \\omega_0, e, \\epsilon_0, \\pi\\).`\n\nThink step by step and solve the problem below. At the end of your response, write your final answer on a new line starting with “FINAL ANSWER”. It should be an answer to the question such as providing a number, mathematical expression, formula, or entity name, without any extra commentary or providing multiple answer attempts.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 15:45:24.835321+08:00",
+            "finished_at": "2026-08-17 15:45:51.539061+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 15:45:24.835321+08:00",
+        "finished_at": "2026-08-17 15:45:51.539061+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_olympiad_judge",
+          "correct": true,
+          "reason": "Candidate’s result C = ħ e^4/(32π^2 ε0^2 m^2 ω0^3) is algebraically identical to the reference expression (ħ/8 m^2 ω0^3)(e^2/2π ε0)^2."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 1,
+            "total_tool_calls": 0,
+            "avg_tool_calls_per_step": 0.0,
+            "unique_tool_count": 0,
+            "tool_names": [],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 1,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 1,
+            "mean_ms": 26657.9,
+            "p50_ms": 26657.9,
+            "p90_ms": 26657.9,
+            "p95_ms": 26657.9,
+            "max_ms": 26657.9
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {},
+          "error": "no env_action_ms data in trajectory"
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 15:45:24.835321+08:00",
+            "finished_at": "2026-08-17 15:45:51.539061+08:00",
+            "duration_seconds": 26.7,
+            "total_steps": 1
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 0,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_tools": 0,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 0,
+            "total_steps": 1
+          },
+          "score": 0
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

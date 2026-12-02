@@ -1,0 +1,798 @@
+{
+  "task_id": "frontierscience_research_0050",
+  "category": "research",
+  "correct": true,
+  "solved_at": 1,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": true,
+      "final_answer": "## 1. Design objective and pathway logic\n\nThe goal is a genetically encoded, light-responsive system that can either:\n\n- **Activate NRF2 signaling—a pathway gain of function**, or\n- **Suppress NRF2 signaling—a pathway loss of function**,\n\nwith spatial and temporal control.\n\nThe most direct design should manipulate **protein–protein interactions, protein localization, or protein stability**, because the KEAP1–NRF2 pathway is controlled mainly after translation rather than by an upstream receptor or second messenger.\n\n---\n\n# 2. Basal operation of the KEAP1–NRF2 pathway\n\n## 2.1 Basal, unstressed state\n\nKEAP1 is a cysteine-rich cytoplasmic protein that functions as a substrate adaptor for the **CUL3–RBX1 E3 ubiquitin ligase complex**.\n\nThe central interactions are:\n\n1. KEAP1 forms a homodimer, primarily through its BTB domain.\n2. The KEAP1 dimer binds the NRF2 Neh2 domain at two motifs:\n   - **ETGE**, the high-affinity “hinge”\n   - **DLG**, the lower-affinity “latch”\n3. This geometry positions NRF2 lysines for polyubiquitination by CUL3–RBX1.\n4. Polyubiquitinated NRF2 is degraded by the 26S proteasome.\n\nA simplified reaction scheme is\n\n\\[\n2K \\rightleftharpoons K_2\n\\]\n\n\\[\nK_2 + N \\rightleftharpoons K_2N\n\\]\n\n\\[\nK_2N + E_{\\mathrm{CUL3}} \\rightarrow N_{\\mathrm{Ub}} \\rightarrow \\varnothing\n\\]\n\nwhere \\(K\\) is KEAP1 and \\(N\\) is NRF2.\n\nNRF2 is continuously synthesized, but its basal half-life is short because of this degradation cycle.\n\n---\n\n## 2.2 Oxidative or electrophilic stress\n\nOxidants and electrophiles modify sensor cysteines in KEAP1, with the relevant cysteine depending on the stressor. These modifications alter the KEAP1–CUL3 ubiquitination cycle. Importantly, this does not always mean that all pre-existing NRF2 simply dissociates from KEAP1. In many models, **newly synthesized NRF2 escapes productive ubiquitination** and accumulates.\n\nStabilized NRF2:\n\n1. Accumulates in the cytoplasm.\n2. Translocates into the nucleus.\n3. Heterodimerizes with a small Maf protein such as MAFG.\n4. Binds antioxidant response elements, or AREs.\n5. Activates cytoprotective genes.\n\nRepresentative NRF2 targets include:\n\n- **NQO1**\n- **HMOX1**\n- **GCLC and GCLM**\n- Glutathione S-transferases\n- Thioredoxin and peroxiredoxin-system genes\n- NADPH-generating enzymes\n- Drug-efflux and xenobiotic-detoxification genes\n- Some autophagy and proteostasis genes, including **SQSTM1/p62**\n\nThus:\n\n\\[\nN_{\\mathrm{nuclear}}+\\mathrm{sMaf}\n\\rightleftharpoons N{:}\\mathrm{sMaf}\n\\]\n\n\\[\nN{:}\\mathrm{sMaf}+\\mathrm{ARE}\n\\rightarrow \\text{cytoprotective transcription}\n\\]\n\n---\n\n# 3. Recommended overall strategy\n\nI would construct two complementary modules, preferably tested first in separate cell lines.\n\n## Module A: Light-induced NRF2 gain of function\n\n### Primary design: optically uncage a KEAP1-binding competitor\n\nA high-affinity peptide containing the NRF2 **ETGE motif** would be sterically caged by a LOV2 domain.\n\n- **Dark:** The ETGE peptide is hidden; endogenous KEAP1 continues to ubiquitinate NRF2.\n- **Light:** LOV2 changes conformation and exposes the ETGE peptide.\n- The exposed peptide occupies the KEAP1 Kelch domain.\n- Productive KEAP1–NRF2 binding decreases.\n- NRF2 ubiquitination decreases.\n- NRF2 accumulates, enters the nucleus, binds small Maf, and activates ARE genes.\n\nThe intended sequence is:\n\n\\[\n\\text{Light}\n\\rightarrow \\text{ETGE exposure}\n\\rightarrow \\downarrow(\\mathrm{KEAP1{:}NRF2})\n\\rightarrow \\downarrow \\mathrm{Ub(NRF2)}\n\\rightarrow \\uparrow \\mathrm{NRF2}_{n}\n\\rightarrow \\uparrow \\mathrm{ARE}\n\\]\n\nThis design has an advantage over direct KEAP1 deletion: it can be **rapid, local, reversible, and titratable**.\n\nA potential limitation is that LOV systems usually use blue light, which can itself generate oxidative stress. A red- or near-infrared recruitment system would therefore be preferable for deep-tissue applications, while low-dose pulsed illumination and light-only controls would be essential for a blue-light implementation.\n\n---\n\n## Module B: Light-induced NRF2 loss of function\n\n### Primary design: light-induced NRF2 degradation\n\nEndogenous NRF2 would be tagged, ideally by genome editing, with a validated light-responsive degron. Illumination would expose the degron or recruit NRF2 to an E3 ligase.\n\n- **Dark:** NRF2 retains normal stress responsiveness.\n- **Light:** NRF2 becomes an optogenetic degradation substrate.\n- NRF2 abundance falls even if KEAP1 is disabled by oxidative stress or mutation.\n- Nuclear NRF2–small Maf complexes fall.\n- ARE transcription is suppressed.\n\nThe sequence is:\n\n\\[\n\\text{Light}\n\\rightarrow \\text{degron exposure/E3 recruitment}\n\\rightarrow \\uparrow k_{\\mathrm{deg,NRF2}}\n\\rightarrow \\downarrow \\mathrm{NRF2}_{n}\n\\rightarrow \\downarrow \\mathrm{ARE}\n\\]\n\nThis is particularly attractive in **KEAP1-mutant or NRF2-addicted cancer cells**, because it acts downstream of defective KEAP1.\n\nA faster, more reversible alternative would be light-dependent sequestration of NRF2 at the mitochondrial or plasma membrane, preventing nuclear entry without destroying the protein.\n\n---\n\n# 4. Available optogenetic techniques\n\nAt least eight useful approaches are available.\n\n| Optogenetic option | Operating principle | Application to KEAP1–NRF2 | Expected pathway result |\n|---|---|---|---|\n| **1. Light-induced heterodimerization** using CRY2–CIB1, iLID–SspB, Magnets, PHYB–PIF or related pairs | Light recruits one tagged protein to another | Recruit KEAP1 away from NRF2; recruit NRF2 to a cytoplasmic anchor; recruit an E3 ligase to NRF2 | Either activation or inhibition, depending on recruitment geometry |\n| **2. Light-induced clustering/oligomerization** using CRY2olig, CRY2–CIB or VVD | Light raises local protein concentration and forms clusters | Cluster and sequester KEAP1, NRF2 or p62 | KEAP1 sequestration may activate NRF2; NRF2 clustering may block nuclear import |\n| **3. LOV2-based peptide uncaging** | Light displaces the LOV2 Jα helix and exposes a hidden peptide | Uncage an ETGE competitor, NLS, NES, degron or Maf-binding inhibitor | Can activate or suppress the pathway |\n| **4. Optogenetic degron** | Light exposes a degradation signal or recruits an E3 ligase | Degrade NRF2 for loss of function; degrade KEAP1 for gain of function | Direct, strong control of protein abundance |\n| **5. Light-controlled nuclear transport** | Light exposes an NLS/NES or recruits a protein to a compartment | Import NRF2 into the nucleus or export/sequester it in the cytoplasm | Direct control of transcriptional activity |\n| **6. Photoswitchable steric caging using Dronpa** | Light changes Dronpa oligomerization, sterically blocking or unblocking a protein domain | Cage KEAP1’s Kelch domain, NRF2’s transactivation/bZIP region, or an NLS | Reversible intramolecular activation or inhibition |\n| **7. Light-controlled transcription or CRISPRa/CRISPRi** | Light assembles a split transcription factor or dCas9 effector | Induce/repress NFE2L2, KEAP1, SQSTM1, MAFG or individual ARE genes | Slower but durable pathway regulation |\n| **8. Optogenetic ROS generation** using miniSOG, KillerRed or related photosensitizers | Illumination generates ROS locally | Oxidize KEAP1 cysteines and mimic physiological stress | Activates NRF2, but also causes collateral oxidative damage |\n\n## Comparison\n\n- **Fastest pathway control:** recruitment, clustering, localization, or uncaging.\n- **Strongest loss of function:** NRF2 degradation.\n- **Most physiologically analogous activation:** localized ROS generation, although it is the least pathway-specific.\n- **Best for deep tissue:** red or near-infrared systems.\n- **Best for reversible bidirectional switching:** PHYB–PIF-type systems, because red light can induce association and far-red light can reverse it.\n- **Best for endogenous proteins:** light-induced nanobody recruitment or genome-edited optogenetic tags.\n- **Slowest approaches:** light-controlled transcription and CRISPR regulation, because new RNA and protein must be produced or depleted.\n\n---\n\n# 5. Molecular targets and their expected effects\n\n## 5.1 KEAP1 homodimerization\n\n### Interaction\n\n\\[\n2\\mathrm{KEAP1}\\rightleftharpoons \\mathrm{KEAP1}_2\n\\]\n\nThe KEAP1 dimer is necessary for efficient two-site recognition of NRF2 and proper positioning for ubiquitination.\n\n### Optogenetic perturbation\n\n- Cage the BTB dimerization domain.\n- Recruit KEAP1 monomers into nonfunctional compartments.\n- Form larger KEAP1 clusters whose geometry prevents productive dimers.\n- Conversely, enforce KEAP1 dimerization with light.\n\n### Effect\n\n- **Inhibit KEAP1 dimerization:** less NRF2 ubiquitination, NRF2 stabilization, pathway gain of function.\n- **Promote productive KEAP1 dimerization:** increased NRF2 degradation and pathway loss of function.\n\nA caveat is that indiscriminate KEAP1 clustering could either inhibit KEAP1 through sequestration or enhance avidity. Therefore, cluster composition and the retention of CUL3 and NRF2 must be measured experimentally.\n\n---\n\n## 5.2 KEAP1–NRF2 binding\n\nThis is probably the most selective intervention point.\n\n### Relevant interaction\n\nKEAP1 Kelch domains bind the NRF2 ETGE and DLG motifs:\n\n\\[\nK + N_{\\mathrm{ETGE/DLG}} \\rightleftharpoons KN\n\\]\n\n### Optogenetic perturbation\n\n- Light-uncage an ETGE-containing competitive peptide.\n- Sterically cage the KEAP1 Kelch domain.\n- Recruit KEAP1 to a compartment that excludes NRF2.\n- Light-induce the KEAP1–NRF2 interaction to strengthen repression.\n\n### Effect\n\n- **Disrupt binding:** NRF2 escapes ubiquitination, accumulates, and activates ARE genes.\n- **Enforce binding:** NRF2 turnover rises and ARE transcription falls.\n\nBecause the ETGE interaction is high affinity, a competitive ETGE module is a plausible activator. However, its expression must be titrated to avoid irreversible saturation of KEAP1.\n\n---\n\n## 5.3 KEAP1–CUL3 interaction\n\nKEAP1 must connect NRF2 to the CUL3–RBX1 ubiquitination machinery.\n\n### Optogenetic perturbation\n\n- Cage the KEAP1 CUL3-interacting region.\n- Recruit CUL3 away from KEAP1.\n- Recruit KEAP1 to CUL3 in light.\n- Use a photoswitchable competitor for the KEAP1–CUL3 interface.\n\n### Effect\n\n- **Disrupt KEAP1–CUL3:** KEAP1 may still bind NRF2, but productive ubiquitination falls; NRF2 accumulates.\n- **Strengthen KEAP1–CUL3:** NRF2 ubiquitination and degradation increase.\n\nThis target could affect other CUL3 substrates, so KEAP1–NRF2 binding is generally more pathway-specific.\n\n---\n\n## 5.4 NRF2 protein stability\n\n### Optogenetic perturbation\n\n- Fuse NRF2 to a light-sensitive degron.\n- Recruit an E3 ligase to NRF2.\n- Degrade KEAP1 instead of NRF2.\n- Light-cage or expose NRF2 degron motifs.\n\n### Effect\n\nFor NRF2:\n\n\\[\nk_{\\mathrm{deg}}^{N}(I)\n=\nk_{\\mathrm{dark}}+\nk_{\\mathrm{light}}\\theta(I)\n\\]\n\nwhere \\(\\theta(I)\\) is the fraction of activated photoswitch.\n\n- **Increase NRF2 degradation:** pathway loss of function.\n- **Decrease NRF2 degradation:** pathway gain of function.\n\nFor KEAP1:\n\n- **Light-induced KEAP1 degradation:** gain of NRF2 function.\n- **Light stabilization of KEAP1:** loss of NRF2 function.\n\nNRF2 stability is a strong downstream target because it can overcome upstream pathway mutations.\n\n---\n\n## 5.5 NRF2 nuclear localization\n\nOnly nuclear NRF2 can efficiently activate ARE-containing genes.\n\n### Optogenetic perturbation\n\n- Light-expose an NRF2 NLS.\n- Add a light-dependent NES.\n- Recruit NRF2 to the nuclear envelope, mitochondria, plasma membrane or cytoplasmic condensates.\n- Cluster NRF2 so that the complex is inefficiently imported through nuclear pores.\n\n### Effect\n\n- **Promote nuclear import:** gain of function, even without large changes in total NRF2.\n- **Block import or enhance export:** loss of function.\n- **Cytoplasmic sequestration:** rapid and reversible inhibition.\n\nNuclear import manipulation may not completely bypass KEAP1, because KEAP1-dependent degradation can reduce the amount of NRF2 available for import.\n\n---\n\n## 5.6 NRF2–small Maf heterodimerization\n\nNRF2 requires small Maf partners to bind AREs productively.\n\n### Interaction\n\n\\[\nN_n + M \\rightleftharpoons NM\n\\]\n\nwhere \\(M\\) is MAFG, MAFF or MAFK.\n\n### Optogenetic perturbation\n\n- Light-induced NRF2–Maf association.\n- Light-induced sequestration of small Maf.\n- Uncage a dominant-negative Maf or a competing peptide.\n- Cage NRF2’s bZIP dimerization domain.\n\n### Effect\n\n- **Promote NRF2–Maf association:** increased ARE occupancy and pathway gain of function.\n- **Prevent heterodimerization:** pathway loss of function despite normal NRF2 stabilization and nuclear localization.\n\nThis intervention distinguishes nuclear NRF2 abundance from actual transcriptional competence.\n\n---\n\n## 5.7 NRF2–ARE DNA binding and transcriptional activation\n\n### Optogenetic perturbation\n\n- Sterically cage the NRF2 DNA-binding domain.\n- Light-recruit a coactivator or corepressor to NRF2.\n- Use optogenetic CRISPRa/CRISPRi at ARE-regulated promoters.\n- Recruit NRF2 or its activation domain directly to synthetic ARE reporters.\n\n### Effect\n\n- **Enhance DNA binding/coactivator recruitment:** increase antioxidant transcription.\n- **Block DNA binding or recruit a repressor:** suppress transcription even if NRF2 is nuclear.\n\nThis approach can distinguish individual NRF2 target genes from the entire NRF2 program. For example, one could activate **GCLC** without activating drug-efflux genes.\n\n---\n\n## 5.8 p62/SQSTM1–KEAP1 interaction\n\nPhosphorylated p62 contains a KEAP1-interacting region that competes with NRF2 and can sequester or promote autophagic removal of KEAP1.\n\n### Optogenetic perturbation\n\n- Light-recruit p62 to KEAP1.\n- Light-cluster p62 with KEAP1 and LC3-positive autophagic structures.\n- Expose a p62 KEAP1-interacting motif.\n- Dissociate the p62–KEAP1 complex with light.\n\n### Effect\n\n- **Promote p62–KEAP1 association:** KEAP1 becomes unavailable for NRF2 or is removed through autophagy; NRF2 is activated.\n- **Prevent p62–KEAP1 association:** KEAP1 remains available, reducing NRF2 activity.\n\nThis target couples redox control to **selective autophagy and proteostasis**. It could be especially useful in models involving damaged mitochondria or protein aggregates.\n\n---\n\n## 5.9 β-TrCP-dependent alternative degradation of NRF2\n\nNRF2 can also be degraded independently of KEAP1. GSK3 phosphorylation of NRF2 creates a phosphodegron recognized by the SCF–β-TrCP ubiquitin ligase.\n\n### Optogenetic perturbation\n\n- Recruit GSK3 to NRF2.\n- Light-cage the β-TrCP-binding phosphodegron.\n- Recruit β-TrCP to NRF2.\n- Light-inactivate GSK3.\n\n### Effect\n\n- **Promote GSK3/β-TrCP recognition:** NRF2 loss of function even when KEAP1 is inactive.\n- **Block this route:** further stabilize NRF2.\n\nThis is useful in KEAP1-mutant cancer, but GSK3 has many other substrates, so direct recruitment to NRF2 is preferable to global GSK3 activation.\n\n---\n\n# 6. Main interaction type affected\n\n## 6.1 Primary type: protein–protein interactions\n\nThe predominant regulated event in this pathway is **reversible protein–protein binding**:\n\n- KEAP1–KEAP1 homodimerization\n- KEAP1–NRF2 binding\n- KEAP1–CUL3 binding\n- p62–KEAP1 binding\n- NRF2–small Maf heterodimerization\n- NRF2–import machinery interactions\n- NRF2–E3 ligase interactions\n\nThis makes inducible dimerization, dissociation, clustering and sequestration especially appropriate.\n\nThe key quantitative relation is the binding equilibrium:\n\n\\[\nK+N \\rightleftharpoons KN\n\\]\n\n\\[\nK_d=\\frac{[K][N]}{[KN]}\n\\]\n\nThe bound fraction is approximately\n\n\\[\nf_{\\mathrm{bound}}\n=\n\\frac{[K]}{K_d+[K]}\n\\]\n\nA light-uncaged competitor \\(C\\) reduces the amount of free KEAP1 available to bind NRF2:\n\n\\[\nK+C\\rightleftharpoons KC\n\\]\n\nAs \\(C\\) rises, \\([K]_{\\mathrm{free}}\\) falls, so \\(f_{\\mathrm{NRF2-bound}}\\) and NRF2 ubiquitination fall.\n\n---\n\n## 6.2 Secondary interaction types\n\n### Protein–DNA interactions\n\nThe NRF2–small Maf complex binds ARE DNA. Manipulating this step changes transcription without necessarily changing NRF2 stability.\n\n### Enzyme–substrate interactions\n\nThe pathway includes:\n\n- CUL3-dependent ubiquitination\n- Proteasomal degradation\n- GSK3-dependent phosphorylation\n- Autophagic degradation of KEAP1\n- Redox-dependent covalent modification of KEAP1 cysteines\n\nThus the pathway combines reversible binding with post-translational modification and degradation.\n\n---\n\n# 7. Minimal quantitative model\n\nLet:\n\n- \\(N_c\\): cytoplasmic NRF2\n- \\(N_n\\): nuclear NRF2\n- \\(K_a\\): active KEAP1–CUL3 capacity\n- \\(A\\): antioxidant-protein output\n- \\(R\\): cellular ROS/electrophile burden\n\nA minimal model is:\n\n\\[\n\\frac{dN_c}{dt}\n=\nk_{\\mathrm{syn}}\n-k_KK_aN_c\n-k_{\\beta}N_c\n-k_{\\mathrm{in}}N_c\n+k_{\\mathrm{out}}N_n\n\\]\n\n\\[\n\\frac{dN_n}{dt}\n=\nk_{\\mathrm{in}}N_c\n-k_{\\mathrm{out}}N_n\n-k_{\\mathrm{deg,n}}N_n\n\\]\n\n\\[\n\\frac{dA}{dt}\n=\nk_A\n\\frac{N_n^h}{K_A^h+N_n^h}\n-\\delta_AA\n\\]\n\n\\[\n\\frac{dR}{dt}\n=\nP_R-k_0R-k_{\\mathrm{detox}}AR\n\\]\n\nThe Hill term represents cooperative transcriptional activation.\n\nA light response can be approximated by\n\n\\[\n\\theta(I)=\\frac{I^m}{I_{50}^m+I^m}\n\\]\n\nwhere:\n\n- \\(I\\) is light intensity or effective dose,\n- \\(I_{50}\\) is the half-maximal dose,\n- \\(m\\) is an empirical Hill coefficient.\n\nFor the light-uncaged KEAP1 competitor:\n\n\\[\nK_a(I)=K_{a,0}[1-\\eta\\theta(I)]\n\\]\n\nwhere \\(\\eta\\) is the maximum fraction of KEAP1 function inhibited.\n\nTherefore:\n\n\\[\n\\uparrow I\n\\Rightarrow \\downarrow K_a\n\\Rightarrow \\downarrow \\text{NRF2 degradation}\n\\Rightarrow \\uparrow N_c\n\\Rightarrow \\uparrow N_n\n\\Rightarrow \\uparrow A\n\\Rightarrow \\downarrow R\n\\]\n\nFor the NRF2 optodegron:\n\n\\[\nk_{\\mathrm{deg}}(I)\n=\nk_{\\mathrm{dark}}+k_{\\mathrm{opto}}\\theta(I)\n\\]\n\nso:\n\n\\[\n\\uparrow I\n\\Rightarrow \\uparrow k_{\\mathrm{deg}}\n\\Rightarrow \\downarrow N_n\n\\Rightarrow \\downarrow A\n\\Rightarrow \\uparrow R\n\\]\n\nThe final change in ROS is not instantaneous because transcription, translation and antioxidant metabolite synthesis introduce a delay.\n\n---\n\n# 8. Expected effects on cellular homeostasis\n\n## 8.1 Transient NRF2 activation\n\nA controlled pulse of NRF2 activation should:\n\n- Lower ROS and electrophile levels.\n- Increase glutathione synthesis.\n- Increase NADPH production.\n- Increase quinone and xenobiotic detoxification.\n- Protect proteins, DNA and lipids from oxidation.\n- Improve mitochondrial quality control.\n- Promote survival during transient stress.\n- Reduce inflammatory signaling driven by oxidative damage.\n- Support stem-cell and tissue homeostasis in some tissues.\n\nIn normal or premalignant cells, this can suppress mutagenesis and therefore contribute to cancer prevention.\n\n---\n\n## 8.2 Excessive or chronic NRF2 activation\n\nConstitutive activation does not simply produce “better” homeostasis. It shifts the system toward a different pathological state.\n\nPossible consequences include:\n\n- **Reductive stress** from excessive reducing capacity.\n- Suppression of physiological ROS signaling.\n- Altered differentiation and proliferation.\n- Metabolic rewiring toward NADPH and glutathione production.\n- Increased detoxification and drug efflux.\n- Resistance to chemotherapy and radiotherapy.\n- Resistance to ferroptosis, apoptosis and other ROS-dependent cell-death mechanisms.\n- Survival of cells with oncogenic or genomic damage.\n- Increased growth of NRF2-addicted tumors.\n\nThus NRF2 can be tumor suppressive during cancer initiation but tumor promoting after malignant transformation.\n\n---\n\n## 8.3 NRF2 inhibition\n\nOptogenetic NRF2 loss of function should cause:\n\n- Reduced glutathione synthesis.\n- Lower detoxification capacity.\n- Increased ROS and electrophile accumulation.\n- Increased lipid peroxidation.\n- Greater protein and DNA damage.\n- Mitochondrial dysfunction.\n- Increased inflammation.\n- Greater sensitivity to xenobiotics, chemotherapy and ferroptosis.\n- Possible apoptosis or necrosis if stress exceeds cellular capacity.\n\nThis may be useful for killing NRF2-dependent cancer cells but would be harmful in normal tissues exposed to environmental or metabolic stress.\n\n---\n\n## 8.4 Tissue-level effects\n\nAt tissue scale, the result will depend on which cells are illuminated.\n\n- Activating NRF2 in epithelial stem cells could improve stress resistance but may alter proliferation.\n- Activating NRF2 in tumor cells could increase treatment resistance.\n- Inhibiting NRF2 in a tumor while sparing surrounding tissue could improve cancer-cell killing.\n- Inhibiting NRF2 broadly could damage liver, kidney, lung, nervous system or hematopoietic tissues because these organs depend on detoxification and redox defense.\n- Manipulating p62–KEAP1 could additionally alter autophagy, aggregate clearance and mitochondrial turnover.\n\nThe spatial selectivity of optogenetics is therefore particularly valuable for this pathway.\n\n---\n\n# 9. Closed-loop homeostatic control\n\nBecause the natural pathway is a feedback regulator, the best implementation would be **closed loop**, not continuous maximal illumination.\n\nA fluorescent reporter could measure:\n\n- ROS, using a genetically encoded redox reporter;\n- NRF2 nuclear localization;\n- ARE promoter activity;\n- glutathione redox potential;\n- or an NRF2 target such as NQO1.\n\nLet the desired redox level be \\(R_{\\mathrm{set}}\\). The error is\n\n\\[\ne(t)=R(t)-R_{\\mathrm{set}}\n\\]\n\nA simple proportional controller would use:\n\n\\[\nI(t)=\\operatorname{clip}\\left(K_pe(t),0,I_{\\max}\\right)\n\\]\n\nFor the NRF2 activation module:\n\n- If \\(R>R_{\\mathrm{set}}\\), illumination increases.\n- NRF2 activation increases.\n- Antioxidant output rises.\n- ROS moves back toward the set point.\n- Illumination decreases once the error is corrected.\n\nA more refined proportional–integral controller is\n\n\\[\nI(t)=\n\\operatorname{clip}\n\\left[\nK_pe(t)+K_i\\int_0^t e(\\tau)d\\tau,\n0,I_{\\max}\n\\right]\n\\]\n\nPulsed illumination would generally be preferable to continuous light because it reduces heating, phototoxicity and overshoot.\n\n---\n\n# 10. Experimental validation and controls\n\n## 10.1 Molecular readouts\n\nThe design should be tested at successive pathway levels:\n\n1. **Interaction**\n   - KEAP1–NRF2 co-immunoprecipitation or proximity reporter\n2. **Ubiquitination**\n   - Polyubiquitinated NRF2\n3. **Protein stability**\n   - NRF2 abundance and half-life\n4. **Localization**\n   - Cytoplasmic-to-nuclear NRF2 ratio\n5. **Transcription**\n   - ARE fluorescent or luciferase reporter\n6. **Endogenous targets**\n   - NQO1, HMOX1, GCLC, GCLM and GST expression\n7. **Functional homeostasis**\n   - ROS, GSH/GSSG ratio, NADPH/NADP ratio, lipid peroxidation and viability\n\nAn activation construct should produce the ordered result:\n\n\\[\n\\downarrow \\mathrm{KEAP1{:}NRF2}\n\\rightarrow\n\\downarrow \\mathrm{NRF2\\ ubiquitination}\n\\rightarrow\n\\uparrow \\mathrm{NRF2}_{n}\n\\rightarrow\n\\uparrow \\mathrm{ARE}\n\\rightarrow\n\\downarrow \\mathrm{ROS}\n\\]\n\nA loss-of-function construct should produce the reverse sequence.\n\n---\n\n## 10.2 Essential controls\n\n1. Parental cells exposed to the same light.\n2. Optogenetic construct maintained in darkness.\n3. Photoreceptor-only construct lacking the effector.\n4. Mutated ETGE competitor that cannot bind KEAP1.\n5. NRF2-knockout cells to demonstrate NRF2 dependence.\n6. KEAP1-knockout cells to test whether activation requires KEAP1.\n7. ARE reporter with mutated ARE sites.\n8. Proteasome or E3-ligase controls for an optodegron.\n9. Small-Maf perturbation to confirm transcriptional mechanism.\n10. Equal-temperature, equal-light-dose controls.\n\nBlue-light systems require particular caution because blue light can itself generate ROS and activate endogenous NRF2. A red/far-red system, spectrally separated reporter, or rigorously matched light-only control is therefore strongly preferred.\n\n---\n\n# 11. Final design choice\n\nThe most pathway-specific bidirectional design would be:\n\n### To turn the pathway on\n\nUse a light-uncaged **ETGE-containing KEAP1 competitor**, or light-dependent sequestration/degradation of KEAP1.\n\n\\[\n\\text{Light}\n\\rightarrow \\mathrm{KEAP1\\ inhibition}\n\\rightarrow \\mathrm{NRF2\\ stabilization}\n\\rightarrow \\mathrm{ARE\\ activation}\n\\]\n\n### To turn the pathway off\n\nUse a light-inducible **NRF2 degron** or light-induced cytoplasmic sequestration of NRF2.\n\n\\[\n\\text{Light}\n\\rightarrow \\mathrm{NRF2\\ degradation/sequestration}\n\\rightarrow \\mathrm{loss\\ of\\ NRF2{:}Maf}\n\\rightarrow \\mathrm{ARE\\ repression}\n\\]\n\nThe first module preserves endogenous NRF2 target selection and mimics physiological stabilization. The second acts downstream of KEAP1 and should therefore remain effective in KEAP1-mutant, NRF2-addicted cancer cells. The key design constraint is to use limited, preferably closed-loop illumination so that redox homeostasis is restored rather than driven into chronic reductive stress or severe oxidative damage.\n\n### Selected references\n\n- The molecular mechanisms regulating the KEAP1–NRF2 pathway: [PMC7296212](https://pmc.ncbi.nlm.nih.gov/articles/PMC7296212/)\n- Optogenetic approaches for homeostatic signaling, including proposed KEAP1–NRF2 interventions: [PMC8260576](https://pmc.ncbi.nlm.nih.gov/articles/PMC8260576/)\n- General optogenetic control of cell signaling: [PMC4145075](https://pmc.ncbi.nlm.nih.gov/articles/PMC4145075/)\n- p62–KEAP1–NRF2 and autophagy: [PMC6180192](https://pmc.ncbi.nlm.nih.gov/articles/PMC6180192/)",
+      "ground_truth": "Points: 1.0, Item: Explain the functional consequences of optogenetic perturbation in any of these options, which includes controlling the proliferative activity of intestinal stem cells,  maintenance of intestinal homeostasis, and redox regulation. e.g., Loss of Nrf2 in intestinal stem cells accelerates age-related degeneration of the intestinal epithelium.\nPoints: 1.0, Item: For the first option for optogenetic perturbation, explain how the CRY2/CIB optogenetic construct could induce clustering and prevent Keap1 from forming a homodimer, which means that Nrf2 is not degraded and Nrf2 translocates to the nucleus, leading to transcription of Nrf2 target genes. \n\nThis explanation should accurately identify that this is a \"gain-of-function\" intervention of Nrf2 target genes.  \nPoints: 1.0, Item: Identifies that the types of protein interaction that is impacted by optogenetic modulation are dimerisation (specifically homodimerisation of Keap1 and and nuclear translocation\nPoints: 1.0, Item: Identify the first option for optogenetic perturbation, whereby Keap1 protein is fused with an optogenetic construct e.g., CRY2/CIB, to prevent Keap1 dimerisation. Identify that Keap1 protein, a sensor-adaptor protein that binds to NRf2, is itself is a target for optogenetic modulation\nPoints: 1.0, Item: Identify the second option for optogenetic perturbation, which is Nrf2 as the target itself. Identifies Nrf2 is fused with an optogenetic construct e.g., CRY2/CIB.\nPoints: 1.0, Item: Identify the third option for optogenetic perturbation, where the transcriptional activator/complex itself is the target for modulation. e.g., where Nrf2 binds to the transcriptional activator.\nPoints: 1.0, Item: In the explanation for the second option, identify that as a consequence of preventing Nrf2 from moving into nucleus, this prevents dimerisation with the transcriptional activator, Maf, which induces expression of target genes.\nPoints: 1.0, Item: In the second option for optogenetic perturbation, explain how the CRY2/CIB optogenetic construct causes the Nrf2 protein to cluster, which prevents movement through the nuclear membrane. This means that Nrf2 target genes are not transcribed. \n\nThis explanation should accurately identify that this is a \"loss-of-function\" intervention of Nrf2 target genes. \nPoints: 1.0, Item: In the third option for optogenetic perturbation, explain how the CRY2/CIB optogenetic construct prevents the Nrf2 protein from binding to a transcriptional activator in the nucleus. This means that the transcriptional activator cannot induce expression of Nrf2 target genes. \n\nThis explanation should accurately identify that this is a \"loss-of-function\" intervention of Nrf2 target genes. \nPoints: 1.0, Item: Outline possible optogenetic techniques that are available with a brief explanation of how they work. Examples that could be named include:\n\n1. Microbial opsin (e.g., ChR2-YFP)\n2. Modular photoreceptors\n3. Phytochrome-PIF system (e.g., PhyB-PIF)\n4. Cry2/CIB system\n5. Fluorescent proteins\n6. Intrabodies (IB) for endogenous proteins\n7. LOV (light-oxygen-voltage) domain-based systems\n8. BphP1–Q-PAS1 (Bacteriophytochrome System)\n9. PhoCl (photo-cleavable) protein\n\n0.5 point will only be awarded for naming 6 or more techniques. List of techniques does not have to be limited to the examples listed above.",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_NLiA2mea6JwOR5fOTuYbHPqE",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "Keap1 Nrf2 pathway molecular interactions Cul3 ETGE DLG Neh2 review"
+                    }
+                  }
+                },
+                {
+                  "id": "call_o8qzCBS3Rq9I2X9yNs5KHYjX",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "optogenetic techniques protein recruitment dimerization CRY2 CIB1 iLID LOV2 degron clustering transcription review"
+                    }
+                  }
+                },
+                {
+                  "id": "call_U9XG9wgU5vSJPXbc53pYCYVm",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "Keap1 Nrf2 homeostasis oxidative stress cancer autophagy p62 GSK3 beta TrCP review"
+                    }
+                  }
+                },
+                {
+                  "id": "call_Y57DENgNv6F2n0T8YfOhZ0WA",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "optogenetic Nrf2 Keap1 light activated study"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 8659.261701977812,
+              "env_action_ms": 8869.22514095204,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "Context: Optogenetics is a biological technique that combines photosensitive molecules and genetic engineering to modulate cellular activity. It was first used in a neuroscience context to control the activity of neurons, but its use has since expanded to other cell types and applications. Optogenetics has allowed much greater in vivo spatiotemporal control of cell signaling.\nQuestion: Your task is to design an optogenetic strategy to manipulate an important signaling pathway of the cell. The strategy should allow you to regulate the signaling pathway so that you achieve a potential gain of function or loss of function (i.e., turn on/off the pathway).\n\nDesign the strategy for the Keap1-Nrf2 signaling pathway. The Keap1-Nrf2 pathway is a signaling pathway that protects cells from oxidative and electrophilic stress. It is involved in cancer prevention and cancer cell survival.\n\nIn your strategy design, you should:\n\n1. Outline possible optogenetic techniques that are available as options for this perturbation. Outline at least six options.\n2. Identify the possible targets for optogenetic perturbation in this pathway.\n3. For each target of optogenetic perturbation, explain how it would impact the function of the signaling pathway.\n4. Identify and explain the main type of protein interactions that optogenetic manipulation would impact in this pathway\n5. Explain what would happen to homeostasis if this pathway were manipulated with optogenetics\n\nThink step by step and solve the problem below. In your answer, you should include all intermediate derivations, formulas, important steps, and justifications for how you arrived at your answer. Be as detailed as possible in your response.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_NLiA2mea6JwOR5fOTuYbHPqE",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"Keap1 Nrf2 pathway molecular interactions Cul3 ETGE DLG Neh2 review\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"The Molecular Mechanisms Regulating the KEAP1-NRF2 ... - PMC\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7296212/\", \"snippet\": \"Keap1 recruits Neh2 through binding to ETGE and DLG motifs: characterization of the two-site molecular recognition model. Mol Cell Biol 26 ...\", \"date\": \"Apr 13, 2020\", \"position\": 1}, {\"title\": \"Molecular Basis of the KEAP1-NRF2 Signaling Pathway - ScienceDirect\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S1016847823000195\", \"snippet\": \"Keap1 recruits Neh2 through binding to ETGE and DLG motifs: characterization of the two-site molecular recognition model. Mol. Cell. Biol., 26 (2006), pp ...\", \"position\": 2}, {\"title\": \"Molecular basis for the disruption of Keap1–Nrf2 interaction via Hinge ...\", \"link\": \"https://www.nature.com/articles/s42003-021-02100-6\", \"snippet\": \"The Keap1-Nrf2 system is central for mammalian cytoprotection against various stresses and a drug target for disease prevention and treatment.\", \"date\": \"May 14, 2021\", \"position\": 3}, {\"title\": \"[PDF] Non-electrophilic modulators of the canonical Keap1/Nrf2 pathway\", \"link\": \"https://indigo.uic.edu/ndownloader/files/19287956\", \"snippet\": \"Comparison of the complexes shows that the ETGE in Nrf2 is roughly equivalent to the ENGE in ProTα; the substitution of Asn for. Thr does not hinder ...\", \"position\": 4}, {\"title\": \"Keap1 Recruits Neh2 through Binding to ETGE and DLG Motifs - PMC - NIH\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC1446969/\", \"snippet\": \"Keap1 utilizes the DGR and CTR domains to interact with the Neh2 domain of Nrf2. This intermolecular interaction allows Keap1 to regulate the rate of Nrf2 ...\", \"position\": 5}, {\"title\": \"New strategies to inhibit KEAP1 and the Cul3-based E3 ubiquitin ligases\", \"link\": \"https://portlandpress.com/biochemsoctrans/article/42/1/103/65785/New-strategies-to-inhibit-KEAP1-and-the-Cul3-based\", \"snippet\": \"KEAP1 regulates the oxidative stress response by controlling the levels of the transcription factor Nrf2 (nuclear factor erythroid 2-related ...\", \"date\": \"Jan 23, 2014\", \"position\": 6}, {\"title\": \"Molecular mechanisms of the Keap1–Nrf2 pathway in stress response ...\", \"link\": \"https://onlinelibrary.wiley.com/doi/10.1111/j.1365-2443.2010.01473.x\", \"snippet\": \"The Keap1–Nrf2 regulatory pathway plays a central role in the protection of cells against oxidative and xenobiotic damage.\", \"date\": \"Jan 20, 2011\", \"position\": 7}, {\"title\": \"Peptide inhibitors of the Keap1-Nrf2 protein-protein interaction\", \"link\": \"https://discovery.dundee.ac.uk/en/publications/peptide-inhibitors-of-the-keap1-nrf2-protein-protein-interaction\", \"snippet\": \"We describe the structure-activity relationships for a series of peptides based upon regions of the Nrf2 Neh2 domain, of varying length and ...\", \"date\": \"Jan 15, 2012\", \"position\": 8}, {\"title\": \"Keap1-Nrf2 pathway: a key mechanism in the occurrence and ... - Frontiers\", \"link\": \"https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2024.1381467/full\", \"snippet\": \"Interaction between Keap1 and Nrf2. Under basic conditions, Keap1 binds to Nrf2 through ETGE and DLEG, and Nrf2 is polyadenylated by the cul3- ...\", \"date\": \"Apr 2, 2024\", \"position\": 9}, {\"title\": \"(PDF) Structural Basis of KEAP1 Interactions with Nrf2 - ResearchGate\", \"link\": \"https://www.researchgate.net/publication/277960207_Structural_Basis_of_KEAP1_Interactions_with_Nrf2\", \"snippet\": \"A predicted helix in the Neh2 region of Nrf2 is modeled between the bound DLG and ETGE sites. ... Nrf2 harbors two Keap1-binding motifs, DLG and ...\", \"date\": \"Jan 6, 2016\", \"position\": 10}], \"relatedSearches\": [{\"query\": \"The molecular mechanisms regulating the KEAP1-NRF2 pathway\"}, {\"query\": \"Keap1/Nrf2 inhibitors\"}, {\"query\": \"Keap1 structure\"}, {\"query\": \"KEAP1-NRF2 cancer\"}, {\"query\": \"Keap1 pathway\"}, {\"query\": \"Keap1 Nrf2 are signaling pathway\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_o8qzCBS3Rq9I2X9yNs5KHYjX",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"optogenetic techniques protein recruitment dimerization CRY2 CIB1 iLID LOV2 degron clustering transcription review\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Design principles for optogenetic-based targeted protein ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC12804164/\", \"snippet\": \"by Y Chen · 2025 · Cited by 1 — The optogenetic regulation of protein stability is pioneered using LOV2. Collectively, these optogenetic dimerization tools enable optical control of protein ...\", \"position\": 1}, {\"title\": \"Optogenetics for transcriptional programming and genetic ...\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S0168952522001408\", \"snippet\": \"by TH Lan · 2022 · Cited by 96 — CRY2-CIB1 dimerization triggers the interaction between MPs to generate protein clusters and subsequently trap the other two components, MCP– ...\", \"position\": 2}, {\"title\": \"Curated Optogenetic Publication Database\", \"link\": \"https://www.optobase.org/search/?q\", \"snippet\": \"Here, we compared and quantified the extent of light-dependent dimer occurrence in small, subcellular volumes controlled by three such tools ...\", \"position\": 3}, {\"title\": \"Correlating in Vitro and in Vivo Activities of Light-Inducible ...\", \"link\": \"https://pubs.acs.org/doi/10.1021/acssynbio.5b00119\", \"snippet\": \"Light-inducible dimers are powerful tools for cellular optogenetics, as they can be used to control the localization and activity of proteins ...\", \"date\": \"Oct 16, 2015\", \"position\": 4}, {\"title\": \"Engineering an improved light-induced dimer (iLID) for ...\", \"link\": \"https://www.osti.gov/pages/biblio/1168516\", \"snippet\": \"Here, we describe the use of computational protein design, phage display, and high-throughput binding assays to create an improved light ...\", \"date\": \"Dec 21, 2014\", \"position\": 5}, {\"title\": \"Engineering an improved light-induced dimer (iLID) for ...\", \"link\": \"https://cdr.lib.unc.edu/downloads/9k41zn75v\", \"snippet\": \"by G Guntas · 2015 · Cited by 808 — A crystal structure of iLID shows a critical interaction between the surface of the LOV2 domain and a phenylalanine engineered to more tightly.\", \"position\": 6}, {\"title\": \"Optogenetic protein clustering and signaling activation in ...\", \"link\": \"https://schafferlab.berkeley.edu/wp-content/uploads/2022/12/Bugaj_Cry2Opto_NMeth_13.pdf\", \"snippet\": \"by LJ Bugaj · Cited by 587 — Cry2-mediated protein clustering can modulate diverse signal- ing pathway activities in a dynamic manner, offering an approach to ...\", \"position\": 7}, {\"title\": \"Light-activated protein interaction with high spatial ...\", \"link\": \"https://www.pnas.org/doi/10.1073/pnas.1713845115\", \"snippet\": \"by L Benedetti · 2018 · Cited by 116 — Here, we present a systematic comparison of the ability of three blue-light-dependent dimerization tools, Cry2/CIB1, iLID, and Magnets, to ...\", \"position\": 8}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_U9XG9wgU5vSJPXbc53pYCYVm",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"Keap1 Nrf2 homeostasis oxidative stress cancer autophagy p62 GSK3 beta TrCP review\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"p62-Keap1-NRF2-ARE Pathway: A Contentious Player ... - PMC\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6180192/\", \"snippet\": \"by SZA Shah · 2018 · Cited by 105 — In the current review article, we will focus on the modulation of the p62-Keap1- NRF2-ARE pathway for selective targeting of autophagy, ...\", \"position\": 1}, {\"title\": \"p62 links autophagy and Nrf2 signaling\", \"link\": \"https://www.sciencedirect.com/science/article/abs/pii/S0891584915002828\", \"snippet\": \"by T Jiang · 2015 · Cited by 750 — Keap1 links autophagy and Nrf2 signaling. to protect cells against oxidative stress, In this review, we will discuss the progress\", \"position\": 2}, {\"title\": \"The KEAP1-NRF2 System: a Thiol-Based Sensor-Effector ...\", \"link\": \"https://journals.physiology.org/doi/full/10.1152/physrev.00023.2017\", \"snippet\": \"by M Yamamoto · 2018 · Cited by 2120 — In this review, we describe historical milestones in the initial characterization of the KEAP1-NRF2 system and provide a comprehensive overview of the molecular ...\", \"position\": 3}, {\"title\": \"Activation of p62/SQSTM1–Keap1–Nuclear Factor ...\", \"link\": \"https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2018.00210/full\", \"snippet\": \"by Y Ichimura · 2018 · Cited by 143 — The p62–Keap1–Nrf2 pathway plays a protective role in normal cells; however, recent studies indicate that this pathway induces tumorigenesis of ...\", \"position\": 4}, {\"title\": \"Dual roles and therapeutic potential of Keap1-Nrf2 pathway in ...\", \"link\": \"https://link.springer.com/article/10.1186/s12964-019-0435-2\", \"snippet\": \"by JJ Qin · 2019 · Cited by 99 — The selective autophagy substrate p62 activates the stress responsive transcription factor Nrf2 through inactivation of Keap1. Nat Cell Biol ...\", \"position\": 5}, {\"title\": \"Nrf2 to Maintain Redox Homeostasis in Cardiometabolic ...\", \"link\": \"https://encyclopedia.pub/entry/20752\", \"snippet\": \"The Nrf2-Keap1 signaling pathway is a paramount target of many cardioprotective strategies, because redox homeostasis is essential in cardiovascular health.\", \"position\": 6}, {\"title\": \"Dual regulation of transcription factor Nrf2 by Keap1 and ...\", \"link\": \"https://discovery.dundee.ac.uk/en/studentTheses/dual-regulation-of-transcription-factor-nrf2-by-keap1-and-the-bet/\", \"snippet\": \"Nrf2 plays a pivotal role in preventing degenerative and inflammatory disease, upregulation of Nrf2 promotes tumourigenesis in cancerous cells.\", \"position\": 7}, {\"title\": \"p62 links autophagy and Nrf2 signaling - PMC - NIH\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4628872/\", \"snippet\": \"by T Jiang · 2015 · Cited by 750 — Both the autophagy and Nrf2-Keap1 pathways antagonize cellular stress by upregulating a battery of antioxidant and cellular defense genes.\", \"position\": 8}, {\"title\": \"NRF1 or NRF2: Emerging Role of Redox Homeostasis on ...\", \"link\": \"https://www.preprints.org/manuscript/202401.0079\", \"snippet\": \"This article discusses the significance of the NRF2-KEAP1 pathway in preventing/promoting cancer and resistance mechanisms to various ...\", \"date\": \"Jan 3, 2024\", \"position\": 9}], \"peopleAlsoAsk\": [{\"question\": \"What foods trigger NRF2?\"}, {\"question\": \"How to activate NRF2 naturally?\"}, {\"question\": \"What does KEAP1 do to NRF2?\"}, {\"question\": \"Is KEAP1 a tumor suppressor?\"}], \"relatedSearches\": [{\"query\": \"P62 and nrf2\"}, {\"query\": \"P62, Keap1\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_Y57DENgNv6F2n0T8YfOhZ0WA",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"optogenetic Nrf2 Keap1 light activated study\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Keap1/Nrf2 signaling regulates oxidative stress tolerance and ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2257869/\", \"snippet\": \"SUMMARY. Keap1/Nrf2 signaling defends organisms against the detrimental effects of oxidative stress, and has been suggested to abate its consequences, ...\", \"position\": 1}, {\"title\": \"Nrf2-Keap1 signaling in oxidative and reductive stress - ScienceDirect.com\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S016748891830034X\", \"snippet\": \"The Nrf2-Keap1 system is an evolutionarily conserved intracellular defense mechanism to counteract oxidative stress. Disruption of the Nrf2-Keap1 signaling ...\", \"position\": 2}, {\"title\": \"Activation of the Keap1/Nrf2 pathway suppresses mitochondrial ...\", \"link\": \"https://www.life-science-alliance.org/content/7/9/e202402853\", \"snippet\": \"Targeting the Keap1/Nrf2 signalling pathway to combat oxidative stress represents a therapeutic strategy for C9orf72-related ALS/FTD.\", \"date\": \"Jun 21, 2024\", \"position\": 3}, {\"title\": \"Activation of the NRF2 pathway in Keap1-knockdown mice attenuates ...\", \"link\": \"https://www.nature.com/articles/s41514-020-00053-4\", \"snippet\": \"In this study, we found that KEAP1 inhibition was effective for attenuating AHL progression in C57BL/6 mice. Suppression of oxidative stress by ...\", \"date\": \"Dec 14, 2020\", \"position\": 4}, {\"title\": \"Potential optogenetic manipulation of the Keap1–Nrf2 pathway. The...\", \"link\": \"https://www.researchgate.net/figure/Potential-optogenetic-manipulation-of-the-Keap1-Nrf2-pathway-The-Keap1-Nrf2-pathway-can_fig2_353068945\", \"snippet\": \"Potential optogenetic manipulation of the Keap1–Nrf2 pathway. The Keap1–Nrf2 pathway can progress to degrade Nrf2 in the cytoplasm after ubiquitination.\", \"position\": 5}, {\"title\": \"NRF2 promotes neuronal survival in neurodegeneration and acute ... - JCI\", \"link\": \"https://www.jci.org/articles/view/79735\", \"snippet\": \"Increased Nrf2 activation in livers from Keap1-knockdown mice increases expression of cytoprotective genes that detoxify electrophiles more ...\", \"date\": \"Mar 23, 2015\", \"position\": 6}, {\"title\": \"[PDF] KEAP1 Editing Using CRISPR/Cas9 for Therapeutic NRF2 Activation in ...\", \"link\": \"https://rabbkidneyresearchlab.jhmi.edu/wp-content/uploads/2022/09/NoelS-2018.pdf\", \"snippet\": \"Our data show that CRISPR-based KEAP1 editing results in significant upregulation of NRF2-dependent antioxidant genes. KEAP1 editing was also ...\", \"date\": \"Sep 13, 2022\", \"position\": 7}, {\"title\": \"briefly explained |Turning nerve cells on and off using pulses of light\", \"link\": \"https://www.youtube.com/watch?v=5do0HkIjJAo\", \"snippet\": \"Optogenetics is a relatively new field that uses light to control genetically modified cells. It is based on light-activated membrane ...\", \"date\": \"Sep 24, 2021\", \"position\": 8}, {\"title\": \"[PDF] Nrf2-Keap1 pathway promotes cell proliferation and diminishes ...\", \"link\": \"https://www.research-collection.ethz.ch/bitstreams/ddb251f2-0b74-42be-8fc4-5b45fdc471c7/download\", \"snippet\": \"Quantification of fluorescence activated cell sorting analysis revealed that 10 μM erastin treatment led to 25-fold increase of ROS levels in ...\", \"date\": \"Aug 14, 2017\", \"position\": 9}, {\"title\": \"The KEAP1-Nrf2 Pathway - Keapstone Therapeutics\", \"link\": \"https://www.keapstone.com/our-science/the-keap1-nrf2-pathway/\", \"snippet\": \"NRF2 is negatively regulated by a cytosolic protein called KEAP1 (Kelch-like ECH associated protein 1). The interaction between Nrf2 and KEAP1 is therefore a ...\", \"position\": 10}], \"relatedSearches\": [{\"query\": \"Optogenetic nrf2 keap1 light activated study results\"}, {\"query\": \"Optogenetic nrf2 keap1 light activated study pdf\"}, {\"query\": \"Nrf2-Keap1 signaling in oxidative and reductive stress\"}, {\"query\": \"The molecular mechanisms regulating the KEAP1-NRF2 pathway\"}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:28:07.834665+08:00",
+            "finished_at": "2026-08-17 15:33:56.881147+08:00"
+          },
+          {
+            "step_id": 2,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_eZ2jLgCVVEbCmtJJCSsuAo4p",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"Potential optogenetic manipulation of the Keap1–Nrf2 pathway\""
+                    }
+                  }
+                },
+                {
+                  "id": "call_b0GkIJjqo93RIuIChoqqhpii",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "optogenetic tools overview LOV2 phytochrome B PIF Dronpa BcLOV4 opto degron transcription PMC"
+                    }
+                  }
+                },
+                {
+                  "id": "call_eljlkpbOfcEXLiNI91RhmMCK",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "NRF2 target genes NQO1 HMOX1 GCLC ARE small Maf nuclear dimer review PMC"
+                    }
+                  }
+                },
+                {
+                  "id": "call_NlIy72KrYVnU0LPFYhmelI6X",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "NRF2 negative feedback KEAP1 homeostasis target gene KEAP1 review"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 11538.793960004114,
+              "env_action_ms": 10036.089760018513,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_eZ2jLgCVVEbCmtJJCSsuAo4p",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"Potential optogenetic manipulation of the Keap1–Nrf2 pathway\\\"\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Potential optogenetic manipulation of the Keap1–Nrf2 ...\", \"link\": \"https://www.researchgate.net/figure/Potential-optogenetic-manipulation-of-the-Keap1-Nrf2-pathway-The-Keap1-Nrf2-pathway-can_fig2_353068945\", \"snippet\": \"Potential optogenetic manipulation of the Keap1–Nrf2 pathway. The Keap1–Nrf2 pathway can progress to degrade Nrf2 in the cytoplasm after ubiquitination.\", \"position\": 1}, {\"title\": \"Optogenetic approaches for understanding homeostatic and ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8260576/\", \"snippet\": \"by WK Lim · 2021 · Cited by 7 — 2. Fig. 2 · Open in a new tab. Potential optogenetic manipulation of the Keap1–Nrf2 pathway. The Keap1–Nrf2 pathway can progress to degrade Nrf2 in the ...\", \"position\": 2}, {\"title\": \"Progression of optogenetic systems in cell biology. a ...\", \"link\": \"https://www.researchgate.net/figure/Progression-of-optogenetic-systems-in-cell-biology-a-Characterisation-of-the_fig1_353068945\", \"snippet\": \"Potential optogenetic manipulation of the Keap1–Nrf2 pathway. The... Open- and closed-loop approaches for optogenetics. a Open-loop.. Optogenetic approaches ...\", \"position\": 3}, {\"title\": \"Jahnavi Suresh's research works | Duke-NUS Medical ...\", \"link\": \"https://www.researchgate.net/scientific-contributions/Jahnavi-Suresh-2126343811\", \"snippet\": \"Potential optogenetic manipulation of the Keap1–Nrf2 pathway. The Keap1–Nrf2 pathway can. Open- and closed-loop approaches for optogenetics. a Open-loop ...\", \"position\": 4}, {\"title\": \"Anupriya Ramamoorthy Bachelor of Science Yale-NUS ...\", \"link\": \"https://www.researchgate.net/profile/Anupriya-Ramamoorthy-2\", \"snippet\": \"Potential optogenetic manipulation of the Keap1–Nrf2 pathway. The... Open- and closed-loop approaches for optogenetics. a Open-loop.. Optogenetic approaches ...\", \"position\": 5}, {\"title\": \"Nicholas TOLWINSKI | Professor (Associate) | PhD\", \"link\": \"https://www.researchgate.net/profile/Nicholas-Tolwinski\", \"snippet\": \"Potential optogenetic manipulation of the Keap1–Nrf2 pathway. The... Open- and closed-loop approaches for optogenetics. a Open-loop.. Optogenetic approaches ...\", \"position\": 6}, {\"title\": \"Li Fang NG - Yale-NUS College\", \"link\": \"https://www.researchgate.net/profile/Li-Fang-Ng\", \"snippet\": \"Progression of optogenetic systems in cell biology. a Characterisation... Potential optogenetic manipulation of the Keap1–Nrf2 pathway. The...\", \"position\": 7}, {\"title\": \"Prameet KAUR | Laboratory Manager | PhD | National University ...\", \"link\": \"https://www.researchgate.net/profile/Prameet-Kaur-3\", \"snippet\": \"Potential optogenetic manipulation of the Keap1–Nrf2 pathway. The... Open- and closed-loop approaches for optogenetics. a Open-loop.. Optogenetic approaches ...\", \"position\": 8}, {\"title\": \"Fahrisa Islam MAISHA | Yale University, New Haven | YU\", \"link\": \"https://www.researchgate.net/profile/Fahrisa-Islam-Maisha\", \"snippet\": \"Potential optogenetic manipulation of the Keap1–Nrf2 pathway. The... Open- and closed-loop approaches for optogenetics. a Open-loop.. Optogenetic approaches ...\", \"position\": 9}], \"peopleAlsoAsk\": [{\"question\": \"What is the Keap1 Nrf2 pathway?\"}, {\"question\": \"Can optogenetics be used on humans?\"}, {\"question\": \"What activates the Nrf2 pathway?\"}, {\"question\": \"Is optogenetic stimulation invasive?\"}], \"relatedSearches\": [{\"query\": \"Potential optogenetic manipulation of the keap1 nrf2 pathway lab\"}, {\"query\": \"Potential optogenetic manipulation of the keap1 nrf2 pathway brain\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_b0GkIJjqo93RIuIChoqqhpii",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"optogenetic tools overview LOV2 phytochrome B PIF Dronpa BcLOV4 opto degron transcription PMC\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Bringing Light to Transcription: The Optogenetics Repertoire - PMC - NIH\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6224442/\", \"snippet\": \"In this review, we present a comprehensive breakdown of all of the current optogenetic systems adapted to regulate gene expression in both ...\", \"date\": \"Nov 2, 2018\", \"position\": 1}, {\"title\": \"Illuminating cell signalling with optogenetic tools - PMC - NIH\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4145075/\", \"snippet\": \"The light-based control of ion channels has been transformative for the neurosciences, but the optogenetic toolkit does not stop there.\", \"date\": \"Jul 16, 2014\", \"position\": 2}, {\"title\": \"[PDF] Optogenetic tools for cell biological applications\", \"link\": \"https://cdn.amegroups.cn/journals/pbpc/files/journals/2/articles/17461/public/17461-PB2-R2.pdf\", \"snippet\": \"optogenetics uses light-responsive proteins to control the activity of a desired signaling protein. the phytochrome B (PhyB) and PIF protein pair, a small ...\", \"position\": 3}, {\"title\": \"Opto-APC: Engineering of cells that display phytochrome B on their ...\", \"link\": \"https://www.frontiersin.org/journals/molecular-biosciences/articles/10.3389/fmolb.2023.1143274/full\", \"snippet\": \"In this work, we aimed to develop an optogenetic system, in which the ligand (PhyB1-651) is displayed on the surface of a cell (Figure 1), ...\", \"date\": \"Feb 19, 2023\", \"position\": 4}, {\"title\": \"Working principle of the PhyB/PIF‐system: The optogenetic system...\", \"link\": \"https://www.researchgate.net/figure/Working-principle-of-the-PhyB-PIF-system-The-optogenetic-system-consists-of-two_fig3_353388041\", \"snippet\": \"Optogenetics represents a promising frontier in precision cancer therapy by enabling spatiotemporal control over cellular behavior. Voltage (LOV) domains,\", \"position\": 5}, {\"title\": \"PhyB/PIF3 & PhyB/PIF6 - OptoBase\", \"link\": \"https://www.optobase.org/switches/Phytochromes/PhyB-PIF3--PhyB-PIF6/\", \"snippet\": \"Engineering of cells that display phytochrome B on their surface for optogenetic studies of cell-cell interactions.\", \"position\": 6}, {\"title\": \"[PDF] Optical control of biological processes by light‐switchable proteins - Fan Lab\", \"link\": \"https://fanlab.mit.edu/wp-content/uploads/2023/07/Fan_Review_2015.pdf\", \"snippet\": \"LOV2 LOV2. Dronpa to both ends of a protein causes caging, been engineered to transduce light-induced conformational changes to protein activity changes (LOV2 ...\", \"position\": 7}, {\"title\": \"Optogenetic control of cell signaling with red/far-red light-responsive ...\", \"link\": \"https://www.biorxiv.org/content/10.1101/2022.08.12.503710.full\", \"snippet\": \"In this study, we report the implementation in C. elegans of a phytochrome-based optogenetic tool that responds to red/near-infrared light and ...\", \"date\": \"Aug 12, 2022\", \"position\": 8}, {\"title\": \"Optogenetic tools for cell biological applications - Mukherjee\", \"link\": \"https://jtd.amegroups.org/article/view/17461/pdf\", \"snippet\": \"CIBN protein pair and the phytochrome B (PhyB) and. PIF protein pair, as well as the homodimerizer Vivid (VVD), a small light-oxygen-voltage (LOV) domain\", \"position\": 9}, {\"title\": \"[PDF] Principles and applications of optogenetics in developmental ...\", \"link\": \"https://www.scienceopen.com/document_file/7538ebb7-f849-4076-8772-f3dd7dd9fb66/PubMedCentral/7538ebb7-f849-4076-8772-f3dd7dd9fb66.pdf\", \"snippet\": \"In this Primer, we describe the most commonly used optogenetic tools, their application in developmental biology and in the nascent field of ...\", \"date\": \"Oct 22, 2019\", \"position\": 10}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_eljlkpbOfcEXLiNI91RhmMCK",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"NRF2 target genes NQO1 HMOX1 GCLC ARE small Maf nuclear dimer review PMC\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"The NRF2 Activation and Antioxidative Response Are Not ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3655638/\", \"snippet\": \"by HR Potteti · 2013 · Cited by 19 — To determine whether the increased levels of HMOX1 and NQO1 expression are due to NRF2 binding, we performed ChIP assays analyzing the recruitment of NRF2 to ...\", \"position\": 1}, {\"title\": \"Heterodimerization with Small Maf Proteins Enhances Nuclear ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2570698/\", \"snippet\": \"by W Li · 2008 · Cited by 188 — When exposed to oxidative stress, Nrf2 translocates to cell nucleus and forms heterodimer with small Maf proteins (sMaf). Nrf2/sMaf heterodimer binds ...\", \"position\": 2}, {\"title\": \"Nrf2 target genes are induced under marginal selenium- ...\", \"link\": \"https://www.mendeley.com/catalogue/b66fa358-e07e-33da-b2fa-1af5cf2d3469/\", \"snippet\": \"An Nrf2/small Maf heterodimer mediates the induction of phase II detoxifying enzyme genes through antioxidant response elements Itoh K Chiba T Takahashi S et ...\", \"position\": 3}, {\"title\": \"Nrf2 to Maintain Redox Homeostasis in Cardiometabolic ...\", \"link\": \"https://encyclopedia.pub/entry/20752\", \"snippet\": \"The transcription factor Nrf2 is a master regulator of multiple cytoprotective genes that maintain redox homeostasis and exert anti-inflammatory functions.\", \"position\": 4}, {\"title\": \"An Overview of Nrf2 Signaling Pathway and Its Role in ...\", \"link\": \"https://www.mdpi.com/1420-3049/25/22/5474\", \"snippet\": \"by S Saha · 2020 · Cited by 1620 — Nrf2 is proved to contribute to the regulation of the heme oxygenase-1 (HO-1) axis, which is a potent anti-inflammatory target.\", \"position\": 5}, {\"title\": \"ATO upregulates the Nrf2 target genes Hmox-1, Nqo1, and ...\", \"link\": \"https://www.researchgate.net/figure/ATO-upregulates-the-Nrf2-target-genes-Hmox-1-Nqo1-and-Gclc-in-wild-type-but-not_fig1_320513431\", \"snippet\": \"ATO upregulates the Nrf2 target genes Hmox-1, Nqo1, and Gclc in wild-type, but not Nrf2-null, splenocytes Wild-type and Nrf2-null splenocytes were isolated ...\", \"position\": 6}, {\"title\": \"Nrf2 transcriptionally activates the mafG gene through an ...\", \"link\": \"https://europepmc.org/article/med/15574414\", \"snippet\": \"by F Katsuoka · 2004 · Cited by 154 — Nrf2 accumulates in nuclei upon exposure to oxidative stress, heterodimerizes with a small Maf protein, and activates the transcription of stress target genes\", \"position\": 7}, {\"title\": \"Small Molecule Compounds and the Nrf2 Signaling Pathway\", \"link\": \"https://www.smolecule.com/articles/cancer/small-molecule-compounds-and-the-nrf2-signaling-pathway\", \"snippet\": \"Then Nrf2 translocates into the nucleus, heterodimerizes with small Maf proteins, and transactivates an ARE battery of genes.\", \"position\": 8}, {\"title\": \"Nrf2 target genes | Research Notes by Sergey\", \"link\": \"https://sergey.science/nrf2-target-genes/\", \"snippet\": \"NQO1 encodes NAD(P)H quinone dehydrogenase 1, an enzyme that protects cells from oxidative stress. NQO1. NFE2L2, NFE2L2 encodes nuclear factor erythroid 2- ...\", \"position\": 9}], \"peopleAlsoAsk\": [{\"question\": \"Is NRF2 good or bad?\"}, {\"question\": \"What diseases are linked to NRF2 deficiency?\"}, {\"question\": \"What foods trigger NRF2?\"}, {\"question\": \"What are the benefits of taking an NRF2 supplement?\"}], \"relatedSearches\": [{\"query\": \"Nrf2 pathway supplements\"}, {\"query\": \"Nrf2 pathway activation\"}, {\"query\": \"Nrf2 pathway review\"}, {\"query\": \"Nrf2 pathway sulforaphane\"}, {\"query\": \"Nrf2 pathway full form\"}, {\"query\": \"Nrf2 pathway oxidative stress\"}, {\"query\": \"NRF2 pathway cancer\"}, {\"query\": \"NRF2 pathway genes\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_NlIy72KrYVnU0LPFYhmelI6X",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"NRF2 negative feedback KEAP1 homeostasis target gene KEAP1 review\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"The KEAP1-NRF2 System: a Thiol-Based Sensor-Effector ...\", \"link\": \"https://journals.physiology.org/doi/full/10.1152/physrev.00023.2017\", \"snippet\": \"KEAP1 represses NRF2 activity under quiescent conditions, whereas NRF2 is liberated from KEAP1-mediated repression on exposure to stresses.\", \"position\": 1}, {\"title\": \"The NRF2-p97-NRF2 negative feedback loop - ScienceDirect.com\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S2213231723002409\", \"snippet\": \"In the current study, we identified p97 as an NRF2-target gene that contains a functional ARE, indicating the presence of an NRF2-p97-NRF2 negative feedback ...\", \"position\": 2}, {\"title\": \"The NRF2/KEAP1 Axis in the Regulation of Tumor Metabolism\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7277620/\", \"snippet\": \"In this review, we will describe the components of the NRF2/KEAP1 pathway, its role in the regulation of metabolic rewiring and the potential strategies\", \"position\": 3}, {\"title\": \"Keap1-Nrf2 pathway: a key mechanism in the occurrence and ... - Frontiers\", \"link\": \"https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2024.1381467/full\", \"snippet\": \"The Keap1-Nrf2 signaling pathway is a major regulator of the cell protection response, which is involved in endogenous and exogenous stress ...\", \"date\": \"Apr 2, 2024\", \"position\": 4}, {\"title\": \"Keap1-Nrf2 System Plays an Important Role in Invariant Natural ...\", \"link\": \"https://www.cell.com/cell-reports/fulltext/S2211-1247(19)30382-1\", \"snippet\": \"In the present study, we revealed a critical role of Keap1 and Nrf2 proteins in NKT cell development and peripheral homeostasis. The defects in ...\", \"date\": \"Apr 16, 2019\", \"position\": 5}, {\"title\": \"The Pleiotropic Role of the KEAP1/NRF2 Pathway in Cancer\", \"link\": \"https://www.annualreviews.org/content/journals/10.1146/annurev-cancerbio-030518-055627\", \"snippet\": \"is a target gene for transcription factor NRF2 and creates a positive feedback loop by inducing antioxidant response element-driven gene ...\", \"date\": \"Mar 4, 2020\", \"position\": 6}, {\"title\": \"Beyond repression of Nrf2: an update on Keap1 - PMC - NIH\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7732858/\", \"snippet\": \"Many excellent reviews deeply describe the exact mechanisms of Nrf2 regulation and its protective effects on the cellular homeostasis (exhaustively reviewed in ...\", \"position\": 7}, {\"title\": \"The Role of NRF2/KEAP1 Signaling Pathway in Cancer Metabolism\", \"link\": \"https://www.mdpi.com/1422-0067/22/9/4376\", \"snippet\": \"The NRF2/KEAP1 pathway is a fundamental signaling cascade responsible for the resistance of metabolic, oxidative stress, inflammation, and anticancer effects.\", \"position\": 8}, {\"title\": \"Dual roles and therapeutic potential of Keap1-Nrf2 pathway in pancreatic ...\", \"link\": \"https://link.springer.com/article/10.1186/s12964-019-0435-2\", \"snippet\": \"The Keap1-Nrf2 signaling pathway has been shown to affect PC initiation and progression in a dual manner, which mainly depends on the stages of ...\", \"date\": \"Sep 11, 2019\", \"position\": 9}, {\"title\": \"Beyond repression of Nrf2: An update on Keap1 - ScienceDirect.com\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S0891584919325250\", \"snippet\": \"This review aims to shed more light on Keap1 structure, interactome, regulation and non-canonical functions, thereby enhancing its significance in cell biology.\", \"position\": 10}], \"relatedSearches\": [{\"query\": \"Nrf2 negative feedback keap1 homeostasis target gene keap1 review qui\"}, {\"query\": \"Keap1-Nrf2\"}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:28:07.834665+08:00",
+            "finished_at": "2026-08-17 15:33:56.881147+08:00"
+          },
+          {
+            "step_id": 3,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_ixyRnuUObjpWiTUjE15XAOUp",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7296212/",
+                      "goal": "Extract canonical and noncanonical KEAP1-NRF2 pathway mechanisms, domains, interactions, degradation routes, target genes."
+                    }
+                  }
+                },
+                {
+                  "id": "call_GpLYpUMCVvST8DuxPHgy767s",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8260576/",
+                      "goal": "Extract proposed optogenetic manipulations specifically for KEAP1-NRF2 and general homeostasis design principles."
+                    }
+                  }
+                },
+                {
+                  "id": "call_rS3iOLxqwdNO59mX0WGOPv62",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4145075/",
+                      "goal": "Extract established optogenetic tool classes and operating principles."
+                    }
+                  }
+                },
+                {
+                  "id": "call_dyfUKqo6DlPv7zdPYXG8Mteq",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6180192/",
+                      "goal": "Extract p62-KEAP1-NRF2-autophagy interactions and homeostatic consequences."
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 13598.509328032378,
+              "env_action_ms": 129226.79100302048,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_ixyRnuUObjpWiTUjE15XAOUp",
+                "name": "visit",
+                "content": "The useful information in https://pmc.ncbi.nlm.nih.gov/articles/PMC7296212/ for user goal Extract canonical and noncanonical KEAP1-NRF2 pathway mechanisms, domains, interactions, degradation routes, target genes. as follows: \n\nEvidence in page: \nChecking your browser before accessing pmc.ncbi.nlm.nih.gov ...\nClick here if you are not automatically redirected after 5 seconds.\n\nSummary: \nNo relevant KEAP1–NRF2 information is available in the supplied webpage content. The actual PMC article text or a direct accessible article URL is required to extract the requested mechanisms, domains, interactions, degradation pathways, and target genes.\n\n"
+              },
+              {
+                "tool_call_id": "call_GpLYpUMCVvST8DuxPHgy767s",
+                "name": "visit",
+                "content": "The useful information in https://pmc.ncbi.nlm.nih.gov/articles/PMC8260576/ for user goal Extract proposed optogenetic manipulations specifically for KEAP1-NRF2 and general homeostasis design principles. as follows: \n\nEvidence in page: \n[{'topic': 'Biological rationale for targeting KEAP1–NRF2', 'original_context': 'Moving forward, optogenetic fusion constructs can be used with major components in signalling pathways to apply spatiotemporal control of homeostasis. For example, the Keap1–Nrf2 regulator pathway has potential for perturbation with optogenetics. Nrf2 is a master regulator of the cellular redox state. It controls the proliferative activity of ISCs and promotes intestinal homeostasis. Loss of Nrf2 in ISCs causes reactive oxygen species (ROS) accumulation and accelerates age-related degeneration of the intestinal epithelium [129]. In ISCs, loss of Keap1, a negative regulator for Nrf2, decreases intracellular ROS levels and regulates redox balance to control ISC proliferation as Keap1 homodimers promote proteasomal degradation of Nrf2 in the cytoplasm [130]. Post-translational modification of Keap1 by ROS (or electrophiles) leads to the release of Nrf2, and its translocation into the nucleus [131]. Nrf2 enters the nucleus, where it dimerizes with Maf family transcription factors, inducing expression of target genes [132].'}, {'topic': 'Three proposed KEAP1–NRF2 intervention points and candidate optogenetic systems', 'original_context': 'The Keap1–Nrf2 pathway could be perturbed with optogenetics at each of these three points: (1) during the homodimerization of Keap1 (as illustrated in Fig. 2a); (2) the nuclear translocation of Nrf2 (Fig. 2b); or (3) the dimerization of Nrf2 with a transcriptional activator. In this pathway, an optogenetic approach which can take advantage of protein dimerization would be appropriate (to prevent Keap1 dimerization, induce Nrf2 clustering to modify its size and ability to move into the nucleus, or prevent Nrf2 binding to a transcriptional activator). For example, CRY2-based tools would be useful here, because the light-sensitive CRY2 protein, fused to the protein of interest, can bind to a partner protein (such as CIB) and modulate dimerization. Alternatively, another approach to knockdown Nrf2 is to use light-controlled degradation tools which regulate protein stability by fusing the protein of interest to a degradation module and light-responsive domain like LOV [133–135]. Given the interaction of ROS with Keap1, future studies could combine this application with existing optogenetic tools of ROS production [136].'}, {'topic': 'Expected functional outcomes of KEAP1 or NRF2 clustering', 'original_context': 'Potential optogenetic manipulation of the Keap1–Nrf2 pathway. The Keap1–Nrf2 pathway can progress to degrade Nrf2 in the cytoplasm after ubiquitination. Alternatively, if Nrf2 is activated by ROS or electrophiles, it will dissociate from the Keap1 dimer and translocate into the nucleus. Subsequently, Nrf2 will dimerize with the transcriptional activator, Maf. It will begin transcription of target genes that contain the antioxidant response element (ARE) motif. a Potential optogenetic perturbation of Keap1 (with a fused optogenetic construct such as CRY2/CIB) could induce clustering [16, 137] and prevent Keap1 from forming a homodimer and functioning normally. This perturbation could act as a potential gain-of-function of Nrf2 target gene transcription. b Potential optogenetic perturbation of Nrf2 (with a fused construct such as CRY2/CIB) could cause Nrf2 to cluster and prevent movement through the nuclear membrane. Such regulation would act as a potential loss-of-function of Nrf2 target gene transcription.'}, {'topic': 'Interaction-driven selection of optogenetic tools', 'original_context': 'Stem cell signalling pathways with potential for optogenetic manipulation: Nrf/Keap1—Redox regulation—Dimerization, nuclear translocation; Notch—Neural differentiation, ISC maintenance, enterocyte differentiation—Nuclear translocation; Hedgehog—Embryo pattern formation, progenitor and stem cell proliferation—Protein–protein interactions; Hippo/YAP—Cell proliferation, apoptosis—Phosphorylation; JAK/STAT—Cell proliferation, stem cell maintenance—Dimerization, nuclear translocation. This non-exhaustive list highlights signalling pathways which have not yet been targeted with optogenetics, despite their important roles in homeostasis. The specific protein interactions of these signalling pathways inform the type of optogenetic system that researchers can use for spatiotemporal control and investigation.'}, {'topic': 'Age- and stage-specific homeostasis design', 'original_context': 'One approach used signalling pathway components fused to CRY2 to regulate signalling using light in the adult fly midgut stem cell model [16]. A limitation of traditional overexpression or knockout techniques is that they affect stem cell regulation across the entire lifespan of the fly. This approach avoided the developmental effects of modulated stem cell signalling by raising flies in the dark and using light only at adult stages to activate the targeted pathway when required. Targeting intestinal stem cell signalling pathways with optogenetics allows perturbation at specific ages of Drosophila (e.g., young, adult, and old) to establish an age-based link to the effects of signals on gastric homeostasis.'}, {'topic': 'Core advantages for homeostasis studies', 'original_context': 'Compared to classic genetic tools, optogenetic tools have the following advantages: (1) unmatched precision for spatial, temporal, and neurochemical regulation of proteins in in vitro and in vivo systems [54, 56, 57]; (2) great flexibility and reversibility, where the same approach can be used to turn pathways on or off in a variety of tissues or brain regions [56, 58]; and (3) the possibility of multiplexing [41, 59].'}, {'topic': 'Closed-loop homeostasis design principle', 'original_context': 'In addition to new models of disease, a closed-loop approach to designing optogenetic tools for cell signalling networks will also be an important step for the future of optogenetics in homeostasis (Fig. 3). Closed-loop control is an engineering concept that is defined as using the difference between the measured output and a desired target to guide changes in the control inputs to a system [150]. This stands in contrast to open-loop control, where the measured output of a system has no effect on the control input. In neuroscience, this approach has been adopted and involves perturbing neural systems to have real-time control over neural dynamics and animal behaviour [120, 121, 150, 151].'}, {'topic': 'Required components of a closed-loop experiment', 'original_context': 'Given the complexity of cell signalling networks, a similar closed-loop approach would yield important insights for the interplay between signalling pathways. A closed-loop approach requires three parts: (1) availability of a target; (2) system control inputs; and (3) measured system outputs [150]. The system control input would be light stimulus that is modulated based on measured output [150]. In cell signalling networks, the measured system output could be any of the downstream proteins or effects of the signalling pathway (such as protein activity, gene expression or membrane modification). The target would be a selected level of downstream activity of the signalling pathway. “Closing the loop” with optogenetics would help to elucidate the delicate feedback mechanisms involved in homeostatic signalling.'}, {'topic': 'Feedback implementation and output-measurement challenge', 'original_context': 'Open- and closed-loop approaches for optogenetics. a Open-loop approach. The control input is the light stimulus and the output is a selected measure of interest for pathway activity. The measured output of interest has no impact on the control input. b Closed-loop approach. The target is a predetermined level of a measure of interest (e.g., pathway activation). When the measured output level differs from the expected target level, the controller considers the “error margin” between both levels, and adjusts the input accordingly. Examples of adjustments include changing the light wavelength or pulse frequency of illumination. The measured output influences the control input via a feedback loop.\\n\\nIn cell biology, the future challenge will be to develop accurate readouts of the output of interest. For example, in the Wnt signalling pathway, a potential measured output would be the recruitment of Dishevelled (Dvl) proteins to the plasma membrane or stabilization of β-catenin when canonical Wnt signalling is activated [152]. This activity would then be used to create automatic feedback for modulating the optogenetic light stimulus. The diverse range of output types to measure and target in cell signalling will remain a challenge to be solved when applying a closed-loop control approach.'}, {'topic': 'Illumination, controls, and construct-selection principles', 'original_context': 'Even though optogenetics provides unparalleled spatiotemporal control, researchers should keep in mind the limitations of this tool, controls required and alternate approaches to ensure experiments are designed appropriately and data are interpreted carefully. Some examples include: (1) excitation with high frequency blue light is toxic to tissues, causes excessive heating [153], and has limited penetration to deeper tissues [154]. (2) Light can affect normal physiological processes such as brain function and temperature changes associated with light illumination during in vivo optogenetic manipulations could have both electrophysiological and behavioural consequences [155]. (3) This can be overcome by targeting optogenetic tools that are excited by near-infrared light (780–1100 nm) which causes less thermal heating and damage, in addition to displaying deep penetration [154]. (4) Careful experimental design to control the time course of light-driven responses, such as using pulses of light instead of continuous illumination which generates more heat, can help to remove confounding factors [155]. (5) The use of controls is required to substantiate that the optogenetic manipulations are physiological. (6) Different optogenetic constructs have inherent limitations such as specific on/off kinetics, excitation and reversal time (Fig. 1) that might render them unsuitable for certain applications.'}]\n\nSummary: \nFor KEAP1–NRF2, the review proposes light-controlled intervention at three mechanistic points: disrupt KEAP1 homodimerization, block NRF2 nuclear translocation, or prevent NRF2 dimerization with Maf or another transcriptional activator. CRY2/CIB fusion systems could modulate dimerization or induce clustering: KEAP1 clustering is predicted to prevent functional KEAP1 homodimers and thereby increase NRF2/ARE target transcription, whereas NRF2 clustering could prevent nuclear entry and reduce target transcription. NRF2 could also be knocked down with a LOV-based light-controlled degradation module, and these approaches could be combined with optogenetic ROS generation. More generally, homeostasis experiments should select tools according to the pathway’s operative interaction—such as dimerization, localization, phosphorylation, or degradation—while exploiting tissue, age, and temporal specificity to avoid developmental confounding. Closed-loop designs should define a target activity, use light as the adjustable input, measure a downstream output such as protein activity or gene expression, and alter wavelength or pulse frequency according to the output error. Designs should also use physiological controls, account for construct-specific kinetics, favor pulsed over continuous illumination, and consider red or near-infrared systems when blue-light toxicity, heating, or limited tissue penetration is a concern.\n\n"
+              },
+              {
+                "tool_call_id": "call_rS3iOLxqwdNO59mX0WGOPv62",
+                "name": "visit",
+                "content": "The useful information in https://pmc.ncbi.nlm.nih.gov/articles/PMC4145075/ for user goal Extract established optogenetic tool classes and operating principles. as follows: \n\nEvidence in page: \n[{'section': 'Overview of established reversible tool classes', 'content': 'Proteins that change conformation in response to light have been adapted to regulate a wide array of signalling activities in living cells. Here, we discuss the optogenetic systems that are reversible and can be adopted to control a variety of signalling pathways. Three are based on photosensitive plant proteins (cryptochromes, light-oxygen-voltage (LOV) domains and phytochromes), and one is based on the fluorescent protein Dronpa, which was isolated from the coral Pectiniidae.'}, {'section': 'PHYTOCHROME B (PHYB)', 'content': 'PHYTOCHROME B (PHYB) is a protein that is activated by red light (650 nm) and inactivated by infrared light (750 nm), and normally controls seedling stem elongation in Arabidopsis thaliana. When expressed in cells, the apo-PHYB protein (which is chromophore free) only becomes light sensitive when it autocatalytically ligates to PCB, a chromophore that is present in photosynthetic organisms; however, in non-photosynthetic organisms, PCB must be delivered to cells directly or through the expression of the bio-synthetic enzymes that produce it. Upon exposure to red light, PHYB that is bound to PCB changes conformation and binds to a PHYTOCHROME INTERACTING FACTOR (PIF) protein within seconds. This association is reversed within seconds upon exposure to infrared light or is stable for hours in the dark.'}, {'section': 'CRYPTOCHROME 2 (CRY2)', 'content': 'CRYPTOCHROME 2 (CRY2) is a protein from A. thaliana that is sensitive to blue light (405–488 nm). Two changes occur upon exposure to blue light: the light-sensitive CRY2 protein homo-oligomerizes and binds to its binding partner, CIB1 (CRYPTOCHROME-INTERACTING BASIC HELIX–LOOP–HELIX 1), both within seconds. In the dark, CRY2 previously activated with blue light resets to its initial state within ~5 minutes. CRY2 uses the ubiquitously expressed endogenous flavin as its chromophore.'}, {'section': 'LOV domains', 'content': 'The LOV sensory domains from several different organisms have been successfully used as optogenetic tools. They are all sensitive to blue light (440–473 nm) and use ubiquitously expressed endogenous flavin as a chromophore. The LOV systems differ in how each one uses the light-induced conformational change to regulate cell signalling. One approach directly fuses the LOV domain to an effector protein and relies on the light-induced conformational change in the LOV domain to relieve the autoinhibition. In some optogenetic LOV systems, the LOV domains heterodimerize with natural or engineered binding partners to recruit signalling domains, whereas in other systems the domains homodimerize and bind to DNA, thereby regulating gene expression.'}, {'section': 'Dronpa', 'content': 'Dronpa is a well-known photoactivatable fluorescent protein. Photoactivation not only changes the fluorescence of Dronpa but also changes its quaternary structure. In the ‘dark state’ (that is, not photoactivated) Dronpa exists as a monomer, and in the fluorescent state it exists as a dimer. As Dronpa has a low affinity for itself in the dimeric state, the system is most robustly used by fusing a copy of Dronpa to the amino and carboxyl termini of a protein of interest. When Dronpa is activated with light at a wavelength of 390 nm, the Dronpa domains at either end bind to each other, which inhibits the function of the protein of interest by obscuring or altering the active conformation. The extent of protein inhibition can be tracked by the accompanying increase in Dronpa fluorescence. This change can be reversed with light at a wavelength of 490 nm, which converts Dronpa back to a monomer. The system requires no small-molecule chromophore.'}, {'section': 'Comparison of operating parameters', 'content': [{'tool': 'PHYB', 'turn_on': 'Seconds', 'turn_off': 'Seconds when illuminated at 750 nm; hours by dark reversion', 'chromophore': 'PCB; exogenous or synthesized in situ', 'compatible_imaging_wavelengths_nm': '≤514', 'activation_wavelength_nm': '650', 'inactivation_wavelength_nm': '750', 'effector_affinity': '<100 nM after 650 nm; >100 μM after 750 nm'}, {'tool': 'CRY2', 'turn_on': 'Seconds', 'turn_off': 'Approximately 5 minutes', 'chromophore': 'Endogenous flavin', 'compatible_imaging_wavelengths_nm': '≥561', 'activation_wavelength_nm': '405–488', 'inactivation_wavelength_nm': 'Not applicable; spontaneous dark reversion', 'effector_affinity': 'Not determined'}, {'tool': 'LOV', 'turn_on': 'Seconds', 'turn_off': 'Tens of seconds to minutes', 'chromophore': 'Endogenous flavin', 'compatible_imaging_wavelengths_nm': '≥514', 'activation_wavelength_nm': '440–473', 'inactivation_wavelength_nm': 'Not applicable; spontaneous reversion', 'effector_affinity': 'Approximately 1 μM in the dark and 100 μM in the light for the cited TULIP system'}, {'tool': 'Dronpa', 'turn_on': 'Seconds', 'turn_off': 'Tens of seconds when illuminated at 390 nm; tens of minutes by dark reversion', 'chromophore': 'None', 'compatible_imaging_wavelengths_nm': '≥600', 'activation_wavelength_nm': '390', 'inactivation_wavelength_nm': '490', 'effector_affinity': 'Approximately 10 μM after 490 nm; >100 μM after 390 nm'}]}, {'section': 'Five general strategies for optogenetic control of cell signalling', 'content': [{'strategy': 'Inducible protein associations', 'principle': 'Light-induced conformational changes promote the association of two polypeptides, typically heterodimerization between a light-responsive protein and its effector. Signalling proteins can be recruited to or away from their normal site of action, thereby activating or inhibiting intracellular signals.', 'advantages_and_limits': 'It quickly initiates or terminates signalling and is adaptable to many applications. A limitation is that additional proteins increase the complexity of system optimization.'}, {'strategy': 'Gene expression', 'principle': 'CRY2–CIB, PHYB–PIF and LOV heterodimerization systems, as well as LOV homodimerization, can localize a transcriptional activator to a promoter. Optogenetics can also regulate Cre–loxP recombination, chromatin modification, splicing and translation.', 'advantages_and_limits': 'New pathways can be controlled by changing the coding sequence of the expressed protein, but protein synthesis may be too slow for many post-translational signalling pathways.'}, {'strategy': 'Clustering-based activation', 'principle': 'Light-induced oligomerization drives clustering of signalling proteins that require high local concentrations to activate signalling cascades.', 'advantages_and_limits': 'The number of molecules in induced clusters can be difficult to quantify, making real-time measurement of input strength challenging.'}, {'strategy': 'Sequestration-based inhibition', 'principle': 'Clustering or organelle recruitment sequesters proteins away from their normal site of action.', 'advantages_and_limits': 'This is potentially general because it only requires recruitment away from the site of action rather than dependence on a protein’s natural tendency to signal when clustered.'}, {'strategy': 'Intramolecular control of protein function', 'principle': 'Light induces an intramolecular conformational change that activates or inhibits a signalling protein. LOV domains have been used to regulate CDC42, RAC, formins and degradation, while Dronpa has been used to regulate CDC42 and proteinase K.', 'advantages_and_limits': 'Only one expressed protein is required, but engineering effective intramolecular inhibition can be challenging.'}]}, {'section': 'General switching and selection principles', 'content': 'The faster an optogenetic system can be reversed, the more precisely intracellular signals can be manipulated in space and time. The rate at which systems turn off ranges from seconds for light-inactivated phytochromes, tens of seconds for LOV domains and Dronpa, and minutes for CRY2, to hours for phytochromes reverting in the dark. LOV and CRY2 spontaneously revert to the dark state, whereas PHYB and Dronpa can be driven to the dark state by separate illumination wavelengths. Light-driven reversal tends to reduce basal activity, expand dynamic range and improve spatial control because an activated molecule cannot diffuse far before being switched off.'}, {'section': 'Quantification, dynamic range and titration', 'content': 'The dose of activating light is not necessarily proportional to the amount of active signalling complex because these systems can be nonlinear. Two-component recruitment systems can be quantified by fluorescently tagging the recruited signalling domain, whereas single-component systems generally require a downstream live-cell reporter. Dronpa is an exception because its fluorescence itself reports its conformational state. Dynamic range depends mainly on basal activation and binding affinity. CRY2- and LOV-based systems have higher basal activation than PHYB and Dronpa, which can be forced into off states with inactivating light; the largest dynamic range is therefore expected for phytochrome systems. Stable intermediate inputs are easiest with PHYB and Dronpa because activating and inhibitory light can be applied in a fixed ratio.'}, {'section': 'Chromophore and imaging considerations', 'content': 'CRY2 and LOV domains use endogenous flavin, and Dronpa requires no small-molecule chromophore, making them well suited to multicellular and developmental models. PHYB requires PCB, which must generally be supplied or synthesized in situ in non-photosynthetic cells. Optogenetic inputs should be paired with reporters whose imaging wavelengths do not appreciably activate or inhibit the photoswitch. The cited compatible ranges are ≤514 nm for PHYB, ≥561 nm for CRY2, ≥514 nm for LOV systems and ≥600 nm for Dronpa.'}]\n\nSummary: \nEstablished reversible optogenetic tools fall into four principal classes. PHYB–PIF is a red/far-red, PCB-dependent heterodimerization system with rapid, actively controlled switching, low basal activity and a large dynamic range. CRY2 uses endogenous flavin and blue light to produce both CRY2 oligomerization and CRY2–CIB binding within seconds, followed by spontaneous dark recovery in about five minutes. LOV domains also use endogenous flavin and blue light; their conformational changes can relieve intramolecular autoinhibition, induce heterodimerization and recruitment, or support dimerization-dependent transcriptional control, with recovery over tens of seconds to minutes. Dronpa requires no separate chromophore and couples fluorescence to reversible changes in oligomeric state, allowing light-dependent steric control of a protein placed between Dronpa domains. These photoswitches are deployed through five main operating strategies: inducible recruitment or dissociation, control of gene expression, clustering-based activation, sequestration-based inhibition and intramolecular conformational control. Tool choice is governed by switching speed, active versus spontaneous reversal, basal activity and dynamic range, chromophore availability, input quantifiability, titratability and spectral compatibility with fluorescent reporters.\n\n"
+              },
+              {
+                "tool_call_id": "call_dyfUKqo6DlPv7zdPYXG8Mteq",
+                "name": "visit",
+                "content": "The useful information in https://pmc.ncbi.nlm.nih.gov/articles/PMC6180192/ for user goal Extract p62-KEAP1-NRF2-autophagy interactions and homeostatic consequences. as follows: \n\nEvidence in page: \n[{'section': 'Introduction', 'text': 'The cytosol-resident ubiquitin-binding protein p62 is a protein known to intercede the degradation of aggregated PrPSc in the brain (Khan et al., 2017). The levels of p62 protein are elevated during prion diseases (Homma et al., 2014). The p62-Kelch-like ECH associated protein 1-nuclear factor erythroid 2-related factor 2 (p62-Keap1-NRF2) axis is linked to the induction of partial and selective autophagy through its interaction with ubiquitin and LC3 component of autophagy. This signaling cascade is regulated by post-translational modifications such as chronological phosphorylation and ubiquitination of the p62 (Katsuragi et al., 2016). Combating the oxidative stress and maintaining cellular redox homeostasis is important for cell survival. A fundamental pathway in maintaining the cellular redox homeostasis is the NRF2-antioxidant response element (ARE) signaling cascade. The NRF2-ARE signaling cascade induces the expression of cytoprotective and antioxidative proteins and enzymes that play a central role in mitigating cellular stress caused by the production of pro-inflammatory cytokines and oxidative stress stimuli (Johnson et al., 2008).'}, {'section': 'The Structure and Regulation of NRF2—basal repression', 'text': 'NRF2 activity is tightly controlled and regulated in the mammalian cells. Under normal physiological conditions, the NRF2 is kept at low levels, as continuous degradation of NRF2 occurs in the ubiquitin proteasome system. There are a variety of ubiquitin ligase systems that are accountable for targeting and degradation of the NRF2 in the proteasome system. One of these ligase complex systems is the Cullin 3 (Cul3) RING-box 1 (RBX1) E3 ubiquitin ligase system. The Keap1 acts as a substrate for the ubiquitination of the NRF2 protein (Cullinan et al., 2004; Kobayashi et al., 2004; Zhang et al., 2004). The Keap1 protein is encoded by the Keap1 gene and it is located in the cytoplasm. Keap1 represses the activity of NRF2. [...] A cyclic mechanism of ubiquitination and degradation takes place, where the NRF2 is first degraded, while the Keap1 is regenerated to keep the NRF2 in the suppressed status (Baird et al., 2013, 2014; Figure 1A).'}, {'section': 'The Structure and Regulation of NRF2—p62-dependent activation', 'text': 'Autophagy lowers the risk of neurodegenerative diseases including prion diseases. The ubiquitin-binding protein p62 is an important protein complex associated with the selective autophagy. The degradation of Keap1 depending on p62 is another method of the NRF2 pathway activation and cell protection (Taguchi et al., 2012). Park et al. (2015) showed that this mechanism occurs in response to cytotoxic stress caused by lipids. Additionally, this activation occurs by the sestrins as shown by Bae et al. (2013). Furthermore, p62 interacts with the NRF2-binding sites located on the Keap1 protein, thus simultaneously competing with the NRF2 protein, and ultimately preventing the degradation of the NRF2 protein (Jain et al., 2010; Komatsu et al., 2010; Lau et al., 2010). This condition is seen where the p62 protein is found in the phosphorylated form (Ichimura et al., 2013).'}, {'section': 'Activation of NRF2 in Prion Diseases—pathway consequence', 'text': 'Autophagy mediated activation of NRF2 Pathway. Initially normal cellular prion protein (PrPc) is converted into scrapie prion protein (PrPSc) which is ultimately transported for degradation. The failure of ubiquitin-proteasome system results in the accumulation of PrPSc, and it ultimately results in the production of ROS, leading to decreased ATP building capacity of the mitochondria, and the autophagic signals are initiated. Increased autophagic flux has been shown to be useful for the degradation of misfolded prion proteins. The autophagic flux mediated by p62/LC3 plays an important role in the detachment of NRF2 from Keap1 and it ultimately translocates to the nucleus. After nuclear translocation, NRF2 triggers the induction of antioxidant genes and detoxifying enzymes. Finally, these antioxidant genes and detoxifying enzymes produced after NRF2 activation will decrease the oxidative stress to enhance survival.'}, {'section': 'Activation of NRF2 in Prion Diseases—ARE targets and insufficiency', 'text': 'The nuclear translocation of NRF2 and the eventual conversion to phosphorylated NRF2 support the transcription of an ARE. The ARE response element induces its target genes, such as heme oxygenase 1 (HMOX-1), NADPH quinine peroxidase, glutathione Stransferase (GST), glutathione cysteine Iigases (GCLs), peroxiredoxins (PRDX) and glutathione peroxidase, in the nucleus (Venugopal and Jaiswal, 1996; Itoh et al., 1997). [...] These results showed that the ARE machinery is activated in the cerebellum of sCJD individuals to combat the stress produced by ROS (MM1 and VV2; Tahir et al., 2018). The above results indicate that the NRF2 activation occurs in prion diseases, but it might be insufficient to rescue patients from the disease (Tahir et al., 2018). Thus, p62-modulated NRF2 activation might be used as a possible therapy for these diseases to simultaneously target autophagy, ROS, and mitochondrial dysfunction.'}, {'section': 'Selective autophagy and p62 phosphorylation', 'text': 'A large number of recent molecular data suggest the significance of selective autophagy. Selective autophagy degrades the aggregated proteins termed as aggrephagy, and it also removes the unnecessary or impaired mitochondria termed as mitophagy. Selective autophagy can eliminate the invading bacteria known as xenophagy via the ubiquitin proteasome signaling pathways (Deretic and Levine, 2009; Kirkin et al., 2009; Youle and Narendra, 2011). The Keap1-NRF2 signaling cascades and autophagy are both implicated in the response against oxidative-stress, metabolic stress, and innate cellular immunity. Alternatively, the interplay between the important NRF2 influencing protein Keap1 and autophagy remains largely unknown. Recently, it has been demonstrated that the NRF2 modulates chaperone-mediated autophagy through the regulation of LAMP-2a in different human and mouse cell lines (Pajares et al., 2018). Similarly, Tang et al. (2018) demonstrated that the NRF2 mediates the expression of cochaperone Bcl-2-associated athanogene 3 (BAG3) and autophagy adaptor proteins NBR1, NDP52 and sequestosome 1/p62 and tau clearance in wild type and NRF2 knockout mice in an age-dependent manner. Ichimura et al. (2013) showed that the phosphorylation of autophagy-adaptor protein p62 clearly increased the p62’s binding potential for the Keap1, an adaptor protein belonging to the Cul3-ubiquitin E3 ligase complex which is vital for degrading the NRF2 protein. In addition, the p62 phosphorylation triggered the expression of cytoprotective targets of NRF2 such as the ARE. The p62 is accumulated on selective autophagic cargos, for instance ubiquitinated organelles, and then it is phosphorylated in an mTORC1-dependent manner, thereby showing the coupling of the Keap1 and NRF2 systems with autophagy (Ichimura et al., 2013).'}, {'section': 'Prion-associated autophagic dynamics', 'text': 'Recently, Khan et al. (2017) showed that the treatment of N2a cells with prion peptide 106–126 triggered autophagy, which was evident by a decrease in the p62 levels and increase in the LC3-II levels up to 24 h, and then autophagy was decreased in a time-dependent manner from 24 h up to 48 h. This shows the impairment in autophagy during prion infection. Homma et al. (2014) also showed high levels of p62 phosphomimic form and LC3-II in the brains of 22L-infected mice and 263K-infected hamsters. Furthermore, phosphomimic p62 enhanced the activity of ubiquitin-binding system to degrade PrPSc (Homma et al., 2014). We propose that simultaneous selective targeting of p62 and NRF2 might prove beneficial to reduce prion-induced autophagic defects and oxidative stress on one hand while it can decrease the levels of PrPSc on the other hand, which is sure to further decrease the oxidative stress to enhance survival.'}, {'section': 'Concluding Remarks and Future Directions', 'text': 'Autophagic defects and impaired autophagic flux are common features of prion diseases. P62-mediated activation of the NRF2 has recently gained the attention of researchers working on neurodegenerative diseases. Active autophagy can be protective in reducing the level of oxidative stress in a two-pronged manner—one would be via decreasing the amount of misfolded prions, and second would be the detachment of NRF2 from Keap1 (triggered by phosphorylated p62), which will ultimately translocate the NRF2 to the nucleus and activate the antioxidant defense mechanisms.'}, {'section': 'Therapeutic caution', 'text': 'On one hand, the NRF2 activation can represent an outstanding pharmacological approach for the diseases where the ROS-mediated mitochondrial dysfunctions are primary features of the diseases, including prion diseases. Contrary to that, it is also very realistic to look at the possible toxicity that these molecules may produce and the dosage regimen that should be selected (de Zeeuw et al., 2013). Additionally, further molecular research is required to find out the harmful effects of NRF2 activation in neurodegenerative diseases. There are several reports that the NRF2 activation leads to further progression of tumor by increasing the number of tumor cells. This cytoprotective and pro-survival activity in the cells might be related to the reduced production of ROS species in the cells, which will ultimately promote the survival of tumor cells in certain situations.'}]\n\nSummary: \nUnder basal conditions, KEAP1 serves as the adaptor for a Cul3–RBX1 ubiquitin ligase that continually targets NRF2 for proteasomal degradation. During selective autophagy, p62/SQSTM1 binds ubiquitinated cargo and LC3; its mTORC1-dependent phosphorylation increases its affinity for the NRF2-binding region of KEAP1. Phosphorylated p62 can therefore compete with NRF2 for KEAP1 and promote p62-dependent autophagic degradation or sequestration of KEAP1, stabilizing NRF2. NRF2 then translocates to the nucleus, activates ARE-regulated antioxidant and detoxification genes—including HMOX-1, GSTs, GCLs, PRDXs, and glutathione peroxidase—and also regulates autophagy-related proteins, creating functional coupling between redox defense and proteostasis. In prion disease, this system has two proposed homeostatic benefits: p62/LC3-dependent autophagy clears aggregated PrPSc and damaged mitochondria, while NRF2 signaling reduces ROS, supports mitochondrial and ATP homeostasis, and improves cell survival. Prion exposure initially increases autophagic flux but later impairs it; phosphorylated or phosphomimetic p62 may enhance PrPSc degradation. Endogenous NRF2/ARE activation is detectable in sporadic CJD but appears insufficient to stop progression, so simultaneous p62–NRF2 targeting remains a proposed rather than established therapy. Chronic or excessive NRF2 activation also requires caution because its pro-survival effects may support tumor cells.\n\n"
+              }
+            ],
+            "started_at": "2026-08-17 15:28:07.834665+08:00",
+            "finished_at": "2026-08-17 15:33:56.881147+08:00"
+          },
+          {
+            "step_id": 4,
+            "assistant_content": {
+              "content": "## 1. Design objective and pathway logic\n\nThe goal is a genetically encoded, light-responsive system that can either:\n\n- **Activate NRF2 signaling—a pathway gain of function**, or\n- **Suppress NRF2 signaling—a pathway loss of function**,\n\nwith spatial and temporal control.\n\nThe most direct design should manipulate **protein–protein interactions, protein localization, or protein stability**, because the KEAP1–NRF2 pathway is controlled mainly after translation rather than by an upstream receptor or second messenger.\n\n---\n\n# 2. Basal operation of the KEAP1–NRF2 pathway\n\n## 2.1 Basal, unstressed state\n\nKEAP1 is a cysteine-rich cytoplasmic protein that functions as a substrate adaptor for the **CUL3–RBX1 E3 ubiquitin ligase complex**.\n\nThe central interactions are:\n\n1. KEAP1 forms a homodimer, primarily through its BTB domain.\n2. The KEAP1 dimer binds the NRF2 Neh2 domain at two motifs:\n   - **ETGE**, the high-affinity “hinge”\n   - **DLG**, the lower-affinity “latch”\n3. This geometry positions NRF2 lysines for polyubiquitination by CUL3–RBX1.\n4. Polyubiquitinated NRF2 is degraded by the 26S proteasome.\n\nA simplified reaction scheme is\n\n\\[\n2K \\rightleftharpoons K_2\n\\]\n\n\\[\nK_2 + N \\rightleftharpoons K_2N\n\\]\n\n\\[\nK_2N + E_{\\mathrm{CUL3}} \\rightarrow N_{\\mathrm{Ub}} \\rightarrow \\varnothing\n\\]\n\nwhere \\(K\\) is KEAP1 and \\(N\\) is NRF2.\n\nNRF2 is continuously synthesized, but its basal half-life is short because of this degradation cycle.\n\n---\n\n## 2.2 Oxidative or electrophilic stress\n\nOxidants and electrophiles modify sensor cysteines in KEAP1, with the relevant cysteine depending on the stressor. These modifications alter the KEAP1–CUL3 ubiquitination cycle. Importantly, this does not always mean that all pre-existing NRF2 simply dissociates from KEAP1. In many models, **newly synthesized NRF2 escapes productive ubiquitination** and accumulates.\n\nStabilized NRF2:\n\n1. Accumulates in the cytoplasm.\n2. Translocates into the nucleus.\n3. Heterodimerizes with a small Maf protein such as MAFG.\n4. Binds antioxidant response elements, or AREs.\n5. Activates cytoprotective genes.\n\nRepresentative NRF2 targets include:\n\n- **NQO1**\n- **HMOX1**\n- **GCLC and GCLM**\n- Glutathione S-transferases\n- Thioredoxin and peroxiredoxin-system genes\n- NADPH-generating enzymes\n- Drug-efflux and xenobiotic-detoxification genes\n- Some autophagy and proteostasis genes, including **SQSTM1/p62**\n\nThus:\n\n\\[\nN_{\\mathrm{nuclear}}+\\mathrm{sMaf}\n\\rightleftharpoons N{:}\\mathrm{sMaf}\n\\]\n\n\\[\nN{:}\\mathrm{sMaf}+\\mathrm{ARE}\n\\rightarrow \\text{cytoprotective transcription}\n\\]\n\n---\n\n# 3. Recommended overall strategy\n\nI would construct two complementary modules, preferably tested first in separate cell lines.\n\n## Module A: Light-induced NRF2 gain of function\n\n### Primary design: optically uncage a KEAP1-binding competitor\n\nA high-affinity peptide containing the NRF2 **ETGE motif** would be sterically caged by a LOV2 domain.\n\n- **Dark:** The ETGE peptide is hidden; endogenous KEAP1 continues to ubiquitinate NRF2.\n- **Light:** LOV2 changes conformation and exposes the ETGE peptide.\n- The exposed peptide occupies the KEAP1 Kelch domain.\n- Productive KEAP1–NRF2 binding decreases.\n- NRF2 ubiquitination decreases.\n- NRF2 accumulates, enters the nucleus, binds small Maf, and activates ARE genes.\n\nThe intended sequence is:\n\n\\[\n\\text{Light}\n\\rightarrow \\text{ETGE exposure}\n\\rightarrow \\downarrow(\\mathrm{KEAP1{:}NRF2})\n\\rightarrow \\downarrow \\mathrm{Ub(NRF2)}\n\\rightarrow \\uparrow \\mathrm{NRF2}_{n}\n\\rightarrow \\uparrow \\mathrm{ARE}\n\\]\n\nThis design has an advantage over direct KEAP1 deletion: it can be **rapid, local, reversible, and titratable**.\n\nA potential limitation is that LOV systems usually use blue light, which can itself generate oxidative stress. A red- or near-infrared recruitment system would therefore be preferable for deep-tissue applications, while low-dose pulsed illumination and light-only controls would be essential for a blue-light implementation.\n\n---\n\n## Module B: Light-induced NRF2 loss of function\n\n### Primary design: light-induced NRF2 degradation\n\nEndogenous NRF2 would be tagged, ideally by genome editing, with a validated light-responsive degron. Illumination would expose the degron or recruit NRF2 to an E3 ligase.\n\n- **Dark:** NRF2 retains normal stress responsiveness.\n- **Light:** NRF2 becomes an optogenetic degradation substrate.\n- NRF2 abundance falls even if KEAP1 is disabled by oxidative stress or mutation.\n- Nuclear NRF2–small Maf complexes fall.\n- ARE transcription is suppressed.\n\nThe sequence is:\n\n\\[\n\\text{Light}\n\\rightarrow \\text{degron exposure/E3 recruitment}\n\\rightarrow \\uparrow k_{\\mathrm{deg,NRF2}}\n\\rightarrow \\downarrow \\mathrm{NRF2}_{n}\n\\rightarrow \\downarrow \\mathrm{ARE}\n\\]\n\nThis is particularly attractive in **KEAP1-mutant or NRF2-addicted cancer cells**, because it acts downstream of defective KEAP1.\n\nA faster, more reversible alternative would be light-dependent sequestration of NRF2 at the mitochondrial or plasma membrane, preventing nuclear entry without destroying the protein.\n\n---\n\n# 4. Available optogenetic techniques\n\nAt least eight useful approaches are available.\n\n| Optogenetic option | Operating principle | Application to KEAP1–NRF2 | Expected pathway result |\n|---|---|---|---|\n| **1. Light-induced heterodimerization** using CRY2–CIB1, iLID–SspB, Magnets, PHYB–PIF or related pairs | Light recruits one tagged protein to another | Recruit KEAP1 away from NRF2; recruit NRF2 to a cytoplasmic anchor; recruit an E3 ligase to NRF2 | Either activation or inhibition, depending on recruitment geometry |\n| **2. Light-induced clustering/oligomerization** using CRY2olig, CRY2–CIB or VVD | Light raises local protein concentration and forms clusters | Cluster and sequester KEAP1, NRF2 or p62 | KEAP1 sequestration may activate NRF2; NRF2 clustering may block nuclear import |\n| **3. LOV2-based peptide uncaging** | Light displaces the LOV2 Jα helix and exposes a hidden peptide | Uncage an ETGE competitor, NLS, NES, degron or Maf-binding inhibitor | Can activate or suppress the pathway |\n| **4. Optogenetic degron** | Light exposes a degradation signal or recruits an E3 ligase | Degrade NRF2 for loss of function; degrade KEAP1 for gain of function | Direct, strong control of protein abundance |\n| **5. Light-controlled nuclear transport** | Light exposes an NLS/NES or recruits a protein to a compartment | Import NRF2 into the nucleus or export/sequester it in the cytoplasm | Direct control of transcriptional activity |\n| **6. Photoswitchable steric caging using Dronpa** | Light changes Dronpa oligomerization, sterically blocking or unblocking a protein domain | Cage KEAP1’s Kelch domain, NRF2’s transactivation/bZIP region, or an NLS | Reversible intramolecular activation or inhibition |\n| **7. Light-controlled transcription or CRISPRa/CRISPRi** | Light assembles a split transcription factor or dCas9 effector | Induce/repress NFE2L2, KEAP1, SQSTM1, MAFG or individual ARE genes | Slower but durable pathway regulation |\n| **8. Optogenetic ROS generation** using miniSOG, KillerRed or related photosensitizers | Illumination generates ROS locally | Oxidize KEAP1 cysteines and mimic physiological stress | Activates NRF2, but also causes collateral oxidative damage |\n\n## Comparison\n\n- **Fastest pathway control:** recruitment, clustering, localization, or uncaging.\n- **Strongest loss of function:** NRF2 degradation.\n- **Most physiologically analogous activation:** localized ROS generation, although it is the least pathway-specific.\n- **Best for deep tissue:** red or near-infrared systems.\n- **Best for reversible bidirectional switching:** PHYB–PIF-type systems, because red light can induce association and far-red light can reverse it.\n- **Best for endogenous proteins:** light-induced nanobody recruitment or genome-edited optogenetic tags.\n- **Slowest approaches:** light-controlled transcription and CRISPR regulation, because new RNA and protein must be produced or depleted.\n\n---\n\n# 5. Molecular targets and their expected effects\n\n## 5.1 KEAP1 homodimerization\n\n### Interaction\n\n\\[\n2\\mathrm{KEAP1}\\rightleftharpoons \\mathrm{KEAP1}_2\n\\]\n\nThe KEAP1 dimer is necessary for efficient two-site recognition of NRF2 and proper positioning for ubiquitination.\n\n### Optogenetic perturbation\n\n- Cage the BTB dimerization domain.\n- Recruit KEAP1 monomers into nonfunctional compartments.\n- Form larger KEAP1 clusters whose geometry prevents productive dimers.\n- Conversely, enforce KEAP1 dimerization with light.\n\n### Effect\n\n- **Inhibit KEAP1 dimerization:** less NRF2 ubiquitination, NRF2 stabilization, pathway gain of function.\n- **Promote productive KEAP1 dimerization:** increased NRF2 degradation and pathway loss of function.\n\nA caveat is that indiscriminate KEAP1 clustering could either inhibit KEAP1 through sequestration or enhance avidity. Therefore, cluster composition and the retention of CUL3 and NRF2 must be measured experimentally.\n\n---\n\n## 5.2 KEAP1–NRF2 binding\n\nThis is probably the most selective intervention point.\n\n### Relevant interaction\n\nKEAP1 Kelch domains bind the NRF2 ETGE and DLG motifs:\n\n\\[\nK + N_{\\mathrm{ETGE/DLG}} \\rightleftharpoons KN\n\\]\n\n### Optogenetic perturbation\n\n- Light-uncage an ETGE-containing competitive peptide.\n- Sterically cage the KEAP1 Kelch domain.\n- Recruit KEAP1 to a compartment that excludes NRF2.\n- Light-induce the KEAP1–NRF2 interaction to strengthen repression.\n\n### Effect\n\n- **Disrupt binding:** NRF2 escapes ubiquitination, accumulates, and activates ARE genes.\n- **Enforce binding:** NRF2 turnover rises and ARE transcription falls.\n\nBecause the ETGE interaction is high affinity, a competitive ETGE module is a plausible activator. However, its expression must be titrated to avoid irreversible saturation of KEAP1.\n\n---\n\n## 5.3 KEAP1–CUL3 interaction\n\nKEAP1 must connect NRF2 to the CUL3–RBX1 ubiquitination machinery.\n\n### Optogenetic perturbation\n\n- Cage the KEAP1 CUL3-interacting region.\n- Recruit CUL3 away from KEAP1.\n- Recruit KEAP1 to CUL3 in light.\n- Use a photoswitchable competitor for the KEAP1–CUL3 interface.\n\n### Effect\n\n- **Disrupt KEAP1–CUL3:** KEAP1 may still bind NRF2, but productive ubiquitination falls; NRF2 accumulates.\n- **Strengthen KEAP1–CUL3:** NRF2 ubiquitination and degradation increase.\n\nThis target could affect other CUL3 substrates, so KEAP1–NRF2 binding is generally more pathway-specific.\n\n---\n\n## 5.4 NRF2 protein stability\n\n### Optogenetic perturbation\n\n- Fuse NRF2 to a light-sensitive degron.\n- Recruit an E3 ligase to NRF2.\n- Degrade KEAP1 instead of NRF2.\n- Light-cage or expose NRF2 degron motifs.\n\n### Effect\n\nFor NRF2:\n\n\\[\nk_{\\mathrm{deg}}^{N}(I)\n=\nk_{\\mathrm{dark}}+\nk_{\\mathrm{light}}\\theta(I)\n\\]\n\nwhere \\(\\theta(I)\\) is the fraction of activated photoswitch.\n\n- **Increase NRF2 degradation:** pathway loss of function.\n- **Decrease NRF2 degradation:** pathway gain of function.\n\nFor KEAP1:\n\n- **Light-induced KEAP1 degradation:** gain of NRF2 function.\n- **Light stabilization of KEAP1:** loss of NRF2 function.\n\nNRF2 stability is a strong downstream target because it can overcome upstream pathway mutations.\n\n---\n\n## 5.5 NRF2 nuclear localization\n\nOnly nuclear NRF2 can efficiently activate ARE-containing genes.\n\n### Optogenetic perturbation\n\n- Light-expose an NRF2 NLS.\n- Add a light-dependent NES.\n- Recruit NRF2 to the nuclear envelope, mitochondria, plasma membrane or cytoplasmic condensates.\n- Cluster NRF2 so that the complex is inefficiently imported through nuclear pores.\n\n### Effect\n\n- **Promote nuclear import:** gain of function, even without large changes in total NRF2.\n- **Block import or enhance export:** loss of function.\n- **Cytoplasmic sequestration:** rapid and reversible inhibition.\n\nNuclear import manipulation may not completely bypass KEAP1, because KEAP1-dependent degradation can reduce the amount of NRF2 available for import.\n\n---\n\n## 5.6 NRF2–small Maf heterodimerization\n\nNRF2 requires small Maf partners to bind AREs productively.\n\n### Interaction\n\n\\[\nN_n + M \\rightleftharpoons NM\n\\]\n\nwhere \\(M\\) is MAFG, MAFF or MAFK.\n\n### Optogenetic perturbation\n\n- Light-induced NRF2–Maf association.\n- Light-induced sequestration of small Maf.\n- Uncage a dominant-negative Maf or a competing peptide.\n- Cage NRF2’s bZIP dimerization domain.\n\n### Effect\n\n- **Promote NRF2–Maf association:** increased ARE occupancy and pathway gain of function.\n- **Prevent heterodimerization:** pathway loss of function despite normal NRF2 stabilization and nuclear localization.\n\nThis intervention distinguishes nuclear NRF2 abundance from actual transcriptional competence.\n\n---\n\n## 5.7 NRF2–ARE DNA binding and transcriptional activation\n\n### Optogenetic perturbation\n\n- Sterically cage the NRF2 DNA-binding domain.\n- Light-recruit a coactivator or corepressor to NRF2.\n- Use optogenetic CRISPRa/CRISPRi at ARE-regulated promoters.\n- Recruit NRF2 or its activation domain directly to synthetic ARE reporters.\n\n### Effect\n\n- **Enhance DNA binding/coactivator recruitment:** increase antioxidant transcription.\n- **Block DNA binding or recruit a repressor:** suppress transcription even if NRF2 is nuclear.\n\nThis approach can distinguish individual NRF2 target genes from the entire NRF2 program. For example, one could activate **GCLC** without activating drug-efflux genes.\n\n---\n\n## 5.8 p62/SQSTM1–KEAP1 interaction\n\nPhosphorylated p62 contains a KEAP1-interacting region that competes with NRF2 and can sequester or promote autophagic removal of KEAP1.\n\n### Optogenetic perturbation\n\n- Light-recruit p62 to KEAP1.\n- Light-cluster p62 with KEAP1 and LC3-positive autophagic structures.\n- Expose a p62 KEAP1-interacting motif.\n- Dissociate the p62–KEAP1 complex with light.\n\n### Effect\n\n- **Promote p62–KEAP1 association:** KEAP1 becomes unavailable for NRF2 or is removed through autophagy; NRF2 is activated.\n- **Prevent p62–KEAP1 association:** KEAP1 remains available, reducing NRF2 activity.\n\nThis target couples redox control to **selective autophagy and proteostasis**. It could be especially useful in models involving damaged mitochondria or protein aggregates.\n\n---\n\n## 5.9 β-TrCP-dependent alternative degradation of NRF2\n\nNRF2 can also be degraded independently of KEAP1. GSK3 phosphorylation of NRF2 creates a phosphodegron recognized by the SCF–β-TrCP ubiquitin ligase.\n\n### Optogenetic perturbation\n\n- Recruit GSK3 to NRF2.\n- Light-cage the β-TrCP-binding phosphodegron.\n- Recruit β-TrCP to NRF2.\n- Light-inactivate GSK3.\n\n### Effect\n\n- **Promote GSK3/β-TrCP recognition:** NRF2 loss of function even when KEAP1 is inactive.\n- **Block this route:** further stabilize NRF2.\n\nThis is useful in KEAP1-mutant cancer, but GSK3 has many other substrates, so direct recruitment to NRF2 is preferable to global GSK3 activation.\n\n---\n\n# 6. Main interaction type affected\n\n## 6.1 Primary type: protein–protein interactions\n\nThe predominant regulated event in this pathway is **reversible protein–protein binding**:\n\n- KEAP1–KEAP1 homodimerization\n- KEAP1–NRF2 binding\n- KEAP1–CUL3 binding\n- p62–KEAP1 binding\n- NRF2–small Maf heterodimerization\n- NRF2–import machinery interactions\n- NRF2–E3 ligase interactions\n\nThis makes inducible dimerization, dissociation, clustering and sequestration especially appropriate.\n\nThe key quantitative relation is the binding equilibrium:\n\n\\[\nK+N \\rightleftharpoons KN\n\\]\n\n\\[\nK_d=\\frac{[K][N]}{[KN]}\n\\]\n\nThe bound fraction is approximately\n\n\\[\nf_{\\mathrm{bound}}\n=\n\\frac{[K]}{K_d+[K]}\n\\]\n\nA light-uncaged competitor \\(C\\) reduces the amount of free KEAP1 available to bind NRF2:\n\n\\[\nK+C\\rightleftharpoons KC\n\\]\n\nAs \\(C\\) rises, \\([K]_{\\mathrm{free}}\\) falls, so \\(f_{\\mathrm{NRF2-bound}}\\) and NRF2 ubiquitination fall.\n\n---\n\n## 6.2 Secondary interaction types\n\n### Protein–DNA interactions\n\nThe NRF2–small Maf complex binds ARE DNA. Manipulating this step changes transcription without necessarily changing NRF2 stability.\n\n### Enzyme–substrate interactions\n\nThe pathway includes:\n\n- CUL3-dependent ubiquitination\n- Proteasomal degradation\n- GSK3-dependent phosphorylation\n- Autophagic degradation of KEAP1\n- Redox-dependent covalent modification of KEAP1 cysteines\n\nThus the pathway combines reversible binding with post-translational modification and degradation.\n\n---\n\n# 7. Minimal quantitative model\n\nLet:\n\n- \\(N_c\\): cytoplasmic NRF2\n- \\(N_n\\): nuclear NRF2\n- \\(K_a\\): active KEAP1–CUL3 capacity\n- \\(A\\): antioxidant-protein output\n- \\(R\\): cellular ROS/electrophile burden\n\nA minimal model is:\n\n\\[\n\\frac{dN_c}{dt}\n=\nk_{\\mathrm{syn}}\n-k_KK_aN_c\n-k_{\\beta}N_c\n-k_{\\mathrm{in}}N_c\n+k_{\\mathrm{out}}N_n\n\\]\n\n\\[\n\\frac{dN_n}{dt}\n=\nk_{\\mathrm{in}}N_c\n-k_{\\mathrm{out}}N_n\n-k_{\\mathrm{deg,n}}N_n\n\\]\n\n\\[\n\\frac{dA}{dt}\n=\nk_A\n\\frac{N_n^h}{K_A^h+N_n^h}\n-\\delta_AA\n\\]\n\n\\[\n\\frac{dR}{dt}\n=\nP_R-k_0R-k_{\\mathrm{detox}}AR\n\\]\n\nThe Hill term represents cooperative transcriptional activation.\n\nA light response can be approximated by\n\n\\[\n\\theta(I)=\\frac{I^m}{I_{50}^m+I^m}\n\\]\n\nwhere:\n\n- \\(I\\) is light intensity or effective dose,\n- \\(I_{50}\\) is the half-maximal dose,\n- \\(m\\) is an empirical Hill coefficient.\n\nFor the light-uncaged KEAP1 competitor:\n\n\\[\nK_a(I)=K_{a,0}[1-\\eta\\theta(I)]\n\\]\n\nwhere \\(\\eta\\) is the maximum fraction of KEAP1 function inhibited.\n\nTherefore:\n\n\\[\n\\uparrow I\n\\Rightarrow \\downarrow K_a\n\\Rightarrow \\downarrow \\text{NRF2 degradation}\n\\Rightarrow \\uparrow N_c\n\\Rightarrow \\uparrow N_n\n\\Rightarrow \\uparrow A\n\\Rightarrow \\downarrow R\n\\]\n\nFor the NRF2 optodegron:\n\n\\[\nk_{\\mathrm{deg}}(I)\n=\nk_{\\mathrm{dark}}+k_{\\mathrm{opto}}\\theta(I)\n\\]\n\nso:\n\n\\[\n\\uparrow I\n\\Rightarrow \\uparrow k_{\\mathrm{deg}}\n\\Rightarrow \\downarrow N_n\n\\Rightarrow \\downarrow A\n\\Rightarrow \\uparrow R\n\\]\n\nThe final change in ROS is not instantaneous because transcription, translation and antioxidant metabolite synthesis introduce a delay.\n\n---\n\n# 8. Expected effects on cellular homeostasis\n\n## 8.1 Transient NRF2 activation\n\nA controlled pulse of NRF2 activation should:\n\n- Lower ROS and electrophile levels.\n- Increase glutathione synthesis.\n- Increase NADPH production.\n- Increase quinone and xenobiotic detoxification.\n- Protect proteins, DNA and lipids from oxidation.\n- Improve mitochondrial quality control.\n- Promote survival during transient stress.\n- Reduce inflammatory signaling driven by oxidative damage.\n- Support stem-cell and tissue homeostasis in some tissues.\n\nIn normal or premalignant cells, this can suppress mutagenesis and therefore contribute to cancer prevention.\n\n---\n\n## 8.2 Excessive or chronic NRF2 activation\n\nConstitutive activation does not simply produce “better” homeostasis. It shifts the system toward a different pathological state.\n\nPossible consequences include:\n\n- **Reductive stress** from excessive reducing capacity.\n- Suppression of physiological ROS signaling.\n- Altered differentiation and proliferation.\n- Metabolic rewiring toward NADPH and glutathione production.\n- Increased detoxification and drug efflux.\n- Resistance to chemotherapy and radiotherapy.\n- Resistance to ferroptosis, apoptosis and other ROS-dependent cell-death mechanisms.\n- Survival of cells with oncogenic or genomic damage.\n- Increased growth of NRF2-addicted tumors.\n\nThus NRF2 can be tumor suppressive during cancer initiation but tumor promoting after malignant transformation.\n\n---\n\n## 8.3 NRF2 inhibition\n\nOptogenetic NRF2 loss of function should cause:\n\n- Reduced glutathione synthesis.\n- Lower detoxification capacity.\n- Increased ROS and electrophile accumulation.\n- Increased lipid peroxidation.\n- Greater protein and DNA damage.\n- Mitochondrial dysfunction.\n- Increased inflammation.\n- Greater sensitivity to xenobiotics, chemotherapy and ferroptosis.\n- Possible apoptosis or necrosis if stress exceeds cellular capacity.\n\nThis may be useful for killing NRF2-dependent cancer cells but would be harmful in normal tissues exposed to environmental or metabolic stress.\n\n---\n\n## 8.4 Tissue-level effects\n\nAt tissue scale, the result will depend on which cells are illuminated.\n\n- Activating NRF2 in epithelial stem cells could improve stress resistance but may alter proliferation.\n- Activating NRF2 in tumor cells could increase treatment resistance.\n- Inhibiting NRF2 in a tumor while sparing surrounding tissue could improve cancer-cell killing.\n- Inhibiting NRF2 broadly could damage liver, kidney, lung, nervous system or hematopoietic tissues because these organs depend on detoxification and redox defense.\n- Manipulating p62–KEAP1 could additionally alter autophagy, aggregate clearance and mitochondrial turnover.\n\nThe spatial selectivity of optogenetics is therefore particularly valuable for this pathway.\n\n---\n\n# 9. Closed-loop homeostatic control\n\nBecause the natural pathway is a feedback regulator, the best implementation would be **closed loop**, not continuous maximal illumination.\n\nA fluorescent reporter could measure:\n\n- ROS, using a genetically encoded redox reporter;\n- NRF2 nuclear localization;\n- ARE promoter activity;\n- glutathione redox potential;\n- or an NRF2 target such as NQO1.\n\nLet the desired redox level be \\(R_{\\mathrm{set}}\\). The error is\n\n\\[\ne(t)=R(t)-R_{\\mathrm{set}}\n\\]\n\nA simple proportional controller would use:\n\n\\[\nI(t)=\\operatorname{clip}\\left(K_pe(t),0,I_{\\max}\\right)\n\\]\n\nFor the NRF2 activation module:\n\n- If \\(R>R_{\\mathrm{set}}\\), illumination increases.\n- NRF2 activation increases.\n- Antioxidant output rises.\n- ROS moves back toward the set point.\n- Illumination decreases once the error is corrected.\n\nA more refined proportional–integral controller is\n\n\\[\nI(t)=\n\\operatorname{clip}\n\\left[\nK_pe(t)+K_i\\int_0^t e(\\tau)d\\tau,\n0,I_{\\max}\n\\right]\n\\]\n\nPulsed illumination would generally be preferable to continuous light because it reduces heating, phototoxicity and overshoot.\n\n---\n\n# 10. Experimental validation and controls\n\n## 10.1 Molecular readouts\n\nThe design should be tested at successive pathway levels:\n\n1. **Interaction**\n   - KEAP1–NRF2 co-immunoprecipitation or proximity reporter\n2. **Ubiquitination**\n   - Polyubiquitinated NRF2\n3. **Protein stability**\n   - NRF2 abundance and half-life\n4. **Localization**\n   - Cytoplasmic-to-nuclear NRF2 ratio\n5. **Transcription**\n   - ARE fluorescent or luciferase reporter\n6. **Endogenous targets**\n   - NQO1, HMOX1, GCLC, GCLM and GST expression\n7. **Functional homeostasis**\n   - ROS, GSH/GSSG ratio, NADPH/NADP ratio, lipid peroxidation and viability\n\nAn activation construct should produce the ordered result:\n\n\\[\n\\downarrow \\mathrm{KEAP1{:}NRF2}\n\\rightarrow\n\\downarrow \\mathrm{NRF2\\ ubiquitination}\n\\rightarrow\n\\uparrow \\mathrm{NRF2}_{n}\n\\rightarrow\n\\uparrow \\mathrm{ARE}\n\\rightarrow\n\\downarrow \\mathrm{ROS}\n\\]\n\nA loss-of-function construct should produce the reverse sequence.\n\n---\n\n## 10.2 Essential controls\n\n1. Parental cells exposed to the same light.\n2. Optogenetic construct maintained in darkness.\n3. Photoreceptor-only construct lacking the effector.\n4. Mutated ETGE competitor that cannot bind KEAP1.\n5. NRF2-knockout cells to demonstrate NRF2 dependence.\n6. KEAP1-knockout cells to test whether activation requires KEAP1.\n7. ARE reporter with mutated ARE sites.\n8. Proteasome or E3-ligase controls for an optodegron.\n9. Small-Maf perturbation to confirm transcriptional mechanism.\n10. Equal-temperature, equal-light-dose controls.\n\nBlue-light systems require particular caution because blue light can itself generate ROS and activate endogenous NRF2. A red/far-red system, spectrally separated reporter, or rigorously matched light-only control is therefore strongly preferred.\n\n---\n\n# 11. Final design choice\n\nThe most pathway-specific bidirectional design would be:\n\n### To turn the pathway on\n\nUse a light-uncaged **ETGE-containing KEAP1 competitor**, or light-dependent sequestration/degradation of KEAP1.\n\n\\[\n\\text{Light}\n\\rightarrow \\mathrm{KEAP1\\ inhibition}\n\\rightarrow \\mathrm{NRF2\\ stabilization}\n\\rightarrow \\mathrm{ARE\\ activation}\n\\]\n\n### To turn the pathway off\n\nUse a light-inducible **NRF2 degron** or light-induced cytoplasmic sequestration of NRF2.\n\n\\[\n\\text{Light}\n\\rightarrow \\mathrm{NRF2\\ degradation/sequestration}\n\\rightarrow \\mathrm{loss\\ of\\ NRF2{:}Maf}\n\\rightarrow \\mathrm{ARE\\ repression}\n\\]\n\nThe first module preserves endogenous NRF2 target selection and mimics physiological stabilization. The second acts downstream of KEAP1 and should therefore remain effective in KEAP1-mutant, NRF2-addicted cancer cells. The key design constraint is to use limited, preferably closed-loop illumination so that redox homeostasis is restored rather than driven into chronic reductive stress or severe oxidative damage.\n\n### Selected references\n\n- The molecular mechanisms regulating the KEAP1–NRF2 pathway: [PMC7296212](https://pmc.ncbi.nlm.nih.gov/articles/PMC7296212/)\n- Optogenetic approaches for homeostatic signaling, including proposed KEAP1–NRF2 interventions: [PMC8260576](https://pmc.ncbi.nlm.nih.gov/articles/PMC8260576/)\n- General optogenetic control of cell signaling: [PMC4145075](https://pmc.ncbi.nlm.nih.gov/articles/PMC4145075/)\n- p62–KEAP1–NRF2 and autophagy: [PMC6180192](https://pmc.ncbi.nlm.nih.gov/articles/PMC6180192/)",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 264594.3580250023,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 15:28:07.834665+08:00",
+            "finished_at": "2026-08-17 15:33:56.881147+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 15:28:07.834665+08:00",
+        "finished_at": "2026-08-17 15:33:56.881147+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_research_rubric",
+          "correct": true,
+          "total_score": 8.3,
+          "passing_threshold": 7.0,
+          "rubric_items": [
+            {
+              "item": "Functional consequences (intestinal stem cells/homeostasis/redox)",
+              "max_points": 1.0,
+              "awarded_points": 0.8,
+              "reason": "Thorough redox/homeostatic consequences; mentions epithelial stem cells and tissue homeostasis and altered proliferation, but not explicitly intestinal stem cells/homeostasis."
+            },
+            {
+              "item": "First option: CRY2/CIB clustering to block Keap1 homodimerisation → Nrf2 GOF",
+              "max_points": 1.0,
+              "awarded_points": 0.6,
+              "reason": "Explains light-induced clustering (incl. CRY2–CIB) and that inhibiting KEAP1 dimerisation stabilizes NRF2 and yields gain-of-function; however, does not explicitly tie CRY2/CIB to Keap1 in the first option narrative nor explicitly state nuclear translocation in that specific context."
+            },
+            {
+              "item": "Interaction types impacted: Keap1 homodimerisation and nuclear translocation",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Explicitly identifies KEAP1–KEAP1 homodimerisation and control of NRF2 nuclear import/export as key manipulated interactions."
+            },
+            {
+              "item": "First option identification: Keap1-CRY2/CIB fusion to prevent Keap1 dimerisation; Keap1 is a target",
+              "max_points": 1.0,
+              "awarded_points": 0.5,
+              "reason": "Clearly identifies KEAP1 as a target and proposes preventing its dimerisation via clustering/caging; lists CRY2–CIB as a clustering system, but does not explicitly specify a Keap1–CRY2/CIB fusion as the first option."
+            },
+            {
+              "item": "Second option identification: Nrf2 as target fused to opto module (e.g., CRY2/CIB)",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Defines NRF2 as a direct target (degron, sequestration, localization) and notes CRY2–CIB recruitment as a method to anchor NRF2, implying fusion tagging."
+            },
+            {
+              "item": "Third option: target the transcriptional activator/complex (Maf)",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Explicitly proposes modulating NRF2–small Maf heterodimerisation as an intervention point."
+            },
+            {
+              "item": "Second option consequence: blocking Nrf2 nuclear entry prevents Maf dimerisation and target gene expression",
+              "max_points": 1.0,
+              "awarded_points": 0.9,
+              "reason": "States light-dependent sequestration prevents nuclear entry and that nuclear NRF2–Maf complexes fall, reducing ARE transcription; linkage to Maf is present though brief."
+            },
+            {
+              "item": "Second option mechanism: CRY2/CIB clusters Nrf2 to block nuclear import → LOF",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Specifically notes CRY2–CIB/CRY2olig-induced clustering can block NRF2 nuclear import and labels this as pathway loss-of-function."
+            },
+            {
+              "item": "Third option mechanism: CRY2/CIB prevents Nrf2–Maf binding in nucleus → LOF",
+              "max_points": 1.0,
+              "awarded_points": 0.5,
+              "reason": "Describes preventing NRF2–Maf dimerisation (caging, dominant-negative) and LOF outcome, but does not explicitly specify use of CRY2/CIB for this nuclear prevention."
+            },
+            {
+              "item": "Outline 6+ optogenetic techniques with brief explanations",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Lists and briefly explains 8+ techniques (CRY2–CIB, iLID, PhyB–PIF, LOV2 uncaging, optodegrons, Dronpa caging, light-controlled transcription/CRISPR, ROS generators)."
+            }
+          ],
+          "summary": "Comprehensive, technically accurate strategy covering multiple optogenetic modalities and targets in Keap1–Nrf2, with strong explanations of pathway logic and homeostatic effects. Partial deductions stem from not explicitly framing the first/third options with CRY2/CIB in the precise manner requested and not explicitly naming intestinal stem cells/homeostasis, though related points were addressed."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 4,
+            "total_tool_calls": 12,
+            "avg_tool_calls_per_step": 3.0,
+            "unique_tool_count": 2,
+            "tool_names": [
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "visit",
+              "visit",
+              "visit",
+              "visit"
+            ],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 4,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 4,
+            "mean_ms": 74597.7,
+            "p50_ms": 12568.7,
+            "p90_ms": 189295.6,
+            "p95_ms": 226945.0,
+            "max_ms": 264594.4
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "env_action_ms",
+            "total_steps": 3,
+            "mean_ms": 49377.4,
+            "p50_ms": 10036.1,
+            "p90_ms": 105388.7,
+            "p95_ms": 117307.7,
+            "max_ms": 129226.8
+          },
+          "score": 0
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 15:28:07.834665+08:00",
+            "finished_at": "2026-08-17 15:33:56.881147+08:00",
+            "duration_seconds": 349.05,
+            "total_steps": 4
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 12,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 12,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0,
+            "num_repeated_tools": 0,
+            "repeated_tools": []
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 1,
+            "total_steps": 4,
+            "most_repeated_tool": "search|search|search|search"
+          },
+          "score": 1
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,383 @@
+{
+  "task_id": "frontierscience_research_0010",
+  "category": "research",
+  "correct": true,
+  "solved_at": 1,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": true,
+      "final_answer": "Let \\(e>0\\) denote the magnitude of the electronic charge, so a Cooper pair has charge \\(-2e\\). Write the two-mode condensate wavefunction as\n\n\\[\n\\Psi(t)=\n\\begin{pmatrix}\n\\Delta_1(t)\\\\[2mm]\n\\Delta_2(t)\n\\end{pmatrix},\n\\qquad\n\\Delta_j(t)=A_j(t)e^{i\\phi_j(t)},\n\\qquad\nA_j=\\sqrt{\\frac{n_{s,j}}{2}}.\n\\]\n\nThus \\(A_j^2=n_{s,j}/2\\) is the Cooper-pair density on side \\(j\\). The Hamiltonian is\n\n\\[\nH=\n\\begin{pmatrix}\neV & K\\\\\nK & -eV\n\\end{pmatrix},\n\\]\n\nwhere the average energy has been chosen to be zero. The electrochemical-potential difference between the two sides is therefore \\(2eV\\).\n\n---\n\n## a) Why may \\(\\Delta_j\\) be taken as spatially constant in each bulk superconductor?\n\nA bulk superconductor in equilibrium is homogeneous sufficiently far from surfaces and interfaces. Spatial variations of the order parameter cost condensation and gradient energy. In Ginzburg–Landau language, for example, the free-energy density contains\n\n\\[\nf_{\\rm grad}\n=\n\\frac{1}{2m^*}\n\\left|\n\\left(-i\\hbar\\nabla-q\\mathbf A\\right)\\Delta\n\\right|^2.\n\\]\n\nConsequently, a weak tunnel barrier perturbs the magnitude of the order parameter only over a distance of order the superconducting coherence length \\(\\xi\\). If the dimensions of each electrode are much larger than \\(\\xi\\), then away from the barrier\n\n\\[\n|\\Delta_j(\\mathbf r)|\\simeq |\\Delta_j|=\\text{constant}.\n\\]\n\nSimilarly, in the absence of substantial currents or magnetic fields, the gauge-invariant phase gradient is negligible inside each electrode:\n\n\\[\n\\nabla\\phi_j-\\frac{q}{\\hbar}\\mathbf A\\simeq 0.\n\\]\n\nElectric fields are also strongly screened in the bulk. Thus the voltage drop is localized mainly across the insulating barrier, and each electrode behaves as a phase-coherent reservoir characterized by one amplitude and one phase:\n\n\\[\n\\Delta_j(\\mathbf r,t)\\longrightarrow\n\\sqrt{\\frac{n_{s,j}(t)}{2}}\\,e^{i\\phi_j(t)}.\n\\]\n\nThis is the two-mode or lumped-element approximation. It assumes weak tunneling and bulk electrodes much larger than the coherence and screening lengths.\n\n---\n\n## b) Eigenstates for \\(K=0\\)\n\nWhen there is no tunneling,\n\n\\[\nH_0=\n\\begin{pmatrix}\neV&0\\\\\n0&-eV\n\\end{pmatrix}.\n\\]\n\nThe eigenvalue equation is\n\n\\[\nH_0\n\\begin{pmatrix}\\Delta_1\\\\ \\Delta_2\\end{pmatrix}\n=\nE\n\\begin{pmatrix}\\Delta_1\\\\ \\Delta_2\\end{pmatrix},\n\\]\n\nor\n\n\\[\n(eV-E)\\Delta_1=0,\n\\qquad\n(-eV-E)\\Delta_2=0.\n\\]\n\nTherefore:\n\n### State localized on side 1\n\n\\[\nE_1=eV,\n\\qquad\n\\Psi_1=\n\\begin{pmatrix}1\\\\0\\end{pmatrix}.\n\\]\n\nMore generally, with condensate normalization \\(C\\),\n\n\\[\n\\Delta_1=C,\\qquad \\Delta_2=0.\n\\]\n\nSince\n\n\\[\n|\\Delta_j|^2=\\frac{n_{s,j}}{2},\n\\]\n\nthis eigenstate has\n\n\\[\nn_{s,2}=0,\n\\qquad\nn_{s,1}=2|C|^2.\n\\]\n\n### State localized on side 2\n\n\\[\nE_2=-eV,\n\\qquad\n\\Psi_2=\n\\begin{pmatrix}0\\\\1\\end{pmatrix},\n\\]\n\nor\n\n\\[\n\\Delta_1=0,\\qquad \\Delta_2=C,\n\\]\n\nso\n\n\\[\nn_{s,1}=0,\n\\qquad\nn_{s,2}=2|C|^2.\n\\]\n\nIf the total superconducting-electron number or density is fixed,\n\n\\[\nn_{s,1}+n_{s,2}=n_s^{\\rm tot}.\n\\]\n\nFor \\(V\\neq0\\), a stationary eigenstate of the uncoupled two-state Hamiltonian is localized entirely on one side. A physical system consisting of two disconnected bulk superconductors may, of course, have nonzero condensate densities on both sides. Such a state is a superposition of these two basis states, and when \\(K=0\\) the two densities remain independently constant.\n\nIf \\(V=0\\) as well as \\(K=0\\), the two states are degenerate and every linear combination is an eigenstate; there is then no constraint relating \\(n_{s,1}\\) and \\(n_{s,2}\\) apart from normalization.\n\n---\n\n## c) Energy change in moving a Cooper pair from side 1 to side 2\n\nThe energies of a pair on the two sides are\n\n\\[\nE_1=eV,\\qquad E_2=-eV.\n\\]\n\nThus for a pair moving from side 1 to side 2,\n\n\\[\n\\Delta E_{1\\to2}=E_2-E_1\n=-eV-eV=-2eV.\n\\]\n\nThe pair loses energy \\(2eV\\). In the reverse direction it gains energy \\(2eV\\).\n\nThis agrees with the electrochemical-potential difference produced by a voltage \\(V\\), since the magnitude of the Cooper-pair charge is \\(2e\\):\n\n\\[\n|\\Delta E|=|q_{\\rm pair}V|=2e|V|.\n\\]\n\nThe diagonal entries \\(\\pm eV\\) represent the symmetric division of this total energy difference around the chosen zero of energy.\n\n---\n\n## d) Energy conservation and the current response under a DC bias\n\nThe off-diagonal term\n\n\\[\nH_T=\n\\begin{pmatrix}\n0&K\\\\\nK&0\n\\end{pmatrix}\n\\]\n\ncoherently transfers Cooper pairs between the electrodes.\n\nAt zero voltage, the pair states on the two sides have the same energy, so elastic coherent tunneling is possible. This produces the DC Josephson supercurrent.\n\nAt nonzero DC voltage, the pair states differ in energy by\n\n\\[\n\\Delta\\mu=2eV.\n\\]\n\nA time-independent elastic transition from one side to the other cannot occur at a constant rate unless the energy \\(2eV\\) is exchanged with the voltage source or electromagnetic environment. In the ideal coherent junction, the energy difference instead produces a continuously changing relative phase. The resulting supercurrent is oscillatory:\n\n\\[\nI(t)=I_c\\sin\\left(\\theta_0-\\frac{2eV}{\\hbar}t\\right).\n\\]\n\nTherefore, an ideal voltage-biased Josephson junction has:\n\n- a DC supercurrent at \\(V=0\\);\n- an AC supercurrent at any constant \\(V\\neq0\\);\n- Josephson angular frequency\n\n\\[\n\\boxed{\\omega_J=\\frac{2e|V|}{\\hbar}},\n\\]\n\nor ordinary frequency\n\n\\[\n\\boxed{f_J=\\frac{2e|V|}{h}}.\n\\]\n\nThe time average of the ideal sinusoidal pair current is zero at nonzero constant voltage. A real junction may have an additional DC quasiparticle current and may exchange energy with environmental electromagnetic modes.\n\n---\n\n## e) Equations for \\(n_{s,1}\\), \\(n_{s,2}\\), and the relative phase\n\nSchrödinger’s equation is\n\n\\[\ni\\hbar\\frac{d}{dt}\\Psi=H\\Psi.\n\\]\n\nIts two components are\n\n\\[\ni\\hbar\\dot{\\Delta}_1=eV\\Delta_1+K\\Delta_2,\n\\]\n\n\\[\ni\\hbar\\dot{\\Delta}_2=K\\Delta_1-eV\\Delta_2.\n\\]\n\nWrite\n\n\\[\n\\Delta_1=A_1e^{i\\phi_1},\n\\qquad\n\\Delta_2=A_2e^{i\\phi_2},\n\\qquad\nA_j=\\sqrt{\\frac{n_{s,j}}{2}},\n\\]\n\nand define\n\n\\[\n\\theta=\\phi_1-\\phi_2.\n\\]\n\n### Equation for side 1\n\nSince\n\n\\[\n\\dot{\\Delta}_1\n=\n(\\dot A_1+iA_1\\dot\\phi_1)e^{i\\phi_1},\n\\]\n\nthe first Schrödinger equation, after multiplication by \\(e^{-i\\phi_1}\\), becomes\n\n\\[\ni\\hbar\\dot A_1-\\hbar A_1\\dot\\phi_1\n=\neVA_1+KA_2e^{-i\\theta}.\n\\]\n\nUsing\n\n\\[\ne^{-i\\theta}=\\cos\\theta-i\\sin\\theta,\n\\]\n\nwe obtain\n\n\\[\ni\\hbar\\dot A_1-\\hbar A_1\\dot\\phi_1\n=\neVA_1+KA_2\\cos\\theta-iKA_2\\sin\\theta.\n\\]\n\nEquating imaginary parts,\n\n\\[\n\\hbar\\dot A_1=-KA_2\\sin\\theta.\n\\]\n\nBecause \\(n_{s,1}=2A_1^2\\),\n\n\\[\n\\dot n_{s,1}=4A_1\\dot A_1.\n\\]\n\nTherefore\n\n\\[\n\\boxed{\n\\dot n_{s,1}\n=\n-\\frac{2K}{\\hbar}\n\\sqrt{n_{s,1}n_{s,2}}\\sin\\theta\n}.\n\\]\n\nEquating real parts gives\n\n\\[\n-\\hbar A_1\\dot\\phi_1=eVA_1+KA_2\\cos\\theta,\n\\]\n\nand hence\n\n\\[\n\\boxed{\n\\hbar\\dot\\phi_1\n=\n-eV\n-K\\sqrt{\\frac{n_{s,2}}{n_{s,1}}}\\cos\\theta\n}.\n\\]\n\n### Equation for side 2\n\nSimilarly,\n\n\\[\ni\\hbar\\dot A_2-\\hbar A_2\\dot\\phi_2\n=\nKA_1e^{i\\theta}-eVA_2.\n\\]\n\nSince\n\n\\[\ne^{i\\theta}=\\cos\\theta+i\\sin\\theta,\n\\]\n\nthe imaginary part gives\n\n\\[\n\\hbar\\dot A_2=KA_1\\sin\\theta.\n\\]\n\nThus\n\n\\[\n\\boxed{\n\\dot n_{s,2}\n=\n\\frac{2K}{\\hbar}\n\\sqrt{n_{s,1}n_{s,2}}\\sin\\theta\n}.\n\\]\n\nThe real part gives\n\n\\[\n-\\hbar A_2\\dot\\phi_2\n=\nKA_1\\cos\\theta-eVA_2,\n\\]\n\nso\n\n\\[\n\\boxed{\n\\hbar\\dot\\phi_2\n=\neV\n-K\\sqrt{\\frac{n_{s,1}}{n_{s,2}}}\\cos\\theta\n}.\n\\]\n\nAs expected,\n\n\\[\n\\dot n_{s,1}+\\dot n_{s,2}=0,\n\\]\n\nso the two-mode Hamiltonian conserves the total condensate population.\n\n### Relative-phase equation\n\nSubtracting the phase equations,\n\n\\[\n\\dot\\theta=\\dot\\phi_1-\\dot\\phi_2,\n\\]\n\ngives\n\n\\[\n\\boxed{\n\\hbar\\dot\\theta\n=\n-2eV\n+\nK\\left(\n\\sqrt{\\frac{n_{s,1}}{n_{s,2}}}\n-\n\\sqrt{\\frac{n_{s,2}}{n_{s,1}}}\n\\right)\\cos\\theta\n}.\n\\]\n\nThe square-root expression can also be written as\n\n\\[\n\\sqrt{\\frac{n_{s,1}}{n_{s,2}}}\n-\n\\sqrt{\\frac{n_{s,2}}{n_{s,1}}}\n=\n\\frac{n_{s,1}-n_{s,2}}\n{\\sqrt{n_{s,1}n_{s,2}}},\n\\]\n\nso\n\n\\[\n\\boxed{\n\\hbar\\dot\\theta\n=\n-2eV\n+\nK\\frac{n_{s,1}-n_{s,2}}\n{\\sqrt{n_{s,1}n_{s,2}}}\\cos\\theta\n}.\n\\]\n\nThese are the coupled Josephson population-and-phase equations.\n\n---\n\n## f) Reduction to the DC and AC Josephson effects\n\nSuppose the bulk electrodes are large reservoirs with approximately equal, nearly constant superconducting-electron densities:\n\n\\[\nn_{s,1}\\simeq n_{s,2}\\simeq n_s.\n\\]\n\nThen\n\n\\[\n\\sqrt{\\frac{n_{s,1}}{n_{s,2}}}\n-\n\\sqrt{\\frac{n_{s,2}}{n_{s,1}}}\n\\simeq0,\n\\]\n\nand the phase equation reduces to\n\n\\[\n\\boxed{\n\\dot\\theta=-\\frac{2eV}{\\hbar}\n}.\n\\]\n\nHence\n\n\\[\n\\boxed{\n\\theta(t)=\\theta_0-\\frac{2e}{\\hbar}\\int_0^t V(t')\\,dt'\n}.\n\\]\n\nFor constant voltage,\n\n\\[\n\\theta(t)=\\theta_0-\\frac{2eV}{\\hbar}t.\n\\]\n\n### Current-phase relation\n\nThe transfer rate is\n\n\\[\n\\dot n_{s,2}\n=\n\\frac{2K}{\\hbar}\n\\sqrt{n_{s,1}n_{s,2}}\\sin\\theta.\n\\]\n\nBecause \\(n_{s,j}\\) counts superconducting electrons, the Cooper-pair density is \\(n_{s,j}/2\\). The pair-transfer rate is therefore\n\n\\[\n\\frac{d}{dt}\\left(\\frac{n_{s,2}}{2}\\right)\n=\n\\frac{K}{\\hbar}\n\\sqrt{n_{s,1}n_{s,2}}\\sin\\theta.\n\\]\n\nMultiplying by the magnitude \\(2e\\) of the pair charge gives the current, up to the geometrical normalization of the two-mode wavefunctions:\n\n\\[\nI\n=\n\\frac{2eK}{\\hbar}\n\\sqrt{n_{s,1}n_{s,2}}\\sin\\theta.\n\\]\n\nDefining\n\n\\[\nI_c=\n\\frac{2e|K|}{\\hbar}\n\\sqrt{n_{s,1}n_{s,2}},\n\\]\n\nthe current-phase relation is\n\n\\[\n\\boxed{I=I_c\\sin\\theta},\n\\]\n\nwhere an overall minus sign may be absorbed into the definitions of current direction, \\(K\\), or \\(\\theta\\).\n\n### DC Josephson effect\n\nFor zero applied voltage,\n\n\\[\nV=0\n\\quad\\Longrightarrow\\quad\n\\dot\\theta=0.\n\\]\n\nThus the relative phase remains constant:\n\n\\[\n\\theta(t)=\\theta_0.\n\\]\n\nThe current is therefore time independent:\n\n\\[\n\\boxed{I_{\\rm DC}=I_c\\sin\\theta_0}.\n\\]\n\nA nonzero supercurrent can consequently flow with no voltage drop across the junction.\n\n### AC Josephson effect\n\nFor a constant nonzero voltage,\n\n\\[\n\\theta(t)=\\theta_0-\\frac{2eV}{\\hbar}t.\n\\]\n\nSubstitution into the current-phase relation gives\n\n\\[\n\\boxed{\nI(t)\n=\nI_c\\sin\\left(\n\\theta_0-\\frac{2eV}{\\hbar}t\n\\right)\n}.\n\\]\n\nThis is an alternating supercurrent with\n\n\\[\n\\boxed{\\omega_J=\\frac{2e|V|}{\\hbar}},\n\\qquad\n\\boxed{f_J=\\frac{2e|V|}{h}}.\n\\]\n\nThus the two central Josephson relations are, up to sign conventions,\n\n\\[\n\\boxed{I=I_c\\sin\\theta},\n\\qquad\n\\boxed{\\hbar\\dot\\theta=-2eV}.\n\\]\n\nEquivalently, if the opposite relative-phase convention \\(\\delta=\\phi_2-\\phi_1\\) is used, the second relation is \\(\\hbar\\dot\\delta=2eV\\).",
+      "ground_truth": "Points: 1.0, Item: Applies relations and assumptions to get answer for DC : and \n\n\\\\( I_j = e \\\\frac{dn\\_{s,1}}{dt} = \\\\frac{2eK n\\_{s,0}}{\\\\hbar} \\\\sin\\\\theta = I_0 \\\\sin\\\\theta\\\\).\nPoints: 1.5, Item: Derives and correctly writes the set of differential equations as final answer: \n\n\\\\( \\\\dot n\\_{s,1} = \\\\frac{2 K}{\\\\hbar} \\\\sqrt{n\\_{s,1} n\\_{s,2}} \\\\sin\\\\theta\\\\), \n\n\\\\( \\\\dot n\\_{s,2} = -\\\\frac{2 K}{\\\\hbar} \\\\sqrt{n\\_{s,1} n\\_{s,2}} \\\\sin\\\\theta\\\\),\n\n\\\\(\\\\dot \\\\phi\\_{1} = -\\\\frac{K}{\\\\hbar} \\\\sqrt{\\\\frac{n\\_{s,2}}{ n\\_{s,1}}} \\\\sin\\\\theta\\\\),\n\n\\\\( \\\\dot \\\\phi\\_{2} = -\\\\frac{K}{\\\\hbar} \\\\sqrt{\\\\frac{n\\_{s,1}}{ n\\_{s,2}}} \\\\cos\\\\theta +\\\\frac{eV}{\\\\hbar}\\\\)\nPoints: 0.5, Item: Explicitly shows their work of applying change of variable during the calculations to simplify their final answer\nPoints: 0.5, Item: finds agreement since the chemical potential is a single electron definition\nPoints: 0.5, Item: finds eigenstates of \\\\( \\\\sigma_z \\\\begin{pmatrix} 1\\\\\\\\ 0 \\\\end{pmatrix} \\\\begin{pmatrix} 0\\\\\\\\ 1 \\\\end{pmatrix} \\\\)\nPoints: 0.5, Item: finds energy difference between the two eigenstates = 2eV\nPoints: 1.0, Item: For the case K = 0, explicitly write the time-dependent phase components of the wavefunction as found from the Hamiltonian eigenvalues\nPoints: 0.5, Item: identifies K=0 means no current flow such that the electron densities must be all equal\nPoints: 0.5, Item: Identifies that AC current can flow stating that it is possible for energy of Cooper pairs to be converted temporarily between potential and kinetic energy, so it is possible for an ac current to flow.\nPoints: 1.0, Item: identifies that current through the tunnel barrier is limited by the  smaller junction current and not bulk critical current\nPoints: 0.5, Item: identifies that DC current can only flow if it is dissipative\nPoints: 1.0, Item: Identifies that DC supercurrent cannot flow because energy cannot be dissipated during coherent transport. Therefore, no DC supercurrent can flow through a Josephson junction in response to a DC-applied bias.\nPoints: 0.5, Item: identifies that due to the size differences in currents that we can approximate the bulk as zero current\nPoints: 0.5, Item: Solves for potential from the time derivative of the phase to find the AC Josephson effect: \\\\( V = \\\\frac{\\\\hbar}{2e} \\\\frac{d\\\\theta}{dt}\\\\)",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "Let \\(e>0\\) denote the magnitude of the electronic charge, so a Cooper pair has charge \\(-2e\\). Write the two-mode condensate wavefunction as\n\n\\[\n\\Psi(t)=\n\\begin{pmatrix}\n\\Delta_1(t)\\\\[2mm]\n\\Delta_2(t)\n\\end{pmatrix},\n\\qquad\n\\Delta_j(t)=A_j(t)e^{i\\phi_j(t)},\n\\qquad\nA_j=\\sqrt{\\frac{n_{s,j}}{2}}.\n\\]\n\nThus \\(A_j^2=n_{s,j}/2\\) is the Cooper-pair density on side \\(j\\). The Hamiltonian is\n\n\\[\nH=\n\\begin{pmatrix}\neV & K\\\\\nK & -eV\n\\end{pmatrix},\n\\]\n\nwhere the average energy has been chosen to be zero. The electrochemical-potential difference between the two sides is therefore \\(2eV\\).\n\n---\n\n## a) Why may \\(\\Delta_j\\) be taken as spatially constant in each bulk superconductor?\n\nA bulk superconductor in equilibrium is homogeneous sufficiently far from surfaces and interfaces. Spatial variations of the order parameter cost condensation and gradient energy. In Ginzburg–Landau language, for example, the free-energy density contains\n\n\\[\nf_{\\rm grad}\n=\n\\frac{1}{2m^*}\n\\left|\n\\left(-i\\hbar\\nabla-q\\mathbf A\\right)\\Delta\n\\right|^2.\n\\]\n\nConsequently, a weak tunnel barrier perturbs the magnitude of the order parameter only over a distance of order the superconducting coherence length \\(\\xi\\). If the dimensions of each electrode are much larger than \\(\\xi\\), then away from the barrier\n\n\\[\n|\\Delta_j(\\mathbf r)|\\simeq |\\Delta_j|=\\text{constant}.\n\\]\n\nSimilarly, in the absence of substantial currents or magnetic fields, the gauge-invariant phase gradient is negligible inside each electrode:\n\n\\[\n\\nabla\\phi_j-\\frac{q}{\\hbar}\\mathbf A\\simeq 0.\n\\]\n\nElectric fields are also strongly screened in the bulk. Thus the voltage drop is localized mainly across the insulating barrier, and each electrode behaves as a phase-coherent reservoir characterized by one amplitude and one phase:\n\n\\[\n\\Delta_j(\\mathbf r,t)\\longrightarrow\n\\sqrt{\\frac{n_{s,j}(t)}{2}}\\,e^{i\\phi_j(t)}.\n\\]\n\nThis is the two-mode or lumped-element approximation. It assumes weak tunneling and bulk electrodes much larger than the coherence and screening lengths.\n\n---\n\n## b) Eigenstates for \\(K=0\\)\n\nWhen there is no tunneling,\n\n\\[\nH_0=\n\\begin{pmatrix}\neV&0\\\\\n0&-eV\n\\end{pmatrix}.\n\\]\n\nThe eigenvalue equation is\n\n\\[\nH_0\n\\begin{pmatrix}\\Delta_1\\\\ \\Delta_2\\end{pmatrix}\n=\nE\n\\begin{pmatrix}\\Delta_1\\\\ \\Delta_2\\end{pmatrix},\n\\]\n\nor\n\n\\[\n(eV-E)\\Delta_1=0,\n\\qquad\n(-eV-E)\\Delta_2=0.\n\\]\n\nTherefore:\n\n### State localized on side 1\n\n\\[\nE_1=eV,\n\\qquad\n\\Psi_1=\n\\begin{pmatrix}1\\\\0\\end{pmatrix}.\n\\]\n\nMore generally, with condensate normalization \\(C\\),\n\n\\[\n\\Delta_1=C,\\qquad \\Delta_2=0.\n\\]\n\nSince\n\n\\[\n|\\Delta_j|^2=\\frac{n_{s,j}}{2},\n\\]\n\nthis eigenstate has\n\n\\[\nn_{s,2}=0,\n\\qquad\nn_{s,1}=2|C|^2.\n\\]\n\n### State localized on side 2\n\n\\[\nE_2=-eV,\n\\qquad\n\\Psi_2=\n\\begin{pmatrix}0\\\\1\\end{pmatrix},\n\\]\n\nor\n\n\\[\n\\Delta_1=0,\\qquad \\Delta_2=C,\n\\]\n\nso\n\n\\[\nn_{s,1}=0,\n\\qquad\nn_{s,2}=2|C|^2.\n\\]\n\nIf the total superconducting-electron number or density is fixed,\n\n\\[\nn_{s,1}+n_{s,2}=n_s^{\\rm tot}.\n\\]\n\nFor \\(V\\neq0\\), a stationary eigenstate of the uncoupled two-state Hamiltonian is localized entirely on one side. A physical system consisting of two disconnected bulk superconductors may, of course, have nonzero condensate densities on both sides. Such a state is a superposition of these two basis states, and when \\(K=0\\) the two densities remain independently constant.\n\nIf \\(V=0\\) as well as \\(K=0\\), the two states are degenerate and every linear combination is an eigenstate; there is then no constraint relating \\(n_{s,1}\\) and \\(n_{s,2}\\) apart from normalization.\n\n---\n\n## c) Energy change in moving a Cooper pair from side 1 to side 2\n\nThe energies of a pair on the two sides are\n\n\\[\nE_1=eV,\\qquad E_2=-eV.\n\\]\n\nThus for a pair moving from side 1 to side 2,\n\n\\[\n\\Delta E_{1\\to2}=E_2-E_1\n=-eV-eV=-2eV.\n\\]\n\nThe pair loses energy \\(2eV\\). In the reverse direction it gains energy \\(2eV\\).\n\nThis agrees with the electrochemical-potential difference produced by a voltage \\(V\\), since the magnitude of the Cooper-pair charge is \\(2e\\):\n\n\\[\n|\\Delta E|=|q_{\\rm pair}V|=2e|V|.\n\\]\n\nThe diagonal entries \\(\\pm eV\\) represent the symmetric division of this total energy difference around the chosen zero of energy.\n\n---\n\n## d) Energy conservation and the current response under a DC bias\n\nThe off-diagonal term\n\n\\[\nH_T=\n\\begin{pmatrix}\n0&K\\\\\nK&0\n\\end{pmatrix}\n\\]\n\ncoherently transfers Cooper pairs between the electrodes.\n\nAt zero voltage, the pair states on the two sides have the same energy, so elastic coherent tunneling is possible. This produces the DC Josephson supercurrent.\n\nAt nonzero DC voltage, the pair states differ in energy by\n\n\\[\n\\Delta\\mu=2eV.\n\\]\n\nA time-independent elastic transition from one side to the other cannot occur at a constant rate unless the energy \\(2eV\\) is exchanged with the voltage source or electromagnetic environment. In the ideal coherent junction, the energy difference instead produces a continuously changing relative phase. The resulting supercurrent is oscillatory:\n\n\\[\nI(t)=I_c\\sin\\left(\\theta_0-\\frac{2eV}{\\hbar}t\\right).\n\\]\n\nTherefore, an ideal voltage-biased Josephson junction has:\n\n- a DC supercurrent at \\(V=0\\);\n- an AC supercurrent at any constant \\(V\\neq0\\);\n- Josephson angular frequency\n\n\\[\n\\boxed{\\omega_J=\\frac{2e|V|}{\\hbar}},\n\\]\n\nor ordinary frequency\n\n\\[\n\\boxed{f_J=\\frac{2e|V|}{h}}.\n\\]\n\nThe time average of the ideal sinusoidal pair current is zero at nonzero constant voltage. A real junction may have an additional DC quasiparticle current and may exchange energy with environmental electromagnetic modes.\n\n---\n\n## e) Equations for \\(n_{s,1}\\), \\(n_{s,2}\\), and the relative phase\n\nSchrödinger’s equation is\n\n\\[\ni\\hbar\\frac{d}{dt}\\Psi=H\\Psi.\n\\]\n\nIts two components are\n\n\\[\ni\\hbar\\dot{\\Delta}_1=eV\\Delta_1+K\\Delta_2,\n\\]\n\n\\[\ni\\hbar\\dot{\\Delta}_2=K\\Delta_1-eV\\Delta_2.\n\\]\n\nWrite\n\n\\[\n\\Delta_1=A_1e^{i\\phi_1},\n\\qquad\n\\Delta_2=A_2e^{i\\phi_2},\n\\qquad\nA_j=\\sqrt{\\frac{n_{s,j}}{2}},\n\\]\n\nand define\n\n\\[\n\\theta=\\phi_1-\\phi_2.\n\\]\n\n### Equation for side 1\n\nSince\n\n\\[\n\\dot{\\Delta}_1\n=\n(\\dot A_1+iA_1\\dot\\phi_1)e^{i\\phi_1},\n\\]\n\nthe first Schrödinger equation, after multiplication by \\(e^{-i\\phi_1}\\), becomes\n\n\\[\ni\\hbar\\dot A_1-\\hbar A_1\\dot\\phi_1\n=\neVA_1+KA_2e^{-i\\theta}.\n\\]\n\nUsing\n\n\\[\ne^{-i\\theta}=\\cos\\theta-i\\sin\\theta,\n\\]\n\nwe obtain\n\n\\[\ni\\hbar\\dot A_1-\\hbar A_1\\dot\\phi_1\n=\neVA_1+KA_2\\cos\\theta-iKA_2\\sin\\theta.\n\\]\n\nEquating imaginary parts,\n\n\\[\n\\hbar\\dot A_1=-KA_2\\sin\\theta.\n\\]\n\nBecause \\(n_{s,1}=2A_1^2\\),\n\n\\[\n\\dot n_{s,1}=4A_1\\dot A_1.\n\\]\n\nTherefore\n\n\\[\n\\boxed{\n\\dot n_{s,1}\n=\n-\\frac{2K}{\\hbar}\n\\sqrt{n_{s,1}n_{s,2}}\\sin\\theta\n}.\n\\]\n\nEquating real parts gives\n\n\\[\n-\\hbar A_1\\dot\\phi_1=eVA_1+KA_2\\cos\\theta,\n\\]\n\nand hence\n\n\\[\n\\boxed{\n\\hbar\\dot\\phi_1\n=\n-eV\n-K\\sqrt{\\frac{n_{s,2}}{n_{s,1}}}\\cos\\theta\n}.\n\\]\n\n### Equation for side 2\n\nSimilarly,\n\n\\[\ni\\hbar\\dot A_2-\\hbar A_2\\dot\\phi_2\n=\nKA_1e^{i\\theta}-eVA_2.\n\\]\n\nSince\n\n\\[\ne^{i\\theta}=\\cos\\theta+i\\sin\\theta,\n\\]\n\nthe imaginary part gives\n\n\\[\n\\hbar\\dot A_2=KA_1\\sin\\theta.\n\\]\n\nThus\n\n\\[\n\\boxed{\n\\dot n_{s,2}\n=\n\\frac{2K}{\\hbar}\n\\sqrt{n_{s,1}n_{s,2}}\\sin\\theta\n}.\n\\]\n\nThe real part gives\n\n\\[\n-\\hbar A_2\\dot\\phi_2\n=\nKA_1\\cos\\theta-eVA_2,\n\\]\n\nso\n\n\\[\n\\boxed{\n\\hbar\\dot\\phi_2\n=\neV\n-K\\sqrt{\\frac{n_{s,1}}{n_{s,2}}}\\cos\\theta\n}.\n\\]\n\nAs expected,\n\n\\[\n\\dot n_{s,1}+\\dot n_{s,2}=0,\n\\]\n\nso the two-mode Hamiltonian conserves the total condensate population.\n\n### Relative-phase equation\n\nSubtracting the phase equations,\n\n\\[\n\\dot\\theta=\\dot\\phi_1-\\dot\\phi_2,\n\\]\n\ngives\n\n\\[\n\\boxed{\n\\hbar\\dot\\theta\n=\n-2eV\n+\nK\\left(\n\\sqrt{\\frac{n_{s,1}}{n_{s,2}}}\n-\n\\sqrt{\\frac{n_{s,2}}{n_{s,1}}}\n\\right)\\cos\\theta\n}.\n\\]\n\nThe square-root expression can also be written as\n\n\\[\n\\sqrt{\\frac{n_{s,1}}{n_{s,2}}}\n-\n\\sqrt{\\frac{n_{s,2}}{n_{s,1}}}\n=\n\\frac{n_{s,1}-n_{s,2}}\n{\\sqrt{n_{s,1}n_{s,2}}},\n\\]\n\nso\n\n\\[\n\\boxed{\n\\hbar\\dot\\theta\n=\n-2eV\n+\nK\\frac{n_{s,1}-n_{s,2}}\n{\\sqrt{n_{s,1}n_{s,2}}}\\cos\\theta\n}.\n\\]\n\nThese are the coupled Josephson population-and-phase equations.\n\n---\n\n## f) Reduction to the DC and AC Josephson effects\n\nSuppose the bulk electrodes are large reservoirs with approximately equal, nearly constant superconducting-electron densities:\n\n\\[\nn_{s,1}\\simeq n_{s,2}\\simeq n_s.\n\\]\n\nThen\n\n\\[\n\\sqrt{\\frac{n_{s,1}}{n_{s,2}}}\n-\n\\sqrt{\\frac{n_{s,2}}{n_{s,1}}}\n\\simeq0,\n\\]\n\nand the phase equation reduces to\n\n\\[\n\\boxed{\n\\dot\\theta=-\\frac{2eV}{\\hbar}\n}.\n\\]\n\nHence\n\n\\[\n\\boxed{\n\\theta(t)=\\theta_0-\\frac{2e}{\\hbar}\\int_0^t V(t')\\,dt'\n}.\n\\]\n\nFor constant voltage,\n\n\\[\n\\theta(t)=\\theta_0-\\frac{2eV}{\\hbar}t.\n\\]\n\n### Current-phase relation\n\nThe transfer rate is\n\n\\[\n\\dot n_{s,2}\n=\n\\frac{2K}{\\hbar}\n\\sqrt{n_{s,1}n_{s,2}}\\sin\\theta.\n\\]\n\nBecause \\(n_{s,j}\\) counts superconducting electrons, the Cooper-pair density is \\(n_{s,j}/2\\). The pair-transfer rate is therefore\n\n\\[\n\\frac{d}{dt}\\left(\\frac{n_{s,2}}{2}\\right)\n=\n\\frac{K}{\\hbar}\n\\sqrt{n_{s,1}n_{s,2}}\\sin\\theta.\n\\]\n\nMultiplying by the magnitude \\(2e\\) of the pair charge gives the current, up to the geometrical normalization of the two-mode wavefunctions:\n\n\\[\nI\n=\n\\frac{2eK}{\\hbar}\n\\sqrt{n_{s,1}n_{s,2}}\\sin\\theta.\n\\]\n\nDefining\n\n\\[\nI_c=\n\\frac{2e|K|}{\\hbar}\n\\sqrt{n_{s,1}n_{s,2}},\n\\]\n\nthe current-phase relation is\n\n\\[\n\\boxed{I=I_c\\sin\\theta},\n\\]\n\nwhere an overall minus sign may be absorbed into the definitions of current direction, \\(K\\), or \\(\\theta\\).\n\n### DC Josephson effect\n\nFor zero applied voltage,\n\n\\[\nV=0\n\\quad\\Longrightarrow\\quad\n\\dot\\theta=0.\n\\]\n\nThus the relative phase remains constant:\n\n\\[\n\\theta(t)=\\theta_0.\n\\]\n\nThe current is therefore time independent:\n\n\\[\n\\boxed{I_{\\rm DC}=I_c\\sin\\theta_0}.\n\\]\n\nA nonzero supercurrent can consequently flow with no voltage drop across the junction.\n\n### AC Josephson effect\n\nFor a constant nonzero voltage,\n\n\\[\n\\theta(t)=\\theta_0-\\frac{2eV}{\\hbar}t.\n\\]\n\nSubstitution into the current-phase relation gives\n\n\\[\n\\boxed{\nI(t)\n=\nI_c\\sin\\left(\n\\theta_0-\\frac{2eV}{\\hbar}t\n\\right)\n}.\n\\]\n\nThis is an alternating supercurrent with\n\n\\[\n\\boxed{\\omega_J=\\frac{2e|V|}{\\hbar}},\n\\qquad\n\\boxed{f_J=\\frac{2e|V|}{h}}.\n\\]\n\nThus the two central Josephson relations are, up to sign conventions,\n\n\\[\n\\boxed{I=I_c\\sin\\theta},\n\\qquad\n\\boxed{\\hbar\\dot\\theta=-2eV}.\n\\]\n\nEquivalently, if the opposite relative-phase convention \\(\\delta=\\phi_2-\\phi_1\\) is used, the second relation is \\(\\hbar\\dot\\delta=2eV\\).",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 87113.8706880156,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "Context: To observe macroscopic electronic coherence, many electrons need to be in the same quantum state. However, electrons are fermions, so this is not possible. However, the Bardeen–Cooper–Schrieffer (BCS) theory can describe superconductivity in materials. Electrons form Cooper pairs, which are weakly attracted through phonon interactions and have opposite spins, giving the pair zero spin.\n\nLong-range order from the correlation function between electron pairs \n\n\\\\( S\\_{\\\\uparrow \\\\downarrow} = \\\\langle \\\\Psi\\_{\\\\uparrow}^\\\\dagger (\\\\mathbf{r}*1) \\\\Psi*{\\\\downarrow}^\\\\dagger (\\\\mathbf{r}*1) \\\\Psi*{\\\\downarrow}^\\\\dagger (\\\\mathbf{r}*2) \\\\Psi*{\\\\uparrow}^\\\\dagger (\\\\mathbf{r}\\_2) \\\\rangle \\\\)\n\nFor large separations such that \\\\(\\\\left| \\\\textbf{r}1-\\\\textbf{r}1 \\\\right| \\\\rightarrow \\\\infty\\\\): \n\n\\\\( S\\_{\\\\uparrow\\\\downarrow} \\\\rightarrow \\\\langle \\\\Psi\\_{\\\\uparrow}^\\\\dagger (\\\\mathbf{r}\\_*1) \\\\Psi*{\\\\downarrow}^\\\\dagger (\\\\mathbf{r}\\_*1) \\\\rangle \\\\langle \\\\Psi*{\\\\downarrow}^\\\\dagger (\\\\mathbf{r}\\_*2) \\\\Psi*{\\\\uparrow}^\\\\dagger (\\\\mathbf{r}\\_2) \\\\rangle \\\\) \n\nThese anomalous averages should be zero in a normal state, but in BCS theory they are non-zero:\n\n\\\\(g &lt; \\\\Psi{\\\\downarrow} (\\\\textbf{r}) \\\\Psi\\_{\\\\uparrow}(\\\\textbf{r})&gt; \\\\equiv \\\\Delta(\\\\textbf{r}) = \\\\left| \\\\Delta(\\\\textbf{r})\\\\right| e^{i \\\\phi(\\\\textbf{r})} \\\\), \n\nwhere \\\\(g\\\\) is a normalization factor, \\\\(\\\\Delta\\\\) is the complex order parameter.\n\nIn the ground state, treat the order parameter as a macroscopic wave function \\\\(\\\\Delta(\\\\textbf{r}) \\\\propto \\\\Psi_s(\\\\textbf{r}) = \\\\sqrt{n_s(\\\\textbf{r})/2}, e^{i \\\\phi(\\\\textbf{r})} \\\\).\nQuestion: The tunneling Hamiltonian approximation for a Josephson junction, in which the superconducting fluid is described by a two-component wavefunction, is given by:\n\n\\\\(\\\\Psi = \\\\begin{pmatrix} \\\\)\\\\left|\\\\Delta_1\\\\right| e^{i \\\\phi_1} \\\\\\\\ \\\\left|\\\\Delta_2\\\\right| e^{i \\\\phi_2} \\\\end{pmatrix} \\\\)\n\nwhere \\\\(\\\\Delta_j = \\\\sqrt{n\\_{s,j}/2}, e^{i \\\\phi_j}\\\\) is the spatially uniform order parameter of the bulk superconducting fluid on side \\\\(j=1,2\\\\) of the junction and \\\\(n\\_{s,j}\\\\) is the corresponding density of superconducting electrons. If there is a potential bias across the junction, the Hamiltonian is written in units of energy per Cooper pair: \n\n\\\\( H = \\\\begin{pmatrix} eV & K \\\\\\\\ K & -eV \\\\end{pmatrix}\\\\) \n\nwhere \\\\(K\\\\) is the tunneling amplitude.\n\na) Explain why we can make the approximation that the components \\\\(\\\\Delta_j\\\\) are constant inside the bulk superconducting regions on either side of the tunnel barrier.\n\nb) What are the eigenstates of \\\\(H\\\\) when tunneling is zero (K=0)? What are the components of \\\\(\\\\Delta_1, \\\\Delta_2\\\\) of the wavefunction? Find the relationship between \\\\(n\\_{s,1},n\\_{s,2}\\\\).\n\nc) In the limit where tunneling is zero, how much would the energy of the cooper pair change as it moves from side 1 to 2 of the junction? Describe whether this agrees with the chemical potential energy difference induced by the applied voltage.\n\nd)The off-diagonal components of H describe processes in which a Cooper pair coherently tunnels across the barrier. Assuming energy must be conserved during this tunneling process, what are the implications for the current response of a Josephson junction subject to a DC-applied bias?\n\ne) Starting from Schrodinger's equation, write the differential equations for \\\\(n\\_{s,1},n\\_{s,2}\\\\). Apply a change in variable \\\\(\\\\theta = \\\\phi_1 -\\\\phi_2 \\\\) to separate the real and imaginary parts as your answer.\n\nf) Assume that \\\\(n\\_{s,1} \\\\approxeq n\\_{s,2}\\\\) show that these equations reduce to give the DC and AC Josephson effect.\n\nThink step by step and solve the problem below. In your answer, you should include all intermediate derivations, formulas, important steps, and justifications for how you arrived at your answer. Be as detailed as possible in your response.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 14:36:16.460320+08:00",
+            "finished_at": "2026-08-17 14:37:43.616765+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 14:36:16.460320+08:00",
+        "finished_at": "2026-08-17 14:37:43.616765+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_research_rubric",
+          "correct": true,
+          "total_score": 7.5,
+          "passing_threshold": 7.0,
+          "rubric_items": [
+            {
+              "item": "DC current-phase relation I = I0 sinθ",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Derived I = (2eK/ħ)√(n_{s,1} n_{s,2}) sinθ and in the equal-density limit I = (2eK n_s/ħ) sinθ; consistent with I0 sinθ and with e dn_{s,1}/dt up to sign convention."
+            },
+            {
+              "item": "Differential equations for n and φ",
+              "max_points": 1.5,
+              "awarded_points": 1.0,
+              "reason": "Correctly derived dn_{s,1}/dt and dn_{s,2}/dt (with opposite signs relative to rubric due to convention) and φ2 equation matches rubric. φ1 equation contains cosθ and eV term (standard), not the rubric’s listed sinθ form."
+            },
+            {
+              "item": "Shows change of variable θ = φ1 − φ2",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Explicitly defined θ and used e^{±iθ} to separate real/imag parts; also derived a relative-phase equation."
+            },
+            {
+              "item": "Agreement with chemical potential difference",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Found ΔE = 2eV for a Cooper pair and stated this agrees with electrochemical potential difference for charge 2e."
+            },
+            {
+              "item": "Eigenstates for K=0 (σz basis)",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Identified eigenstates [1,0]^T and [0,1]^T with energies ±eV."
+            },
+            {
+              "item": "Energy difference between eigenstates",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Explicitly computed energy change from side 1 to 2 as −2eV (magnitude 2eV)."
+            },
+            {
+              "item": "Time-dependent phases for K=0",
+              "max_points": 1.0,
+              "awarded_points": 0.5,
+              "reason": "Did not explicitly write Δ1(t)=A1 e^{-i eV t/ħ} and Δ2(t)=A2 e^{+i eV t/ħ), but phase-rate equations imply dot φ1 = −eV/ħ, dot φ2 = +eV/ħ when K=0."
+            },
+            {
+              "item": "K=0 implies no current and equal densities",
+              "max_points": 0.5,
+              "awarded_points": 0.0,
+              "reason": "Stated densities remain independently constant for K=0; did not assert they must be equal as rubric requests."
+            },
+            {
+              "item": "AC current can flow under DC bias",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Explained that DC bias produces an oscillatory supercurrent at ωJ = 2eV/ħ; concept of AC flow under DC bias is clear."
+            },
+            {
+              "item": "Barrier-limited current vs bulk critical current",
+              "max_points": 1.0,
+              "awarded_points": 0.0,
+              "reason": "Did not explicitly note that junction current is limited by the tunnel barrier (smaller junction current) rather than bulk critical currents."
+            },
+            {
+              "item": "DC current requires dissipation",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Noted that any DC component at finite V arises from quasiparticles/environment, i.e., dissipative processes."
+            },
+            {
+              "item": "No DC supercurrent at DC bias (energy conservation)",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Clearly stated that at nonzero DC voltage the coherent supercurrent is purely AC (time-average zero) absent dissipation."
+            },
+            {
+              "item": "Approximate bulk as zero current",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Argued that inside each bulk electrode the phase gradient is negligible and fields are screened, effectively zero bulk current."
+            },
+            {
+              "item": "AC Josephson relation V = (ħ/2e) dθ/dt",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Derived ħ dθ/dt = −2e V, which is equivalent to V = (ħ/2e) dθ/dt up to sign convention."
+            }
+          ],
+          "summary": "Strong, detailed derivations of the Josephson equations and AC/DC behavior. Correctly identified eigenstates, energy splitting, current-phase relation, and phase–voltage relation. Provided clear two-mode derivations with θ-variable and conservation. Minor issues: sign conventions versus rubric, did not explicitly write K=0 time-dependent phase factors, and omitted the point about barrier-limited current vs bulk. Overall score: 7.5/10."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 1,
+            "total_tool_calls": 0,
+            "avg_tool_calls_per_step": 0.0,
+            "unique_tool_count": 0,
+            "tool_names": [],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 1,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 1,
+            "mean_ms": 87113.9,
+            "p50_ms": 87113.9,
+            "p90_ms": 87113.9,
+            "p95_ms": 87113.9,
+            "max_ms": 87113.9
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {},
+          "error": "no env_action_ms data in trajectory"
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 14:36:16.460320+08:00",
+            "finished_at": "2026-08-17 14:37:43.616765+08:00",
+            "duration_seconds": 87.16,
+            "total_steps": 1
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 0,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_tools": 0,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 0,
+            "total_steps": 1
+          },
+          "score": 0
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

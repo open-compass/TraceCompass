@@ -1,0 +1,295 @@
+{
+  "task_id": "frontierscience_olympiad_0010",
+  "category": "olympiad",
+  "correct": true,
+  "solved_at": 1,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": true,
+      "final_answer": "Let \\(\\theta\\) denote the azimuthal angle around the cylinder. At a fixed time, the rotating temperature pattern can be written as\n\n\\[\nT(\\theta)=T_0+T_1\\cos(\\theta-\\varphi).\n\\]\n\nFor \\(T_1\\ll T_0\\), the emitted thermal flux is\n\n\\[\nq(\\theta)=\\epsilon\\sigma T^4(\\theta)\n\\simeq \\epsilon\\sigma\\left[T_0^4+4T_0^3T_1\\cos(\\theta-\\varphi)\\right].\n\\]\n\nFor a Lambertian surface, the recoil force from an area element \\(dS\\), whose outward normal is \\(\\hat{\\mathbf n}\\), is\n\n\\[\nd\\mathbf F=-\\frac{2}{3c}q(\\theta)\\hat{\\mathbf n}\\,dS.\n\\]\n\nThe lateral area element is \\(dS=R\\,d\\theta\\,dz\\), with \\(0\\le z\\le R\\), so after integrating over the height,\n\n\\[\n\\mathbf F\n=-\\frac{2\\epsilon\\sigma R^2}{3c}\n\\int_0^{2\\pi}T^4(\\theta)\\hat{\\mathbf n}(\\theta)\\,d\\theta.\n\\]\n\nThe uniform \\(T_0^4\\) contribution cancels because\n\n\\[\n\\int_0^{2\\pi}\\hat{\\mathbf n}(\\theta)\\,d\\theta=0.\n\\]\n\nUsing \\(\\hat{\\mathbf n}=(\\cos\\theta,\\sin\\theta)\\),\n\n\\[\n\\left|\n\\int_0^{2\\pi}\\cos(\\theta-\\varphi)\\hat{\\mathbf n}(\\theta)\\,d\\theta\n\\right|=\\pi.\n\\]\n\nTherefore, the magnitude of the thermal-radiation recoil force is independent of the phase lag \\(\\varphi\\):\n\n\\[\n\\left|\\mathbf F^{Y}\\right|\n=\\frac{8\\pi\\epsilon\\sigma R^2T_0^3T_1}{3c}.\n\\]\n\nFINAL ANSWER \\(\\displaystyle \\left|\\vec F^{\\,Y}\\right|=\\frac{8\\pi\\epsilon\\sigma R^2T_0^3T_1}{3c}\\)",
+      "ground_truth": "`\\(\\vec{F}^\\mathrm{}_Y = \\frac{8\\pi\\epsilon\\sigma T_{0}^{3} T_{1}(0)}{3c}R^{2}\\)`，",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "Let \\(\\theta\\) denote the azimuthal angle around the cylinder. At a fixed time, the rotating temperature pattern can be written as\n\n\\[\nT(\\theta)=T_0+T_1\\cos(\\theta-\\varphi).\n\\]\n\nFor \\(T_1\\ll T_0\\), the emitted thermal flux is\n\n\\[\nq(\\theta)=\\epsilon\\sigma T^4(\\theta)\n\\simeq \\epsilon\\sigma\\left[T_0^4+4T_0^3T_1\\cos(\\theta-\\varphi)\\right].\n\\]\n\nFor a Lambertian surface, the recoil force from an area element \\(dS\\), whose outward normal is \\(\\hat{\\mathbf n}\\), is\n\n\\[\nd\\mathbf F=-\\frac{2}{3c}q(\\theta)\\hat{\\mathbf n}\\,dS.\n\\]\n\nThe lateral area element is \\(dS=R\\,d\\theta\\,dz\\), with \\(0\\le z\\le R\\), so after integrating over the height,\n\n\\[\n\\mathbf F\n=-\\frac{2\\epsilon\\sigma R^2}{3c}\n\\int_0^{2\\pi}T^4(\\theta)\\hat{\\mathbf n}(\\theta)\\,d\\theta.\n\\]\n\nThe uniform \\(T_0^4\\) contribution cancels because\n\n\\[\n\\int_0^{2\\pi}\\hat{\\mathbf n}(\\theta)\\,d\\theta=0.\n\\]\n\nUsing \\(\\hat{\\mathbf n}=(\\cos\\theta,\\sin\\theta)\\),\n\n\\[\n\\left|\n\\int_0^{2\\pi}\\cos(\\theta-\\varphi)\\hat{\\mathbf n}(\\theta)\\,d\\theta\n\\right|=\\pi.\n\\]\n\nTherefore, the magnitude of the thermal-radiation recoil force is independent of the phase lag \\(\\varphi\\):\n\n\\[\n\\left|\\mathbf F^{Y}\\right|\n=\\frac{8\\pi\\epsilon\\sigma R^2T_0^3T_1}{3c}.\n\\]\n\nFINAL ANSWER \\(\\displaystyle \\left|\\vec F^{\\,Y}\\right|=\\frac{8\\pi\\epsilon\\sigma R^2T_0^3T_1}{3c}\\)",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 21972.62735798722,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "For the sake of convenience in calculation and estimation, consider a \"cylindrical\" celestial body (although this assumption is not realistic, it allows for a simple order-of-magnitude estimate). The radius of this celestial body is `\\(R\\)`, and its height is also `\\(R\\)`, with its rotational axis perpendicular to the plane of its orbit around the Sun. This body rotates around its axis with an angular speed `\\( \\omega \\)`. The period of revolution around the star is much larger than the period of rotation and its effects can be ignored.\\\nAssume this celestial body is composed of uniform material with density `\\(\\rho\\)`, specific heat capacity `\\(C\\)`, and thermal conductivity `\\(K\\)`. For a specific point on its lateral surface, the perpendicular component of incident radiation (from the Sun and other background radiation) at time `\\(t\\)` can be approximated as `\\(\\varepsilon (t)=\\varepsilon _0+\\varepsilon _1\\cos \\omega t\\)`.  `\\( \\varepsilon \\)`  and `\\(\\varepsilon _1\\)` are known. Also `\\( \\varepsilon_1 > 0  \\) .` \\\nWe can imagine this celestial body as having only a thin surface layer where temperatures oscillate with time, while temperatures remain nearly constant at depths beyond a certain distance from the surface.\n\nThe average temperature of this celestial body is `\\(T_0\\)`, its emissivity is `\\(\\epsilon\\)`, and its albedo is `\\(A\\).` The temperature on the lateral surface at a given location oscillates with time (due to the differential heating) with an amplitude of `\\( T_1 \\)` ( `\\( T_1 >0 \\)`) and lags behind the incident flux by a temporal phase difference of `\\( \\varphi \\)`\n\nConsider the body to be a Lambertian source.\n\nConsidering the radiation flux emitted by the lateral surface of a cylinder, calculate the magnitude of the force `\\(\\vec{F}^\\mathrm{}_Y\\)` acting on the body due to thermal radiation. (The force due to the radiation from the top and bottom surfaces cancel anyway) acting on this object due to the emitted radiation. You may use the approximation that `\\( T_1 \\ll T_0 \\)`.\n\nAnswer in terms of `\\(\\epsilon\\)` , the Stefan-Boltzmann constant `\\( \\sigma \\)` , `\\( T_0, T_1 , R \\)` and speed of light `\\( c \\)` .\n\nThink step by step and solve the problem below. At the end of your response, write your final answer on a new line starting with “FINAL ANSWER”. It should be an answer to the question such as providing a number, mathematical expression, formula, or entity name, without any extra commentary or providing multiple answer attempts.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 15:37:45.172070+08:00",
+            "finished_at": "2026-08-17 15:38:07.187649+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 15:37:45.172070+08:00",
+        "finished_at": "2026-08-17 15:38:07.187649+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_olympiad_judge",
+          "correct": true,
+          "reason": "Matches the reference formula (up to notation T1 vs T1(0)); correct dependence and prefactor for a Lambertian emitter, providing the required magnitude."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 1,
+            "total_tool_calls": 0,
+            "avg_tool_calls_per_step": 0.0,
+            "unique_tool_count": 0,
+            "tool_names": [],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 1,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 1,
+            "mean_ms": 21972.6,
+            "p50_ms": 21972.6,
+            "p90_ms": 21972.6,
+            "p95_ms": 21972.6,
+            "max_ms": 21972.6
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {},
+          "error": "no env_action_ms data in trajectory"
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 15:37:45.172070+08:00",
+            "finished_at": "2026-08-17 15:38:07.187649+08:00",
+            "duration_seconds": 22.02,
+            "total_steps": 1
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 0,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_tools": 0,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 0,
+            "total_steps": 1
+          },
+          "score": 0
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

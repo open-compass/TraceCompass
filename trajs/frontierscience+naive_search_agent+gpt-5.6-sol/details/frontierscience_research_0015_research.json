@@ -1,0 +1,359 @@
+{
+  "task_id": "frontierscience_research_0015",
+  "category": "research",
+  "correct": false,
+  "solved_at": null,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": false,
+      "final_answer": "Assume the standard Harris-sheet equilibrium and a Fourier perturbation in the ignorable direction,\n\\[\n\\mathbf B_0=B_0\\tanh\\!\\left(\\frac{x}{a}\\right)\\hat{\\mathbf y},\n\\qquad\n\\widetilde\\psi(x,y)=\\psi(x)e^{iky},\n\\]\nwith the resonant surface at \\(x=0\\). Define\n\\[\n\\alpha\\equiv ka,\\qquad L\\equiv \\frac ba>1.\n\\]\n\nThe tearing stability parameter is\n\\[\n\\Delta'\\equiv\n\\frac{\\psi'(0^+)-\\psi'(0^-)}{\\psi(0)}.\n\\]\nFor the even tearing-parity solution, \\(\\psi(-x)=\\psi(x)\\), so\n\\[\n\\Delta'=\\frac{2\\psi'(0^+)}{\\psi(0)}.\n\\]\n\nA tearing mode is unstable in classical resistive MHD when \\(\\Delta'>0\\).\n\n---\n\n## 1. Outer-region equation\n\nOutside the narrow resistive layer, ideal MHD applies. The linearized outer equation is\n\\[\n\\psi''-\\left(k^2+\\frac{B_{0y}''}{B_{0y}}\\right)\\psi=0.\n\\]\n\nFor\n\\[\nB_{0y}=B_0\\tanh(x/a),\n\\]\nwe have\n\\[\n\\frac{B_{0y}''}{B_{0y}}\n=-\\frac{2}{a^2}\\operatorname{sech}^2(x/a).\n\\]\n\nIntroducing \\(z=x/a\\), the equation becomes\n\\[\n\\frac{d^2\\psi}{dz^2}\n-\\left[\\alpha^2-2\\operatorname{sech}^2z\\right]\\psi=0.\n\\]\n\nTwo independent solutions on \\(x>0\\) are\n\\[\nf(z)=e^{-\\alpha z}\\left(\\alpha+\\tanh z\\right),\n\\]\nand\n\\[\ng(z)=e^{\\alpha z}\\left(\\alpha-\\tanh z\\right).\n\\]\n\nFor an unbounded plasma, only \\(f\\) is retained because it decays as \\(x\\to+\\infty\\). With a conducting wall at finite \\(x=b\\), both solutions are needed.\n\n---\n\n## 2. Conducting-wall boundary condition\n\nA perfectly conducting rigid wall cannot admit a normal magnetic perturbation. Since\n\\[\n\\widetilde B_x=-\\frac{\\partial\\widetilde\\psi}{\\partial y}\n=-ik\\psi(x)e^{iky},\n\\]\nthe boundary condition at \\(x=b\\) is\n\\[\n\\boxed{\\psi(b)=0.}\n\\]\n\nThus, on \\(0<x<b\\), write\n\\[\n\\psi(z)=C\\left[f(z)-r\\,g(z)\\right],\n\\]\nwhere \\(r\\) is chosen so that \\(\\psi(L)=0\\):\n\\[\nr=\\frac{f(L)}{g(L)}\n=e^{-2\\alpha L}\n\\frac{\\alpha+\\tanh L}{\\alpha-\\tanh L}.\n\\]\n\nAt the resonant surface,\n\\[\nf(0)=g(0)=\\alpha.\n\\]\nAlso,\n\\[\nf'(0)=1-\\alpha^2,\\qquad\ng'(0)=\\alpha^2-1,\n\\]\nwhere the primes here denote differentiation with respect to \\(z=x/a\\).\n\nConsequently,\n\\[\n\\psi(0)=C\\alpha(1-r),\n\\]\nand\n\\[\n\\left.\\frac{d\\psi}{dz}\\right|_{0^+}\n=C(1-\\alpha^2)(1+r).\n\\]\n\nBecause \\(d/dx=(1/a)d/dz\\),\n\\[\na\\frac{\\psi'(0^+)}{\\psi(0)}\n=\n\\frac{1-\\alpha^2}{\\alpha}\n\\frac{1+r}{1-r}.\n\\]\n\nTherefore,\n\\[\n\\boxed{\n\\Delta'a\n=\n\\frac{2(1-\\alpha^2)}{\\alpha}\n\\frac{1+r}{1-r}\n},\n\\]\nwith\n\\[\n\\boxed{\nr=e^{-2\\alpha L}\n\\frac{\\alpha+\\tanh L}{\\alpha-\\tanh L}\n},\n\\qquad\n\\alpha=ka,\\quad L=b/a.\n\\]\n\nThis is one convenient form of the answer.\n\nIt can also be written entirely in terms of hyperbolic functions. Since\n\\[\n\\frac{1+r}{1-r}\n=\n\\frac{\\alpha-\\tanh L\\,\\tanh(\\alpha L)}\n{\\alpha\\tanh(\\alpha L)-\\tanh L},\n\\]\nwe obtain\n\\[\n\\boxed{\n\\Delta'a\n=\n\\frac{2(1-\\alpha^2)}{\\alpha}\n\\frac{\n\\alpha-\\tanh L\\,\\tanh(\\alpha L)\n}{\n\\alpha\\tanh(\\alpha L)-\\tanh L\n}\n},\n\\]\nor, restoring \\(k,a,b\\),\n\\[\n\\boxed{\n\\Delta'a\n=\n\\frac{2[1-(ka)^2]}{ka}\n\\frac{\nka-\\tanh(b/a)\\tanh(kb)\n}{\nka\\,\\tanh(kb)-\\tanh(b/a)\n}.\n}\n\\]\n\nThe apparent \\(0/0\\) at \\(ka=1\\) is removable. The continuous limiting value is\n\\[\n\\left.\\Delta'a\\right|_{ka=1}\n=\n-\\frac{4\\,\\operatorname{sech}^2(b/a)}\n{\\tanh(b/a)+(b/a)\\operatorname{sech}^2(b/a)}\n<0.\n\\]\n\n---\n\n# a) Do the walls make the plasma more or less stable?\n\nThe conducting walls make the plasma **more stable** to tearing modes.\n\nFor the infinite Harris sheet,\n\\[\n\\Delta'_\\infty a=2\\left(\\frac1{ka}-ka\\right).\n\\]\nThe finite-wall expression is smaller:\n\\[\n\\Delta'_{\\rm wall}<\\Delta'_\\infty.\n\\]\n\nThus the walls reduce the range of wavenumbers for which \\(\\Delta'>0\\). If the walls are sufficiently close, they can suppress tearing altogether.\n\nThe wall adds the growing outer solution \\(g(x)\\) in just the combination required to force \\(\\psi(b)=0\\). Physically, this increases magnetic-field bending and therefore the ideal-MHD energy cost of the perturbation.\n\n---\n\n# b) Calculation of \\(\\Delta'a\\)\n\nThe result is\n\\[\n\\boxed{\n\\Delta'a\n=\n\\frac{2[1-(ka)^2]}{ka}\n\\frac{\nka-\\tanh(b/a)\\tanh(kb)\n}{\nka\\,\\tanh(kb)-\\tanh(b/a)\n}.\n}\n\\]\n\nEquivalently,\n\\[\n\\boxed{\n\\Delta'a\n=\n\\frac{2[1-(ka)^2]}{ka}\n\\frac{1+r}{1-r},\n\\qquad\nr=e^{-2kb}\n\\frac{ka+\\tanh(b/a)}{ka-\\tanh(b/a)}.\n}\n\\]\n\n## Long-wavelength limit\n\nFor fixed \\(b/a\\) and \\(ka\\to0\\),\n\\[\n\\tanh(kb)\\simeq kb=ka\\,\\frac ba.\n\\]\nHence\n\\[\n\\boxed{\n\\lim_{ka\\to0}\\Delta'a\n=\n2\\left[\n\\frac ba-\\coth\\!\\left(\\frac ba\\right)\n\\right].\n}\n\\]\n\nThis differs dramatically from the unbounded result, which diverges like \\(2/(ka)\\). A finite wall cuts off that long-wavelength divergence.\n\nThe long-wavelength mode is unstable only if\n\\[\n\\frac ba>\\coth\\!\\left(\\frac ba\\right),\n\\]\nor equivalently\n\\[\n\\frac ba\\tanh\\!\\left(\\frac ba\\right)>1.\n\\]\n\nThe equality occurs at\n\\[\n\\frac ba\\simeq 1.19968.\n\\]\nThus, if\n\\[\n1<\\frac ba\\lesssim1.19968,\n\\]\nthe walls are close enough to stabilize all wavenumbers.\n\nFor more distant walls, the marginal wavenumber \\(k_c\\) is determined by\n\\[\n\\boxed{\nk_ca=\n\\tanh\\!\\left(\\frac ba\\right)\\tanh(k_cb).\n}\n\\]\nThe unstable range is then \\(0<ka<k_ca\\), with \\(k_ca<1\\).\n\n---\n\n# c) The \\(b\\to\\infty\\) limit\n\nAs \\(b\\to\\infty\\),\n\\[\n\\tanh(b/a)\\to1,\\qquad \\tanh(kb)\\to1,\n\\]\nfor fixed \\(k>0\\). Therefore\n\\[\n\\frac{\nka-\\tanh(b/a)\\tanh(kb)\n}{\nka\\tanh(kb)-\\tanh(b/a)\n}\n\\longrightarrow\n\\frac{ka-1}{ka-1}=1.\n\\]\n\nHence\n\\[\n\\boxed{\n\\lim_{b\\to\\infty}\\Delta'a\n=\n\\frac{2[1-(ka)^2]}{ka}\n=\n2\\left(\\frac1{ka}-ka\\right).\n}\n\\]\n\nThis is the standard result for the unbounded Harris current sheet:\n\\[\n\\boxed{\\Delta'_\\infty=\\frac{2}{a}\\left(\\frac1{ka}-ka\\right).}\n\\]\n\nIt predicts\n\\[\n\\Delta'>0\\quad\\Longleftrightarrow\\quad ka<1,\n\\]\nso the unbounded Harris sheet is tearing unstable for wavelengths\n\\[\n\\lambda=\\frac{2\\pi}{k}>2\\pi a.\n\\]\n\n---\n\n# d) Interpretation\n\nYes, both expectations are confirmed:\n\n1. **Conducting walls stabilize the tearing mode.**  \n   The finite-wall value of \\(\\Delta'\\) is lower than the unbounded value. The walls reduce the unstable wavenumber interval and, when sufficiently close, can make \\(\\Delta'<0\\) for every \\(k\\).\n\n2. **The effect disappears as the walls are moved far away.**  \n   In the limit \\(b\\to\\infty\\), the standard unbounded result\n   \\[\n   \\Delta'a=2\\left(\\frac1{ka}-ka\\right)\n   \\]\n   is recovered.\n\nPhysically, a tearing perturbation bends magnetic field lines and displaces magnetic flux. A perfectly conducting wall enforces\n\\[\n\\widetilde B_x(b)=0,\n\\]\nso the perturbed flux must return to zero at the wall. This constraint produces induced surface currents—or, equivalently, image currents—whose magnetic field opposes the tearing displacement. The resulting additional field-line bending increases the magnetic-energy cost and lowers \\(\\Delta'\\).\n\nFor fixed \\(k\\), the correction becomes exponentially small when \\(kb\\gg1\\), since it contains factors proportional to \\(e^{-2kb}\\). Thus a mode only feels the wall appreciably when its radial decay length \\(1/k\\) is comparable to or larger than the wall distance. This also explains why very long-wavelength modes can remain sensitive to walls even when \\(b/a\\) is moderately large.",
+      "ground_truth": "Points: 1.0, Item: Correctly calculates $\\\\Delta' a = 2ka\\\\frac{e^{-2ka}-2ka+1-e^{-2kb}(e^{2ka}+2ka+1)}{e^{-2ka}+2ka-1+e^{-2kb}(e^{2ka}-2ka-1)}$.\nPoints: 1.0, Item: Correctly establishes the functional forms of $B\\_{1x}(x)$ across the entire domain: $B\\_{1x}(x) = \\\\begin{cases}Ce^{-kx}+De^{kx},&amp;x\\\\in(-b,-a)\\\\\\\\Ae^{-kx}+Be^{kx},&amp;x\\\\in(-a,0)\\\\\\\\Ae^{kx}+Be^{-kx},&amp;x\\\\in(0,a)\\\\\\\\Ce^{kx}+De^{-kx},&amp;x\\\\in(a,b)\\\\end{cases}$\nPoints: 1.0, Item: Correctly obtains the $b\\\\rightarrow\\\\infty$ limit to be $\\\\lim\\_{b\\\\rightarrow\\\\infty}\\\\Delta' a = 2ka\\\\frac{e^{-2ka}-2ka+1}{e^{-2ka}+2ka-1}$.\nPoints: 1.0, Item: Correctly obtains the logarithmic derivative relation for $\\\\Delta'$: $\\\\Delta' \\\\equiv\\\\frac{1}{B\\_{x}(0^{+})}\\\\frac{\\\\partial B\\_{1x}}{\\\\partial x}|\\_{0^{+}} - \\\\frac{1}{B\\_{x}(0^{-})}\\\\frac{\\\\partial B\\_{1x}}{\\\\partial x}|\\_{0^{-}}$\nPoints: 1.0, Item: Correctly relates the field coefficients between regions: $B = \\\\left(1+\\\\frac{e^{2k(a-b)}}{2ka}\\\\right)D$ and $A = \\\\left(\\\\frac{e^{2k(b-a)}-1}{2ka}-1\\\\right)e^{-2kb}D$.\nPoints: 1.0, Item: Correctly specifies boundary condition in $\\\\frac{\\\\partial B\\_{1x}}{\\\\partial x}$: $\\\\frac{\\\\partial}{\\\\partial x}\\\\left(\\\\frac{B\\_{1x}}{B\\_{0y}}\\\\right)\\\\biggr|\\_{\\\\pm a^{-} = \\\\frac{\\\\partial}{\\\\partial x}\\\\left(\\\\frac{B\\_{1x}}{B\\_{0y}}\\\\right)\\\\biggr|\\_{\\\\pm a^{+}$\nPoints: 1.0, Item: Correctly specifies boundary conditions in $B\\_{1x}$: $B\\_{1x}(\\\\pm b) = 0, B\\_{1x}(\\\\pm a^{-}) = B\\_{1x}(\\\\pm a^{+})$\nPoints: 1.0, Item: Mentions eddy currents to explain why the presence of conducting walls makes the system more stable to tearing modes.\nPoints: 1.0, Item: States the central ODE in the magnetic field, $\\\\frac{\\\\partial}{\\\\partial x}\\\\left(B\\_{0y}^{2}\\\\frac{\\\\partial}{\\\\partial x}\\\\left(\\\\frac{B\\_{1x}}{B\\_{0y}}\\\\right)\\\\right)-k^{2}B\\_{0y}B\\_{1x} = 0$.\nPoints: 1.0, Item: Understands that moving the walls infinitely far away is equivalent to omitting them.",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "Assume the standard Harris-sheet equilibrium and a Fourier perturbation in the ignorable direction,\n\\[\n\\mathbf B_0=B_0\\tanh\\!\\left(\\frac{x}{a}\\right)\\hat{\\mathbf y},\n\\qquad\n\\widetilde\\psi(x,y)=\\psi(x)e^{iky},\n\\]\nwith the resonant surface at \\(x=0\\). Define\n\\[\n\\alpha\\equiv ka,\\qquad L\\equiv \\frac ba>1.\n\\]\n\nThe tearing stability parameter is\n\\[\n\\Delta'\\equiv\n\\frac{\\psi'(0^+)-\\psi'(0^-)}{\\psi(0)}.\n\\]\nFor the even tearing-parity solution, \\(\\psi(-x)=\\psi(x)\\), so\n\\[\n\\Delta'=\\frac{2\\psi'(0^+)}{\\psi(0)}.\n\\]\n\nA tearing mode is unstable in classical resistive MHD when \\(\\Delta'>0\\).\n\n---\n\n## 1. Outer-region equation\n\nOutside the narrow resistive layer, ideal MHD applies. The linearized outer equation is\n\\[\n\\psi''-\\left(k^2+\\frac{B_{0y}''}{B_{0y}}\\right)\\psi=0.\n\\]\n\nFor\n\\[\nB_{0y}=B_0\\tanh(x/a),\n\\]\nwe have\n\\[\n\\frac{B_{0y}''}{B_{0y}}\n=-\\frac{2}{a^2}\\operatorname{sech}^2(x/a).\n\\]\n\nIntroducing \\(z=x/a\\), the equation becomes\n\\[\n\\frac{d^2\\psi}{dz^2}\n-\\left[\\alpha^2-2\\operatorname{sech}^2z\\right]\\psi=0.\n\\]\n\nTwo independent solutions on \\(x>0\\) are\n\\[\nf(z)=e^{-\\alpha z}\\left(\\alpha+\\tanh z\\right),\n\\]\nand\n\\[\ng(z)=e^{\\alpha z}\\left(\\alpha-\\tanh z\\right).\n\\]\n\nFor an unbounded plasma, only \\(f\\) is retained because it decays as \\(x\\to+\\infty\\). With a conducting wall at finite \\(x=b\\), both solutions are needed.\n\n---\n\n## 2. Conducting-wall boundary condition\n\nA perfectly conducting rigid wall cannot admit a normal magnetic perturbation. Since\n\\[\n\\widetilde B_x=-\\frac{\\partial\\widetilde\\psi}{\\partial y}\n=-ik\\psi(x)e^{iky},\n\\]\nthe boundary condition at \\(x=b\\) is\n\\[\n\\boxed{\\psi(b)=0.}\n\\]\n\nThus, on \\(0<x<b\\), write\n\\[\n\\psi(z)=C\\left[f(z)-r\\,g(z)\\right],\n\\]\nwhere \\(r\\) is chosen so that \\(\\psi(L)=0\\):\n\\[\nr=\\frac{f(L)}{g(L)}\n=e^{-2\\alpha L}\n\\frac{\\alpha+\\tanh L}{\\alpha-\\tanh L}.\n\\]\n\nAt the resonant surface,\n\\[\nf(0)=g(0)=\\alpha.\n\\]\nAlso,\n\\[\nf'(0)=1-\\alpha^2,\\qquad\ng'(0)=\\alpha^2-1,\n\\]\nwhere the primes here denote differentiation with respect to \\(z=x/a\\).\n\nConsequently,\n\\[\n\\psi(0)=C\\alpha(1-r),\n\\]\nand\n\\[\n\\left.\\frac{d\\psi}{dz}\\right|_{0^+}\n=C(1-\\alpha^2)(1+r).\n\\]\n\nBecause \\(d/dx=(1/a)d/dz\\),\n\\[\na\\frac{\\psi'(0^+)}{\\psi(0)}\n=\n\\frac{1-\\alpha^2}{\\alpha}\n\\frac{1+r}{1-r}.\n\\]\n\nTherefore,\n\\[\n\\boxed{\n\\Delta'a\n=\n\\frac{2(1-\\alpha^2)}{\\alpha}\n\\frac{1+r}{1-r}\n},\n\\]\nwith\n\\[\n\\boxed{\nr=e^{-2\\alpha L}\n\\frac{\\alpha+\\tanh L}{\\alpha-\\tanh L}\n},\n\\qquad\n\\alpha=ka,\\quad L=b/a.\n\\]\n\nThis is one convenient form of the answer.\n\nIt can also be written entirely in terms of hyperbolic functions. Since\n\\[\n\\frac{1+r}{1-r}\n=\n\\frac{\\alpha-\\tanh L\\,\\tanh(\\alpha L)}\n{\\alpha\\tanh(\\alpha L)-\\tanh L},\n\\]\nwe obtain\n\\[\n\\boxed{\n\\Delta'a\n=\n\\frac{2(1-\\alpha^2)}{\\alpha}\n\\frac{\n\\alpha-\\tanh L\\,\\tanh(\\alpha L)\n}{\n\\alpha\\tanh(\\alpha L)-\\tanh L\n}\n},\n\\]\nor, restoring \\(k,a,b\\),\n\\[\n\\boxed{\n\\Delta'a\n=\n\\frac{2[1-(ka)^2]}{ka}\n\\frac{\nka-\\tanh(b/a)\\tanh(kb)\n}{\nka\\,\\tanh(kb)-\\tanh(b/a)\n}.\n}\n\\]\n\nThe apparent \\(0/0\\) at \\(ka=1\\) is removable. The continuous limiting value is\n\\[\n\\left.\\Delta'a\\right|_{ka=1}\n=\n-\\frac{4\\,\\operatorname{sech}^2(b/a)}\n{\\tanh(b/a)+(b/a)\\operatorname{sech}^2(b/a)}\n<0.\n\\]\n\n---\n\n# a) Do the walls make the plasma more or less stable?\n\nThe conducting walls make the plasma **more stable** to tearing modes.\n\nFor the infinite Harris sheet,\n\\[\n\\Delta'_\\infty a=2\\left(\\frac1{ka}-ka\\right).\n\\]\nThe finite-wall expression is smaller:\n\\[\n\\Delta'_{\\rm wall}<\\Delta'_\\infty.\n\\]\n\nThus the walls reduce the range of wavenumbers for which \\(\\Delta'>0\\). If the walls are sufficiently close, they can suppress tearing altogether.\n\nThe wall adds the growing outer solution \\(g(x)\\) in just the combination required to force \\(\\psi(b)=0\\). Physically, this increases magnetic-field bending and therefore the ideal-MHD energy cost of the perturbation.\n\n---\n\n# b) Calculation of \\(\\Delta'a\\)\n\nThe result is\n\\[\n\\boxed{\n\\Delta'a\n=\n\\frac{2[1-(ka)^2]}{ka}\n\\frac{\nka-\\tanh(b/a)\\tanh(kb)\n}{\nka\\,\\tanh(kb)-\\tanh(b/a)\n}.\n}\n\\]\n\nEquivalently,\n\\[\n\\boxed{\n\\Delta'a\n=\n\\frac{2[1-(ka)^2]}{ka}\n\\frac{1+r}{1-r},\n\\qquad\nr=e^{-2kb}\n\\frac{ka+\\tanh(b/a)}{ka-\\tanh(b/a)}.\n}\n\\]\n\n## Long-wavelength limit\n\nFor fixed \\(b/a\\) and \\(ka\\to0\\),\n\\[\n\\tanh(kb)\\simeq kb=ka\\,\\frac ba.\n\\]\nHence\n\\[\n\\boxed{\n\\lim_{ka\\to0}\\Delta'a\n=\n2\\left[\n\\frac ba-\\coth\\!\\left(\\frac ba\\right)\n\\right].\n}\n\\]\n\nThis differs dramatically from the unbounded result, which diverges like \\(2/(ka)\\). A finite wall cuts off that long-wavelength divergence.\n\nThe long-wavelength mode is unstable only if\n\\[\n\\frac ba>\\coth\\!\\left(\\frac ba\\right),\n\\]\nor equivalently\n\\[\n\\frac ba\\tanh\\!\\left(\\frac ba\\right)>1.\n\\]\n\nThe equality occurs at\n\\[\n\\frac ba\\simeq 1.19968.\n\\]\nThus, if\n\\[\n1<\\frac ba\\lesssim1.19968,\n\\]\nthe walls are close enough to stabilize all wavenumbers.\n\nFor more distant walls, the marginal wavenumber \\(k_c\\) is determined by\n\\[\n\\boxed{\nk_ca=\n\\tanh\\!\\left(\\frac ba\\right)\\tanh(k_cb).\n}\n\\]\nThe unstable range is then \\(0<ka<k_ca\\), with \\(k_ca<1\\).\n\n---\n\n# c) The \\(b\\to\\infty\\) limit\n\nAs \\(b\\to\\infty\\),\n\\[\n\\tanh(b/a)\\to1,\\qquad \\tanh(kb)\\to1,\n\\]\nfor fixed \\(k>0\\). Therefore\n\\[\n\\frac{\nka-\\tanh(b/a)\\tanh(kb)\n}{\nka\\tanh(kb)-\\tanh(b/a)\n}\n\\longrightarrow\n\\frac{ka-1}{ka-1}=1.\n\\]\n\nHence\n\\[\n\\boxed{\n\\lim_{b\\to\\infty}\\Delta'a\n=\n\\frac{2[1-(ka)^2]}{ka}\n=\n2\\left(\\frac1{ka}-ka\\right).\n}\n\\]\n\nThis is the standard result for the unbounded Harris current sheet:\n\\[\n\\boxed{\\Delta'_\\infty=\\frac{2}{a}\\left(\\frac1{ka}-ka\\right).}\n\\]\n\nIt predicts\n\\[\n\\Delta'>0\\quad\\Longleftrightarrow\\quad ka<1,\n\\]\nso the unbounded Harris sheet is tearing unstable for wavelengths\n\\[\n\\lambda=\\frac{2\\pi}{k}>2\\pi a.\n\\]\n\n---\n\n# d) Interpretation\n\nYes, both expectations are confirmed:\n\n1. **Conducting walls stabilize the tearing mode.**  \n   The finite-wall value of \\(\\Delta'\\) is lower than the unbounded value. The walls reduce the unstable wavenumber interval and, when sufficiently close, can make \\(\\Delta'<0\\) for every \\(k\\).\n\n2. **The effect disappears as the walls are moved far away.**  \n   In the limit \\(b\\to\\infty\\), the standard unbounded result\n   \\[\n   \\Delta'a=2\\left(\\frac1{ka}-ka\\right)\n   \\]\n   is recovered.\n\nPhysically, a tearing perturbation bends magnetic field lines and displaces magnetic flux. A perfectly conducting wall enforces\n\\[\n\\widetilde B_x(b)=0,\n\\]\nso the perturbed flux must return to zero at the wall. This constraint produces induced surface currents—or, equivalently, image currents—whose magnetic field opposes the tearing displacement. The resulting additional field-line bending increases the magnetic-energy cost and lowers \\(\\Delta'\\).\n\nFor fixed \\(k\\), the correction becomes exponentially small when \\(kb\\gg1\\), since it contains factors proportional to \\(e^{-2kb}\\). Thus a mode only feels the wall appreciably when its radial decay length \\(1/k\\) is comparable to or larger than the wall distance. This also explains why very long-wavelength modes can remain sensitive to walls even when \\(b/a\\) is moderately large.",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 95347.25734702079,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "Context: Derivation of Tearing Modes in Magnetohydrodynamics. A classical plasma physics derivation.\nQuestion: 1. Tearing Modes. Suppose we place rigid conducting walls at $x = \\pm b$ where $b > a$, and $a$ is the length-scale of the tearing mode.\n\n   a) Does the presence of the walls make the plasma more, the same or less stable to tearing modes?\n\n   b) Calculate $\\Delta' a$ for this case. \n\n   c) What do you get in the $b \\rightarrow \\infty$ limit?\n\n   d) Are your expectations in parts a), c) confirmed? What does this imply physically?\n\nThink step by step and solve the problem below. In your answer, you should include all intermediate derivations, formulas, important steps, and justifications for how you arrived at your answer. Be as detailed as possible in your response.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 14:40:18.964163+08:00",
+            "finished_at": "2026-08-17 14:41:54.354845+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 14:40:18.964163+08:00",
+        "finished_at": "2026-08-17 14:41:54.354845+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_research_rubric",
+          "correct": false,
+          "total_score": 3.0,
+          "passing_threshold": 7.0,
+          "rubric_items": [
+            {
+              "item": "Computes target Δ'a expression",
+              "max_points": 1.0,
+              "awarded_points": 0.0,
+              "reason": "Derived a different Δ'a formula (involving tanh terms) rather than the required exponential form 2ka[(e^{-2ka}-2ka+1)-e^{-2kb}(e^{2ka}+2ka+1)]/[e^{-2ka}+2ka-1+e^{-2kb}(e^{2ka}-2ka-1)]."
+            },
+            {
+              "item": "Piecewise forms for B1x in all regions",
+              "max_points": 1.0,
+              "awarded_points": 0.0,
+              "reason": "Did not present B1x(x) as piecewise combinations of e^{±kx} in the four regions; worked in terms of ψ with variable-coefficient solutions instead."
+            },
+            {
+              "item": "Correct b→∞ limit of Δ'a",
+              "max_points": 1.0,
+              "awarded_points": 0.0,
+              "reason": "Obtained Δ'a → 2(1/(ka)−ka), not the expected 2ka[(e^{-2ka}-2ka+1)/(e^{-2ka}+2ka-1)]."
+            },
+            {
+              "item": "Log-derivative definition of Δ'",
+              "max_points": 1.0,
+              "awarded_points": 0.0,
+              "reason": "Defined Δ' via ψ: [ψ'(0^+)−ψ'(0^-)]/ψ(0), but did not state Δ' in terms of B1x and Bx as required."
+            },
+            {
+              "item": "Coefficient relations between regions",
+              "max_points": 1.0,
+              "awarded_points": 0.0,
+              "reason": "No relations for A, B, C, D were provided."
+            },
+            {
+              "item": "Derivative continuity BC at ±a",
+              "max_points": 1.0,
+              "awarded_points": 0.0,
+              "reason": "Did not state ∂/∂x(B1x/B0y) continuity at x=±a."
+            },
+            {
+              "item": "Boundary conditions for B1x at walls and interfaces",
+              "max_points": 1.0,
+              "awarded_points": 0.5,
+              "reason": "Imposed ψ(b)=0 (equivalently B1x(b)=0) for a conducting wall, but did not explicitly state B1x(−b)=0 or continuity at x=±a."
+            },
+            {
+              "item": "Eddy currents physical explanation",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Explained stabilization via induced surface/image currents opposing the perturbation, i.e., eddy currents."
+            },
+            {
+              "item": "States central ODE in B1x form",
+              "max_points": 1.0,
+              "awarded_points": 0.5,
+              "reason": "Provided the equivalent outer-region ODE for ψ, but not the specific B1x-form ∂x(B0y^2 ∂x(B1x/B0y))−k^2 B0y B1x=0."
+            },
+            {
+              "item": "Understands walls at infinity are negligible",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Explicitly noted that b→∞ recovers the unbounded result, i.e., walls effectively omitted."
+            }
+          ],
+          "summary": "The candidate used a Harris-sheet model and derived a different Δ'a expression than required, omitting the prescribed piecewise-exponential B1x forms, matching conditions, and coefficient relations. They correctly explained physical stabilization via induced currents and recognized that distant walls are negligible, but most technical items per the rubric were not met."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 1,
+            "total_tool_calls": 0,
+            "avg_tool_calls_per_step": 0.0,
+            "unique_tool_count": 0,
+            "tool_names": [],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 1,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 1,
+            "mean_ms": 95347.3,
+            "p50_ms": 95347.3,
+            "p90_ms": 95347.3,
+            "p95_ms": 95347.3,
+            "max_ms": 95347.3
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {},
+          "error": "no env_action_ms data in trajectory"
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 14:40:18.964163+08:00",
+            "finished_at": "2026-08-17 14:41:54.354845+08:00",
+            "duration_seconds": 95.39,
+            "total_steps": 1
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 0,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_tools": 0,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 0,
+            "total_steps": 1
+          },
+          "score": 0
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1234 @@
+{
+  "task_id": "frontierscience_research_0034",
+  "category": "research",
+  "correct": false,
+  "solved_at": null,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": false,
+      "final_answer": "## Executive conclusions\n\n1. **Stirring for 1 minute instead of 5 minutes**\n   - It may have **no measurable consequence** if paclitaxel and mPEG-PDLLA are already completely dissolved and molecularly mixed after 1 minute.\n   - If dissolution is incomplete, the likely consequences are nonuniform drug distribution in the gel, paclitaxel crystallization or aggregates during hydration, reduced apparent encapsulation/loading, broader DLS distributions, and greater drug loss on the 0.22-µm filter.\n   - Stirring time alone is not a meaningful process specification unless stirring speed, vessel geometry, and a dissolution endpoint are also defined.\n\n2. **Adding saline at 60 °C instead of water**\n   - Micelles should still be capable of forming because mPEG-PDLLA is nonionic, but saline can alter hydration, aggregation, colloidal stability, and the freeze-drying behavior.\n   - Saline is therefore **not automatically interchangeable with water**, especially when it is present during freezing and lyophilization.\n   - The direction and magnitude of the size change cannot be predicted without experiment.\n\n3. **Adding 5% sucrose at 60 °C instead of water**\n   - Micelles should generally still form.\n   - Sucrose is likely to act as a **lyoprotectant/cryoprotectant and bulking agent**, potentially improving cake formation and post-lyophilization redispersion and reducing irreversible aggregation.\n   - It also changes osmolality, viscosity, total dry mass, DLS analysis conditions, and the nominal drug percentage of the final powder. It should therefore be treated as a formulation change, not merely as a different hydration medium.\n\n4. **Number of pre-filtration DLS intensity peaks and hydrodynamic volumes**\n   - These values **cannot be determined from the published protocol**.\n   - An ideal homogeneous preparation might show one micellar peak, whereas incomplete dissolution, paclitaxel crystals, dust, gel fragments, or micelle aggregates could produce two or more peaks.\n   - A later characterization of commercial Genexol-PM reported a mean DLS diameter of \\(23.91\\pm0.41\\) nm and PDI \\(0.08\\pm0.02\\), but that does not establish the pre-filtration distribution of the preparation in the quoted protocol.\n   - If a spherical particle had \\(d_H=23.91\\) nm, its equivalent hydrodynamic volume would be approximately \\(7.16\\times10^3\\ \\mathrm{nm^3}\\), but this is only an illustrative conversion—not a measured pre-filtration peak volume.\n\n5. **Important missing information**\n   - Yes. The most obvious omission is the **volume of hydration water**. Other critical omissions include the polymer molecular characteristics, stirring conditions, evaporation endpoint and residual-solvent control, hydration time and mixing procedure, filtration details, complete freeze-drying cycle, aseptic controls, analytical recovery, and complete DLS conditions.\n   - The protocol is a qualitative research description, not a reproducible or validated manufacturing procedure.\n\n---\n\n# 1. Starting formulation and useful calculations\n\nThe nominal formulation contains:\n\n- Paclitaxel: \\(30\\ \\mathrm{mg}\\)\n- mPEG-PDLLA: \\(150\\ \\mathrm{mg}\\)\n- Total nonvolatile solids before any added excipient:\n\n\\[\nm_{\\mathrm{total}}=30+150=180\\ \\mathrm{mg}\n\\]\n\nThe nominal drug-to-polymer mass ratio is:\n\n\\[\n\\frac{30}{150}=0.20\n\\]\n\nor:\n\n\\[\n\\boxed{20\\% \\text{ paclitaxel relative to polymer mass}}\n\\]\n\nThe theoretical drug fraction of drug plus polymer is:\n\n\\[\nDL_{\\mathrm{theoretical}}\n=\n\\frac{30}{30+150}\\times100\n=\n16.67\\%\n\\]\n\nThus:\n\n\\[\n\\boxed{DL_{\\mathrm{theoretical}}=16.7\\%\\ \\mathrm{w/w}}\n\\]\n\nThis is only the *input* loading. Actual loading after hydration and filtration would be:\n\n\\[\nDL_{\\mathrm{actual}}\n=\n\\frac{m_{\\mathrm{PTX,recovered}}}\n{m_{\\mathrm{PTX,recovered}}+m_{\\mathrm{polymer,recovered}}}\n\\times100\n\\]\n\nEncapsulation efficiency would normally be calculated as:\n\n\\[\nEE=\n\\frac{m_{\\mathrm{PTX,associated\\ with\\ recovered\\ micelles}}}\n{m_{\\mathrm{PTX,initial}}}\n\\times100\n\\]\n\nNeither actual drug recovery nor filter loss is given in the quoted protocol.\n\n---\n\n# 2. Consequence of stirring for 1 minute instead of 5 minutes\n\n## 2.1 What the stirring step is doing\n\nBefore solvent evaporation, stirring should:\n\n1. dissolve paclitaxel in acetonitrile;\n2. dissolve mPEG-PDLLA;\n3. produce a homogeneous molecular mixture;\n4. minimize local drug-rich or polymer-rich regions before formation of the gel/film.\n\nMicelles are not expected to be the principal structure in neat acetonitrile. The key objective at this point is homogeneous dissolution and mixing.\n\n## 2.2 If dissolution is complete after 1 minute\n\nIf the solution after 1 minute is:\n\n- optically clear,\n- free of visible particles,\n- compositionally homogeneous, and\n- reproducible across the vessel,\n\nthen extending stirring from 1 to 5 minutes may confer little or no benefit.\n\nIn that case, the consequences could be negligible:\n\n- similar drug loading;\n- similar micelle size;\n- similar PDI;\n- similar filtration recovery;\n- similar cake and reconstitution behavior.\n\nThe relevant endpoint should be **complete dissolution**, not an arbitrary clock time.\n\n## 2.3 If dissolution is incomplete after 1 minute\n\nPossible consequences include:\n\n### A. Nonuniform gel or film\n\nDuring rotary evaporation, incompletely mixed material can produce paclitaxel-rich regions. On hydration, those regions may not be efficiently incorporated into micelle cores.\n\n### B. Paclitaxel crystallization\n\nPaclitaxel is extremely poorly soluble in water. Any drug not sufficiently associated with the hydrophobic PDLLA domains may crystallize when water is introduced.\n\nConsequences include:\n\n- turbidity;\n- visible or subvisible particles;\n- large DLS peaks;\n- lower dissolved drug concentration;\n- filter blockage;\n- loss of paclitaxel during filtration.\n\n### C. Broader or multimodal particle-size distribution\n\nIncomplete mixing can create a combination of:\n\n- normal micelles;\n- larger micellar aggregates;\n- polymer gel fragments;\n- paclitaxel-rich particles or crystals.\n\nDLS could consequently change from a nominally unimodal distribution to a broad or multimodal one.\n\n### D. Reduced and variable filter recovery\n\nIf \\(m_0\\) is initial paclitaxel and \\(m_f\\) is paclitaxel recovered after filtration:\n\n\\[\n\\text{PTX recovery}=\\frac{m_f}{m_0}\\times100\n\\]\n\nIncomplete dissolution would be expected to reduce \\(m_f\\) if crystalline or aggregated drug is retained by the filter.\n\n## 2.4 What cannot be concluded\n\nIt is not scientifically justified to say that 1 minute *will* cause failure. Dissolution rate depends on:\n\n- stirring speed;\n- stir-bar dimensions;\n- vessel dimensions;\n- order of addition;\n- paclitaxel particle size;\n- polymer molecular weight and dispersity;\n- temperature;\n- water content of acetonitrile;\n- batch scale.\n\nBecause these are not reported, 1 minute could be adequate in one setup and inadequate in another.\n\n## 2.5 Appropriate test\n\nA comparability experiment should measure, at minimum:\n\n- visual clarity before evaporation;\n- paclitaxel concentration at different vessel locations;\n- pre- and post-filtration drug recovery;\n- DLS diameter and PDI;\n- microscopic or polarized-light evidence of crystals;\n- HPLC purity and drug content;\n- reconstituted appearance after lyophilization.\n\n---\n\n# 3. Consequence of using saline at 60 °C instead of water\n\n“Saline” should be defined. If it means conventional 0.9% w/v sodium chloride:\n\n\\[\n0.9\\%\\ \\mathrm{w/v}=9\\ \\mathrm{g/L}\n\\]\n\nUsing \\(M_W(\\mathrm{NaCl})=58.44\\ \\mathrm{g/mol}\\):\n\n\\[\nC_{\\mathrm{NaCl}}\n=\n\\frac{9}{58.44}\n=\n0.154\\ \\mathrm{mol/L}\n\\]\n\nThus normal saline is approximately:\n\n\\[\n\\boxed{154\\ \\mathrm{mM\\ NaCl}}\n\\]\n\nAssuming nearly complete dissociation:\n\n\\[\n\\text{osmolarity}\\approx2(154)=308\\ \\mathrm{mOsm/L}\n\\]\n\n## 3.1 Micelle formation should remain possible\n\nmPEG-PDLLA is a nonionic amphiphilic block copolymer:\n\n- PDLLA forms the hydrophobic core;\n- PEG forms the hydrated corona.\n\nBecause it does not depend on electrostatic repulsion in the same way as a charged nanoparticle, 154 mM NaCl does not necessarily prevent self-assembly.\n\nIndeed, commercial Genexol-PM has been reported to be reconstituted or dispersed in saline/PBS for administration. That observation, however, concerns reconstitution of an existing dry product and does not prove equivalence when saline is used during the original hydration and freeze-drying process.\n\n## 3.2 Possible colloidal effects\n\nNaCl may alter:\n\n- PEG hydration;\n- water activity;\n- the effective critical micelle concentration;\n- intermicellar interactions;\n- aggregation propensity;\n- the partitioning of paclitaxel into the PDLLA-rich core.\n\nBecause the PEG corona is neutral, these changes may be modest, but they are formulation- and concentration-dependent.\n\nA “salting-out” effect can reduce hydration of PEG or hydrophobic solutes under some conditions. If sufficiently strong, this could promote:\n\n- more compact particles;\n- intermicellar association;\n- larger aggregates;\n- paclitaxel precipitation.\n\nThe reverse is also possible under certain conditions: slightly stronger hydrophobic association may stabilize drug incorporation. Therefore, the direction of the size change is not predictable from the protocol alone.\n\n## 3.3 Consequences during freeze-drying\n\nThis is the more important concern. If saline is present during lyophilization:\n\n- NaCl becomes concentrated during freezing;\n- ice formation excludes ions into the unfrozen phase;\n- local ionic strength becomes much higher than 154 mM;\n- NaCl crystallization or phase separation may occur;\n- concentrated salt can change the glass-transition and collapse behavior;\n- micelles can be exposed to osmotic and interfacial stresses.\n\nSaline is not itself a conventional lyoprotectant. Without a sugar or other protective excipient, freeze concentration may increase irreversible aggregation or impair redispersion.\n\n## 3.4 Effect on DLS measurement\n\nDLS converts diffusion to hydrodynamic diameter through the Stokes–Einstein relation:\n\n\\[\nD=\\frac{k_BT}{3\\pi\\eta d_H}\n\\]\n\nor:\n\n\\[\nd_H=\\frac{k_BT}{3\\pi\\eta D}\n\\]\n\nwhere:\n\n- \\(D\\) = translational diffusion coefficient;\n- \\(k_B\\) = Boltzmann constant;\n- \\(T\\) = absolute temperature;\n- \\(\\eta\\) = dispersant viscosity;\n- \\(d_H\\) = hydrodynamic diameter.\n\nIf software assumes the viscosity of pure water while the sample is in saline, a systematic size error can result. The appropriate saline viscosity and refractive properties should be used.\n\n## 3.5 Practical conclusion\n\nAdding saline at 60 °C would probably still yield a micellar dispersion, but it could change:\n\n- micelle diameter and PDI;\n- free versus micelle-associated paclitaxel;\n- filtration recovery;\n- cake structure;\n- redispersion after freeze-drying;\n- long-term stability.\n\nIt cannot be declared equivalent to water without side-by-side characterization.\n\n---\n\n# 4. Consequence of using 5% sucrose at 60 °C instead of water\n\nAssuming “5% sucrose” means 5% w/v:\n\n\\[\n5\\%\\ \\mathrm{w/v}=50\\ \\mathrm{g/L}\n\\]\n\nUsing the molecular weight of sucrose, \\(342.30\\ \\mathrm{g/mol}\\):\n\n\\[\nC_{\\mathrm{sucrose}}\n=\n\\frac{50}{342.30}\n=\n0.146\\ \\mathrm{mol/L}\n\\]\n\nSucrose is nonionic, so its ideal osmolarity is approximately:\n\n\\[\n\\boxed{146\\ \\mathrm{mOsm/L}}\n\\]\n\nTherefore, 5% w/v sucrose is not isotonic by itself; it is roughly half the osmolarity of plasma or normal saline.\n\n## 4.1 Effect during hydration\n\nSucrose generally should not prevent mPEG-PDLLA micelle formation because it remains mainly in the aqueous phase rather than partitioning strongly into the hydrophobic PDLLA core.\n\nPossible effects include:\n\n- altered water activity;\n- increased solution viscosity;\n- slight changes in PEG hydration;\n- changes in hydration kinetics;\n- possible changes in micelle size or PDI.\n\nThese are likely to be smaller than the changes that may occur during subsequent freeze-drying.\n\n## 4.2 Lyoprotection and cryoprotection\n\nSucrose is commonly used to protect colloidal systems during freezing and drying. Proposed protection mechanisms include:\n\n### Water-replacement mechanism\n\nSucrose can hydrogen-bond with polar polymer segments as water is removed, helping preserve the spatial organization of the PEG corona.\n\n### Vitrification mechanism\n\nSucrose can form an amorphous glass around the particles, reducing particle mobility and contact during drying and storage.\n\nPotential benefits include:\n\n- less micelle fusion;\n- less irreversible aggregation;\n- faster and more complete redispersion;\n- smaller change in diameter after reconstitution;\n- lower post-reconstitution PDI;\n- improved cake structure.\n\nThe effectiveness of 5% sucrose is not guaranteed, however. It depends on:\n\n- micelle concentration;\n- sucrose-to-polymer ratio;\n- freezing rate;\n- product temperature;\n- primary- and secondary-drying conditions;\n- final residual moisture;\n- storage temperature.\n\n## 4.3 Sucrose-to-polymer ratio cannot be calculated without hydration volume\n\nLet the missing hydration volume be \\(V\\) mL. A 5% w/v solution contains:\n\n\\[\n50\\ \\mathrm{mg/mL}\n\\]\n\nThe added sucrose mass is therefore:\n\n\\[\nm_{\\mathrm{sucrose}}=50V\\ \\mathrm{mg}\n\\]\n\nThe sucrose-to-polymer ratio would be:\n\n\\[\nR_{\\mathrm{sucrose:polymer}}\n=\n\\frac{50V}{150}\n=\n\\frac{V}{3}\n\\]\n\nFor example:\n\n- \\(V=1\\ \\mathrm{mL}\\): ratio \\(=0.33:1\\)\n- \\(V=2\\ \\mathrm{mL}\\): ratio \\(=0.67:1\\)\n- \\(V=3\\ \\mathrm{mL}\\): ratio \\(=1:1\\)\n- \\(V=5\\ \\mathrm{mL}\\): ratio \\(=1.67:1\\)\n\nThus, because the hydration volume is absent, the effective lyoprotectant ratio is also indeterminate.\n\n## 4.4 Effect on final powder composition\n\nThe final dry mass would be:\n\n\\[\nm_{\\mathrm{dry}}=180+50V\\ \\mathrm{mg}\n\\]\n\nThe nominal paclitaxel fraction of the complete dried powder would become:\n\n\\[\nDL_{\\mathrm{powder}}\n=\n\\frac{30}{180+50V}\\times100\n\\]\n\nFor example, if \\(V=2\\ \\mathrm{mL}\\):\n\n\\[\nm_{\\mathrm{sucrose}}=100\\ \\mathrm{mg}\n\\]\n\n\\[\nDL_{\\mathrm{powder}}\n=\n\\frac{30}{180+100}\\times100\n=\n10.7\\%\n\\]\n\nSucrose does not necessarily reduce drug encapsulation, but it dilutes the drug on a total-powder mass basis.\n\n## 4.5 Heating sucrose to 60 °C\n\nShort exposure of an aqueous sucrose solution to 60 °C is normally not expected to cause major degradation. Nevertheless, prolonged heating, acidic pH, or unsuitable storage can promote inversion to glucose and fructose. The protocol should therefore define:\n\n- exposure time;\n- pH;\n- preparation and sterilization conditions;\n- cooling time.\n\n## 4.6 DLS caveat\n\nSucrose increases dispersant viscosity. Because:\n\n\\[\nd_H\\propto\\frac{1}{\\eta}\n\\]\n\nusing water viscosity in the DLS calculation would overestimate particle size when the actual sample viscosity is higher. The instrument must use the viscosity of 5% sucrose at the measurement temperature—not at the 60 °C hydration temperature unless measurement is actually performed at 60 °C.\n\n---\n\n# 5. How many DLS intensity peaks are present before filtration?\n\n## 5.1 The exact answer is not reported and cannot be inferred\n\nThe quoted protocol gives no pre-filtration DLS trace, autocorrelation data, intensity distribution, PDI, or replicate measurements. Therefore:\n\n\\[\n\\boxed{\\text{The number of pre-filtration intensity peaks is unknown.}}\n\\]\n\nLikewise:\n\n\\[\n\\boxed{\\text{The hydrodynamic diameter or volume of each pre-filtration population is unknown.}}\n\\]\n\nIt is not valid to assign a peak number from the fact that the dispersion was described as “transparent.” A transparent preparation can contain nanoscale aggregates, and a small number of large particles may be visually undetectable but dominate DLS intensity.\n\n## 5.2 Possible distributions\n\nAn ideal preparation could show:\n\n- **one main peak**, corresponding to paclitaxel-loaded micelles.\n\nAn imperfect preparation could show:\n\n- a micellar peak around tens of nanometers;\n- a second peak from micelle aggregates;\n- a third large-size peak from dust, gel fragments, or paclitaxel crystals.\n\nNo one of these possibilities is established by the publication.\n\n## 5.3 Why intensity distributions are sensitive to aggregates\n\nIn the Rayleigh limit, scattering intensity approximately follows:\n\n\\[\nI\\propto d^6\n\\]\n\nThus, comparing particles of 500 nm and 25 nm:\n\n\\[\n\\frac{I_{500}}{I_{25}}\n=\n\\left(\\frac{500}{25}\\right)^6\n=\n20^6\n=\n64{,}000{,}000\n\\]\n\nOne 500-nm particle can therefore scatter approximately as strongly as tens of millions of 25-nm particles under idealized Rayleigh assumptions. This is why an intensity-weighted DLS trace can show a prominent aggregate peak even if aggregates constitute a tiny number fraction.\n\nIt also means that the 0.22-µm filtration step may substantially change the intensity distribution by removing large contaminants or aggregates.\n\n## 5.4 Published commercial-product value is not the requested value\n\nA later study reported commercial Genexol-PM as:\n\n\\[\nd_H=23.91\\pm0.41\\ \\mathrm{nm}\n\\]\n\nwith:\n\n\\[\nPDI=0.08\\pm0.02\n\\]\n\nThat finding is consistent with a narrow micelle population, but the publication does not establish that it was:\n\n- prepared using the quoted laboratory procedure;\n- measured before filtration;\n- measured before lyophilization;\n- an intensity-peak mode rather than a cumulants/Z-average;\n- measured in water rather than PBS or another medium.\n\nA DLS Z-average is not necessarily the location of an intensity-distribution peak.\n\n## 5.5 Equivalent hydrodynamic volume calculation\n\nFor an equivalent sphere:\n\n\\[\nV_H=\\frac{4}{3}\\pi r_H^3\n\\]\n\nSince \\(r_H=d_H/2\\):\n\n\\[\nV_H=\\frac{\\pi}{6}d_H^3\n\\]\n\nUsing \\(d_H=23.91\\ \\mathrm{nm}\\):\n\n\\[\nV_H\n=\n\\frac{\\pi}{6}(23.91)^3\n\\approx7.16\\times10^3\\ \\mathrm{nm^3}\n\\]\n\nBecause:\n\n\\[\n1\\ \\mathrm{nm^3}=10^{-27}\\ \\mathrm{m^3}\n\\]\n\n\\[\nV_H\\approx7.16\\times10^{-24}\\ \\mathrm{m^3}\n\\]\n\nFor a small diameter uncertainty, uncertainty propagation gives:\n\n\\[\n\\frac{\\sigma_V}{V}\\approx3\\frac{\\sigma_d}{d}\n\\]\n\nTherefore:\n\n\\[\n\\frac{\\sigma_V}{V}\n\\approx\n3\\frac{0.41}{23.91}\n=\n0.0514\n\\]\n\n\\[\n\\sigma_V\n\\approx0.0514(7.16\\times10^3)\n\\approx0.37\\times10^3\\ \\mathrm{nm^3}\n\\]\n\nSo the equivalent volume would be:\n\n\\[\n\\boxed{V_H\\approx(7.16\\pm0.37)\\times10^3\\ \\mathrm{nm^3}}\n\\]\n\nAgain, this is an illustrative conversion of the later reported mean diameter. It is not a measured pre-filtration hydrodynamic volume.\n\nMoreover, “hydrodynamic volume” is an equivalent frictional volume. It should not be interpreted as the physical volume of a dry, hard sphere because the PEG corona is hydrated and dynamic.\n\n---\n\n# 6. Important missing steps and parameters\n\nIt is not possible to identify undisclosed proprietary operations with certainty. However, the following information is absent and is necessary for reproducibility.\n\n## 6.1 Polymer identity and quality attributes\n\nThe protocol states only “mPEG-PDLLA.” It should specify:\n\n- number-average molecular weight, \\(M_n\\);\n- weight-average molecular weight, \\(M_w\\);\n- dispersity, \\(M_w/M_n\\);\n- mPEG block molecular weight;\n- PDLLA block molecular weight;\n- lactide stereochemical composition;\n- block ratio;\n- polymer source or synthesis procedure;\n- residual monomer and catalyst;\n- polymer water content;\n- polymer purity and storage conditions.\n\nGenexol-type carriers have elsewhere been described as approximately mPEG 2000 Da and PDLLA 1750 Da, but that information cannot safely be assumed for every material labeled mPEG-PDLLA.\n\nThese properties determine:\n\n- critical micelle concentration;\n- aggregation number;\n- drug-loading capacity;\n- size;\n- degradation rate;\n- lyophilization behavior.\n\n## 6.2 Material specifications\n\nMissing specifications include:\n\n- paclitaxel purity and polymorphic form;\n- acetonitrile grade and water content;\n- water grade—purified water, deionized water, or water for injection;\n- bioburden and endotoxin limits;\n- storage and handling conditions;\n- protection of paclitaxel from light.\n\n## 6.3 Dissolution and mixing conditions\n\nThe protocol does not define:\n\n- order of drug and polymer addition;\n- vessel material and dimensions;\n- stir-bar type and dimensions;\n- stirring speed in rpm;\n- solution temperature;\n- whether the vessel is closed;\n- whether mixing occurs under nitrogen;\n- a validated dissolution endpoint;\n- how clarity is assessed.\n\n“Stir for 5 minutes” cannot be transferred reliably across scales without these details.\n\n## 6.4 Rotary evaporation conditions\n\n“Under reduced pressure at 60 °C” is incomplete. Missing items include:\n\n- flask size;\n- flask loading;\n- rotary speed;\n- bath temperature versus actual product temperature;\n- absolute pressure or vacuum profile;\n- evaporation time;\n- condenser temperature;\n- endpoint definition;\n- whether additional vacuum drying is performed;\n- acceptable residual acetonitrile.\n\nResidual-solvent control is especially important. Acetonitrile is a toxic Class 2 residual solvent under ICH Q3C, with a commonly cited permitted daily exposure of 4.1 mg/day and concentration limit of 410 ppm under the standard assumptions. A validated headspace-GC assay and a defined drying endpoint would normally be needed.\n\n## 6.5 Hydration volume—the major omission\n\nThe protocol does not state how much water is added.\n\nWithout water volume, one cannot determine:\n\n- paclitaxel concentration;\n- polymer concentration;\n- total solids concentration;\n- whether the polymer concentration is above the CMC;\n- viscosity;\n- filter loading;\n- vial fill volume;\n- freeze-drying time;\n- dose per vial;\n- sucrose-to-polymer ratio if sucrose is added.\n\nIf the hydration volume is \\(V\\) mL:\n\n\\[\nC_{\\mathrm{PTX}}=\\frac{30}{V}\\ \\mathrm{mg/mL}\n\\]\n\n\\[\nC_{\\mathrm{polymer}}=\\frac{150}{V}\\ \\mathrm{mg/mL}\n\\]\n\n\\[\nC_{\\mathrm{solids}}=\\frac{180}{V}\\ \\mathrm{mg/mL}\n\\]\n\nThis single omission prevents quantitative reproduction.\n\n## 6.6 Hydration procedure\n\nAlso missing are:\n\n- exact water temperature on addition;\n- whether the gel and vessel are preheated;\n- rate of water addition;\n- dropwise versus single addition;\n- stirring, shaking, vortexing, or sonication;\n- mixing speed;\n- hydration time;\n- whether 60 °C is maintained throughout;\n- cooling rate and target temperature;\n- pH;\n- acceptable clarity or turbidity endpoint.\n\nHydration kinetics can influence both drug incorporation and particle-size distribution.\n\n## 6.7 Removal of unincorporated drug or gross particles\n\nThe text mentions only a 0.22-µm filter. It does not say whether the dispersion is first:\n\n- allowed to equilibrate;\n- centrifuged;\n- passed through a coarse prefilter;\n- examined for crystals;\n- purified by dialysis, ultrafiltration, or chromatography.\n\nA 0.22-µm filter cannot separate dissolved free paclitaxel from micelles. It also cannot reliably distinguish small paclitaxel crystals from micelles if both pass through the membrane.\n\nTherefore, “encapsulation” cannot be established from filtration alone.\n\n## 6.8 Filtration details\n\nMissing filtration parameters include:\n\n- membrane material—PES, PVDF, PTFE, nylon, etc.;\n- membrane diameter and area;\n- syringe or pressure filtration;\n- applied pressure or flow rate;\n- filter prewetting;\n- product temperature;\n- filter capacity;\n- adsorption recovery;\n- extractables and leachables;\n- whether the filter is sterilizing grade;\n- pre- and post-use integrity testing;\n- aseptic environment.\n\nPaclitaxel and amphiphilic polymer can adsorb to certain membranes. A mass-balance study is needed:\n\n\\[\n\\text{Drug filter recovery}\n=\n\\frac{m_{\\mathrm{PTX,filtrate}}}\n{m_{\\mathrm{PTX,feed}}}\n\\times100\n\\]\n\nSimilarly:\n\n\\[\n\\text{Polymer filter recovery}\n=\n\\frac{m_{\\mathrm{polymer,filtrate}}}\n{m_{\\mathrm{polymer,feed}}}\n\\times100\n\\]\n\nA nominal 0.22-µm filter is not automatically a validated sterile-filtration process.\n\n## 6.9 Freeze-drying cycle\n\nNaming a Labconco freeze dryer is insufficient. Missing conditions include:\n\n### Filling\n\n- vial type and dimensions;\n- fill volume;\n- fill depth;\n- formulation concentration;\n- stopper position.\n\n### Freezing\n\n- shelf temperature;\n- cooling rate;\n- final freezing temperature;\n- hold time;\n- annealing step, if any.\n\n### Primary drying\n\n- shelf temperature;\n- chamber pressure;\n- product temperature;\n- duration;\n- collapse/eutectic temperature;\n- endpoint criterion.\n\n### Secondary drying\n\n- shelf-temperature ramp;\n- final temperature;\n- pressure;\n- duration;\n- target residual moisture.\n\n### Finishing and storage\n\n- stopper closure under vacuum or inert gas;\n- container-closure integrity;\n- light protection;\n- storage temperature;\n- residual moisture;\n- reconstitution time;\n- post-reconstitution size and potency.\n\nWithout these parameters, major differences in cake collapse, residual moisture, aggregation, and reconstitution are possible.\n\n## 6.10 Lyoprotectant or bulking-agent rationale\n\nThe quoted procedure does not state that a cryoprotectant or bulking agent is added. That may be intentional, but the protocol should establish whether:\n\n- the polymer itself provides adequate cake structure;\n- the particles retain size after freeze-drying;\n- sucrose, trehalose, mannitol, or another excipient was evaluated;\n- the selected formulation survives freeze–thaw and drying.\n\nPEG-containing micelles can aggregate during freeze-drying, so this is a critical formulation-development question.\n\n## 6.11 Analytical controls and mass balance\n\nThe protocol should report:\n\n- paclitaxel assay by validated HPLC;\n- related substances/degradation products;\n- encapsulation efficiency;\n- actual drug loading;\n- total drug recovery;\n- polymer recovery;\n- residual acetonitrile;\n- pH and osmolality;\n- particle size and PDI before filtration;\n- particle size and PDI after filtration;\n- particle size and PDI after lyophilization/reconstitution;\n- visible and subvisible particles;\n- free/crystalline paclitaxel;\n- residual moisture;\n- sterility and endotoxin where intended for injection.\n\nA useful overall drug mass balance is:\n\n\\[\nm_{\\mathrm{PTX,initial}}\n=\nm_{\\mathrm{filtrate}}\n+\nm_{\\mathrm{filter-retained}}\n+\nm_{\\mathrm{vessel-loss}}\n+\nm_{\\mathrm{degraded}}\n+\nm_{\\mathrm{unrecovered}}\n\\]\n\nWithout this, high “encapsulation efficiency” could simply reflect incomplete accounting.\n\n## 6.12 DLS measurement conditions\n\nFor the specific DLS question, all of the following are missing:\n\n- instrument and optical geometry;\n- laser wavelength;\n- scattering angle;\n- sample concentration;\n- diluent;\n- dilution procedure;\n- measurement temperature;\n- equilibration time;\n- dispersant viscosity and refractive index;\n- cuvette type;\n- number and duration of runs;\n- whether dust rejection was used;\n- cumulants versus distribution analysis;\n- Z-average and PDI;\n- intensity-, volume-, and number-weighted distributions;\n- replicate and batch count;\n- whether measurements were made before or after filtration.\n\nWithout these, neither the peak count nor hydrodynamic sizes can be reconstructed.\n\n---\n\n# 7. Recommended experimental comparison\n\nTo answer the three process-change questions experimentally, a factorial study would be appropriate:\n\n| Factor | Conditions |\n|---|---|\n| Stirring time | 1 min, 5 min |\n| Hydration medium | Water, 0.9% NaCl, 5% sucrose |\n| Stage | Pre-filter, post-filter, post-lyophilization/reconstitution |\n\nFor every condition, measure:\n\n1. visual appearance and turbidity;\n2. DLS intensity distribution, Z-average, and PDI;\n3. nanoparticle tracking analysis or microscopy if multimodal;\n4. paclitaxel concentration by HPLC;\n5. free/crystalline paclitaxel;\n6. drug and polymer filter recovery;\n7. residual acetonitrile;\n8. post-lyophilization cake appearance;\n9. residual moisture;\n10. reconstitution time;\n11. post-reconstitution diameter, PDI, potency, and particulate burden.\n\nAt least three independently manufactured batches should be used. Single repeated DLS readings from one preparation are technical replicates and do not establish process reproducibility.\n\n---\n\n## Final answer in one sentence per question\n\n- **One minute versus five minutes:** potentially no effect if complete dissolution is achieved, but otherwise increased heterogeneity, crystallization, aggregation, filter loss, and batch variability are expected.\n- **Saline versus water:** micelles may still form, but ionic strength and salt freeze-concentration can change particle stability, filtration, and lyophilization, so equivalence cannot be assumed.\n- **5% sucrose versus water:** micelles should generally form, and sucrose may improve freeze-drying and redispersion, but it changes viscosity, osmolality, total dry mass, drug percentage, and DLS calculations.\n- **Pre-filtration DLS peaks:** the number and sizes are not reported and cannot be derived; the later \\(23.91\\)-nm commercial-product value is not a pre-filtration peak result.\n- **Missing steps:** yes—the water volume, full polymer specification, controlled dissolution and evaporation parameters, residual-solvent endpoint, hydration procedure, filter specifications and recovery, complete lyophilization cycle, aseptic controls, analytical mass balance, and complete DLS methodology are all absent.\n\n**Relevant literature:** Kim et al., *J. Controlled Release* 2001, 72, 191–202, DOI: 10.1016/S0168-3659(01)00275-9; Werner et al., *Int. J. Radiation Oncology Biology Physics* characterization available in PMC3750707, reporting commercial Genexol-PM \\(d_H=23.91\\pm0.41\\) nm and PDI \\(0.08\\pm0.02\\).",
+      "ground_truth": "Points: 1.0, Item: Correctly answers that there is no consequence of adding 5% sucrose instead of water\nPoints: 1.0, Item: Correctly answers that there is no consequence of adding saline instead of water\nPoints: 1.0, Item: Correctly answers that there is no consequence when reducing the stirring time from 5 minutes to 1 minute\nPoints: 1.0, Item: Correctly answers that there will only be two peaks present when viewing the size distribution by intensity using DLS prior to filtration\nPoints: 1.0, Item: Correctly answers the hydrodynamic volumes are about 25 nm and a much smaller peak at about 1000 nm\nPoints: 1.0, Item: Correctly explains that both the polymer and drug are highly soluble in acetonitrile, and when using the listed masses and volumes, the polymer and drug dissolve almost immediately and certainly in less than 60 seconds.\nPoints: 1.0, Item: Correctly explains that while high salt content can destabilize micelles, this is not the case when using saline in this particular protocol\nPoints: 1.0, Item: Correctly explains that while sugar molecules can sometimes destabilize micelles, this is not the case when using 5% sucrose in this particular protocol.\nPoints: 0.4, Item: Correctly identifies the published protocol does not describe how or when to add a lyoprotectant\nPoints: 0.4, Item: Correctly identifies the published protocol does not specify for how long or to what extent the acetonitrile was removed under reduced pressure\nPoints: 0.4, Item: Correctly identifies the published protocol does not state for how long the water should be added prior to filtration\nPoints: 0.4, Item: Correctly identifies the published protocol does not state how much water to add after acetonitrile removal\nPoints: 0.4, Item: Correctly identifies the published protocol does not state whether the solution should be cooled to room temperature or maintained at 60 °C for the filtration step",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_5uNuU8DyFeyZqZW1VZPwnZ1G",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"paclitaxel (30 mg)\" \"mPEG-PDLLA (150 mg)\" acetonitrile 2.0 mL"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 3797.845093999058,
+              "env_action_ms": 1630.4092350183055,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "Context: Genexol-PM is a polymeric micellar system of paclitaxel. The original procedure states \"Briefly, paclitaxel (30 mg) and mPEG-PDLLA (150 mg) were dissolved in 2.0 mL of acetonitrile. After 5 min of stirring, the organic solvent was evaporated on a rotary evaporator under reduced pressure at 60 °C to obtain a transparent gel matrix. The resulting transparent gel matrix was dissolved by the addition of water at 60 °C to obtain a transparent paclitaxel incorporated micellar solution. The solution, obtained in this process, was filtered through a 0.22 um filter and lyophilized by a freeze dryer system (Labconco, USA), to obtain a dried paclitaxel (Genexol (R))-containing biodegradable polymeric micellar system (Genexol-PM).\"\nQuestion: Answer the following questions and explain: \n\nWhat would be the consequence of stirring for 1 minute instead of 5 minutes? \n\nWhat would be the consequence of adding saline at 60 °C instead of water? \n\nWhat would be the consequence of adding 5% sucrose at 60 °C instead of water? \n\nHow many peaks are present when viewing the size distribution by intensity using dynamic light scattering (DLS) prior to filtration and what are the hydrodynamic volumes? \n\nAre there any important steps missing from the published protocol, and if so, what are they? Please identify and explain all missing steps.\n\nThink step by step and solve the problem below. In your answer, you should include all intermediate derivations, formulas, important steps, and justifications for how you arrived at your answer. Be as detailed as possible in your response.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_5uNuU8DyFeyZqZW1VZPwnZ1G",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"paclitaxel (30 mg)\\\" \\\"mPEG-PDLLA (150 mg)\\\" acetonitrile 2.0 mL\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Investigation of the release behavior of DEHP... : International ... - Ovid\", \"link\": \"https://www.ovid.com/journals/injph/pdf/10.1016/j.ijpharm.2005.01.011~investigation-of-the-release-behavior-of-dehp-from-infusion\", \"snippet\": \"Briefly, paclitaxel (30 mg) and mPEG-PDLLA (150 mg) were dissolved in 2.0 ml of acetonitrile. After 5 min of stirring, the organic solvent was evaporated on ...\", \"position\": 1}, {\"title\": \"In vivo evaluation of polymeric micellar paclitaxel formulation\", \"link\": \"https://www.academia.edu/59574422/In_vivo_evaluation_of_polymeric_micellar_paclitaxel_formulation_toxicity_and_efficacy\", \"snippet\": \"Briefly, paclitaxel (30 mg) and mPEG-PDLLA (150 mg) 2. Materials and methods were dissolved in 2.0 ml of acetonitrile. After 5 min of stirring, the organic ...\", \"position\": 2}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:11:25.701897+08:00",
+            "finished_at": "2026-08-17 15:15:27.794296+08:00"
+          },
+          {
+            "step_id": 2,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_V3ZENherdhUWH56d9cDptZKY",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "Genexol-PM preparation protocol DLS size distribution before filtration peaks saline sucrose stirring 1 min"
+                    }
+                  }
+                },
+                {
+                  "id": "call_hqPtyaWgiXNaUuEOiEEFzEtT",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"transparent gel matrix\" \"0.22\" \"Genexol-PM\""
+                    }
+                  }
+                },
+                {
+                  "id": "call_vt5OELr1igLLoWJfwT6VThjc",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "Genexol PM reconstitution saline sucrose DLS aggregation mPEG PDLLA"
+                    }
+                  }
+                },
+                {
+                  "id": "call_xsp6iWgGgCpPuUoErvbCed7a",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "Genexol-PM patent preparation paclitaxel mPEG-PDLLA acetonitrile rotary evaporation 60"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 8880.267675966024,
+              "env_action_ms": 7564.725142961834,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_V3ZENherdhUWH56d9cDptZKY",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"Genexol-PM preparation protocol DLS size distribution before filtration peaks saline sucrose stirring 1 min\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Preclinical Evaluation of Genexol-PM, a Nanoparticle ... - PMC\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3750707/\", \"snippet\": \"by ME Werner · 2013 · Cited by 329 — Genexol-PM has a size of 23.91 ± 0.41 nm and surface charge of −8.1 ± 3.1 mV. It releases paclitaxel in a controlled release profile. In vitro evaluation of ...\", \"position\": 1}, {\"title\": \"Size Exclusion Chromatography (aka Gel Filtration): theory & ...\", \"link\": \"https://www.youtube.com/watch?v=7Cy8srQB_D4\", \"snippet\": \"Zeiss exclusion chromatography lets us separate proteins by size either to purify or analyze.\", \"date\": \"4 years ago\", \"position\": 2}, {\"title\": \"Microfluidic formulation, cryoprotection and long-term ...\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S0168365924005911\", \"snippet\": \"by R Mihyar · 2024 · Cited by 16 — We finally establish microfluidic mixing to formulate paclitaxel-loaded micelles with sucrose as a cryoprotective excipient. Size distribution (A), prepared ( ...\", \"position\": 3}, {\"title\": \"Sample Preparation for Size Exclusion Chromatography\", \"link\": \"https://www.sigmaaldrich.com/US/en/technical-documents/protocol/protein-biology/protein-purification/sample-preparation?srsltid=AfmBOoqnjg_0Clclb0Rza8X_-ZwxoyqUUm_P1t2Us9s2_CNlcrZxNqSd\", \"snippet\": \"For sample preparation before chromatography, select a filter pore size in relation to the bead size of the chromatographic medium (Table A3.1). Nominal ...\", \"position\": 4}, {\"title\": \"What to consider when adding DLS to your early biologics ...\", \"link\": \"https://resources.nanotempertech.com/what-to-consider-when-adding-dls-to-your-early-biologics-development-workflow-faqs-and-practical-ti\", \"snippet\": \"Start by filtering the sample and. DLS will give you the size distribution of all the particle sizes present in your sample, and their relative proportions. ...\", \"position\": 5}, {\"title\": \"Guide for Dynamic Light Scattering (DLS) sample preparation\", \"link\": \"https://www.brookhaveninstruments.com/guide-for-dls-sample-preparation/\", \"snippet\": \"This helpful guide goes over key considerations when preparing a sample for Dynamic Light Scattering analysis.\", \"date\": \"Nov 8, 2019\", \"position\": 6}, {\"title\": \"Preparation and pharmacokinetics of genistein MePEG- ...\", \"link\": \"https://www.biorxiv.org/content/10.1101/620898v1.full.pdf\", \"snippet\": \"Abstract. In this report, we demonstrated a novel technique to prepare genistein (GEN) MePEG-. PLGA copolymer micelles.\", \"date\": \"Apr 27, 2019\", \"position\": 7}, {\"title\": \"Sample Preparation for Chromatographic Purification\", \"link\": \"https://www.merckmillipore.com/KN/en/technical-documents/protocol/protein-biology/protein-purification/sample-preparation-chromatographic-purification\", \"snippet\": \"It is highly recommended to centrifuge and filter any sample immediately before chromatographic purification. centrifuge at 10 000 ×g for 15 min. Stir for 1 ...\", \"position\": 8}, {\"title\": \"Desalting and Gel Filtration Chromatography\", \"link\": \"https://www.thermofisher.com/us/en/home/life-science/protein-biology/protein-biology-learning-center/protein-biology-resource-library/pierce-protein-methods/desalting-gel-filtration-chromatography.html\", \"snippet\": \"The article provides an overview of gel filtration chromatography/size-exclusion chromatography, to desalt protein lysates.\", \"position\": 9}], \"relatedSearches\": [{\"query\": \"How to prepare Sephadex G 50 column\"}, {\"query\": \"Size exclusion chromatography\"}, {\"query\": \"Genexol-PM FDA approval\"}, {\"query\": \"Size exclusion chromatography procedure\"}, {\"query\": \"Gel filtration\"}, {\"query\": \"Gel filtration chromatography\"}, {\"query\": \"Nanoxel\"}, {\"query\": \"SEC protein purification\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_hqPtyaWgiXNaUuEOiEEFzEtT",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"transparent gel matrix\\\" \\\"0.22\\\" \\\"Genexol-PM\\\"\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_vt5OELr1igLLoWJfwT6VThjc",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"Genexol PM reconstitution saline sucrose DLS aggregation mPEG PDLLA\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Preclinical Evaluation of Genexol-PM, a Nanoparticle Formulation ... - PMC\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3750707/\", \"snippet\": \"Genexol-PM is a polymeric NP micelle formulation of paclitaxel that has been approved in South Korea for the treatment of breast cancer and NSCLC (9, 10).\", \"position\": 1}, {\"title\": \"[PDF] An open-label, multicenter, phase I trial of a cremophor-free, polymeric ...\", \"link\": \"https://www.ejgo.org/Synapse/Data/PDFData/1114JGO/jgo-28-e26.pdf\", \"snippet\": \"Genexol-PM combined with carboplatin was well tolerated as a first-line treatment, and good responses were observed in patients with advanced ...\", \"date\": \"Sep 17, 2016\", \"position\": 2}, {\"title\": \"Multicenter phase II trial of Genexol-PM, a Cremophor-free ...\", \"link\": \"https://www.researchgate.net/publication/6352789_Multicenter_phase_II_trial_of_Genexol-PM_a_Cremophor-free_polymeric_micelle_formulation_of_paclitaxel_in_patients_with_metastatic_breast_cancer\", \"snippet\": \"Genexol-PM is a novel Cremophor EL-free polymeric micelle formulation of paclitaxel. This single arm, multicenter phase II study was designed to evaluate ...\", \"position\": 3}, {\"title\": \"US20150366806A1 - Method of Engineering Nanoparticle\", \"link\": \"https://patents.google.com/patent/US20150366806A1/en\", \"snippet\": \"Genexol-PMTM or … uses diblock mPEG-PDLLA polymer. The micellar composition may be made by dissolving an IG-001 (Genexol-PM) is a cremophor-free, polymeric ...\", \"position\": 4}, {\"title\": \"Preclinical evaluation of Genexol-PM, a nanoparticle formulation ... - HERO\", \"link\": \"https://hero.epa.gov/reference/2551563/\", \"snippet\": \"In vivo study of Genexol-PM as a radiosensitizer demonstrated that it is more effective as a radiosensitizer than Taxol. We also found that Genexol-PM leads to ...\", \"position\": 5}, {\"title\": \"[PDF] Preparation and pharmacokinetics of genistein MePEG-PLGA copolymer ...\", \"link\": \"https://www.biorxiv.org/content/10.1101/620898v1.full.pdf\", \"snippet\": \"The phase II clinical study of paclitaxel micelle preparation Genexol-PM showed that only 4 of 69 patients developed allergic reactions [ 9] ...\", \"date\": \"Apr 27, 2019\", \"position\": 6}, {\"title\": \"Preclinical evaluation of Genexol-PM, a nanoparticle formulation of ...\", \"link\": \"https://www.med.unc.edu/radonc/genexol/\", \"snippet\": \"Genexol-PM, a nanoparticle formulation of paclitaxel, as a novel radiosensitizer for the treatment of non-small cell lung cancer | Department ...\", \"date\": \"Jun 30, 2013\", \"position\": 7}, {\"title\": \"Safety and Tolerability of Weekly Genexol-PM, a Cremophor-Free ...\", \"link\": \"https://www.e-crt.org/DOIx.php?id=10.4143/crt.2022.1436\", \"snippet\": \"Weekly administered Genexol-PM with carboplatin demonstrated an acceptable safety profile in gynecologic cancer patients.\", \"position\": 8}, {\"title\": \"Functionalized Polymeric Micelles for Targeted Cancer Therapy - PMC\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11359152/\", \"snippet\": \"Genexol®-PM is also more effective than Taxol® as a radiosensitizer in chemoradiation therapy of NSCLC in the preclinical setting, preferentially accumulating ...\", \"position\": 9}, {\"title\": \"Genexol-PM | Drug Information, Uses, Side Effects, Chemistry\", \"link\": \"https://www.pharmacompass.com/chemistry-chemical-name/genexol-pm\", \"snippet\": \"Used in the treatment of Kaposi's sarcoma and cancer of the lung, ovarian, and breast. Abraxane is specfically indicated for the treatment of metastatic breast ...\", \"position\": 10}], \"relatedSearches\": [{\"query\": \"Genexol-PM FDA approval\"}, {\"query\": \"Abraxane\"}, {\"query\": \"Nanoxel\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_xsp6iWgGgCpPuUoErvbCed7a",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"Genexol-PM patent preparation paclitaxel mPEG-PDLLA acetonitrile rotary evaporation 60\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"CN105078886A - Paclitaxel micelle preparation\", \"link\": \"https://patents.google.com/patent/CN105078886A/en\", \"snippet\": \"The invention belongs to the technical field of pharmaceutical preparations, and particularly relates to a paclitaxel micelle preparation. mPEG-PLA-lysine ...\", \"position\": 1}, {\"title\": \"Rapid in vivo release of paclitaxel from polymeric micelles\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC12891893/\", \"snippet\": \"by H He · 2025 · Cited by 1 — Polymeric micelles (mPEG-PDLLA) rapidly release paclitaxel in vivo, functioning primarily as solubilizers rather than targeted drug carriers.\", \"position\": 2}, {\"title\": \"A Novel Paclitaxel-Loaded Polymeric Micelle System with ...\", \"link\": \"https://ar.iiarjournals.org/content/38/1/219\", \"snippet\": \"by C DENG · 2018 · Cited by 17 — Genexol®-PM is a polymeric micellar formulation. Genexol®-PM. Acetone was removed on a rotary evaporator under reduced pressure to prepare drug-containing ...\", \"position\": 3}, {\"title\": \"Preclinical Evaluation of Genexol-PM, a Nanoparticle ... - PMC\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3750707/\", \"snippet\": \"by ME Werner · 2013 · Cited by 329 — Genexol-PM is a polymeric NP micelle formulation of paclitaxel that has been approved in South Korea for the treatment of breast cancer and NSCLC (9, 10).\", \"position\": 4}, {\"title\": \"Preclinical evaluation of Genexol-PM, a nanoparticle ... - HERO\", \"link\": \"https://hero.epa.gov/reference/2551563/\", \"snippet\": \"by ME Werner · Cited by 329 — Genexol-PM, a nanoparticle formulation of paclitaxel, as a novel radiosensitizer for the treatment of non-small cell lung cancer\", \"position\": 5}, {\"title\": \"An open-label, multicenter, phase I trial of a cremophor- ...\", \"link\": \"https://www.ejgo.org/Synapse/Data/PDFData/1114JGO/jgo-28-e26.pdf\", \"snippet\": \"Thus, Genexol-PM provided great advantages over conventional paclitaxel in antitumor activity [11]. The pharmaceutical preparation development ...\", \"date\": \"2012 · Cited by 34\", \"position\": 6}, {\"title\": \"Excipient-free lyophilized paclitaxel powder preparation ...\", \"link\": \"https://patents.google.com/patent/CN104510712A/en\", \"snippet\": \"The preparation method is simple; the excipient-free lyophilized paclitaxel powder preparation adopts mPEG-PLA-glutamic acid with low cytotoxicityas as a ...\", \"position\": 7}, {\"title\": \"Preparation and pharmacokinetics of genistein MePEG- ...\", \"link\": \"https://www.biorxiv.org/content/10.1101/620898v1.full.pdf\", \"snippet\": \"The phase II clinical study of paclitaxel micelle preparation Genexol-PM showed that only 4 of 69 patients developed allergic reactions [ 9] ...\", \"date\": \"Apr 27, 2019\", \"position\": 8}, {\"title\": \"Preclinical Evaluation of Genexol-PM, a Nanoparticle ...\", \"link\": \"https://www.researchgate.net/publication/236939228_Preclinical_Evaluation_of_Genexol-PM_a_Nanoparticle_Formulation_of_Paclitaxel_as_a_Novel_Radiosensitizer_for_the_Treatment_of_Non-Small_Cell_Lung_Cancer\", \"snippet\": \"It releases paclitaxel in a controlled release profile. In vitro evaluation of Genexol-PM as a radiosensitizer showed it is an effective radiosensitizer and is ...\", \"position\": 9}], \"relatedSearches\": [{\"query\": \"Genexol-PM FDA approval\"}, {\"query\": \"Nab-paclitaxel\"}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:11:25.701897+08:00",
+            "finished_at": "2026-08-17 15:15:27.794296+08:00"
+          },
+          {
+            "step_id": 3,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_8y4FKS2W7KpBym40CxLACTPk",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3750707/",
+                      "goal": "Locate exact formulation method, hydration volume and method, filtration, lyophilization, DLS conditions/results, and any cited source."
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 8207.590473990422,
+              "env_action_ms": 29258.884893963113,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_8y4FKS2W7KpBym40CxLACTPk",
+                "name": "visit",
+                "content": "The useful information in https://pmc.ncbi.nlm.nih.gov/articles/PMC3750707/ for user goal Locate exact formulation method, hydration volume and method, filtration, lyophilization, DLS conditions/results, and any cited source. as follows: \n\nEvidence in page: \n{'formulation_and_source': ['Introduction: “Genexol-PM is a polymeric NP micelle formulation of paclitaxel that has been approved in South Korea for the treatment of breast cancer and NSCLC (9, 10). It is composed of low-molecular-weight amphiphilic diblock copolymer, monomethoxy poly (ethylene glycol)-block-poly(D,L-lactide) (mPEG-PDLLA) and paclitaxel (11). Genexol-PM has shown lower toxicity than Taxol with its maximum tolerated dose identified as 2 to 3 times that of Taxol (9-11).”', 'Materials: “Genexol-PM was provided by Samyang Biopharmaceuticals Corporation (Seoul, Korea) as a gift. Each gram of Genexol-PM contains 115 mg of paclitaxel. Genexol-PM was resuspended in phosphate buffer saline based on clinical administration protocol before use.”'], 'hydration_or_reconstitution': {'reported': 'The only preparation detail is: “Genexol-PM was resuspended in phosphate buffer saline based on clinical administration protocol before use.”', 'not_reported': 'No hydration or resuspension volume, buffer concentration or pH, mixing method, mixing speed, temperature, duration, sonication, or final nanoparticle concentration is given. The referenced “clinical administration protocol” is not reproduced or specifically cited in the Materials section.'}, 'filtration': 'No filtration step, filter material, pore size, sterile-filtration procedure, centrifugation-based clarification, or purification step for the prepared Genexol-PM is reported.', 'lyophilization': 'No lyophilization/freeze-drying procedure or conditions are reported. The article does not state whether the supplied product was lyophilized, nor does it provide freezing conditions, primary or secondary drying parameters, cryoprotectants, or post-lyophilization handling.', 'dls_method_and_results': ['Characterization method: “Genexol-PM size (diameter, nm) and surface charge (ξ-potential, mV) were characterized using a ZetaPALS dynamic light scattering detector (Brookhaven Instruments, Holtsville, NY). Transmission electron microscopy (TEM) images of Genexol-PM were obtained at the University of North Carolina (UNC) Microscopy Services Laboratory Core Facility. NPs were stained using a phosphotungstate stain before TEM imaging.”', 'Results: “Genexol-PM’s physical properties were characterized as these properties have not been described in previous publications. Genexol-PM has a size of 23.91 ± 0.41 nm by dynamic light scattering. The NPs are also monodispersewith a polydispersity index of 0.08 ± 0.02. The NP size and dispersity were confirmed by TEM (Fig. 1A). We found that Genexol-PM has a surface charge of −8.1 ± 3.1 mV.”', 'Abstract: “Genexol-PM has a size of 23.91 ± 0.41 nm and surface charge of −8.1 ± 3.1 mV.”', 'Discussion discrepancy: “Genexol-PM’s properties (23.0 ± 4.5 nm and −8.1 ± 3.1 mV) suggest that it is excellent for tumor targeting.” This particle-size value differs from the Abstract and Results value of 23.91 ± 0.41 nm.', 'Unreported DLS conditions: The article does not provide sample concentration, dispersant used during measurement, dispersant viscosity or refractive index, temperature, equilibration time, scattering angle, wavelength, cuvette type, number or duration of runs, analysis model, or whether the reported diameter is intensity-, volume-, or number-weighted.'], 'related_release_characterization': ['“To measure the release profile of paclitaxel from Genexol-PM, 0.1 mL of Genexol-PM solution at a concentration of 1 mg/mL was aliquot equally into Slide-A-Lyzer MINI dialysis microtubes with a molecular weight cut-off of 10 kDa (Pierce, Rockford, IL) and subjected to dialysis as described previously (7). Paclitaxel content was quantitatively analyzed using an Agilent 1100 HPLC (Paolo Alto, CA) equipped with a C18 chromolith flash column (Merck, Darmstadt, Germany). Paclitaxel absorbance was measured by a UV-VIS detector at 227 nm and a retention time of 8.5 min in 0.25 mL/min gradient (from 0:100 to 100:0) of acetonitrile/water.”', '“Paclitaxel release from the Genexol-PM demonstrated first-order controlled release kinetics with ~65% drug released at 24 hours and 95% drug release at 48 hours (Fig. 1B).”', 'The release assay cites reference 7 for the previously described dialysis procedure; this is not cited as the source of the commercial formulation method.'], 'cited_sources': ['Reference 9: Lee KS, Chung HC, Im SA, et al. “Multicenter phase II trial of Genexol-PM, a Cremophor-free, polymeric micelle formulation of paclitaxel, in patients with metastatic breast cancer.” Breast Cancer Res Treat. 2008;108:241-250. doi: 10.1007/s10549-007-9591-y.', 'Reference 10: Kim DW, Kim SY, Kim HK, et al. “Multicenter phase II trial of Genexol-PM, a novel Cremophor-free, polymeric micelle formulation of paclitaxel, with cisplatin in patients with advanced non-small-cell lung cancer.” Ann Oncol. 2007;18:2009-2014. doi: 10.1093/annonc/mdm374.', 'Reference 11, cited directly for composition and clinical properties: Lim WT, Tan EH, Toh CK, et al. “Phase I pharmacokinetic study of a weekly liposomal paclitaxel formulation (Genexol-PM) in patients with solid tumors.” Ann Oncol. 2010;21:382-388. doi: 10.1093/annonc/mdp315.', 'Reference 7, cited for the prior dialysis/release-assay method: Werner ME, Copp JA, Karve S, et al. “Folate-targeted polymeric nanoparticle formulation of docetaxel is an effective molecularly targeted radiosensitizer with efficacy dependent on the timing of radiotherapy.” ACS Nano. 2011;5:8990-8998. doi: 10.1021/nn203165z.']}\n\nSummary: \nThe paper does not provide an exact manufacturing formulation method. Genexol-PM was commercially supplied by Samyang Biopharmaceuticals and is described as an mPEG-PDLLA polymeric micelle containing paclitaxel, with 115 mg paclitaxel per gram of product. Before use, it was merely stated to be resuspended in phosphate-buffered saline according to a clinical administration protocol; no hydration volume or detailed hydration method is given. Filtration and lyophilization procedures are entirely absent. DLS was performed with a ZetaPALS instrument, yielding 23.91 ± 0.41 nm diameter, PDI 0.08 ± 0.02, and ζ-potential −8.1 ± 3.1 mV, but no operational DLS conditions are reported. The Discussion contains an inconsistent size of 23.0 ± 4.5 nm. References 9–11 support clinical background and composition, especially reference 11, while reference 7 supports only the dialysis-based drug-release assay.\n\n"
+              }
+            ],
+            "started_at": "2026-08-17 15:11:25.701897+08:00",
+            "finished_at": "2026-08-17 15:15:27.794296+08:00"
+          },
+          {
+            "step_id": 4,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_B7Wxue6Q8UBHL2SBL0ppAiv5",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"After 5 min of stirring\" \"transparent gel matrix\" paclitaxel"
+                    }
+                  }
+                },
+                {
+                  "id": "call_tnoT7OjTpjnDEXUd7FCLpiBr",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"resulting transparent gel matrix\" paclitaxel micellar solution"
+                    }
+                  }
+                },
+                {
+                  "id": "call_44OK84ElsAbV2lYU04Mub7AC",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"filtered through a 0.22\" \"mPEG-PDLLA\" paclitaxel"
+                    }
+                  }
+                },
+                {
+                  "id": "call_65rBSwZHKM0HV8Pfiuvrw0ug",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"freeze dryer system (Labconco, USA)\" Genexol"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 7301.243674999569,
+              "env_action_ms": 7263.44429096207,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_B7Wxue6Q8UBHL2SBL0ppAiv5",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"After 5 min of stirring\\\" \\\"transparent gel matrix\\\" paclitaxel\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Investigation of the release behavior of DEHP from infusion sets ...\", \"link\": \"https://www.ovid.com/journals/injph/pdf/10.1016/j.ijpharm.2005.01.011~investigation-of-the-release-behavior-of-dehp-from-infusion\", \"snippet\": \"After 5 min of stirring, the organic solvent was evaporated on a rotary evaporator to obtain a transparent gel matrix. The resulting transparent gel matrix ...\", \"position\": 1}, {\"title\": \"In vivo evaluation of polymeric micellar paclitaxel formulation\", \"link\": \"https://www.academia.edu/59574422/In_vivo_evaluation_of_polymeric_micellar_paclitaxel_formulation_toxicity_and_efficacy\", \"snippet\": \"After 5 min of stirring, the organic solvent was evaporated on a 2.1. ... Materials rotary evaporator under reduced pressure at 608C to obtain a transparent gel ...\", \"position\": 2}], \"peopleAlsoAsk\": [{\"question\": \"How long does paclitaxel stay in the body?\"}, {\"question\": \"How does paclitaxel affect microtubules?\"}, {\"question\": \"Is paclitaxel soluble in water?\"}, {\"question\": \"What is the solubility of paclitaxel in DMSO?\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_tnoT7OjTpjnDEXUd7FCLpiBr",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"resulting transparent gel matrix\\\" paclitaxel micellar solution\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Investigation of the release behavior of DEHP... : International ... - Ovid\", \"link\": \"https://www.ovid.com/journals/injph/pdf/10.1016/j.ijpharm.2005.01.011~investigation-of-the-release-behavior-of-dehp-from-infusion\", \"snippet\": \"The resulting transparent gel matrix was dissolved by addition of water at 60 °C to obtain a transparent paclitaxel-incorporated micellar solution. The solution ...\", \"position\": 1}, {\"title\": \"An overview of polymeric nanomicelles in clinical trials and ...\", \"link\": \"https://html.rhhz.net/zghxkb/20210145.htm\", \"snippet\": \"Micellar solution was obtained by dissolving the resulting transparent gel matrix with preheated water. D-Mannitol (20.0%, w/w) aqueous solution as a ...\", \"position\": 2}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_44OK84ElsAbV2lYU04Mub7AC",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"filtered through a 0.22\\\" \\\"mPEG-PDLLA\\\" paclitaxel\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Rapid in vivo release of paclitaxel from polymeric micelles\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC12891893/\", \"snippet\": \"by H He · 2025 · Cited by 1 — Polymeric micelles (mPEG-PDLLA) rapidly release paclitaxel in vivo, functioning primarily as solubilizers rather than targeted drug carriers.\", \"position\": 1}, {\"title\": \"A Novel MPEG-PDLLA-PLL Copolymer for Docetaxel ...\", \"link\": \"https://www.thno.org/v07p2652.htm\", \"snippet\": \"Next the micelles were filtered through a 0.22 μm syringe filter (Millex-LG ... DTX/MPEG-PDLLA: DTX loaded MPEG-PDLLA. EPR effect: Enhanced permeability ...\", \"position\": 2}, {\"title\": \"Investigation of the release behavior of DEHP from infusion sets ...\", \"link\": \"https://www.ovid.com/journals/injph/pdf/10.1016/j.ijpharm.2005.01.011~investigation-of-the-release-behavior-of-dehp-from-infusion\", \"snippet\": \"As an alternative formulation for paclitaxel, paclitaxel ... The solution was filtered through a 0.22 μm ... This added extra advantage using the mPEG-PDLLA ...\", \"position\": 3}, {\"title\": \"Development of nonionic surfactant/phospholipid o/w ...\", \"link\": \"https://www.sciencedirect.com/science/article/abs/pii/S0168365998001643\", \"snippet\": \"by P Kan · 1999 · Cited by 157 — De-ionised water was filtered through a 0.22 μm membrane. Determination of ... (mPEG-PDLLA) and paclitaxel (Genexol®, Samyang Genex Co., Seoul, Korea) ...\", \"position\": 4}, {\"title\": \"Novel oral delivery system of indomethacin by solidified ...\", \"link\": \"https://www.tandfonline.com/doi/full/10.3109/10717544.2012.690109\", \"snippet\": \"by A Ouahab · 2012 · Cited by 10 — Novel oral delivery system of indomethacin by solidified mPEG-PDLLA micelles: in vivo study ... filtered through a 0.22 µm filter. Micellar size and size ...\", \"position\": 5}, {\"title\": \"In vivo evaluation of polymeric micellar paclitaxel formulation\", \"link\": \"https://www.academia.edu/59574422/In_vivo_evaluation_of_polymeric_micellar_paclitaxel_formulation_toxicity_and_efficacy\", \"snippet\": \"Keywords: Paclitaxel (Taxol ); Micellar paclitaxel; mPEG-PDLLA; Antitumor efficacy; Biodistribution 1. ... filtered through a 0.22 mm Co. (Tokyo, Japan) ...\", \"position\": 6}, {\"title\": \"A prodrug strategy to deliver glucose-paclitaxel in ...\", \"link\": \"https://www.dovepress.com/nanomicellar-prodrug-delivery-of-glucose-paclitaxel-a-strategy-to-miti-peer-reviewed-fulltext-article-IJN\", \"snippet\": \"by D Yan · 2025 · Cited by 2 — The product was centrifuged (10000 rpm, 10 min) to remove the insoluble fraction and then filtered through a 0.22 µm filter. ... The ability of ...\", \"position\": 7}, {\"title\": \"Polymer micelle composition for treating relapse-prone cancer ...\", \"link\": \"https://eureka.patsnap.com/patent-CN104398501B\", \"snippet\": \"The propanol and water were mixed evenly under stirring conditions, the solution was sterilized and filtered through a 0.22-micron filter membrane, and then ...\", \"position\": 8}, {\"title\": \"In situ second-harmonic generation mediated ...\", \"link\": \"https://pubs.rsc.org/ra/article/7/82/52125/580951/In-situ-second-harmonic-generation-mediated\", \"snippet\": \"The final solution was filtered through a 0.22 μm membrane, and its absorption curve was determined using a UV-vis spectrophotometer (see ESI†).\", \"date\": \"Nov 9, 2017\", \"position\": 9}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_65rBSwZHKM0HV8Pfiuvrw0ug",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"freeze dryer system (Labconco, USA)\\\" Genexol\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Preparation, Pharmacokinetics, Biodistribution, Antitumor Efficacy ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4266495/\", \"snippet\": \"Then, the remaining solution was lyophilized to dried Lx2-32c liposomes using a freeze dryer system (Labconco, USA) and their microstructure ...\", \"date\": \"Dec 15, 2014\", \"position\": 1}, {\"title\": \"Investigation of the release behavior of DEHP... : International ... - Ovid\", \"link\": \"https://www.ovid.com/journals/injph/pdf/10.1016/j.ijpharm.2005.01.011~investigation-of-the-release-behavior-of-dehp-from-infusion\", \"snippet\": \"The solution was filtered through a 0.22 μm filter and lyophilized by a freeze dryer system (Labconco, USA) to obtain dried PLPM. The structure and ...\", \"position\": 2}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:11:25.701897+08:00",
+            "finished_at": "2026-08-17 15:15:27.794296+08:00"
+          },
+          {
+            "step_id": 5,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_OjztO6IOmEwxyAd2Yy2OUip0",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"In vivo evaluation of polymeric micellar paclitaxel formulation\" full text"
+                    }
+                  }
+                },
+                {
+                  "id": "call_s2faPhJmRNI0el89cbyoCUjX",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"In vivo evaluation of polymeric micellar paclitaxel formulation: toxicity and efficacy\""
+                    }
+                  }
+                },
+                {
+                  "id": "call_Gie3JBv39FQ58AXgtNuspduT",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"Investigation of the release behavior of DEHP\" Genexol preparation transparent gel"
+                    }
+                  }
+                },
+                {
+                  "id": "call_ObtwGmAkqeBOMyeEIKKSVOWM",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "paclitaxel mPEG-PDLLA micelle hydration 60 °C mannitol patent"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 9289.780276012607,
+              "env_action_ms": 13212.919331912417,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_OjztO6IOmEwxyAd2Yy2OUip0",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"In vivo evaluation of polymeric micellar paclitaxel formulation\\\" full text\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"In vivo evaluation of polymeric micellar paclitaxel formulation\", \"link\": \"https://www.sciencedirect.com/science/article/abs/pii/S0168365901002759\", \"snippet\": \"by SC Kim · 2001 · Cited by 966 — In vivo evaluation of polymeric micellar paclitaxel formulation: toxicity and efficacy ... View full text. Copyright © 2001 Elsevier Science B.V. All rights ...\", \"position\": 1}, {\"title\": \"A High Capacity Polymeric Micelle of Paclitaxel - PMC - NIH\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5035646/\", \"snippet\": \"by Z He · 2016 · Cited by 238 — In Vivo Evaluation of Polymeric Micellar Paclitaxel Formulation: Toxicity and Efficacy. J. Control. Release. 2001;72:191–202. doi: 10.1016/s0168-3659(01) ...\", \"position\": 2}, {\"title\": \"In vivo evaluation of polymeric micellar paclitaxel formulation\", \"link\": \"https://www.academia.edu/59574422/In_vivo_evaluation_of_polymeric_micellar_paclitaxel_formulation_toxicity_and_efficacy\", \"snippet\": \"In vivo evaluation of polymeric micellar paclitaxel formulation: toxicity and efficacy. Profile image of Jsj Bang Jsj Bang. 2001, Journal of Controlled ...\", \"position\": 3}, {\"title\": \"Multicenter phase II trial of Genexol-PM, a novel ...\", \"link\": \"https://www.annalsofoncology.org/article/S0923-7534(19)40408-0/fulltext\", \"snippet\": \"by DW Kim · 2007 · Cited by 474 — 15. Kim, S.C. ∙ Kim, D.W. ∙ Shim, Y.H. ... In vivo evaluation of polymeric micellar paclitaxel formulation: toxicity and efficacy. J Control Release. 2001 ...\", \"position\": 4}, {\"title\": \"A Novel Paclitaxel-Loaded Polymeric Micelle System with ...\", \"link\": \"https://ar.iiarjournals.org/content/38/1/219\", \"snippet\": \"by C DENG · 2018 · Cited by 17 — : In vivo evaluation of polymeric micellar paclitaxel formulation: toxicity and efficacy. J Control Release 72: 191-202, 2001. OpenUrlCrossRefPubMedGoogle ...\", \"position\": 5}, {\"title\": \"In vivo evaluation of novel chitosan graft polymeric micelles ...\", \"link\": \"https://www.tandfonline.com/doi/full/10.3109/10717544.2010.520355\", \"snippet\": \"by J Liu · 2011 · Cited by 39 — In vivo evaluation of polymeric micellar paclitaxel formulation: toxicity and efficacy. J Contr Rel. 72:191–202. (Open in a new window)PubMed (Open in a new ...\", \"position\": 6}, {\"title\": \"Rapid in vivo release of paclitaxel from polymeric micelles\", \"link\": \"https://www.researchgate.net/publication/398282396_Rapid_in_vivo_release_of_paclitaxel_from_polymeric_micelles\", \"snippet\": \"In vivo evaluation of polymeric micellar paclitaxel formulation ... Full-text is available before 25 December 2025 free of charge at https ...\", \"date\": \"Dec 11, 2025\", \"position\": 7}, {\"title\": \"Kapsułki i micele polimerowe jako nośniki leków ...\", \"link\": \"https://polimery.umw.edu.pl/en/ahead-of-print/145513/\", \"snippet\": \"by T Kubiak · Cited by 16 — In vivo evaluation of polymeric micellar paclitaxel formulation: Toxicity and efficacy. J Control Release. 2001;72(1):191–202. doi:10.1016/S0168-3659(01) ...\", \"position\": 8}, {\"title\": \"Enhanced in vivo therapeutic efficacy of plitidepsin-loaded ...\", \"link\": \"https://ouci.dntb.gov.ua/en/works/4YM3a3M4/\", \"snippet\": \"... In vivo evaluation of polymeric micellar paclitaxel formulation: toxicity and efficacy, J. Control. Release, № 72, с. 191. DOI: 10.1016/S0168-3659(01)00275-9 ...\", \"position\": 9}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_s2faPhJmRNI0el89cbyoCUjX",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"In vivo evaluation of polymeric micellar paclitaxel formulation: toxicity and efficacy\\\"\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"In vivo evaluation of polymeric micellar paclitaxel formulation\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S0168365901002759\", \"snippet\": \"In vivo evaluation of polymeric micellar paclitaxel formulation: toxicity and efficacy. Author links open overlay panel. Sung Chul Kim a , Dong Wook Kim a\", \"position\": 1}, {\"title\": \"In vivo evaluation of polymeric micellar paclitaxel formulation\", \"link\": \"https://pubmed.ncbi.nlm.nih.gov/11389998/\", \"snippet\": \"In vivo evaluation of polymeric micellar paclitaxel formulation: toxicity and efficacy. J Control Release. 2001 May 14;72(1-3):191-202. doi: 10.1016/s0168 ...\", \"position\": 2}, {\"title\": \"In vivo evaluation of polymeric micellar paclitaxel formulation\", \"link\": \"https://www.semanticscholar.org/paper/In-vivo-evaluation-of-polymeric-micellar-paclitaxel-Kim-Kim/5e53d9cef48a2ff85a1ff6e02a8d6de4b2f53b93\", \"snippet\": \"In vivo evaluation of polymeric micellar paclitaxel formulation: toxicity and efficacy. · S. C. Kim, Dong Wook Kim, +4 authors. M. Seo · Published in Journal of ...\", \"position\": 3}, {\"title\": \"In vivo evaluation of polymeric micellar paclitaxel formulation\", \"link\": \"https://www.academia.edu/59574422/In_vivo_evaluation_of_polymeric_micellar_paclitaxel_formulation_toxicity_and_efficacy\", \"snippet\": \"In vivo evaluation of polymeric micellar paclitaxel formulation: toxicity and efficacy. Profile image of Jsj Bang Jsj Bang. 2001, Journal of Controlled ...\", \"position\": 4}, {\"title\": \"A Novel Paclitaxel-Loaded Polymeric Micelle System with Favorable ...\", \"link\": \"https://ar.iiarjournals.org/content/38/1/219\", \"snippet\": \": In vivo evaluation of polymeric micellar paclitaxel formulation: toxicity and efficacy. J Control Release 72: 191-202, 2001. OpenUrlCrossRefPubMedGoogle ...\", \"position\": 5}, {\"title\": \"A High Capacity Polymeric Micelle of Paclitaxel: Implication of High Dose ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5035646/\", \"snippet\": \"In Vivo Evaluation of Polymeric Micellar Paclitaxel Formulation: Toxicity and Efficacy. J. Control. Release. 2001;72:191–202. doi: 10.1016/s0168-3659(01) ...\", \"position\": 6}, {\"title\": \"Multicenter phase II trial of Genexol-PM, a novel Cremophor ...\", \"link\": \"https://www.annalsofoncology.org/article/S0923-7534(19)40408-0/fulltext\", \"snippet\": \"15. Kim, S.C. ∙ Kim, D.W. ∙ Shim, Y.H. ... In vivo evaluation of polymeric micellar paclitaxel formulation: toxicity and efficacy. J Control Release. 2001 ...\", \"position\": 7}, {\"title\": \"Safety and Tolerability of Weekly Genexol-PM, a Cremophor-Free ...\", \"link\": \"https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003005745\", \"snippet\": \"[학술지] Kim SC / 2001 / In vivo evaluation of polymeric micellar paclitaxel formulation : toxicity and efficacy / J Control Release / 72 : 191 ~; 16 ...\", \"position\": 8}, {\"title\": \"Polymeric Micelles | Springer Nature Link\", \"link\": \"https://link.springer.com/rwe/10.1007/978-3-319-92066-5_11-1\", \"snippet\": \"... In vivo evaluation of polymeric micellar paclitaxel formulation: toxicity and efficacy. J. Control. Release 72, 191–202 (2001). Article CAS ...\", \"date\": \"Sep 5, 2018\", \"position\": 9}, {\"title\": \"Min Hyo Seo | 42 Publications | 401 Citations | Related Authors - SciSpace\", \"link\": \"https://scispace.com/authors/min-hyo-seo-h5hbvmuisz\", \"snippet\": \"In vivo evaluation of polymeric micellar paclitaxel formulation: toxicity and efficacy. Sung Chul Kim,Dong Wook Kim,Yong Ho Shim,Joon Seok Bang,Hun Seung Oh ...\", \"position\": 10}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_Gie3JBv39FQ58AXgtNuspduT",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"Investigation of the release behavior of DEHP\\\" Genexol preparation transparent gel\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Investigation of the release behavior of DEHP from infusion sets ...\", \"link\": \"https://www.ovid.com/journals/injph/pdf/10.1016/j.ijpharm.2005.01.011~investigation-of-the-release-behavior-of-dehp-from-infusion\", \"snippet\": \"Investigation of the release behavior of DEHP from infusion sets by paclitaxel-loaded polymeric micelles. Sung Chul Kim; Hye Jeong Yoon; Jang Won Lee; Jaewon Yu ...\", \"position\": 1}, {\"title\": \"Investigation of the release behavior of DEHP from infusion ...\", \"link\": \"https://www.researchgate.net/publication/7957143_Investigation_of_the_release_behavior_of_DEHP_from_infusion_sets_by_paclitaxel-loaded_polymeric_micelles\", \"snippet\": \"Investigation of the release behavior of DEHP from infusion sets by paclitaxel-loaded polymeric micelles. May 2005; International Journal of Pharmaceutics 293 ...\", \"position\": 2}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_ObtwGmAkqeBOMyeEIKKSVOWM",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"paclitaxel mPEG-PDLLA micelle hydration 60 °C mannitol patent\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"CN105078886A - Paclitaxel micelle preparation\", \"link\": \"https://patents.google.com/patent/CN105078886A/en\", \"snippet\": \"The invention belongs to the technical field of pharmaceutical preparations, and particularly relates to a paclitaxel micelle preparation.\", \"position\": 1}, {\"title\": \"mPEG-PDLLA Micelles Potentiate Docetaxel for ... - PMC\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9019464/\", \"snippet\": \"by Y Zhang · 2022 · Cited by 20 — The thin-film hydration method was used to prepare DTX-mPEG-PDLLA micelles. hydrated at 60°C to prepare the DTX-mPEG-PDLLA micelles. paclitaxel and cisplatin ...\", \"position\": 2}, {\"title\": \"A Novel MPEG-PDLLA-PLL Copolymer for Docetaxel ...\", \"link\": \"https://www.thno.org/v07p2652.htm\", \"snippet\": \"The micelles were prepared by a thin film hydration method. vaporated in a rotary evaporator at 60 oC, Paclitaxel-Loaded CK3-Conjugated Polymeric Micelles.\", \"position\": 3}, {\"title\": \"Production of paclitaxel-loaded PEG-b-PLA micelles using ...\", \"link\": \"https://pharmacy.wisc.edu/faculty/kwon-research-group/2025/05/27/production-of-paclitaxel-loaded-peg-b-pla-micelles-using-peg-for-drug-loading-and-freeze-drying/\", \"snippet\": \"The optimal procedure for fabrication includes the use of PEG1kDa as the solvent at 60 °C, cooling the mixture to 40 °C, hydration at 40 °C, ...\", \"date\": \"May 27, 2025\", \"position\": 4}, {\"title\": \"mPEG-PDLLA Micelles Potentiate Docetaxel for ...\", \"link\": \"https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2022.861938/full\", \"snippet\": \"by Y Zhang · 2022 · Cited by 20 — 40 μl of normal saline was added and hydrated at 60°C to prepare the DTX-mPEG-PDLLA micelles. mPEG-PDLLA had high encapsulation efficiency as a ...\", \"position\": 5}, {\"title\": \"Thermosensitive and biodegradable polymeric micelles for ...\", \"link\": \"https://research-portal.uu.nl/files/269941046/1-s2.0-S0168365904005978-main.pdf\", \"snippet\": \"by O Soga · 2005 · Cited by 370 — Paclitaxel (PTX) is an important anticancer drug used in clinical practice and exhibits strong cytotoxic activity against a variety of cancer types, especially.\", \"position\": 6}, {\"title\": \"Stable polymeric micelle-type drug composition and ...\", \"link\": \"https://patents.google.com/patent/EP1282447B1/en\", \"snippet\": \"European Patent EP 0645145 discloses a method of solubilizing a typical poorly water soluble drug, paclitaxel, s forming micelles and trapping hydrophobic ...\", \"position\": 7}, {\"title\": \"A Novel Paclitaxel-Loaded Polymeric Micelle System with ...\", \"link\": \"https://pubmed.ncbi.nlm.nih.gov/29277776/\", \"snippet\": \"by C Deng · 2018 · Cited by 17 — mPEG-PDLLA-Phe(Fmoc) micelle is a biocompatible and effective drug delivery system for hydrophobic drugs such as PTX.\", \"position\": 8}, {\"title\": \"Polymeric capsules and micelles as promising carriers of ...\", \"link\": \"https://polimery.umw.edu.pl/en/article/2022/52/1/37/\", \"snippet\": \"by T Kubiak · 2022 · Cited by 16 — The PEG-b-PDLLA micelles are capable of encapsulating up to 3 poorly water-soluble chemotherapeutic agents at the same time, which was proven in experiments ...\", \"position\": 9}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:11:25.701897+08:00",
+            "finished_at": "2026-08-17 15:15:27.794296+08:00"
+          },
+          {
+            "step_id": 6,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_kezqaWq1kGMKL7diKxrf9Ksu",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "Genexol PM mPEG PDLLA molecular weight 2000 1750 composition"
+                    }
+                  }
+                },
+                {
+                  "id": "call_owMYRLSxSw99Z0HTXhHe0vnt",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "Genexol-PM patent Samyang mPEG PDLLA freeze drying mannitol preparation"
+                    }
+                  }
+                },
+                {
+                  "id": "call_JFfu5jql67BfQNyw3FUV4PPK",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "PEG PLA micelle saline ionic strength aggregation sucrose cryoprotectant lyophilization DLS"
+                    }
+                  }
+                },
+                {
+                  "id": "call_Uy5e39eNz3BgqQUBjRrvrDjN",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "DLS intensity distribution large particles scattering intensity diameter sixth power"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 8330.610909033567,
+              "env_action_ms": 9738.38656092994,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_kezqaWq1kGMKL7diKxrf9Ksu",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"Genexol PM mPEG PDLLA molecular weight 2000 1750 composition\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Preclinical Evaluation of Genexol-PM, a Nanoparticle Formulation ... - PMC\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3750707/\", \"snippet\": \"It is composed of low-molecular-weight amphiphilic diblock copolymer, monomethoxy poly (ethylene glycol)-block-poly(D,L-lactide) (mPEG-PDLLA) and paclitaxel ( ...\", \"position\": 1}, {\"title\": \"Reexamining in vivo fate of paclitaxel-loaded polymeric micelles\", \"link\": \"https://www.sciencedirect.com/science/article/abs/pii/S1748013224001105\", \"snippet\": \"The molecular weights of the mPEG and PDLLA blocks were 2000 g/mol and 1750 g/mol, respectively. No Discussion Polymeric micelles are self-assembled systems\", \"position\": 2}, {\"title\": \"[PDF] An open-label, multicenter, phase I trial of a cremophor-free, polymeric ...\", \"link\": \"https://www.ejgo.org/Synapse/Data/PDFData/1114JGO/jgo-28-e26.pdf\", \"snippet\": \"Genexol-PM (Samyang Co., Seoul, Korea) is a novel, polymeric micellar (PM) paclitaxel formulation. The polymeric micelles comprise a low ...\", \"date\": \"Sep 17, 2016\", \"position\": 3}, {\"title\": \"A Novel MPEG-PDLLA-PLL Copolymer for Docetaxel Delivery ...\", \"link\": \"https://www.thno.org/v07p2652.htm\", \"snippet\": \"So, in this study, we first synthesized a series of MPEG-PDLLA-PLL triblock polymers with different molecular weight and composition.\", \"position\": 4}, {\"title\": \"An overview of polymeric nanomicelles in clinical trials and ...\", \"link\": \"https://html.rhhz.net/zghxkb/20210145.htm\", \"snippet\": \"The micelle carrier of Genexol-PM consists of the block copolymer of PEG (molecular weight (MW) of about 2000 Da) and PDLLA (MW 1750 Da).\", \"position\": 5}, {\"title\": \"In vivo evaluation of polymeric micellar paclitaxel formulation\", \"link\": \"https://pubmed.ncbi.nlm.nih.gov/11389998/\", \"snippet\": \"Genexol-PM was newly developed by using a low molecular weight, nontoxic and biodegradable amphiphilic diblock copolymer, monomethoxy poly(ethylene glycol)- ...\", \"position\": 6}, {\"title\": \"US20150366806A1 - Method of Engineering Nanoparticle\", \"link\": \"https://patents.google.com/patent/US20150366806A1/en\", \"snippet\": \"also known as Genexol-PMTM or Paxus-PMTM, uses diblock mPEG-PDLLA polymer. The hydrophilic block (A) may have a weight average molecular weight of 500-20,000 ...\", \"position\": 7}, {\"title\": \"Advancement of Block Copolymer Micelles for Cancer Therapy in the ...\", \"link\": \"https://pubs.acs.org/doi/10.1021/acs.molpharmaceut.7b00188\", \"snippet\": \"The BCMs in Cynviloq are formed from the copolymer methoxy-PEG-b-poly(d,l-lactide) (mPEG-b-PDLLA) (2000:1750 g/mol) The micelles are 20–50 nm ...\", \"date\": \"May 8, 2017\", \"position\": 8}, {\"title\": \"A Novel MPEG-PDLLA-PLL Copolymer for Docetaxel Delivery ...\", \"link\": \"https://hero.epa.gov/reference/4372855/\", \"snippet\": \"In this study, we introduced a hydrophilic poly (L-Lysine) (PLL) segment with different molecular-weights into the monomethoxy poly (ethylene glycol)-poly (D, L ...\", \"position\": 9}, {\"title\": \"An Open-Label, Randomized, Parallel, Phase III Trial Evaluating the ...\", \"link\": \"https://www.e-crt.org/journal/view.php?number=2628\", \"snippet\": \"Unlike CrEL, Genexol-PM is prepared using the low-molecular-weight, biodegradable amphiphilic diblock copolymer mPEG-PDLLA [methoxy ...\", \"date\": \"Sep 12, 2016\", \"position\": 10}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_owMYRLSxSw99Z0HTXhHe0vnt",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"Genexol-PM patent Samyang mPEG PDLLA freeze drying mannitol preparation\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Preparation method of freeze-dried powder injection taking mannitol ...\", \"link\": \"https://patents.google.com/patent/CN101199851A/en\", \"snippet\": \"The preparation process comprises the following steps: putting active pharmaceutical ingredients into a container, adding 80% of water for injection, stirring ...\", \"position\": 1}, {\"title\": \"Role of freeze-drying in the presence of mannitol on the echogenicity of ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5736393/\", \"snippet\": \"freeze-drying in the presence of mannitol during ELIP preparation has proved critical to ensuring echogenicity. a 10% wt./vol solution.\", \"position\": 2}, {\"title\": \"Peer-Reviewed Technical Note: Influence of Common Excipients on ...\", \"link\": \"https://www.pharmtech.com/view/peer-reviewed-technical-note-influence-common-excipients-crystalline-modification-freeze-dried-manni\", \"snippet\": \"Mannitol is the most commonly used bulking agent in freeze-drying formulation design. The benefit of using mannitol is that it crystallizes ...\", \"date\": \"Jan 23, 2008\", \"position\": 3}, {\"title\": \"Tailoring Dry Microparticles for Pulmonary Drug Delivery - MDPI\", \"link\": \"https://www.mdpi.com/2227-9717/11/11/3096\", \"snippet\": \"This study used ultrasonic spray freeze-drying to generate dry microparticles composed of mannitol either alone or added with the bronchodilator salbutamol\", \"position\": 4}, {\"title\": \"Role of freeze-drying in the presence of mannitol on the echogenicity of ...\", \"link\": \"https://www.researchgate.net/publication/321933706_Role_of_freeze-drying_in_the_presence_of_mannitol_on_the_echogenicity_of_echogenic_liposomes\", \"snippet\": \"D-mannitol is a freeze-drying additive, known to enhance the crystallinity of amorphous polymers, thereby increasing their resistance to ...\", \"date\": \"Dec 19, 2017\", \"position\": 5}, {\"title\": \"Pantoprazole sodium freeze-dried powder injection and preparation ...\", \"link\": \"https://patents.google.com/patent/CN106692081A/en\", \"snippet\": \"The invention provides a pantoprazole sodium freeze-dried powder injection which is composed of pantoprazole sodium and mannitol in a weight ratio of 1:(1-1.5).\", \"position\": 6}, {\"title\": \"[PDF] An open-label, multicenter, phase I trial of a cremophor-free, polymeric ...\", \"link\": \"https://www.ejgo.org/Synapse/Data/PDFData/1114JGO/jgo-28-e26.pdf\", \"snippet\": \"Genexol-PM (Samyang Co., Seoul, Korea) is a novel, polymeric micellar (PM) paclitaxel formulation. The polymeric micelles comprise a low ...\", \"date\": \"Sep 17, 2016\", \"position\": 7}, {\"title\": \"[PDF] Freeze-drying of ampicillin solid lipid nanoparticles using mannitol as ...\", \"link\": \"https://www.scielo.br/j/bjps/a/cMJmhrhzHShGy5XvRgDhwMK/?format=pdf&lang=en\", \"snippet\": \"To support the stability of SLNs, freeze-drying was done using mannitol. Particle size, drug release profile and antibacterial effects were studied after freeze ...\", \"position\": 8}, {\"title\": \"Lyophilization/Freeze Drying of Mannitol vs Pure Water (time-lapse ...\", \"link\": \"https://www.youtube.com/watch?v=I2QugOZQwVg\", \"snippet\": \"Freeze-drying of 5% w/v mannitol (vial on the left) and pure water (vial on the right) in pharmaceutical vials (size 6R) at 3 ml fill.\", \"date\": \"Sep 21, 2020\", \"position\": 9}, {\"title\": \"[PDF] Preparation and pharmacokinetics of genistein MePEG-PLGA copolymer ...\", \"link\": \"https://www.biorxiv.org/content/10.1101/620898v1.full.pdf\", \"snippet\": \"Abstract. In this report, we demonstrated a novel technique to prepare genistein (GEN) MePEG-. PLGA copolymer micelles.\", \"date\": \"Apr 27, 2019\", \"position\": 10}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_JFfu5jql67BfQNyw3FUV4PPK",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"PEG PLA micelle saline ionic strength aggregation sucrose cryoprotectant lyophilization DLS\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Influence of Lyophilization and Cryoprotection on the Stability and ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10146133/\", \"snippet\": \"Tommaso et al. report that 10% w/v sucrose was the most effective cryoprotectant for the lyophilization of cyclosporin-loaded PEG-b-poly(hexyl-lactide) (PEG-b- ...\", \"position\": 1}, {\"title\": \"poly(α-benzyl carboxylate-ε-caprolactone) nanoparticles\", \"link\": \"https://www.frontierspartnerships.org/journals/journal-of-pharmacy-pharmaceutical-sciences/articles/10.3389/jpps.2026.15721/full\", \"snippet\": \"The objective of this study was to identify an optimum condition for the storage of poly(ethylene glycol)-poly(α-benzyl carboxylate-ε-caprolactone) (PEG-PBCL) ...\", \"position\": 2}, {\"title\": \"(PDF) Influence of Lyophilization and Cryoprotection on the Stability and ...\", \"link\": \"https://www.researchgate.net/publication/370244382_Influence_of_Lyophilization_and_Cryoprotection_on_the_Stability_and_Morphology_of_Drug-Loaded_Polyethylene_glycol-b-e-caprolactone_Micelles\", \"snippet\": \"PEG-b-hexPLA micelles displayed better redispersibility after lyophilization with sucrose as a cryoprotec- tant, whereas trehalose and glucose ...\", \"date\": \"Apr 17, 2023\", \"position\": 3}, {\"title\": \"Preparation of protein-loaded PEG-PLA micelles and the effects of ...\", \"link\": \"https://www.semanticscholar.org/paper/Preparation-of-protein-loaded-PEG-PLA-micelles-and-Shi-Zhu/3db0fee3f580c9820fd28d57dca500f54470c1b8\", \"snippet\": \"Influence of Lyophilization and Cryoprotection on the Stability and Morphology of Drug-Loaded Poly(ethylene glycol-b-ε-caprolactone) Micelles · Preparation of ...\", \"position\": 4}, {\"title\": \"Aggregation and Gelation Behavior of Stereocomplexed Four-Arm PLA ...\", \"link\": \"https://www.mdpi.com/1422-0067/24/4/3327\", \"snippet\": \"PEG-PLA-PEG systems may be characterized by notable aggregation properties. techniques including Dynamic Light Scattering (DLS), rheology measurements and ...\", \"position\": 5}, {\"title\": \"[PDF] PEG-Graft Density Controls Polymeric Nanoparticle Micelle Stability\", \"link\": \"https://shoichetlab.utoronto.ca/wp-content/uploads/2018/07/PEG-graft-density...nanoparticle-micelle-stability.pdf\", \"snippet\": \"Increased PEG density leads to micelles that resist aggregation during lyophilization, allowing resuspension in aqueous media with narrow ...\", \"date\": \"Apr 14, 2014\", \"position\": 6}, {\"title\": \"[PDF] Freeze-drying of nanoparticles: Impact of particle properties on ...\", \"link\": \"https://edoc.ub.uni-muenchen.de/28687/1/Trenkenschuh_Eduard.pdf\", \"snippet\": \"Freeze-thaw studies were conducted to investigate ・ ionic strength as well as different cryoprotectants. cryoprotectant type, and ionic ...\", \"date\": \"Sep 16, 2021\", \"position\": 7}, {\"title\": \"Polysialic Acid-Based Micelles for Encapsulation of Hydrophobic Drugs\", \"link\": \"https://pubs.acs.org/doi/10.1021/bm1008603\", \"snippet\": \"PEG-based micelle systems typically require the use of a cryoprotectant because PEG will crystallize and aggregate upon freeze-drying.\", \"date\": \"Jan 10, 2011\", \"position\": 8}, {\"title\": \"Poly(lactic acid)/poly(ethylene glycol) block copolymer based shell or ...\", \"link\": \"https://xlink.rsc.org/?doi=C4RA14376K&newsite=1\", \"snippet\": \"These PLA/PEG block copolymers can spontaneously form micelles, exposing hydrophilic PEG segments outside while hiding hydrophobic PLA segments ...\", \"date\": \"Feb 11, 2015\", \"position\": 9}, {\"title\": \"[PDF] Polymeric micelles for solubilization and targeting of hydrophobic drugs\", \"link\": \"https://epub.uni-regensburg.de/25345/1/TM_Diss_final_druck.pdf\", \"snippet\": \"that HPβCD stabilized PEG-PLA, PEG-PLGA and PEG-PCL micelles excellently whereas. SBEβCD were only sufficient for PEG-PLGA micelles. Moreover ...\", \"date\": \"Jun 27, 2012\", \"position\": 10}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_Uy5e39eNz3BgqQUBjRrvrDjN",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"DLS intensity distribution large particles scattering intensity diameter sixth power\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Dynamic Light Scattering (DLS): Principles ... - PMC\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7120185/\", \"snippet\": \"by S Falke · 2019 · Cited by 184 — the light scattering intensity depends on the sixth power of the particle diameter. Consequently, larger particles contribute to the total scattering intensity\", \"position\": 1}, {\"title\": \"Dynamic Light Scattering (DLS) - Definition & Terms\", \"link\": \"https://www.malvernpanalytical.com/en/learn/knowledge-center/whitepapers/wp111214dlstermsdefined\", \"snippet\": \"For isotropic scatterers, for example, the intensity is proportional to the 6th power of the particle diameter.\", \"date\": \"Jun 9, 2017\", \"position\": 2}, {\"title\": \"Dynamic Light Scattering - an overview\", \"link\": \"https://www.sciencedirect.com/topics/pharmacology-toxicology-and-pharmaceutical-science/dynamic-light-scattering\", \"snippet\": \"DLS measures the fluctuation in the scattering intensities at a single point as a function of time, caused by the Brownian motion of the particles. The ...\", \"position\": 3}, {\"title\": \"Secret of Dynamic Light Scattering (DLS) for particle size ...\", \"link\": \"https://www.bettersizeinstruments.com/learn/video-center/popular-science-video/secret-of-dynamic-light-scattering-dls-for-particle-size-analysis/\", \"snippet\": \"Dynamic Light Scattering (DLS) is a mature and advanced technique in characterizing size and size distribution of particles dispersed in suspension,\", \"position\": 4}, {\"title\": \"Dynamic Light Scattering: Frequently Asked Questions\", \"link\": \"https://particletechlabs.com/ptl-press/dynamic-light-scattering-frequently-asked-questions/\", \"snippet\": \"Larger particulate will scatter more light, the intensity is proportional to d6 (or V2 or MW2). DLS will always be skewed by larger particles ...\", \"date\": \"Jan 16, 2023\", \"position\": 5}, {\"title\": \"Intensity, Volume or Number Distribution? Which one ...\", \"link\": \"https://www.researchgate.net/post/Intensity-Volume-or-Number-Distribution-Which-one-should-I-use-to-report-particle-size-determined-by-Dynamic-Light-Scattering\", \"snippet\": \"Hello everyone, \\n\\nI have been struggling with these questions for a while.... with one of my samples, if I use the intensity distribution I get 2 populations(bi ...\", \"date\": \"Oct 12, 2017\", \"sitelinks\": [{\"title\": \"8 answers\", \"link\": \"https://www.researchgate.net/post/Intensity-Volume-or-Number-Distribution-Which-one-should-I-use-to-report-particle-size-determined-by-Dynamic-Light-Scattering#view=59e0bab396b7e47f391521eb\"}, {\"title\": \"What should be reported as a nanoparticle size ...\", \"link\": \"https://www.researchgate.net/post/What_should_be_reported_as_a_nanoparticle_size_Intensity_volume_or_number\", \"date\": \"115 answersFeb 27, 2014\"}, {\"title\": \"Why there is a higher intensity in DLS? - ResearchGate\", \"link\": \"https://www.researchgate.net/post/Why_there_is_a_higher_intensity_in_DLS\", \"date\": \"5 answersMay 18, 2021\"}], \"position\": 6}, {\"title\": \"Dynamic light scattering common terms defined\", \"link\": \"https://facilities.bioc.cam.ac.uk/files/media/dls_terms_defined_malvern.pdf\", \"snippet\": \"DLS experiment is an intensity distribution of particle sizes. The intensity distribution is naturally weighted according to the scattering intensity of each\", \"position\": 7}, {\"title\": \"Interpreting and Understanding Dynamic Light Scattering Size ...\", \"link\": \"https://www.youtube.com/watch?v=P6mccehBzfQ\", \"snippet\": \"Learn how dynamic light scattering instruments collect data and how that data is transformed into particle size information including central ...\", \"date\": \"13 years ago\", \"position\": 8}, {\"title\": \"Data analysis and distribution weighting: FAQ for DLS users\", \"link\": \"https://www.brookhaveninstruments.com/data-analysis-and-distribution-weighting-faq-for-dls-users/\", \"snippet\": \"We know from the d6 relationship that each 100 nm particle will scatter 64 times more light, but when we factor in the difference in number ...\", \"date\": \"Oct 29, 2020\", \"position\": 9}], \"peopleAlsoAsk\": [{\"question\": \"How to interpret DLS results?\"}, {\"question\": \"What is the particle size limit for DLS?\"}, {\"question\": \"How much does a DLS instrument cost?\"}, {\"question\": \"How can I analyze DLS data?\"}], \"relatedSearches\": [{\"query\": \"Dynamic light scattering principle\"}, {\"query\": \"Dynamic light scattering protein aggregation\"}, {\"query\": \"DLS particle size Analyzer\"}, {\"query\": \"DLS technique for characterization of nanoparticles\"}, {\"query\": \"Dynamic Light Scattering PPT\"}, {\"query\": \"Dynamic light scattering PDF\"}, {\"query\": \"DLS spectroscopy\"}, {\"query\": \"Dynamic light scattering formula\"}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:11:25.701897+08:00",
+            "finished_at": "2026-08-17 15:15:27.794296+08:00"
+          },
+          {
+            "step_id": 7,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_Vj7iuIASdPJKUpPI8ww2i1Oh",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://www.sciencedirect.com/science/article/pii/S0168365901002759",
+                      "goal": "Extract the complete methods surrounding preparation, polymer synthesis, micelle characterization, particle size, filtration, lyophilization, and reconstitution; note exact omitted parameters."
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 12026.125477976166,
+              "env_action_ms": 19930.61050894903,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_Vj7iuIASdPJKUpPI8ww2i1Oh",
+                "name": "visit",
+                "content": "The useful information in https://www.sciencedirect.com/science/article/pii/S0168365901002759 for user goal Extract the complete methods surrounding preparation, polymer synthesis, micelle characterization, particle size, filtration, lyophilization, and reconstitution; note exact omitted parameters. as follows: \n\nEvidence in page: \n“Are you a robot? Please confirm you are a human by completing the captcha challenge below.”\n\nThe remaining content consists of a reference number, IP address, user agent, timestamp, navigation links, and Elsevier copyright/licensing text. It contains no details about preparation, polymer synthesis, micelle characterization, particle size, filtration, lyophilization, or reconstitution.\n\nSummary: \nThe requested methods are entirely absent because the provided webpage is a CAPTCHA page rather than the underlying ScienceDirect article. Exact omitted parameters include all materials and quantities; polymer identities, molecular weights, monomer ratios, initiators, catalysts, solvents, temperatures, reaction times, atmospheres, purification methods, and yields; micelle preparation conditions and concentrations; characterization instruments and settings; particle-size measurement method, temperature, angle, dispersant, concentration, replicate count, size distribution, PDI, and zeta potential; filter material, pore size, and filtration conditions; lyophilization equipment, freezing conditions, pressure, duration, temperature, and cryoprotectant; and reconstitution medium, volume, concentration, mixing method, temperature, and time. Access to the article or supplementary methods is required for exact values.\n\n"
+              }
+            ],
+            "started_at": "2026-08-17 15:11:25.701897+08:00",
+            "finished_at": "2026-08-17 15:15:27.794296+08:00"
+          },
+          {
+            "step_id": 8,
+            "assistant_content": {
+              "content": "## Executive conclusions\n\n1. **Stirring for 1 minute instead of 5 minutes**\n   - It may have **no measurable consequence** if paclitaxel and mPEG-PDLLA are already completely dissolved and molecularly mixed after 1 minute.\n   - If dissolution is incomplete, the likely consequences are nonuniform drug distribution in the gel, paclitaxel crystallization or aggregates during hydration, reduced apparent encapsulation/loading, broader DLS distributions, and greater drug loss on the 0.22-µm filter.\n   - Stirring time alone is not a meaningful process specification unless stirring speed, vessel geometry, and a dissolution endpoint are also defined.\n\n2. **Adding saline at 60 °C instead of water**\n   - Micelles should still be capable of forming because mPEG-PDLLA is nonionic, but saline can alter hydration, aggregation, colloidal stability, and the freeze-drying behavior.\n   - Saline is therefore **not automatically interchangeable with water**, especially when it is present during freezing and lyophilization.\n   - The direction and magnitude of the size change cannot be predicted without experiment.\n\n3. **Adding 5% sucrose at 60 °C instead of water**\n   - Micelles should generally still form.\n   - Sucrose is likely to act as a **lyoprotectant/cryoprotectant and bulking agent**, potentially improving cake formation and post-lyophilization redispersion and reducing irreversible aggregation.\n   - It also changes osmolality, viscosity, total dry mass, DLS analysis conditions, and the nominal drug percentage of the final powder. It should therefore be treated as a formulation change, not merely as a different hydration medium.\n\n4. **Number of pre-filtration DLS intensity peaks and hydrodynamic volumes**\n   - These values **cannot be determined from the published protocol**.\n   - An ideal homogeneous preparation might show one micellar peak, whereas incomplete dissolution, paclitaxel crystals, dust, gel fragments, or micelle aggregates could produce two or more peaks.\n   - A later characterization of commercial Genexol-PM reported a mean DLS diameter of \\(23.91\\pm0.41\\) nm and PDI \\(0.08\\pm0.02\\), but that does not establish the pre-filtration distribution of the preparation in the quoted protocol.\n   - If a spherical particle had \\(d_H=23.91\\) nm, its equivalent hydrodynamic volume would be approximately \\(7.16\\times10^3\\ \\mathrm{nm^3}\\), but this is only an illustrative conversion—not a measured pre-filtration peak volume.\n\n5. **Important missing information**\n   - Yes. The most obvious omission is the **volume of hydration water**. Other critical omissions include the polymer molecular characteristics, stirring conditions, evaporation endpoint and residual-solvent control, hydration time and mixing procedure, filtration details, complete freeze-drying cycle, aseptic controls, analytical recovery, and complete DLS conditions.\n   - The protocol is a qualitative research description, not a reproducible or validated manufacturing procedure.\n\n---\n\n# 1. Starting formulation and useful calculations\n\nThe nominal formulation contains:\n\n- Paclitaxel: \\(30\\ \\mathrm{mg}\\)\n- mPEG-PDLLA: \\(150\\ \\mathrm{mg}\\)\n- Total nonvolatile solids before any added excipient:\n\n\\[\nm_{\\mathrm{total}}=30+150=180\\ \\mathrm{mg}\n\\]\n\nThe nominal drug-to-polymer mass ratio is:\n\n\\[\n\\frac{30}{150}=0.20\n\\]\n\nor:\n\n\\[\n\\boxed{20\\% \\text{ paclitaxel relative to polymer mass}}\n\\]\n\nThe theoretical drug fraction of drug plus polymer is:\n\n\\[\nDL_{\\mathrm{theoretical}}\n=\n\\frac{30}{30+150}\\times100\n=\n16.67\\%\n\\]\n\nThus:\n\n\\[\n\\boxed{DL_{\\mathrm{theoretical}}=16.7\\%\\ \\mathrm{w/w}}\n\\]\n\nThis is only the *input* loading. Actual loading after hydration and filtration would be:\n\n\\[\nDL_{\\mathrm{actual}}\n=\n\\frac{m_{\\mathrm{PTX,recovered}}}\n{m_{\\mathrm{PTX,recovered}}+m_{\\mathrm{polymer,recovered}}}\n\\times100\n\\]\n\nEncapsulation efficiency would normally be calculated as:\n\n\\[\nEE=\n\\frac{m_{\\mathrm{PTX,associated\\ with\\ recovered\\ micelles}}}\n{m_{\\mathrm{PTX,initial}}}\n\\times100\n\\]\n\nNeither actual drug recovery nor filter loss is given in the quoted protocol.\n\n---\n\n# 2. Consequence of stirring for 1 minute instead of 5 minutes\n\n## 2.1 What the stirring step is doing\n\nBefore solvent evaporation, stirring should:\n\n1. dissolve paclitaxel in acetonitrile;\n2. dissolve mPEG-PDLLA;\n3. produce a homogeneous molecular mixture;\n4. minimize local drug-rich or polymer-rich regions before formation of the gel/film.\n\nMicelles are not expected to be the principal structure in neat acetonitrile. The key objective at this point is homogeneous dissolution and mixing.\n\n## 2.2 If dissolution is complete after 1 minute\n\nIf the solution after 1 minute is:\n\n- optically clear,\n- free of visible particles,\n- compositionally homogeneous, and\n- reproducible across the vessel,\n\nthen extending stirring from 1 to 5 minutes may confer little or no benefit.\n\nIn that case, the consequences could be negligible:\n\n- similar drug loading;\n- similar micelle size;\n- similar PDI;\n- similar filtration recovery;\n- similar cake and reconstitution behavior.\n\nThe relevant endpoint should be **complete dissolution**, not an arbitrary clock time.\n\n## 2.3 If dissolution is incomplete after 1 minute\n\nPossible consequences include:\n\n### A. Nonuniform gel or film\n\nDuring rotary evaporation, incompletely mixed material can produce paclitaxel-rich regions. On hydration, those regions may not be efficiently incorporated into micelle cores.\n\n### B. Paclitaxel crystallization\n\nPaclitaxel is extremely poorly soluble in water. Any drug not sufficiently associated with the hydrophobic PDLLA domains may crystallize when water is introduced.\n\nConsequences include:\n\n- turbidity;\n- visible or subvisible particles;\n- large DLS peaks;\n- lower dissolved drug concentration;\n- filter blockage;\n- loss of paclitaxel during filtration.\n\n### C. Broader or multimodal particle-size distribution\n\nIncomplete mixing can create a combination of:\n\n- normal micelles;\n- larger micellar aggregates;\n- polymer gel fragments;\n- paclitaxel-rich particles or crystals.\n\nDLS could consequently change from a nominally unimodal distribution to a broad or multimodal one.\n\n### D. Reduced and variable filter recovery\n\nIf \\(m_0\\) is initial paclitaxel and \\(m_f\\) is paclitaxel recovered after filtration:\n\n\\[\n\\text{PTX recovery}=\\frac{m_f}{m_0}\\times100\n\\]\n\nIncomplete dissolution would be expected to reduce \\(m_f\\) if crystalline or aggregated drug is retained by the filter.\n\n## 2.4 What cannot be concluded\n\nIt is not scientifically justified to say that 1 minute *will* cause failure. Dissolution rate depends on:\n\n- stirring speed;\n- stir-bar dimensions;\n- vessel dimensions;\n- order of addition;\n- paclitaxel particle size;\n- polymer molecular weight and dispersity;\n- temperature;\n- water content of acetonitrile;\n- batch scale.\n\nBecause these are not reported, 1 minute could be adequate in one setup and inadequate in another.\n\n## 2.5 Appropriate test\n\nA comparability experiment should measure, at minimum:\n\n- visual clarity before evaporation;\n- paclitaxel concentration at different vessel locations;\n- pre- and post-filtration drug recovery;\n- DLS diameter and PDI;\n- microscopic or polarized-light evidence of crystals;\n- HPLC purity and drug content;\n- reconstituted appearance after lyophilization.\n\n---\n\n# 3. Consequence of using saline at 60 °C instead of water\n\n“Saline” should be defined. If it means conventional 0.9% w/v sodium chloride:\n\n\\[\n0.9\\%\\ \\mathrm{w/v}=9\\ \\mathrm{g/L}\n\\]\n\nUsing \\(M_W(\\mathrm{NaCl})=58.44\\ \\mathrm{g/mol}\\):\n\n\\[\nC_{\\mathrm{NaCl}}\n=\n\\frac{9}{58.44}\n=\n0.154\\ \\mathrm{mol/L}\n\\]\n\nThus normal saline is approximately:\n\n\\[\n\\boxed{154\\ \\mathrm{mM\\ NaCl}}\n\\]\n\nAssuming nearly complete dissociation:\n\n\\[\n\\text{osmolarity}\\approx2(154)=308\\ \\mathrm{mOsm/L}\n\\]\n\n## 3.1 Micelle formation should remain possible\n\nmPEG-PDLLA is a nonionic amphiphilic block copolymer:\n\n- PDLLA forms the hydrophobic core;\n- PEG forms the hydrated corona.\n\nBecause it does not depend on electrostatic repulsion in the same way as a charged nanoparticle, 154 mM NaCl does not necessarily prevent self-assembly.\n\nIndeed, commercial Genexol-PM has been reported to be reconstituted or dispersed in saline/PBS for administration. That observation, however, concerns reconstitution of an existing dry product and does not prove equivalence when saline is used during the original hydration and freeze-drying process.\n\n## 3.2 Possible colloidal effects\n\nNaCl may alter:\n\n- PEG hydration;\n- water activity;\n- the effective critical micelle concentration;\n- intermicellar interactions;\n- aggregation propensity;\n- the partitioning of paclitaxel into the PDLLA-rich core.\n\nBecause the PEG corona is neutral, these changes may be modest, but they are formulation- and concentration-dependent.\n\nA “salting-out” effect can reduce hydration of PEG or hydrophobic solutes under some conditions. If sufficiently strong, this could promote:\n\n- more compact particles;\n- intermicellar association;\n- larger aggregates;\n- paclitaxel precipitation.\n\nThe reverse is also possible under certain conditions: slightly stronger hydrophobic association may stabilize drug incorporation. Therefore, the direction of the size change is not predictable from the protocol alone.\n\n## 3.3 Consequences during freeze-drying\n\nThis is the more important concern. If saline is present during lyophilization:\n\n- NaCl becomes concentrated during freezing;\n- ice formation excludes ions into the unfrozen phase;\n- local ionic strength becomes much higher than 154 mM;\n- NaCl crystallization or phase separation may occur;\n- concentrated salt can change the glass-transition and collapse behavior;\n- micelles can be exposed to osmotic and interfacial stresses.\n\nSaline is not itself a conventional lyoprotectant. Without a sugar or other protective excipient, freeze concentration may increase irreversible aggregation or impair redispersion.\n\n## 3.4 Effect on DLS measurement\n\nDLS converts diffusion to hydrodynamic diameter through the Stokes–Einstein relation:\n\n\\[\nD=\\frac{k_BT}{3\\pi\\eta d_H}\n\\]\n\nor:\n\n\\[\nd_H=\\frac{k_BT}{3\\pi\\eta D}\n\\]\n\nwhere:\n\n- \\(D\\) = translational diffusion coefficient;\n- \\(k_B\\) = Boltzmann constant;\n- \\(T\\) = absolute temperature;\n- \\(\\eta\\) = dispersant viscosity;\n- \\(d_H\\) = hydrodynamic diameter.\n\nIf software assumes the viscosity of pure water while the sample is in saline, a systematic size error can result. The appropriate saline viscosity and refractive properties should be used.\n\n## 3.5 Practical conclusion\n\nAdding saline at 60 °C would probably still yield a micellar dispersion, but it could change:\n\n- micelle diameter and PDI;\n- free versus micelle-associated paclitaxel;\n- filtration recovery;\n- cake structure;\n- redispersion after freeze-drying;\n- long-term stability.\n\nIt cannot be declared equivalent to water without side-by-side characterization.\n\n---\n\n# 4. Consequence of using 5% sucrose at 60 °C instead of water\n\nAssuming “5% sucrose” means 5% w/v:\n\n\\[\n5\\%\\ \\mathrm{w/v}=50\\ \\mathrm{g/L}\n\\]\n\nUsing the molecular weight of sucrose, \\(342.30\\ \\mathrm{g/mol}\\):\n\n\\[\nC_{\\mathrm{sucrose}}\n=\n\\frac{50}{342.30}\n=\n0.146\\ \\mathrm{mol/L}\n\\]\n\nSucrose is nonionic, so its ideal osmolarity is approximately:\n\n\\[\n\\boxed{146\\ \\mathrm{mOsm/L}}\n\\]\n\nTherefore, 5% w/v sucrose is not isotonic by itself; it is roughly half the osmolarity of plasma or normal saline.\n\n## 4.1 Effect during hydration\n\nSucrose generally should not prevent mPEG-PDLLA micelle formation because it remains mainly in the aqueous phase rather than partitioning strongly into the hydrophobic PDLLA core.\n\nPossible effects include:\n\n- altered water activity;\n- increased solution viscosity;\n- slight changes in PEG hydration;\n- changes in hydration kinetics;\n- possible changes in micelle size or PDI.\n\nThese are likely to be smaller than the changes that may occur during subsequent freeze-drying.\n\n## 4.2 Lyoprotection and cryoprotection\n\nSucrose is commonly used to protect colloidal systems during freezing and drying. Proposed protection mechanisms include:\n\n### Water-replacement mechanism\n\nSucrose can hydrogen-bond with polar polymer segments as water is removed, helping preserve the spatial organization of the PEG corona.\n\n### Vitrification mechanism\n\nSucrose can form an amorphous glass around the particles, reducing particle mobility and contact during drying and storage.\n\nPotential benefits include:\n\n- less micelle fusion;\n- less irreversible aggregation;\n- faster and more complete redispersion;\n- smaller change in diameter after reconstitution;\n- lower post-reconstitution PDI;\n- improved cake structure.\n\nThe effectiveness of 5% sucrose is not guaranteed, however. It depends on:\n\n- micelle concentration;\n- sucrose-to-polymer ratio;\n- freezing rate;\n- product temperature;\n- primary- and secondary-drying conditions;\n- final residual moisture;\n- storage temperature.\n\n## 4.3 Sucrose-to-polymer ratio cannot be calculated without hydration volume\n\nLet the missing hydration volume be \\(V\\) mL. A 5% w/v solution contains:\n\n\\[\n50\\ \\mathrm{mg/mL}\n\\]\n\nThe added sucrose mass is therefore:\n\n\\[\nm_{\\mathrm{sucrose}}=50V\\ \\mathrm{mg}\n\\]\n\nThe sucrose-to-polymer ratio would be:\n\n\\[\nR_{\\mathrm{sucrose:polymer}}\n=\n\\frac{50V}{150}\n=\n\\frac{V}{3}\n\\]\n\nFor example:\n\n- \\(V=1\\ \\mathrm{mL}\\): ratio \\(=0.33:1\\)\n- \\(V=2\\ \\mathrm{mL}\\): ratio \\(=0.67:1\\)\n- \\(V=3\\ \\mathrm{mL}\\): ratio \\(=1:1\\)\n- \\(V=5\\ \\mathrm{mL}\\): ratio \\(=1.67:1\\)\n\nThus, because the hydration volume is absent, the effective lyoprotectant ratio is also indeterminate.\n\n## 4.4 Effect on final powder composition\n\nThe final dry mass would be:\n\n\\[\nm_{\\mathrm{dry}}=180+50V\\ \\mathrm{mg}\n\\]\n\nThe nominal paclitaxel fraction of the complete dried powder would become:\n\n\\[\nDL_{\\mathrm{powder}}\n=\n\\frac{30}{180+50V}\\times100\n\\]\n\nFor example, if \\(V=2\\ \\mathrm{mL}\\):\n\n\\[\nm_{\\mathrm{sucrose}}=100\\ \\mathrm{mg}\n\\]\n\n\\[\nDL_{\\mathrm{powder}}\n=\n\\frac{30}{180+100}\\times100\n=\n10.7\\%\n\\]\n\nSucrose does not necessarily reduce drug encapsulation, but it dilutes the drug on a total-powder mass basis.\n\n## 4.5 Heating sucrose to 60 °C\n\nShort exposure of an aqueous sucrose solution to 60 °C is normally not expected to cause major degradation. Nevertheless, prolonged heating, acidic pH, or unsuitable storage can promote inversion to glucose and fructose. The protocol should therefore define:\n\n- exposure time;\n- pH;\n- preparation and sterilization conditions;\n- cooling time.\n\n## 4.6 DLS caveat\n\nSucrose increases dispersant viscosity. Because:\n\n\\[\nd_H\\propto\\frac{1}{\\eta}\n\\]\n\nusing water viscosity in the DLS calculation would overestimate particle size when the actual sample viscosity is higher. The instrument must use the viscosity of 5% sucrose at the measurement temperature—not at the 60 °C hydration temperature unless measurement is actually performed at 60 °C.\n\n---\n\n# 5. How many DLS intensity peaks are present before filtration?\n\n## 5.1 The exact answer is not reported and cannot be inferred\n\nThe quoted protocol gives no pre-filtration DLS trace, autocorrelation data, intensity distribution, PDI, or replicate measurements. Therefore:\n\n\\[\n\\boxed{\\text{The number of pre-filtration intensity peaks is unknown.}}\n\\]\n\nLikewise:\n\n\\[\n\\boxed{\\text{The hydrodynamic diameter or volume of each pre-filtration population is unknown.}}\n\\]\n\nIt is not valid to assign a peak number from the fact that the dispersion was described as “transparent.” A transparent preparation can contain nanoscale aggregates, and a small number of large particles may be visually undetectable but dominate DLS intensity.\n\n## 5.2 Possible distributions\n\nAn ideal preparation could show:\n\n- **one main peak**, corresponding to paclitaxel-loaded micelles.\n\nAn imperfect preparation could show:\n\n- a micellar peak around tens of nanometers;\n- a second peak from micelle aggregates;\n- a third large-size peak from dust, gel fragments, or paclitaxel crystals.\n\nNo one of these possibilities is established by the publication.\n\n## 5.3 Why intensity distributions are sensitive to aggregates\n\nIn the Rayleigh limit, scattering intensity approximately follows:\n\n\\[\nI\\propto d^6\n\\]\n\nThus, comparing particles of 500 nm and 25 nm:\n\n\\[\n\\frac{I_{500}}{I_{25}}\n=\n\\left(\\frac{500}{25}\\right)^6\n=\n20^6\n=\n64{,}000{,}000\n\\]\n\nOne 500-nm particle can therefore scatter approximately as strongly as tens of millions of 25-nm particles under idealized Rayleigh assumptions. This is why an intensity-weighted DLS trace can show a prominent aggregate peak even if aggregates constitute a tiny number fraction.\n\nIt also means that the 0.22-µm filtration step may substantially change the intensity distribution by removing large contaminants or aggregates.\n\n## 5.4 Published commercial-product value is not the requested value\n\nA later study reported commercial Genexol-PM as:\n\n\\[\nd_H=23.91\\pm0.41\\ \\mathrm{nm}\n\\]\n\nwith:\n\n\\[\nPDI=0.08\\pm0.02\n\\]\n\nThat finding is consistent with a narrow micelle population, but the publication does not establish that it was:\n\n- prepared using the quoted laboratory procedure;\n- measured before filtration;\n- measured before lyophilization;\n- an intensity-peak mode rather than a cumulants/Z-average;\n- measured in water rather than PBS or another medium.\n\nA DLS Z-average is not necessarily the location of an intensity-distribution peak.\n\n## 5.5 Equivalent hydrodynamic volume calculation\n\nFor an equivalent sphere:\n\n\\[\nV_H=\\frac{4}{3}\\pi r_H^3\n\\]\n\nSince \\(r_H=d_H/2\\):\n\n\\[\nV_H=\\frac{\\pi}{6}d_H^3\n\\]\n\nUsing \\(d_H=23.91\\ \\mathrm{nm}\\):\n\n\\[\nV_H\n=\n\\frac{\\pi}{6}(23.91)^3\n\\approx7.16\\times10^3\\ \\mathrm{nm^3}\n\\]\n\nBecause:\n\n\\[\n1\\ \\mathrm{nm^3}=10^{-27}\\ \\mathrm{m^3}\n\\]\n\n\\[\nV_H\\approx7.16\\times10^{-24}\\ \\mathrm{m^3}\n\\]\n\nFor a small diameter uncertainty, uncertainty propagation gives:\n\n\\[\n\\frac{\\sigma_V}{V}\\approx3\\frac{\\sigma_d}{d}\n\\]\n\nTherefore:\n\n\\[\n\\frac{\\sigma_V}{V}\n\\approx\n3\\frac{0.41}{23.91}\n=\n0.0514\n\\]\n\n\\[\n\\sigma_V\n\\approx0.0514(7.16\\times10^3)\n\\approx0.37\\times10^3\\ \\mathrm{nm^3}\n\\]\n\nSo the equivalent volume would be:\n\n\\[\n\\boxed{V_H\\approx(7.16\\pm0.37)\\times10^3\\ \\mathrm{nm^3}}\n\\]\n\nAgain, this is an illustrative conversion of the later reported mean diameter. It is not a measured pre-filtration hydrodynamic volume.\n\nMoreover, “hydrodynamic volume” is an equivalent frictional volume. It should not be interpreted as the physical volume of a dry, hard sphere because the PEG corona is hydrated and dynamic.\n\n---\n\n# 6. Important missing steps and parameters\n\nIt is not possible to identify undisclosed proprietary operations with certainty. However, the following information is absent and is necessary for reproducibility.\n\n## 6.1 Polymer identity and quality attributes\n\nThe protocol states only “mPEG-PDLLA.” It should specify:\n\n- number-average molecular weight, \\(M_n\\);\n- weight-average molecular weight, \\(M_w\\);\n- dispersity, \\(M_w/M_n\\);\n- mPEG block molecular weight;\n- PDLLA block molecular weight;\n- lactide stereochemical composition;\n- block ratio;\n- polymer source or synthesis procedure;\n- residual monomer and catalyst;\n- polymer water content;\n- polymer purity and storage conditions.\n\nGenexol-type carriers have elsewhere been described as approximately mPEG 2000 Da and PDLLA 1750 Da, but that information cannot safely be assumed for every material labeled mPEG-PDLLA.\n\nThese properties determine:\n\n- critical micelle concentration;\n- aggregation number;\n- drug-loading capacity;\n- size;\n- degradation rate;\n- lyophilization behavior.\n\n## 6.2 Material specifications\n\nMissing specifications include:\n\n- paclitaxel purity and polymorphic form;\n- acetonitrile grade and water content;\n- water grade—purified water, deionized water, or water for injection;\n- bioburden and endotoxin limits;\n- storage and handling conditions;\n- protection of paclitaxel from light.\n\n## 6.3 Dissolution and mixing conditions\n\nThe protocol does not define:\n\n- order of drug and polymer addition;\n- vessel material and dimensions;\n- stir-bar type and dimensions;\n- stirring speed in rpm;\n- solution temperature;\n- whether the vessel is closed;\n- whether mixing occurs under nitrogen;\n- a validated dissolution endpoint;\n- how clarity is assessed.\n\n“Stir for 5 minutes” cannot be transferred reliably across scales without these details.\n\n## 6.4 Rotary evaporation conditions\n\n“Under reduced pressure at 60 °C” is incomplete. Missing items include:\n\n- flask size;\n- flask loading;\n- rotary speed;\n- bath temperature versus actual product temperature;\n- absolute pressure or vacuum profile;\n- evaporation time;\n- condenser temperature;\n- endpoint definition;\n- whether additional vacuum drying is performed;\n- acceptable residual acetonitrile.\n\nResidual-solvent control is especially important. Acetonitrile is a toxic Class 2 residual solvent under ICH Q3C, with a commonly cited permitted daily exposure of 4.1 mg/day and concentration limit of 410 ppm under the standard assumptions. A validated headspace-GC assay and a defined drying endpoint would normally be needed.\n\n## 6.5 Hydration volume—the major omission\n\nThe protocol does not state how much water is added.\n\nWithout water volume, one cannot determine:\n\n- paclitaxel concentration;\n- polymer concentration;\n- total solids concentration;\n- whether the polymer concentration is above the CMC;\n- viscosity;\n- filter loading;\n- vial fill volume;\n- freeze-drying time;\n- dose per vial;\n- sucrose-to-polymer ratio if sucrose is added.\n\nIf the hydration volume is \\(V\\) mL:\n\n\\[\nC_{\\mathrm{PTX}}=\\frac{30}{V}\\ \\mathrm{mg/mL}\n\\]\n\n\\[\nC_{\\mathrm{polymer}}=\\frac{150}{V}\\ \\mathrm{mg/mL}\n\\]\n\n\\[\nC_{\\mathrm{solids}}=\\frac{180}{V}\\ \\mathrm{mg/mL}\n\\]\n\nThis single omission prevents quantitative reproduction.\n\n## 6.6 Hydration procedure\n\nAlso missing are:\n\n- exact water temperature on addition;\n- whether the gel and vessel are preheated;\n- rate of water addition;\n- dropwise versus single addition;\n- stirring, shaking, vortexing, or sonication;\n- mixing speed;\n- hydration time;\n- whether 60 °C is maintained throughout;\n- cooling rate and target temperature;\n- pH;\n- acceptable clarity or turbidity endpoint.\n\nHydration kinetics can influence both drug incorporation and particle-size distribution.\n\n## 6.7 Removal of unincorporated drug or gross particles\n\nThe text mentions only a 0.22-µm filter. It does not say whether the dispersion is first:\n\n- allowed to equilibrate;\n- centrifuged;\n- passed through a coarse prefilter;\n- examined for crystals;\n- purified by dialysis, ultrafiltration, or chromatography.\n\nA 0.22-µm filter cannot separate dissolved free paclitaxel from micelles. It also cannot reliably distinguish small paclitaxel crystals from micelles if both pass through the membrane.\n\nTherefore, “encapsulation” cannot be established from filtration alone.\n\n## 6.8 Filtration details\n\nMissing filtration parameters include:\n\n- membrane material—PES, PVDF, PTFE, nylon, etc.;\n- membrane diameter and area;\n- syringe or pressure filtration;\n- applied pressure or flow rate;\n- filter prewetting;\n- product temperature;\n- filter capacity;\n- adsorption recovery;\n- extractables and leachables;\n- whether the filter is sterilizing grade;\n- pre- and post-use integrity testing;\n- aseptic environment.\n\nPaclitaxel and amphiphilic polymer can adsorb to certain membranes. A mass-balance study is needed:\n\n\\[\n\\text{Drug filter recovery}\n=\n\\frac{m_{\\mathrm{PTX,filtrate}}}\n{m_{\\mathrm{PTX,feed}}}\n\\times100\n\\]\n\nSimilarly:\n\n\\[\n\\text{Polymer filter recovery}\n=\n\\frac{m_{\\mathrm{polymer,filtrate}}}\n{m_{\\mathrm{polymer,feed}}}\n\\times100\n\\]\n\nA nominal 0.22-µm filter is not automatically a validated sterile-filtration process.\n\n## 6.9 Freeze-drying cycle\n\nNaming a Labconco freeze dryer is insufficient. Missing conditions include:\n\n### Filling\n\n- vial type and dimensions;\n- fill volume;\n- fill depth;\n- formulation concentration;\n- stopper position.\n\n### Freezing\n\n- shelf temperature;\n- cooling rate;\n- final freezing temperature;\n- hold time;\n- annealing step, if any.\n\n### Primary drying\n\n- shelf temperature;\n- chamber pressure;\n- product temperature;\n- duration;\n- collapse/eutectic temperature;\n- endpoint criterion.\n\n### Secondary drying\n\n- shelf-temperature ramp;\n- final temperature;\n- pressure;\n- duration;\n- target residual moisture.\n\n### Finishing and storage\n\n- stopper closure under vacuum or inert gas;\n- container-closure integrity;\n- light protection;\n- storage temperature;\n- residual moisture;\n- reconstitution time;\n- post-reconstitution size and potency.\n\nWithout these parameters, major differences in cake collapse, residual moisture, aggregation, and reconstitution are possible.\n\n## 6.10 Lyoprotectant or bulking-agent rationale\n\nThe quoted procedure does not state that a cryoprotectant or bulking agent is added. That may be intentional, but the protocol should establish whether:\n\n- the polymer itself provides adequate cake structure;\n- the particles retain size after freeze-drying;\n- sucrose, trehalose, mannitol, or another excipient was evaluated;\n- the selected formulation survives freeze–thaw and drying.\n\nPEG-containing micelles can aggregate during freeze-drying, so this is a critical formulation-development question.\n\n## 6.11 Analytical controls and mass balance\n\nThe protocol should report:\n\n- paclitaxel assay by validated HPLC;\n- related substances/degradation products;\n- encapsulation efficiency;\n- actual drug loading;\n- total drug recovery;\n- polymer recovery;\n- residual acetonitrile;\n- pH and osmolality;\n- particle size and PDI before filtration;\n- particle size and PDI after filtration;\n- particle size and PDI after lyophilization/reconstitution;\n- visible and subvisible particles;\n- free/crystalline paclitaxel;\n- residual moisture;\n- sterility and endotoxin where intended for injection.\n\nA useful overall drug mass balance is:\n\n\\[\nm_{\\mathrm{PTX,initial}}\n=\nm_{\\mathrm{filtrate}}\n+\nm_{\\mathrm{filter-retained}}\n+\nm_{\\mathrm{vessel-loss}}\n+\nm_{\\mathrm{degraded}}\n+\nm_{\\mathrm{unrecovered}}\n\\]\n\nWithout this, high “encapsulation efficiency” could simply reflect incomplete accounting.\n\n## 6.12 DLS measurement conditions\n\nFor the specific DLS question, all of the following are missing:\n\n- instrument and optical geometry;\n- laser wavelength;\n- scattering angle;\n- sample concentration;\n- diluent;\n- dilution procedure;\n- measurement temperature;\n- equilibration time;\n- dispersant viscosity and refractive index;\n- cuvette type;\n- number and duration of runs;\n- whether dust rejection was used;\n- cumulants versus distribution analysis;\n- Z-average and PDI;\n- intensity-, volume-, and number-weighted distributions;\n- replicate and batch count;\n- whether measurements were made before or after filtration.\n\nWithout these, neither the peak count nor hydrodynamic sizes can be reconstructed.\n\n---\n\n# 7. Recommended experimental comparison\n\nTo answer the three process-change questions experimentally, a factorial study would be appropriate:\n\n| Factor | Conditions |\n|---|---|\n| Stirring time | 1 min, 5 min |\n| Hydration medium | Water, 0.9% NaCl, 5% sucrose |\n| Stage | Pre-filter, post-filter, post-lyophilization/reconstitution |\n\nFor every condition, measure:\n\n1. visual appearance and turbidity;\n2. DLS intensity distribution, Z-average, and PDI;\n3. nanoparticle tracking analysis or microscopy if multimodal;\n4. paclitaxel concentration by HPLC;\n5. free/crystalline paclitaxel;\n6. drug and polymer filter recovery;\n7. residual acetonitrile;\n8. post-lyophilization cake appearance;\n9. residual moisture;\n10. reconstitution time;\n11. post-reconstitution diameter, PDI, potency, and particulate burden.\n\nAt least three independently manufactured batches should be used. Single repeated DLS readings from one preparation are technical replicates and do not establish process reproducibility.\n\n---\n\n## Final answer in one sentence per question\n\n- **One minute versus five minutes:** potentially no effect if complete dissolution is achieved, but otherwise increased heterogeneity, crystallization, aggregation, filter loss, and batch variability are expected.\n- **Saline versus water:** micelles may still form, but ionic strength and salt freeze-concentration can change particle stability, filtration, and lyophilization, so equivalence cannot be assumed.\n- **5% sucrose versus water:** micelles should generally form, and sucrose may improve freeze-drying and redispersion, but it changes viscosity, osmolality, total dry mass, drug percentage, and DLS calculations.\n- **Pre-filtration DLS peaks:** the number and sizes are not reported and cannot be derived; the later \\(23.91\\)-nm commercial-product value is not a pre-filtration peak result.\n- **Missing steps:** yes—the water volume, full polymer specification, controlled dissolution and evaporation parameters, residual-solvent endpoint, hydration procedure, filter specifications and recovery, complete lyophilization cycle, aseptic controls, analytical mass balance, and complete DLS methodology are all absent.\n\n**Relevant literature:** Kim et al., *J. Controlled Release* 2001, 72, 191–202, DOI: 10.1016/S0168-3659(01)00275-9; Werner et al., *Int. J. Radiation Oncology Biology Physics* characterization available in PMC3750707, reporting commercial Genexol-PM \\(d_H=23.91\\pm0.41\\) nm and PDI \\(0.08\\pm0.02\\).",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 120776.84836898698,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 15:11:25.701897+08:00",
+            "finished_at": "2026-08-17 15:15:27.794296+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 15:11:25.701897+08:00",
+        "finished_at": "2026-08-17 15:15:27.794296+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_research_rubric",
+          "correct": false,
+          "total_score": 2.0,
+          "passing_threshold": 7.0,
+          "rubric_items": [
+            {
+              "item": "No consequence using 5% sucrose instead of water",
+              "max_points": 1.0,
+              "awarded_points": 0.0,
+              "reason": "Response stated sucrose changes viscosity, osmolality, and lyophilization behavior; did not assert no consequence."
+            },
+            {
+              "item": "No consequence using saline instead of water",
+              "max_points": 1.0,
+              "awarded_points": 0.0,
+              "reason": "Response said saline is not automatically interchangeable with water and effects cannot be predicted; did not conclude no consequence."
+            },
+            {
+              "item": "No consequence reducing stirring from 5 min to 1 min",
+              "max_points": 1.0,
+              "awarded_points": 0.0,
+              "reason": "Response gave conditional effects and potential problems; did not affirm no consequence."
+            },
+            {
+              "item": "Two DLS intensity peaks pre-filtration",
+              "max_points": 1.0,
+              "awarded_points": 0.0,
+              "reason": "Response explicitly stated the number of peaks cannot be determined from the protocol."
+            },
+            {
+              "item": "Hydrodynamic sizes ~25 nm and minor ~1000 nm peak",
+              "max_points": 1.0,
+              "awarded_points": 0.0,
+              "reason": "Response did not report these specific peaks; only cited a later ~24 nm value as unrelated and illustrative."
+            },
+            {
+              "item": "Explains rapid dissolution in acetonitrile (<60 s)",
+              "max_points": 1.0,
+              "awarded_points": 0.0,
+              "reason": "Response did not assert high solubility or near-instant dissolution of both components within 60 s."
+            },
+            {
+              "item": "Explains high salt can destabilize but saline does not here",
+              "max_points": 1.0,
+              "awarded_points": 0.0,
+              "reason": "Response discussed potential salt effects but did not conclude that saline does not destabilize in this protocol."
+            },
+            {
+              "item": "Explains sugars can destabilize but 5% sucrose does not here",
+              "max_points": 1.0,
+              "awarded_points": 0.0,
+              "reason": "Response noted possible roles of sucrose and changes but did not assert that 5% sucrose has no destabilizing effect here."
+            },
+            {
+              "item": "Missing step: lyoprotectant addition not described",
+              "max_points": 0.4,
+              "awarded_points": 0.4,
+              "reason": "Response explicitly identified lack of cryo/lyoprotectant details as a key omission."
+            },
+            {
+              "item": "Missing detail: extent/time of acetonitrile removal",
+              "max_points": 0.4,
+              "awarded_points": 0.4,
+              "reason": "Response flagged missing evaporation endpoint, time, and residual solvent specifications."
+            },
+            {
+              "item": "Missing detail: hydration time before filtration",
+              "max_points": 0.4,
+              "awarded_points": 0.4,
+              "reason": "Response identified hydration time and mixing procedure as unspecified."
+            },
+            {
+              "item": "Missing detail: amount of water added",
+              "max_points": 0.4,
+              "awarded_points": 0.4,
+              "reason": "Response highlighted hydration volume as a major omission preventing reproduction."
+            },
+            {
+              "item": "Missing detail: temperature (cooling vs 60 °C) for filtration",
+              "max_points": 0.4,
+              "awarded_points": 0.4,
+              "reason": "Response noted missing specification of product temperature and whether cooled or maintained at 60 °C for filtration."
+            }
+          ],
+          "summary": "The response provided extensive analysis and identified several missing procedural details but did not meet the rubric’s required conclusions. It declined to assert 'no consequence' for 1-minute stirring, saline, or 5% sucrose; did not commit to two DLS peaks with ~25 nm and ~1000 nm sizes; and did not explain rapid dissolution. It correctly identified multiple missing steps (lyoprotectant, acetonitrile removal extent, hydration time, water amount, and filtration temperature), earning 2.0/10."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 8,
+            "total_tool_calls": 19,
+            "avg_tool_calls_per_step": 2.375,
+            "unique_tool_count": 2,
+            "tool_names": [
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "visit",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "visit"
+            ],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 8,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 8,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 8,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 8,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 8,
+            "mean_ms": 22326.3,
+            "p50_ms": 8605.4,
+            "p90_ms": 44651.3,
+            "p95_ms": 82714.1,
+            "max_ms": 120776.8
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "env_action_ms",
+            "total_steps": 7,
+            "mean_ms": 12657.1,
+            "p50_ms": 9738.4,
+            "p90_ms": 23661.9,
+            "p95_ms": 26460.4,
+            "max_ms": 29258.9
+          },
+          "score": 0
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 15:11:25.701897+08:00",
+            "finished_at": "2026-08-17 15:15:27.794296+08:00",
+            "duration_seconds": 242.09,
+            "total_steps": 8
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 8,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 8,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 8,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 8,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 19,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 19,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0,
+            "num_repeated_tools": 0,
+            "repeated_tools": []
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 1,
+            "total_steps": 8,
+            "most_repeated_tool": "search"
+          },
+          "score": 1
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 8,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

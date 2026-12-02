@@ -1,0 +1,295 @@
+{
+  "task_id": "frontierscience_olympiad_0018",
+  "category": "olympiad",
+  "correct": true,
+  "solved_at": 1,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": true,
+      "final_answer": "Starting from the Langevin equation,\n\\[\nm\\frac{dv}{dt}=-\\alpha v+F(t),\n\\]\nmultiply both sides by \\(v(t)\\) and take the ensemble average:\n\\[\n\\frac{m}{2}\\frac{d}{dt}\\langle v^2\\rangle\n=-\\alpha\\langle v^2\\rangle+\\langle v(t)F(t)\\rangle.\n\\]\n\nAt thermal equilibrium, \\(\\langle v^2\\rangle\\) is time-independent, so\n\\[\n\\alpha\\langle v^2\\rangle=\\langle v(t)F(t)\\rangle.\n\\]\n\nThe steady-state solution for the velocity is\n\\[\nv(t)=\\frac{1}{m}\\int_0^\\infty e^{-\\alpha s/m}F(t-s)\\,ds.\n\\]\nTherefore,\n\\[\n\\langle v(t)F(t)\\rangle\n=\\frac{1}{m}\\int_0^\\infty e^{-\\alpha s/m}\n\\langle F(t-s)F(t)\\rangle\\,ds\n=\\frac{1}{m}\\int_0^\\infty e^{-\\alpha s/m}K(s)\\,ds.\n\\]\n\nBecause \\(K(s)\\) is appreciable only for \\(s\\sim\\tau^*\\), while\n\\[\n\\tau^*\\ll \\frac{m}{\\alpha},\n\\]\nwe may approximate \\(e^{-\\alpha s/m}\\approx 1\\) over the correlation interval. Hence\n\\[\n\\langle v(t)F(t)\\rangle\\approx \\frac{1}{m}\\int_0^\\infty K(s)\\,ds\n=\\frac{J}{m}.\n\\]\n\nEquipartition at temperature \\(T\\) gives\n\\[\n\\frac12m\\langle v^2\\rangle=\\frac12k_BT,\n\\qquad\n\\langle v^2\\rangle=\\frac{k_BT}{m}.\n\\]\n\nThus,\n\\[\n\\alpha\\frac{k_BT}{m}=\\frac{J}{m}.\n\\]\n\nFINAL ANSWER\n\\[\n\\boxed{\\alpha=\\frac{J}{k_BT}}\n\\]",
+      "ground_truth": "`\\( `\\\\alpha = \\\\frac{J}{k_BT}` \\)`",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "Starting from the Langevin equation,\n\\[\nm\\frac{dv}{dt}=-\\alpha v+F(t),\n\\]\nmultiply both sides by \\(v(t)\\) and take the ensemble average:\n\\[\n\\frac{m}{2}\\frac{d}{dt}\\langle v^2\\rangle\n=-\\alpha\\langle v^2\\rangle+\\langle v(t)F(t)\\rangle.\n\\]\n\nAt thermal equilibrium, \\(\\langle v^2\\rangle\\) is time-independent, so\n\\[\n\\alpha\\langle v^2\\rangle=\\langle v(t)F(t)\\rangle.\n\\]\n\nThe steady-state solution for the velocity is\n\\[\nv(t)=\\frac{1}{m}\\int_0^\\infty e^{-\\alpha s/m}F(t-s)\\,ds.\n\\]\nTherefore,\n\\[\n\\langle v(t)F(t)\\rangle\n=\\frac{1}{m}\\int_0^\\infty e^{-\\alpha s/m}\n\\langle F(t-s)F(t)\\rangle\\,ds\n=\\frac{1}{m}\\int_0^\\infty e^{-\\alpha s/m}K(s)\\,ds.\n\\]\n\nBecause \\(K(s)\\) is appreciable only for \\(s\\sim\\tau^*\\), while\n\\[\n\\tau^*\\ll \\frac{m}{\\alpha},\n\\]\nwe may approximate \\(e^{-\\alpha s/m}\\approx 1\\) over the correlation interval. Hence\n\\[\n\\langle v(t)F(t)\\rangle\\approx \\frac{1}{m}\\int_0^\\infty K(s)\\,ds\n=\\frac{J}{m}.\n\\]\n\nEquipartition at temperature \\(T\\) gives\n\\[\n\\frac12m\\langle v^2\\rangle=\\frac12k_BT,\n\\qquad\n\\langle v^2\\rangle=\\frac{k_BT}{m}.\n\\]\n\nThus,\n\\[\n\\alpha\\frac{k_BT}{m}=\\frac{J}{m}.\n\\]\n\nFINAL ANSWER\n\\[\n\\boxed{\\alpha=\\frac{J}{k_BT}}\n\\]",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 15321.73700799467,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "In this question, we will explore the Brownian motion of particles in the horizontal direction. Let `\\(m\\)` be the mass of the particle, `\\(x(t)\\)` be the coordinate of the particle at time `\\(t\\)`, and `\\(f(t)\\)` be the net force exerted on the particle by the medium molecules (i.e., water molecules). We divide `\\(f(t)\\)` into two parts: one is the viscous drag force `\\(-αv\\)`, and the other is the random force `\\(F(t)\\)`. Based on this, we can write the equation of motion for the particle:\n\n`\\(m\\frac{dv}{dt}=- \\alpha v + F(t)\\)`\n\nSince `\\(F(t)\\)` is random, its average value `\\(〈F(t)〉=0\\)` . We will use 〈.〉 to denote the ensemble average, which means if we replicate this system many times and let each of them evolve over time (the evolution process can be regarded as a probability distribution), then we average the values obtained by measuring these systems in the same way.\n\nLet us denote the average time interval between two consecutive collisions of water molecules as `\\(\\tau^{*} \\ll \\frac{m}{\\alpha}\\)`. Then `\\(K(s)=\\langle F(t+s)F(t)\\rangle\\)` can be considered as 0 when `\\( s \\gg \\tau^{*}\\)`, because during this time interval, the particle has been hit multiple times by different water molecules, and `\\(F(t+s)\\)` and `\\(F(t)\\)` can be considered independent. However, if \\\\(s\\\\) is in the order of `\\(\\tau^{*}\\)`, then `\\(K(s)>0\\)`. When answering the following question, account for appropriate approximations using the properties above. To facilitate the estimation of the interaction strength between the particle and water molecules, we define the following integral:\n\n`\\(J=\\int\\limits_{0}^{\\infty}K(s)ds\\)`\n\nDerive an expression for `\\(\\alpha\\) as the particle reaches thermal equilibrium with the water molecules at temperature \\(T\\)`. Express the answer in terms of `\\(J, k_B, T, m\\)`, where `\\(k_B\\)` is the Boltzmann constant.\n\nThink step by step and solve the problem below. At the end of your response, write your final answer on a new line starting with “FINAL ANSWER”. It should be an answer to the question such as providing a number, mathematical expression, formula, or entity name, without any extra commentary or providing multiple answer attempts.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 15:40:52.617741+08:00",
+            "finished_at": "2026-08-17 15:41:07.982999+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 15:40:52.617741+08:00",
+        "finished_at": "2026-08-17 15:41:07.982999+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_olympiad_judge",
+          "correct": true,
+          "reason": "Final expression α = J/(k_B T) matches the reference answer; reasoning is consistent with equilibrium and correlation approximations."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 1,
+            "total_tool_calls": 0,
+            "avg_tool_calls_per_step": 0.0,
+            "unique_tool_count": 0,
+            "tool_names": [],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 1,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 1,
+            "mean_ms": 15321.7,
+            "p50_ms": 15321.7,
+            "p90_ms": 15321.7,
+            "p95_ms": 15321.7,
+            "max_ms": 15321.7
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {},
+          "error": "no env_action_ms data in trajectory"
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 15:40:52.617741+08:00",
+            "finished_at": "2026-08-17 15:41:07.982999+08:00",
+            "duration_seconds": 15.37,
+            "total_steps": 1
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 0,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_tools": 0,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 0,
+            "total_steps": 1
+          },
+          "score": 0
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

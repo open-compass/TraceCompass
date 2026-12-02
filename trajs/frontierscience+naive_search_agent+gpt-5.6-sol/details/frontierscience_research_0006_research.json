@@ -1,0 +1,816 @@
+{
+  "task_id": "frontierscience_research_0006",
+  "category": "research",
+  "correct": true,
+  "solved_at": 1,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": true,
+      "final_answer": "# 1. General construction\n\nConsider an \\(N\\)-level system whose density matrix is parametrized by \\(d=N^{2}-1\\) real coordinates,\n\n\\[\n\\rho(\\mathbf q)=\\frac1N\\left(\\mathbb I+\\sum_{j=1}^{d}q_j\\sigma_j\\right),\n\\]\n\nwhere \\(\\{\\sigma_j\\}\\) are traceless Hermitian generators. For a qubit,\n\n\\[\n\\rho=\\frac12(\\mathbb I+x\\sigma_x+y\\sigma_y+z\\sigma_z),\\qquad\n\\mathbf q=(x,y,z).\n\\]\n\nSuppose the system is monitored at times \\(t_k=k\\delta t\\). During step \\(k\\), the detector produces a result \\(r_k\\), and the conditional state changes according to\n\n\\[\n\\mathbf q_{k+1}=\\mathcal E[\\mathbf q_k,r_k].\n\\]\n\nThe probability density of the result is \\(P(r_k|\\mathbf q_k)\\). The one-step joint transition probability is therefore\n\n\\[\nP(\\mathbf q_{k+1},r_k|\\mathbf q_k)\n=\n\\delta^{d}\\!\\left(\\mathbf q_{k+1}\n-\\mathcal E[\\mathbf q_k,r_k]\\right)\nP(r_k|\\mathbf q_k).\n\\]\n\nFor a trajectory beginning at \\(\\mathbf q^I\\) and postselected at \\(\\mathbf q^F\\) at time \\(T=n\\delta t\\),\n\n\\[\n\\boxed{\n\\mathcal P=\n\\delta^d(\\mathbf q_0-\\mathbf q^I)\n\\delta^d(\\mathbf q_n-\\mathbf q^F)\n\\prod_{k=0}^{n-1}\nP(\\mathbf q_{k+1},r_k|\\mathbf q_k).\n}\n\\]\n\nThus postselection enters in exactly the same way as an endpoint condition in a classical boundary-value problem.\n\n---\n\n## 1.1 Canonically doubling the state space\n\nIntroduce one conjugate variable \\(\\mathbf p_k\\) for every state-update delta function. Using an inverse Fourier/Laplace representation,\n\n\\[\n\\delta^d(\\mathbf a)\n=\n\\frac{1}{(2\\pi i)^d}\n\\int_{-i\\infty}^{i\\infty}d^d p\\,\ne^{-\\mathbf p\\cdot\\mathbf a},\n\\]\n\ngives\n\n\\[\n\\mathcal P\n=\nC\\int\\prod_{j=-1}^{n}d^d p_j\\,e^{S_d},\n\\]\n\nwith discrete stochastic action\n\n\\[\nS_d=B+\\sum_{k=0}^{n-1}(L_k+F_k),\n\\]\n\nwhere\n\n\\[\nB=-\\mathbf p_{-1}\\cdot(\\mathbf q_0-\\mathbf q^I)\n-\\mathbf p_n\\cdot(\\mathbf q_n-\\mathbf q^F),\n\\]\n\n\\[\nL_k=-\\mathbf p_k\\cdot\n\\left[\\mathbf q_{k+1}-\\mathcal E(\\mathbf q_k,r_k)\\right],\n\\]\n\nand\n\n\\[\nF_k=\\ln P(r_k|\\mathbf q_k).\n\\]\n\nThe variables \\(\\mathbf p\\) are initially integrated along imaginary contours because they represent delta functions. For saddle-point calculations, those contours are deformed through the relevant real saddle whenever this is allowed.\n\nThis doubles the \\(d\\)-dimensional quantum-state space to the \\(2d\\)-dimensional canonical phase space\n\n\\[\n(\\mathbf q,\\mathbf p).\n\\]\n\nThe momentum \\(\\mathbf p\\) is not an additional physical quantum state. It is a Lagrange multiplier or costate that quantifies how unlikely fluctuations must conspire to satisfy the final-state constraint.\n\n---\n\n# 2. Continuum stochastic path integral\n\nAssume the update has the expansion\n\n\\[\n\\mathcal E[\\mathbf q_k,r_k]\n=\n\\mathbf q_k+\\delta t\\,\\mathcal L[\\mathbf q_k,r_k]\n+O(\\delta t^2),\n\\]\n\nand write\n\n\\[\n\\ln P(r_k|\\mathbf q_k)\n=\n\\delta t\\,\\mathcal F[\\mathbf q_k,r_k]\n+\\text{normalization}.\n\\]\n\nThen\n\n\\[\nS_d\\longrightarrow\nS[\\mathbf q,\\mathbf p,r]\n=\n\\int_0^Tdt\\,\n\\left[-\\mathbf p\\cdot\\dot{\\mathbf q}\n+\\mathcal H(\\mathbf q,\\mathbf p,r)\\right],\n\\]\n\nwith stochastic Hamiltonian\n\n\\[\n\\boxed{\n\\mathcal H(\\mathbf q,\\mathbf p,r)\n=\n\\mathbf p\\cdot\\mathcal L(\\mathbf q,r)\n+\\mathcal F(\\mathbf q,r).\n}\n\\]\n\nEndpoint terms may equivalently be included in the Hamiltonian:\n\n\\[\n\\mathcal H_{\\rm full}\n=\n\\mathbf p\\cdot\\mathcal L+\\mathcal F\n-\\mathbf p\\cdot(\\mathbf q-\\mathbf q^I)\\delta(t)\n-\\mathbf p\\cdot(\\mathbf q-\\mathbf q^F)\\delta(t-T).\n\\]\n\nThe path probability conditioned on both endpoints is\n\n\\[\n\\boxed{\nP(\\mathbf q^F|\\mathbf q^I)\n=\n\\int_{\\mathbf q(0)=\\mathbf q^I}^{\\mathbf q(T)=\\mathbf q^F}\n\\mathcal D\\mathbf q\\,\\mathcal D\\mathbf p\\,\\mathcal Dr\\,\ne^{S[\\mathbf q,\\mathbf p,r]}.\n}\n\\]\n\nAny record-independent normalization has been suppressed. Unlike the real-time Feynman integral, the weight here is \\(e^S\\), not \\(e^{iS/\\hbar}\\): this is a probability path integral.\n\n---\n\n## 2.1 Recovery of stochastic master equations\n\nIntegrating over \\(\\mathbf p\\) gives\n\n\\[\n\\int\\mathcal D\\mathbf p\\,\ne^{-\\int dt\\,\\mathbf p\\cdot\n(\\dot{\\mathbf q}-\\mathcal L)}\n\\propto\n\\delta[\\dot{\\mathbf q}-\\mathcal L(\\mathbf q,r)].\n\\]\n\nTherefore the path integral enforces\n\n\\[\n\\dot{\\mathbf q}=\\mathcal L(\\mathbf q,r),\n\\]\n\nwhich is precisely the conditional stochastic state equation written in terms of the detector record.\n\nIf no final state is selected, one integrates over \\(\\mathbf q^F\\). This removes the final boundary constraint and leaves the conventional ensemble of stochastic Schrödinger/master-equation trajectories,\n\n\\[\nP[\\mathbf q,r|\\mathbf q^I]\n=\nP[r|\\mathbf q]\\,\n\\delta[\\dot{\\mathbf q}-\\mathcal L(\\mathbf q,r)].\n\\]\n\nThus the path-integral formalism does not replace quantum trajectories; it reorganizes their complete probability distribution so that two-point boundary conditions and rare-event saddle points can be treated systematically.\n\n---\n\n# 3. Action principle and optimal paths\n\nVarying\n\n\\[\nS=\\int_0^Tdt\\,[-\\mathbf p\\cdot\\dot{\\mathbf q}+\\mathcal H]\n\\]\n\nwith fixed \\(\\mathbf q(0)\\) and \\(\\mathbf q(T)\\) gives\n\n\\[\n\\delta S\n=\n\\int_0^Tdt\n\\left[\n(\\dot{\\mathbf p}+\\partial_{\\mathbf q}\\mathcal H)\n\\cdot\\delta\\mathbf q\n+\n(-\\dot{\\mathbf q}+\\partial_{\\mathbf p}\\mathcal H)\n\\cdot\\delta\\mathbf p\n+\n\\partial_r\\mathcal H\\,\\delta r\n\\right].\n\\]\n\nHence the most-probable path obeys\n\n\\[\n\\boxed{\\dot{\\mathbf q}=\\frac{\\partial\\mathcal H}{\\partial\\mathbf p}\n=\\mathcal L(\\mathbf q,r),}\n\\]\n\n\\[\n\\boxed{\\dot{\\mathbf p}=-\\frac{\\partial\\mathcal H}{\\partial\\mathbf q},}\n\\]\n\nand\n\n\\[\n\\boxed{0=\\frac{\\partial\\mathcal H}{\\partial r}.}\n\\]\n\nThe last equation selects the optimal measurement signal \\(r=\\bar r(\\mathbf q,\\mathbf p)\\). Substitution produces a reduced Hamiltonian\n\n\\[\nH_{\\rm red}(\\mathbf q,\\mathbf p)\n=\n\\mathcal H[\\mathbf q,\\mathbf p,\\bar r(\\mathbf q,\\mathbf p)].\n\\]\n\nIf the problem is time independent,\n\n\\[\n\\frac{dH_{\\rm red}}{dt}=0.\n\\]\n\nThus each optimal trajectory lies on a constant stochastic-energy surface.\n\nThe endpoint conditions are\n\n\\[\n\\mathbf q(0)=\\mathbf q^I,\\qquad\n\\mathbf q(T)=\\mathbf q^F,\n\\]\n\nwhile the endpoint momenta are adjusted so that the final state is reached. This is a Hamiltonian shooting problem.\n\nAt leading saddle order,\n\n\\[\nP(\\mathbf q^F|\\mathbf q^I)\n\\asymp\nA\\,e^{S[\\bar{\\mathbf q},\\bar{\\mathbf p},\\bar r]},\n\\]\n\nwhere \\(A\\) follows from the quadratic fluctuation determinant. Multiple saddles give a sum of such contributions and can produce several competing most-likely paths.\n\n---\n\n# 4. Continuously monitored solid-state qubit\n\nConsider a double-dot or charge qubit with Hamiltonian\n\n\\[\n\\boxed{\nH_q=\\frac{\\epsilon}{2}\\sigma_z-\\frac{\\Delta}{2}\\sigma_x.\n}\n\\]\n\nHere \\(\\epsilon\\) is the energy bias and \\(\\Delta\\) is the tunneling/Rabi coupling. A weak detector measures \\(\\sigma_z\\).\n\nLet the dimensional detector current be \\(\\mathcal I\\), with mean currents \\(\\bar I_1,\\bar I_2\\) for the two measurement eigenstates. Define\n\n\\[\n\\bar I_0=\\frac{\\bar I_1+\\bar I_2}{2},\\qquad\n\\Delta\\bar I=\\frac{\\bar I_1-\\bar I_2}{2},\n\\]\n\nand the dimensionless readout\n\n\\[\nr=\\frac{\\mathcal I-\\bar I_0}{\\Delta\\bar I}.\n\\]\n\nUsing detector noise \\(S_0\\), define the measurement time\n\n\\[\n\\boxed{\\tau=\\frac{S_0}{2(\\Delta\\bar I)^2}.}\n\\]\n\nOver a short interval \\(\\delta t\\), the two detector distributions are Gaussians centered at \\(r=\\pm1\\). Up to normalization,\n\n\\[\nP(r|\\rho)\n\\propto\n\\exp\\left[\n-\\frac{\\delta t}{2\\tau}\n(r^2-2rz+1)\n\\right],\n\\]\n\nso\n\n\\[\n\\boxed{\n\\mathcal F(\\mathbf q,r)\n=\n-\\frac{r^2-2rz+1}{2\\tau}.\n}\n\\]\n\nAn appropriate weak-measurement operator may be written as\n\n\\[\nM_r\\propto\n\\exp\\left[-\\frac{\\delta t}{4\\tau}(r-\\sigma_z)^2\\right].\n\\]\n\nThe conditional state update is\n\n\\[\n\\rho(t+\\delta t)\n=\n\\frac{\nU_{\\delta t}M_r\\rho(t)M_r^\\dagger U_{\\delta t}^\\dagger\n}{\n\\operatorname{Tr}[U_{\\delta t}M_r\\rho(t)M_r^\\dagger U_{\\delta t}^\\dagger]\n},\n\\]\n\nwhere\n\n\\[\nU_{\\delta t}=e^{-iH_q\\delta t}.\n\\]\n\nTo first order,\n\n\\[\n\\dot\\rho\n=\n-i[H_q,\\rho]\n+\\frac{r}{2\\tau}\\{\\sigma_z,\\rho\\}\n-\\frac{rz}{\\tau}\\rho.\n\\]\n\nWe set \\(\\hbar=1\\).\n\n---\n\n## 4.1 Bloch-coordinate stochastic equations\n\nWriting \\(\\rho=(\\mathbb I+x\\sigma_x+y\\sigma_y+z\\sigma_z)/2\\), one obtains\n\n\\[\n\\boxed{\\dot x=-\\epsilon y-\\frac{xzr}{\\tau},}\n\\]\n\n\\[\n\\boxed{\\dot y=\\epsilon x+\\Delta z-\\frac{yzr}{\\tau},}\n\\]\n\n\\[\n\\boxed{\\dot z=-\\Delta y+\\frac{(1-z^2)r}{\\tau}.}\n\\]\n\nThese are the deterministic state equations for a specified noisy record \\(r(t)\\).\n\nThe path action is\n\n\\[\nS=\\int_0^Tdt\\,\n[-p_x\\dot x-p_y\\dot y-p_z\\dot z+\\mathcal H],\n\\]\n\nwhere\n\n\\[\n\\boxed{\n\\begin{aligned}\n\\mathcal H={}&\np_x\\left(-\\epsilon y-\\frac{xzr}{\\tau}\\right)\n+p_y\\left(\\epsilon x+\\Delta z-\\frac{yzr}{\\tau}\\right)\\\\\n&+p_z\\left(-\\Delta y+\\frac{(1-z^2)r}{\\tau}\\right)\n-\\frac{r^2-2rz+1}{2\\tau}.\n\\end{aligned}\n}\n\\]\n\n---\n\n## 4.2 Optimal-path ODEs\n\nThe coordinate equations are\n\n\\[\n\\dot x=-\\epsilon y-\\frac{xzr}{\\tau},\n\\]\n\n\\[\n\\dot y=\\epsilon x+\\Delta z-\\frac{yzr}{\\tau},\n\\]\n\n\\[\n\\dot z=-\\Delta y+\\frac{(1-z^2)r}{\\tau}.\n\\]\n\nThe momentum equations are\n\n\\[\n\\boxed{\n\\dot p_x=-\\epsilon p_y+\\frac{p_xzr}{\\tau},\n}\n\\]\n\n\\[\n\\boxed{\n\\dot p_y=\\epsilon p_x+\\Delta p_z+\\frac{p_yzr}{\\tau},\n}\n\\]\n\n\\[\n\\boxed{\n\\dot p_z\n=\n-\\Delta p_y+\n\\frac{(p_xx+p_yy+2p_zz-1)r}{\\tau}.\n}\n\\]\n\nFinally,\n\n\\[\n0=\\frac{\\partial\\mathcal H}{\\partial r}\n\\]\n\ngives\n\n\\[\n\\boxed{\nr=z+p_z(1-z^2)-p_xxz-p_yyz.\n}\n\\]\n\nThese six first-order ODEs plus the algebraic equation for \\(r\\), subject to\n\n\\[\n(x,y,z)(0)=\\mathbf q^I,\\qquad\n(x,y,z)(T)=\\mathbf q^F,\n\\]\n\ncompletely determine the most-probable trajectory and its most-probable measurement record.\n\nThe momenta encode the bias imposed by postselection. For example, if \\(p_x=p_y=p_z=0\\), then\n\n\\[\nr=z,\n\\]\n\nwhich is the locally most-likely detector output for an unconstrained trajectory. Nonzero momenta shift the optimal noise away from its local mean so that the rare final state can be reached.\n\n---\n\n## 4.3 Relation to the Itô stochastic master equation\n\nWrite the detector result schematically as\n\n\\[\nr(t)=z(t)+\\sqrt{\\tau}\\,\\xi(t),\n\\qquad\n\\langle\\xi(t)\\xi(t')\\rangle=\\delta(t-t').\n\\]\n\nConverting the Bayesian/record equations to Itô form gives, for an ideal detector,\n\n\\[\n\\boxed{\nd\\rho\n=\n-i[H_q,\\rho]dt\n+\\frac{1}{4\\tau}\n(\\sigma_z\\rho\\sigma_z-\\rho)dt\n+\\frac{1}{2\\sqrt{\\tau}}\n\\bigl(\\sigma_z\\rho+\\rho\\sigma_z-2z\\rho\\bigr)dW.\n}\n\\]\n\nThe corresponding Bloch equations are\n\n\\[\ndx=\n\\left(-\\epsilon y-\\frac{x}{2\\tau}\\right)dt\n-\\frac{xz}{\\sqrt{\\tau}}\\,dW,\n\\]\n\n\\[\ndy=\n\\left(\\epsilon x+\\Delta z-\\frac{y}{2\\tau}\\right)dt\n-\\frac{yz}{\\sqrt{\\tau}}\\,dW,\n\\]\n\n\\[\ndz=\n-\\Delta y\\,dt+\\frac{1-z^2}{\\sqrt{\\tau}}\\,dW.\n\\]\n\nAveraging over records removes the innovation term and yields the usual unconditional master equation. This explicitly demonstrates how the ordinary SME is contained in the path-integral formulation.\n\n---\n\n# 5. Quantum non-demolition regime\n\nThe measurement is quantum non-demolition with respect to the measured observable when\n\n\\[\n\\Delta=0,\n\\]\n\nbecause then\n\n\\[\n[H_q,\\sigma_z]=0.\n\\]\n\nThe optimal equations imply that the optimal record is constant:\n\n\\[\n\\dot{\\bar r}=0.\n\\]\n\nLet \\(\\bar r\\) denote this constant. Solving the coordinate equations gives\n\n\\[\nD(t)=\n\\cosh\\left(\\frac{\\bar r t}{\\tau}\\right)\n+z^I\\sinh\\left(\\frac{\\bar r t}{\\tau}\\right),\n\\]\n\n\\[\n\\boxed{\n\\bar x(t)=\n\\frac{x^I\\cos(\\epsilon t)-y^I\\sin(\\epsilon t)}\n{D(t)},\n}\n\\]\n\n\\[\n\\boxed{\n\\bar y(t)=\n\\frac{y^I\\cos(\\epsilon t)+x^I\\sin(\\epsilon t)}\n{D(t)},\n}\n\\]\n\nand\n\n\\[\n\\boxed{\n\\bar z(t)=\n\\frac{\nz^I\\cosh(\\bar r t/\\tau)\n+\\sinh(\\bar r t/\\tau)\n}{\nD(t)\n}.\n}\n\\]\n\nEquivalently,\n\n\\[\n\\operatorname{artanh}\\bar z(t)\n=\n\\operatorname{artanh}z^I+\\frac{\\bar r t}{\\tau}.\n\\]\n\nThe endpoint \\(z(T)=z^F\\) fixes the record:\n\n\\[\n\\boxed{\n\\bar r\n=\n\\frac{\\tau}{T}\n\\left[\n\\operatorname{artanh}z^F-\n\\operatorname{artanh}z^I\n\\right].\n}\n\\]\n\nThis is equivalent to\n\n\\[\n\\bar r\n=\n\\frac{\\tau}{T}\n\\operatorname{artanh}\n\\left(\n\\frac{z^I-z^F}{z^Iz^F-1}\n\\right).\n\\]\n\n### Interpretation\n\n1. Measurement does not induce transitions between the \\(\\sigma_z\\) eigenstates.\n2. It continuously changes the observer's confidence about which eigenstate is occupied.\n3. The transverse components rotate at frequency \\(\\epsilon\\) and shrink because information about \\(\\sigma_z\\) is acquired.\n4. A rare postselected value \\(z^F\\) corresponds to an atypical but constant time-averaged detector signal.\n\nThe conjugate variables can also be integrated:\n\n\\[\np_x(t)=\n\\frac{p_x^I\\cos(\\epsilon t)-p_y^I\\sin(\\epsilon t)}{D(t)},\n\\]\n\n\\[\np_y(t)=\n\\frac{p_y^I\\cos(\\epsilon t)+p_x^I\\sin(\\epsilon t)}{D(t)},\n\\]\n\n\\[\np_z(t)=\n\\frac{\n\\bar r-\\bar z+p_x\\bar x\\bar z+p_y\\bar y\\bar z\n}{\n1-\\bar z^2\n}.\n\\]\n\nThe degeneracy of the QND solution reflects the fact that the final \\(z\\) coordinate determines the constant readout directly.\n\n---\n\n# 6. Demolition or non-QND regime\n\nWhen\n\n\\[\n\\Delta\\neq0,\n\\]\n\nthe Hamiltonian does not commute with \\(\\sigma_z\\):\n\n\\[\n[H_q,\\sigma_z]\\neq0.\n\\]\n\nThe unitary drive moves population between the detector eigenstates while the detector continually tries to localize the state. Consequently:\n\n- the optimal record is generally time dependent;\n- the coordinate and momentum sectors are fully coupled;\n- several optimal paths can sometimes connect the same endpoints;\n- strong monitoring produces long localization periods interrupted by rapid quantum jumps.\n\nFor arbitrary \\(\\epsilon,\\Delta,T,\\mathbf q^I,\\mathbf q^F\\), the solution is obtained by shooting:\n\n1. Guess \\(\\mathbf p(0)\\).\n2. Compute\n   \\[\n   r(0)=z^I+p_z(0)(1-(z^I)^2)\n   -p_x(0)x^Iz^I-p_y(0)y^Iz^I.\n   \\]\n3. Integrate the six Hamilton equations.\n4. Adjust \\(\\mathbf p(0)\\) until \\(\\mathbf q(T)=\\mathbf q^F\\).\n5. Evaluate\n   \\[\n   S_{\\rm opt}=\n   \\int_0^Tdt\\,\n   [-\\mathbf p\\cdot\\dot{\\mathbf q}+\\mathcal H].\n   \\]\n6. If several shooting solutions exist, compare their actions. The largest action gives the dominant path.\n\nFor example, choosing \\(\\epsilon=0\\) confines pure-state trajectories with \\(x=0\\) to the \\(y\\)-\\(z\\) great circle. This reduction is especially useful in the quantum-Zeno regime.\n\n---\n\n# 7. Quantum-Zeno regime and rare quantum jumps\n\nAssume\n\n\\[\n\\epsilon=0,\\qquad \\Delta\\tau\\ll1.\n\\]\n\nFor an ideal detector and a pure state on the \\(y\\)-\\(z\\) circle, write\n\n\\[\nx=0,\\qquad y=\\sin\\theta,\\qquad z=\\cos\\theta.\n\\]\n\nThen\n\n\\[\n\\theta=0\n\\]\n\ncorresponds to one measurement eigenstate, while\n\n\\[\n\\theta=\\pi\n\\]\n\ncorresponds to the other.\n\nSince\n\n\\[\n\\dot z=-\\sin\\theta\\,\\dot\\theta,\n\\]\n\nthe Bloch equations reduce to\n\n\\[\n\\boxed{\n\\dot\\theta=\\Delta-\\frac{r}{\\tau}\\sin\\theta.\n}\n\\]\n\nIntroduce its conjugate momentum \\(p_\\theta\\). The reduced action is\n\n\\[\nS=\\int_0^Tdt\\,\n[-p_\\theta\\dot\\theta+\\mathcal H],\n\\]\n\nwith\n\n\\[\n\\boxed{\n\\mathcal H(\\theta,p_\\theta,r)\n=\np_\\theta\\left(\n\\Delta-\\frac{r}{\\tau}\\sin\\theta\n\\right)\n-\\frac{r^2-2r\\cos\\theta+1}{2\\tau}.\n}\n\\]\n\nThe canonical equations are\n\n\\[\n\\boxed{\n\\dot\\theta=\n\\Delta-\\frac{r}{\\tau}\\sin\\theta,\n}\n\\]\n\n\\[\n\\boxed{\n\\dot p_\\theta=\n\\frac{r}{\\tau}\n(p_\\theta\\cos\\theta+\\sin\\theta),\n}\n\\]\n\nand variation with respect to \\(r\\) gives\n\n\\[\n\\boxed{\nr=\\cos\\theta-p_\\theta\\sin\\theta.\n}\n\\]\n\nThus the momentum shifts the jump-producing record away from its expected value \\(\\cos\\theta\\).\n\n---\n\n## 7.1 Reduced stochastic Hamiltonian\n\nEliminating \\(r\\) gives\n\n\\[\n\\boxed{\nH(\\theta,p)\n=\na(\\theta)p^2+b(\\theta)p+c(\\theta),\n}\n\\]\n\nwhere\n\n\\[\na(\\theta)=\\frac{\\sin^2\\theta}{2\\tau},\n\\]\n\n\\[\nb(\\theta)=\n\\Delta-\\frac{\\sin\\theta\\cos\\theta}{\\tau},\n\\]\n\n\\[\nc(\\theta)=\n-\\frac{\\sin^2\\theta}{2\\tau}.\n\\]\n\nTherefore\n\n\\[\n\\boxed{\nH=\n\\frac{\\sin^2\\theta}{2\\tau}p^2\n+\n\\left(\n\\Delta-\\frac{\\sin\\theta\\cos\\theta}{\\tau}\n\\right)p\n-\\frac{\\sin^2\\theta}{2\\tau}.\n}\n\\]\n\nThe phase-space equations are\n\n\\[\n\\boxed{\n\\dot\\theta=\n\\frac{\\sin^2\\theta}{\\tau}p\n+\\Delta-\\frac{\\sin\\theta\\cos\\theta}{\\tau},\n}\n\\]\n\nand\n\n\\[\n\\boxed{\n\\dot p\n=\n\\frac{r}{\\tau}(p\\cos\\theta+\\sin\\theta),\n\\qquad\nr=\\cos\\theta-p\\sin\\theta.\n}\n\\]\n\nThe stochastic energy\n\n\\[\nE=H(\\theta,p)\n\\]\n\nis conserved.\n\nFor a given \\(E\\), the momentum branches follow from the quadratic equation:\n\n\\[\n\\boxed{\np_\\pm(\\theta,E)\n=\n\\frac{\n-b(\\theta)\\pm\n\\sqrt{b^2(\\theta)-4a(\\theta)[c(\\theta)-E]}\n}{\n2a(\\theta)\n}.\n}\n\\]\n\nAlso,\n\n\\[\n\\dot\\theta=\\frac{\\partial H}{\\partial p}\n=\n2ap+b,\n\\]\n\nso\n\n\\[\n\\boxed{\n\\dot\\theta\n=\n\\pm\\sqrt{\nb^2(\\theta)-4a(\\theta)[c(\\theta)-E]\n}.\n}\n\\]\n\nThe travel time between two angles is consequently\n\n\\[\n\\boxed{\nT(E)=\n\\int_{\\theta_i}^{\\theta_f}\n\\frac{d\\theta}{\\dot\\theta(\\theta,E)}.\n}\n\\]\n\nOnce the energy satisfying the prescribed duration is found, the extremal action is\n\n\\[\n\\boxed{\nS(E)\n=\n-\\int_{\\theta_i}^{\\theta_f}\np(\\theta,E)d\\theta+ET.\n}\n\\]\n\nThis converts the two-point rare-event problem into a one-dimensional energy-selection problem.\n\n---\n\n# 8. Phase portrait and the structure of a quantum jump\n\nFixed points satisfy\n\n\\[\n\\dot\\theta=0,\\qquad \\dot p=0.\n\\]\n\nFrom\n\n\\[\n\\dot p=\\frac{r}{\\tau}(p\\cos\\theta+\\sin\\theta),\n\\]\n\nthe relevant branch has\n\n\\[\np=-\\tan\\theta.\n\\]\n\nThen\n\n\\[\nr=\\sec\\theta\n\\]\n\nand \\(\\dot\\theta=0\\) requires\n\n\\[\n\\tan\\theta_s=\\Delta\\tau.\n\\]\n\nThus there are equivalent saddle points separated by \\(\\pi\\):\n\n\\[\n\\theta_s=\\arctan(\\Delta\\tau)+n\\pi,\n\\qquad\np_s=-\\Delta\\tau.\n\\]\n\nFor \\(\\Delta\\tau\\ll1\\),\n\n\\[\n\\theta_s\\simeq n\\pi+\\Delta\\tau,\n\\qquad\np_s\\simeq-\\Delta\\tau.\n\\]\n\nTheir stochastic energy is\n\n\\[\n\\boxed{\nE_c=-\\frac{\\Delta^2\\tau}{2}.\n}\n\\]\n\nThis critical energy separates qualitatively different phase-space orbits:\n\n- \\(E<E_c\\): trajectories leave a pole region and return to it;\n- \\(E=E_c\\): separatrix trajectories approach the saddle;\n- \\(E>E_c\\): trajectories can cross from one measurement pole to the other;\n- \\(E=0\\): the dominant switching instanton.\n\nThe doubled phase space therefore exposes the jump not as an instantaneous discontinuity, but as a continuous passage along a special fluctuation-assisted orbit.\n\n---\n\n## 8.1 Zero-energy instanton\n\nFor the most probable rare jump,\n\n\\[\nE=0.\n\\]\n\nIn the strong-measurement limit \\(\\Delta\\tau\\ll1\\), the incoming instanton branch is approximately\n\n\\[\n\\boxed{\np_{\\rm in}(\\theta)\\simeq\n\\begin{cases}\n0,\n&0<\\theta<\\Delta\\tau,\\\\[1ex]\n\\dfrac{2(\\theta-\\Delta\\tau)}{\\theta^2},\n&\\Delta\\tau<\\theta<\\pi.\n\\end{cases}\n}\n\\]\n\nThis has a clear interpretation:\n\n1. **Waiting/localized part.**  \n   Near \\(\\theta=0\\), the state remains close to a measurement eigenstate and \\(p\\simeq0\\). The detector output is typical.\n\n2. **Activation away from the pole.**  \n   A rare fluctuation produces nonzero momentum. The optimal record\n   \\[\n   r=\\cos\\theta-p\\sin\\theta\n   \\]\n   deviates systematically from the ordinary readout.\n\n3. **Separatrix-guided crossing.**  \n   The state follows the zero-energy phase-space orbit toward the opposite pole.\n\n4. **Relaxation/capture.**  \n   Near \\(\\theta=\\pi\\), the measurement dynamics again dominates and localizes the state.\n\nThe instanton action is\n\n\\[\nS_{\\rm in}\n=\n-\\int p_{\\rm in}(\\theta)d\\theta,\n\\]\n\nand to logarithmic accuracy,\n\n\\[\n\\boxed{\nS_{\\rm in}\\simeq 2\\ln(\\Delta\\tau).\n}\n\\]\n\nBecause \\(\\Delta\\tau\\ll1\\), this is negative, so\n\n\\[\ne^{S_{\\rm in}}\\simeq(\\Delta\\tau)^2.\n\\]\n\nThe duration of the resolved transition is\n\n\\[\n\\boxed{\nT_{\\rm jump}\n\\simeq\n4\\tau\\ln\\left(\\frac{1}{\\Delta\\tau}\\right).\n}\n\\]\n\nThe long logarithmic factors originate from slow motion near the saddle regions. The jump is rapid compared with the mean waiting time, but it is not mathematically instantaneous.\n\nTaking the natural attempt frequency to be of order\n\n\\[\n\\omega_{\\rm att}\\sim\\frac1\\tau,\n\\]\n\nthe jump rate is\n\n\\[\n\\boxed{\n\\gamma\n\\simeq\n\\omega_{\\rm att}e^{S_{\\rm in}}\n\\simeq\n\\Delta^2\\tau.\n}\n\\]\n\nSince \\(\\gamma\\to0\\) as \\(\\tau\\to0\\), increasingly strong measurement suppresses coherent transitions: this is the quantum Zeno effect.\n\n---\n\n# 9. Physical conclusions\n\nThe construction provides the requested generalization of stochastic Schrödinger and master equations:\n\n1. **The full trajectory probability is retained.**  \n   Integrating over the conjugate fields enforces the ordinary stochastic conditional evolution.\n\n2. **Postselection becomes a boundary condition.**  \n   Both \\(\\mathbf q(0)\\) and \\(\\mathbf q(T)\\) may be fixed without attempting to evolve a noisy equation backward in time.\n\n3. **Doubling creates a canonical phase space.**  \n   The physical state \\(\\mathbf q\\) is supplemented by a costate \\(\\mathbf p\\), with stochastic Hamiltonian\n   \\[\n   \\mathcal H=\\mathbf p\\cdot\\mathcal L+\\mathcal F.\n   \\]\n\n4. **Rare trajectories are Hamiltonian saddles.**  \n   They satisfy\n   \\[\n   \\dot{\\mathbf q}=\\partial_{\\mathbf p}\\mathcal H,\\qquad\n   \\dot{\\mathbf p}=-\\partial_{\\mathbf q}\\mathcal H,\\qquad\n   \\partial_r\\mathcal H=0.\n   \\]\n\n5. **The momentum measures the effect of conditioning.**  \n   It shifts the optimal detector record away from its ordinary local mean.\n\n6. **QND dynamics is analytically solvable.**  \n   The optimal readout is constant, and the endpoint condition fixes it directly.\n\n7. **Non-QND dynamics produces transitions.**  \n   In the Zeno limit, rare jumps appear as instantons in the doubled \\((\\theta,p_\\theta)\\) phase space.\n\n8. **The Zeno jump has a resolved structure.**  \n   It is a continuous fluctuation-assisted crossing with\n   \\[\n   S_{\\rm in}\\simeq2\\ln(\\Delta\\tau),\\qquad\n   T_{\\rm jump}\\simeq4\\tau\\ln[1/(\\Delta\\tau)],\\qquad\n   \\gamma\\simeq\\Delta^2\\tau.\n   \\]\n\nThe resulting stochastic action principle is therefore a natural framework for pre- and postselected continuously monitored quantum systems, especially when the desired final state is rare and direct Monte Carlo postselection would be inefficient.\n\n**Primary reference:** A. Chantasri, J. Dressel, and A. N. Jordan, “Action Principle for Continuous Quantum Measurement,” *Phys. Rev. A* **88**, 042110 (2013), [arXiv:1305.5201](https://arxiv.org/abs/1305.5201).",
+      "ground_truth": "Points: 0.5, Item: Defines the measurement operator \\\\( \\\\hat{\\\\cal M}\\_{\\\\delta t} = (\\\\delta t / 2 \\\\pi \\\\tau)^{1/4} \\\\exp\\\\big\\[-\\\\frac{\\\\delta t}{4 \\\\tau}(r-\\\\hat{\\\\sigma}\\_3)^2\\\\big\\]\\\\), where \\\\(\\\\tau = S_0/2\\\\Delta \\\\bar{\\\\mathcal{I}}^2\\\\) is the characteristic measurement time for the quantum point contact (QPC) that can be related to the sensitivity \\\\(\\\\Delta \\\\bar{\\\\mathcal{I}}\\\\) and the QPC shot noise spectral density \\\\(S_0\\\\).\nPoints: 0.25, Item: States that the characteristic time taken by a quantum jump is given by \\\\( T \\\\approx 4 \\\\tau \\\\ln( 1/\\\\Delta \\\\tau) \\\\)\nPoints: 0.5, Item: States that the Hamiltonian evolution of the qubit is determined by \\\\( \\\\hat{H}=(\\\\epsilon/2) \\\\hat{\\\\sigma}\\_3 + (-\\\\Delta/2) \\\\hat{\\\\sigma}\\_1 \\\\), where \\\\(\\\\epsilon\\\\) is an energy asymmetry and \\\\(\\\\Delta\\\\) is a tunneling strength.\nPoints: 0.5, Item: States that we can parametrize the density operator \\\\( \\\\rho \\\\) as a vector \\\\( \\\\bm{q} \\\\), where the components are the expansion coefficients in some orthogonal operator basis (e.g., the  \\\\( d\\\\equiv N^2-1 \\\\) generalized Gell-Mann matrices).\nPoints: 0.25, Item: Writes an expression for the joint probability density function (PDF), \\\\( {\\\\mathcal{P}} \\\\equiv  P({ \\\\bm{q}\\_k },{ r_k },\\\\bm{q}\\_F|\\\\bm{q}\\_I)\\\\), of all measurement outcomes \\\\( r_k  \\\\), the quantum states \\\\({ \\\\bm{q}\\_k }\\\\) and the chosen final state \\\\(\\\\bm{q}\\_F\\\\), conditioned on the initial state \\\\(\\\\bm{q}\\_I\\\\), as:\n\n\\\\\\[ {\\\\mathcal{P}} = \\\\delta^d(\\\\bm{q}\\_0-\\\\bm{q}\\_I)\\\\delta^d(\\\\bm{q}n-\\\\bm{q}F) \\\\prod\\_{k=0}^{n-1}P(\\\\bm{q}\\_{k+1},r_k|\\\\bm{q}\\_k) \\\\\\]\nPoints: 0.5, Item: Writes down the two ODEs and the constraint for the qubit subject to quantum jumps as:\n\n- **(0.125pts)** \\\\\\[  \\\\dot{\\\\theta} = \\\\Delta - \\\\sin \\\\theta r /\\\\tau,\\\\\\]\n- **(0.25pts)** \\\\\\[ {\\\\dot p}\\_\\\\theta = p\\_\\\\theta r \\\\cos \\\\theta/\\\\tau + r \\\\sin \\\\theta/\\\\tau, \\\\\\]\n- **(0.125pts)** \\\\\\[ r = \\\\cos \\\\theta - p\\_\\\\theta \\\\sin \\\\theta. \\\\\\]\nPoints: 1.0, Item: Writes the expansion of the probability \\\\( P(r|\\\\hat{\\\\rho}) =\\\\text{Tr}\\\\{\\\\hat{\\\\rho} \\\\hat{\\\\cal M}\\_{\\\\delta t}^\\\\dagger \\\\hat{\\\\cal M}\\_{\\\\delta t}\\\\}\\\\) of outcome \\\\( r \\\\) as \n\n\\\n\\\\\\[ \\\\ln P(r|\\\\hat{\\\\rho}) \\\\approx - (r^2-2 r z+1)\\\\delta t/(2 \\\\tau)+(1/2)\\\\ln(\\\\delta t/2 \\\\pi \\\\tau)+ {\\\\cal O}(\\\\delta t^2)\\\\\\] \nPoints: 1.0, Item: Writes the following equations (\\\\(3+3\\\\) ODEs and \\\\(1\\\\) constraint), obtained by extremizing the action for the qubit\n\n- **(0.125pts)** \\\\\\[ \\\\dot{x} = - \\\\epsilon y - x z r/\\\\tau \\\\\\]\n- **(0.125pts)** \\\\\\[ \\\\dot{y} = +\\\\epsilon x +\\\\Delta z - y z r/\\\\tau \\\\\\]\n- **(0.125pts)** \\\\\\[ \\\\dot{z} =-\\\\Delta y +(1-z^2) r/\\\\tau \\\\\\]\n- **(0.125pts)** \\\\\\[ \\\\dot{p}\\_x = -\\\\epsilon p_y + p_x z r/\\\\tau \\\\\\]\n- **(0.125pts)** \\\\\\[ \\\\dot{p}\\_y = + \\\\epsilon p_x +\\\\Delta p_z + p_y z r/\\\\tau \\\\\\]\n- **(0.125pts)** \\\\\\[ \\\\dot{p}\\_z = - \\\\Delta p_y + ( p_x x + p_y y +2 p_z z -1) r/\\\\tau \\\\\\]\n- **(0.25pts)** \\\\\\[ r = z + p_z (1-z^2) - p_x x z - p_y y z \\\\\\]\n\nwith the (possibly mixed state) boundary conditions \\\\( \\\\bm{q}\\_0 =(x_I,y_I,z_I) \\\\) and \\\\( \\\\bm{q}\\_F=(x_F,y_F,z_F) \\\\).\nPoints: 1.5, Item: Writes the following ordinary differential equations (ODEs)\n\n- **(0.5pts)** \\\\( -\\\\dot{\\\\bm{q}} +\\\\bm{\\\\mathcal{L}}\\[\\\\bm{q},r\\] =0 \\\\\\]\n- **(0.5pts)** \\\\\\[ \\\\dot{\\\\bm{p}} + \\\\partial\\_{\\\\bm{q}} \\\\big(\\\\bm{p}\\\\cdot\\\\bm{\\\\mathcal{L}}\\[ \\\\bm{q},r\\] \\\\big)+ \\\\partial\\_{\\\\bm{q}} \\\\mathcal{F}\\[\\\\bm{q},r\\]=0 \\\\\\]\n- **(0.5pts)** \\\\\\[ \\\\partial_r \\\\big(\\\\bm{p}\\\\cdot\\\\bm{\\\\mathcal{L}}\\[\\\\bm{q},r\\]\\\\big) +\\\\partial_r \\\\mathcal{F}\\[\\\\bm{q},r\\] =0 \\\\\\]\n\nwith the forced boundary conditions \\\\( \\\\bm{q}(0)=\\\\bm{q}\\_I \\\\) and \\\\( \\\\bm{q}(T) = \\\\bm{q}\\_F\\\\). These are obtained by taking functional derivatives of the action and setting them to zero leads. \nPoints: 0.5, Item: Writes the functional \\\\( \\\\mathcal{F}\\[\\\\bm{q},r\\]=-(r^2- 2 r z + 1)/(2 \\\\tau) \\\\)\nPoints: 0.25, Item: Writes the Hamiltonian for an evolving qubit that is repeatedly measured on a time scale faster than the inverse Rabi oscillation frequency ( \\\\(\\\\tau \\\\ll \\\\Delta^{-1}\\\\) ) as:\n\n\\\\\\[ {\\\\mathcal{H}} =  p\\_\\\\theta (\\\\Delta -r \\\\sin \\\\theta /\\\\tau) - (r^2 - 2 r \\\\cos \\\\theta +1)/2\\\\tau. \\\\\\]\nPoints: 1.0, Item: Writes the master equation as \n\n\\\\\\[ \\\\partial_t\\\\hat{{\\\\rho}} = - \\\\frac{i}{ \\\\hbar}\\\\big\\[ \\\\hat{H}, \\\\hat{\\\\rho} \\\\big\\] + \\\\frac{r}{2 \\\\tau}{ \\\\hat{\\\\sigma}\\_3 , \\\\hat{\\\\rho}} -  \\\\frac{r}{\\\\tau}\\\\langle \\\\hat{\\\\sigma}\\_3 \\\\rangle \\\\hat{\\\\rho},\\\\\\]\n\nwhere \\\\(\\[,\\]\\\\), \\\\(\\\\{,\\\\}\\\\), and \\\\(\\\\langle \\\\hat{\\\\sigma}\\_3 \\\\rangle = \\\\text{Tr}\\\\{\\\\hat{\\\\sigma}\\_3 \\\\hat{\\\\rho}\\\\}\\\\) are the commutator, the anti-commutator and an expectation value of \\\\(\\\\hat{\\\\sigma}\\_3\\\\), respectively. \n\nThis equation can be obtained by expanding to first order in \\\\( \\\\delta t \\\\) and taking the continuum limit of the state transformation equation\n\n\\\n\\\\\\[ \\\\hat{\\\\rho}(t+\\\\delta t) = \\\\frac{ \\\\hat{\\\\mathcal U}\\_{\\\\delta t}\\\\hat{\\\\rho}(t) \\\\hat{\\\\mathcal U}\\_{\\\\delta t}^{\\\\dagger}}{\\\\text{Tr}\\\\{\\\\hat{\\\\mathcal U}\\_{\\\\delta t} \\\\hat{\\\\rho}(t) \\\\hat{\\\\mathcal U}\\_{\\\\delta t}^{\\\\dagger}\\\\}}, \\\\\\]\n\n\\\nwhere \\\\( \\\\hat{\\\\cal U}\\_{\\\\delta t} \\\\equiv e^{-\\\\frac{i}{\\\\hbar} \\\\hat{H} \\\\delta t} \\\\hat{\\\\cal M}\\_{\\\\delta t} \\\\) is a product of unitary evolution due to the qubit Hamiltonian \\\\( \\\\hat{H} \\\\) and the measurement operator. \nPoints: 0.75, Item: Writes the most-likely path for the qubit in the Quantum Non Demolition (QND) case of \\\\( \\\\Delta = 0 \\\\) as\n\n- **(0.25pts)** \\\\\\[  \\\\bar{x}(t) = \\\\frac{x_I ,\\\\cos \\\\epsilon t - y_I, \\\\sin \\\\epsilon t}{\\\\cosh \\\\bar{r} t/\\\\tau + z_I, \\\\sinh \\\\bar{r} t/\\\\tau}, \\\\\\]\n- **(0.25pts)** \\\\\\[  \\\\bar{y}(t) =  \\\\frac{y_I ,\\\\cos \\\\epsilon t + x_I, \\\\sin \\\\epsilon t}{\\\\cosh \\\\bar{r} t/\\\\tau + z_I ,\\\\sinh \\\\bar{r} t/\\\\tau},\\\\\\]\n- **(0.25pts)** \\\\\\[ \\\\bar{z}(t) =  \\\\frac{z_I ,\\\\cosh \\\\bar{r} t/\\\\tau + \\\\sinh \\\\bar{r} t/\\\\tau}{\\\\cosh \\\\bar{r} t/\\\\tau + z_I ,\\\\sinh \\\\bar{r} t/\\\\tau}.  \\\\\\]\nPoints: 0.5, Item: Writes the stochastic Hamiltonian \\\\( \\\\mathcal{H} \\\\) of the PDF of the qubit as\n\n\\\\\\[ \\\\mathcal{H} = p_x(-\\\\epsilon y-x z  r/\\\\tau)  + p_y(+ \\\\epsilon x+\\\\Delta z - y z r/\\\\tau) + p_z(-\\\\Delta y + (1-z^2) r/\\\\tau) -(r^2- 2 r z + 1)/2 \\\\tau \\\\\\]\nPoints: 0.75, Item: Writes the stochastic Hamiltonian as \n\n\\\n\\\\\\[  \\\\mathcal{H}\\[\\\\bm{q},\\\\bm{p},r\\]= \\\\bm{p}\\\\cdot\\\\bm{\\\\mathcal{L}}\\[\\\\bm{q},r\\]+ \\\\mathcal{F}\\[\\\\bm{q},r\\]+\\\\ -\\\\bm{p}\\\\cdot(\\\\bm{q}-\\\\bm{q}\\_I)\\\\delta(t) - \\\\bm{p}\\\\cdot(\\\\bm{q}-\\\\bm{q}\\_F)\\\\delta(t-T) \\\\\\]\n\nwhere the functions \\\\(\\\\bm{q}(t)\\\\) and \\\\(\\\\bm{p}(t)\\\\) act as effective coordinates and canonically conjugate momenta for the state space,  \\\\( \\\\mathcal{F}\\[\\\\bm{q}\\_k,r_k\\] \\\\) is the linear order expansion of \\\\( \\\\ln P(r_k|\\\\bm{q}\\_k)\\\\) in \\\\( \\\\delta t \\\\), and \\\\( \\\\bm{\\\\mathcal{L}} \\\\) is a vector functional describing the first order change in the state \\\\( \\\\bm{q}\\_k \\\\).\nPoints: 0.25, Item: Writes the stochastic path integral representation of the PDF as \n\n\\\\\\[ {\\\\mathcal{P}} = \\\\int {\\\\cal D} \\\\bm{p} e^{\\\\cal S}=\\\\int {\\\\cal D} \\\\bm{p}\\\\exp \\\\bigg\\[ \\\\int\\_{0}^{T} \\\\mathrm{d} t \\\\big(-  \\\\bm{p}\\\\cdot\\\\dot{\\\\bm{q}} +\\\\mathcal{\\\\mathcal{H}}\\[\\\\bm{q},\\\\bm{p},r\\]\\\\big)\\\\bigg\\], \\\\\\]",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_G3XxaAbjp0FkbjAJZA1oX1WM",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "Chantasri Dressel Jordan stochastic path integral continuous quantum measurement equations Hamiltonian qubit optimal paths PDF"
+                    }
+                  }
+                },
+                {
+                  "id": "call_AJ2uxKVfNMQYwmRz2pBxnkZ9",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "quantum trajectories stochastic path integral Zeno regime quantum jumps optimal paths phase space equations"
+                    }
+                  }
+                },
+                {
+                  "id": "call_xUGCAvk9p3dHMer11kUBAIwa",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "Action principle for continuous quantum measurement qubit stochastic Hamiltonian equations x z r tau"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 5161.601565021556,
+              "env_action_ms": 6585.650352935772,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "Context: Generalized (or weakened) quantum measurements introduce qualitatively new features in fundamental quantum physics that do not appear with simple projective measurements. Moreover, sequences of weak measurements can be made effectively continuous, resulting in quantum state evolutions described by quantum stochastic processes. Crucially, continuous quantum monitoring makes feedback control feasible, allowing parameters in the system Hamiltonian to be dynamically adjusted based on measurement outcomes.\n\nIn classical stochastic systems, an important class of problems involves rare-event physics, specifically processes characterized by unlikely transitions that start and end at specific points in phase space. In classical contexts, these rare events can be analyzed by introducing a canonical phase space formulation and identifying optimal paths by minimizing a suitable action functional under specified boundary conditions.\n\nA comparable situation emerges in continuously measured quantum systems, where one seeks to prepare an initial quantum state and later observes a rare final (postselected) state at a specified time.\n\nHere, we would like to develop a stochastic path integral formulation of continuous quantum measurements, deriving an action principle that naturally incorporates boundary conditions such as postselection. This formulation complements and generalizes the known stochastic Schrödinger or master equation approaches, recovering them as special cases when postselection is absent.\n\nPath-integral treatments of continuous quantum measurement have a long history, notably including Mensky's work on restricted Feynman path integrals from over three decades ago. Our approach differs fundamentally from previous formulations by constructing a probability distribution for trajectories through a canonically doubled (potentially mixed) quantum state space.\n\nBy doubling the state space to form a canonical quantum phase space, we can extremize the resulting stochastic action. This procedure identifies the most probable trajectories connecting specified preselected and postselected states. As a paradigmatic demonstration, we would like to apply our formalism to continuously monitored solid-state qubits, identifying their most likely dynamics in both quantum demolition and non-demolition measurement regimes. We also aim to further characterize rare quantum jump events occurring within the quantum Zeno regime.\nQuestion: The objective is to develop a stochastic path integral framework for continuous quantum measurement, enabling the derivation of an action principle suitable for analyzing rare quantum events with defined boundary conditions, such as preselected and postselected states. This method should generalize existing stochastic Schrödinger or master equation formulations, explicitly recovering them when no postselection is applied.\n\nSpecifically, the task should include:\n\n1. **Formulating** a stochastic path integral for continuous quantum measurements that explicitly incorporates postselection as boundary conditions.\n2. **Introducing** a canonical quantum phase space by doubling the quantum state space, allowing extremization of the associated stochastic action.\n3. **Identifying and characterizing** the optimal (most probable) trajectories connecting preselected and postselected quantum states through extremization of the stochastic action. Write the stochastic Hamiltonian and find the Ordinary Differential Equations (ODEs) for the optimal paths. \n4. **Demonstrate** the developed formalism explicitly by analyzing a continuously monitored solid-state qubit, focusing on both quantum demolition and non-demolition measurement regimes.\n5. **Characterize** the structure and dynamics of rare quantum jump events within the quantum Zeno measurement regime using this new quantum phase-space representation.\n\nThink step by step and solve the problem below. In your answer, you should include all intermediate derivations, formulas, important steps, and justifications for how you arrived at your answer. Be as detailed as possible in your response.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_G3XxaAbjp0FkbjAJZA1oX1WM",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"Chantasri Dressel Jordan stochastic path integral continuous quantum measurement equations Hamiltonian qubit optimal paths PDF\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Stochastic path-integral formalism for continuous quantum ...\", \"link\": \"https://link.aps.org/doi/10.1103/PhysRevA.92.032125\", \"snippet\": \"by A Chantasri · 2015 · Cited by 90 — In this section, we present examples as to how we can use the path integral and its optimal path to compute statistical moments of the measured ...\", \"position\": 1}, {\"title\": \"Stochastic path integral formalism for continuous quantum ...\", \"link\": \"https://inspirehep.net/literature/3063920\", \"snippet\": \"We generalize and extend the stochastic path integral formalism and action principle for continuous quantum measurement introduced in [A. Chantasri, ...\", \"position\": 2}, {\"title\": \"Action Principle for Continuous Quantum Measurement\", \"link\": \"https://digitalcommons.chapman.edu/scs_articles/368/\", \"snippet\": \"by A Chantasri · 2013 · Cited by 126 — We present a stochastic path integral formalism for continuous quantum measurement that enables the analysis of rare events using action methods ...\", \"position\": 3}, {\"title\": \"Stochastic path-integral formalism for continuous quantum ...\", \"link\": \"https://www.researchgate.net/publication/258752816_Stochastic_path-integral_formalism_for_continuous_quantum_measurement\", \"snippet\": \"PDF | We consider the continuous quantum measurement of a two-level system, for example, a double-quantum dot weakly measured by a quantum.\", \"date\": \"Jul 17, 2026\", \"position\": 4}, {\"title\": \"Stochastic Path-Integral Analysis of a Continuously ...\", \"link\": \"https://policycommons.net/artifacts/8301700/stochastic-path-integral-analysis-of-the-continuously-monitored-quantum-harmonic-oscillator/9218711/\", \"snippet\": \"This paper investigates the evolution of a quantum harmonic oscillator in a Gaussian state subjected to continuous weak position and momentum measurements.\", \"position\": 5}, {\"title\": \"Action principle for continuous quantum measurement\", \"link\": \"https://arxiv.org/abs/1305.5201\", \"snippet\": \"by A Chantasri · 2013 · Cited by 126 — We present a stochastic path integral formalism for continuous quantum measurement that enables the analysis of rare events using action methods ...\", \"position\": 6}, {\"title\": \"Stochastic path-integral formalism for continuous quantum ...\", \"link\": \"https://www.semanticscholar.org/paper/Stochastic-path-integral-formalism-for-continuous-Chantasri-Jordan/06fb77c4b332690d48c05577cf90623d4137bdf4\", \"snippet\": \"We generalize and extend the stochastic path integral formalism and action principle for continuous quantum measurement introduced in [A.\", \"date\": \"Jul 24, 2015\", \"position\": 7}, {\"title\": \"Stochastic path integral formalism for continuous quantum ...\", \"link\": \"https://urresearch.rochester.edu/institutionalPublicationPublicView.action?institutionalItemVersionId=31049\", \"snippet\": \"by A Chantasri · 2016 · Cited by 90 — We present a stochastic path integral formalism to study statistical behaviour of a quantum system under weak continuous measurement.\", \"position\": 8}, {\"title\": \"Action principle for continuous quantum measurement Author\", \"link\": \"https://research-repository.griffith.edu.au/bitstreams/0137e3af-ec5f-5ba0-9eac-cf2968d2192d/download\", \"snippet\": \"by A Chantasri · 2013 · Cited by 126 — We present a stochastic path integral formalism for continuous quantum measurement that en- ables the analysis of rare events using action methods. By ...\", \"position\": 9}, {\"title\": \"Action principle for continuous quantum measurement\", \"link\": \"https://link.aps.org/doi/10.1103/PhysRevA.88.042110\", \"snippet\": \"by A Chantasri · 2013 · Cited by 126 — We present a stochastic path integral formalism for continuous quantum measurement that enables the analysis of rare events using action ...\", \"position\": 10}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_AJ2uxKVfNMQYwmRz2pBxnkZ9",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"quantum trajectories stochastic path integral Zeno regime quantum jumps optimal paths phase space equations\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Action principle for continuous quantum measurement | Phys. Rev. A\", \"link\": \"https://link.aps.org/doi/10.1103/PhysRevA.88.042110\", \"snippet\": \"We have developed a phase space stochastic path integral formalism for continuous quantum measurement that enables the analysis of rare events ...\", \"date\": \"Oct 14, 2013\", \"position\": 1}, {\"title\": \"[PDF] Quantum trajectory approach to circuit QED - Schuster Lab\", \"link\": \"http://schusterlab.stanford.edu/static/pdfs/Gambetta2008.pdf\", \"snippet\": \"Quantum jumps and the Zeno effect … quantum Zeno behavior. These stochastic trajectories are either diffusive or jumplike in nature. The evolution equation for ...\", \"position\": 2}, {\"title\": \"Stochastic quantum trajectories demonstrate the quantum Zeno ...\", \"link\": \"https://iopscience.iop.org/article/10.1088/1751-8121/ad3ab4\", \"snippet\": \"Stochastic quantum trajectories are generated by unravelling a Markovian Lindblad master equation using the quantum state diffusion formalism.\", \"position\": 3}, {\"title\": \"Path integral formulation of stochastic processes... - IPAM at UCLA\", \"link\": \"https://www.youtube.com/watch?v=rwnnVmTLB8w\", \"snippet\": \"... path integrals were famously applied to quantum mechanics by Feynman in the 1950s. However, they also have much to offer classical stochastic ...\", \"date\": \"Mar 30, 2023\", \"position\": 4}, {\"title\": \"Qubit control using quantum Zeno effect: Action principle approach\", \"link\": \"https://www.sciencedirect.com/science/article/abs/pii/S0003491623000076\", \"snippet\": \"In quantum Zeno regime, phase flow about saddles guides transitions and jumps. Abstract We employ the stochastic path-integral formalism and action principle … ...\", \"position\": 5}, {\"title\": \"Quantum-Trajectory Approach - Emergent Mind\", \"link\": \"https://www.emergentmind.com/topics/quantum-trajectory-approach\", \"snippet\": \"Quantum-Trajectory Approach is a formalism that represents quantum dynamics through individual stochastic trajectories, It leverages stochastic ...\", \"date\": \"Sep 29, 2025\", \"position\": 6}, {\"title\": \"Is There a Quantum Trajectory? The Phase-Space Perspective\", \"link\": \"https://galileo-unbound.blog/2022/09/25/is-there-a-quantum-trajectory-the-phase-space-perspective/\", \"snippet\": \"The question of the quantum trajectory from the phase-space perspective becomes whether a Wigner function behaves like a localized “packet” that ...\", \"date\": \"Sep 25, 2022\", \"position\": 7}, {\"title\": \"(PDF) Stochastic quantum trajectories demonstrate the quantum Zeno ...\", \"link\": \"https://www.researchgate.net/publication/379591184_Stochastic_quantum_trajectories_demonstrate_the_quantum_Zeno_effect_in_open_spin_12_spin_1_and_spin_32_systems\", \"snippet\": \"Stochastic quantum trajectories are generated by unravelling a Markovian Lindblad master equation using the quantum state diffusion formalism.\", \"position\": 8}, {\"title\": \"Quantum Trajectories and Their Extremal-Probability Paths - ProQuest\", \"link\": \"https://search.proquest.com/openview/cb6961674c7ffeb49ada05e95e356aff/1?pq-origsite=gscholar&cbl=18750&diss=y\", \"snippet\": \"Two new phenomena arising in the optimal paths, derived as the first--order variational solutions of a stochastic action, are presented herein. ... Furthermore, ...\", \"position\": 9}, {\"title\": \"[PDF] Quantum Entanglement from Classical Trajectories\", \"link\": \"https://www.research-collection.ethz.ch/server/api/core/bitstreams/f35c5f1c-2893-462d-b223-faa82b82011b/content\", \"snippet\": \"We propose to extend this approach to a path integral of spin vectors, where the centroid of the spin path determines the dynamics, and the ...\", \"date\": \"Dec 17, 2021\", \"position\": 10}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_xUGCAvk9p3dHMer11kUBAIwa",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"Action principle for continuous quantum measurement qubit stochastic Hamiltonian equations x z r tau\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Action principle for continuous quantum measurement\", \"link\": \"https://link.aps.org/doi/10.1103/PhysRevA.88.042110\", \"snippet\": \"by A Chantasri · 2013 · Cited by 126 — As an application, we analyze continuous qubit measurement in detail and examine the structure of a quantum jump in the Zeno measurement regime.\", \"position\": 1}, {\"title\": \"Action principle for continuous quantum measurement\", \"link\": \"https://arxiv.org/abs/1305.5201\", \"snippet\": \"by A Chantasri · 2013 · Cited by 126 — We present a stochastic path integral formalism for continuous quantum measurement that enables the analysis of rare events using action methods ...\", \"position\": 2}, {\"title\": \"Action Principle for Continuous Quantum Measurement\", \"link\": \"https://digitalcommons.chapman.edu/cgi/viewcontent.cgi?article=1363&context=scs_articles\", \"snippet\": \"by A Chantasri · 2013 · Cited by 126 — We present a stochastic path integral formalism for continuous quantum measurement that enables the analysis of rare events using action methods ...\", \"position\": 3}, {\"title\": \"Action principle for continuous quantum measurement\", \"link\": \"https://ui.adsabs.harvard.edu/abs/2013PhRvA..88d2110C/abstract\", \"snippet\": \"by A Chantasri · 2013 · Cited by 126 — Abstract. We present a stochastic path integral formalism for continuous quantum measurement that enables the analysis of rare events using action methods.\", \"position\": 4}, {\"title\": \"Action principle for continuous quantum measurement\", \"link\": \"https://inspirehep.net/literature/3010146\", \"snippet\": \"We present a stochastic path integral formalism for continuous quantum measurement that enables the analysis of rare events using action methods.\", \"position\": 5}, {\"title\": \"Action Principle for Continuous Quantum Measurement\", \"link\": \"https://www.researchgate.net/publication/236887273_Action_Principle_for_Continuous_Quantum_Measurement\", \"snippet\": \"We present a stochastic path integral formalism for continuous quantum measurement that enables the analysis of rare events using action methods.\", \"position\": 6}, {\"title\": \"Action principle for continuous quantum measurement\", \"link\": \"https://murex.mahidol.ac.th/en/publications/action-principle-for-continuous-quantum-measurement/\", \"snippet\": \"by A Chantasri · 2013 · Cited by 126 — As an application, we analyze continuous qubit measurement in detail and examine the structure of a quantum jump in the Zeno measurement regime.\", \"position\": 7}, {\"title\": \"Action Principle for Continuous Quantum Measurement\", \"link\": \"https://digitalcommons.chapman.edu/scs_articles/368/\", \"snippet\": \"by A Chantasri · 2013 · Cited by 126 — As an application, we analyze continuous qubit measurement in detail and examine the structure of a quantum jump in the Zeno measurement regime.\", \"position\": 8}, {\"title\": \"Action principle for continuous quantum measurement\", \"link\": \"https://qubitsok.com/papers/1305.5201\", \"snippet\": \"The paper introduces a stochastic path integral formalism that doubles the quantum state space into a canonical phase space. By applying an ...\", \"date\": \"Oct 13, 2013\", \"position\": 9}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 14:28:52.536778+08:00",
+            "finished_at": "2026-08-17 14:32:30.394203+08:00"
+          },
+          {
+            "step_id": 2,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_aBltX9mBdCX29fbCQNAiaowR",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": [
+                        "https://arxiv.org/abs/1305.5201",
+                        "https://digitalcommons.chapman.edu/cgi/viewcontent.cgi?article=1363&context=scs_articles"
+                      ],
+                      "goal": "Extract all equations and derivations needed: general discrete and continuum path integral, action, stochastic Hamiltonian, optimal ODEs, solid-state qubit detector model, demolition/non-demolition solutions, Zeno fixed points and quantum jump instanton."
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 4138.154848013073,
+              "env_action_ms": 26725.90872400906,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_aBltX9mBdCX29fbCQNAiaowR",
+                "name": "visit",
+                "content": "The useful information in https://arxiv.org/abs/1305.5201 for user goal Extract all equations and derivations needed: general discrete and continuum path integral, action, stochastic Hamiltonian, optimal ODEs, solid-state qubit detector model, demolition/non-demolition solutions, Zeno fixed points and quantum jump instanton. as follows: \n\nEvidence in page: \n[{'section': 'Title and authors', 'content': 'Action principle for continuous quantum measurement\\nA. Chantasri, J. Dressel, A. N. Jordan'}, {'section': 'Abstract', 'content': 'We present a stochastic path integral formalism for continuous quantum measurement that enables the analysis of rare events using action methods. By doubling the quantum state space to a canonical phase space, we can write the joint probability density function of measurement outcomes and quantum state trajectories as a phase space path integral. Extremizing this action produces the most-likely paths with boundary conditions defined by preselected and postselected states as solutions to a set of ordinary differential equations. As an application, we analyze continuous qubit measurement in detail and examine the structure of a quantum jump in the Zeno measurement regime.'}, {'section': 'Publication information', 'content': 'Comments: Published version. 8 pages, 3 figures, movies available at this http URL and this http URL\\nSubjects: Quantum Physics (quant-ph); Mesoscale and Nanoscale Physics (cond-mat.mes-hall); Statistical Mechanics (cond-mat.stat-mech)\\nCite as: arXiv:1305.5201 [quant-ph]\\n(or arXiv:1305.5201v2 [quant-ph] for this version)\\nJournal reference: Phys. Rev. A 88, 042110 (2013)\\nRelated DOI: https://doi.org/10.1103/PhysRevA.88.042110'}, {'section': 'Full-text access identified on the page', 'content': 'Access Paper:\\nView PDF\\nHTML (experimental)\\nTeX Source'}, {'section': 'Missing requested technical material', 'content': 'No mathematical equations, numbered derivations, detector-response formulas, stochastic Hamiltonian, canonical equations, fixed-point calculations, or instanton solutions appear in the provided webpage content.'}]\n\nSummary: \nThe page establishes the paper’s conceptual contribution: it represents the joint probability of continuous-measurement records and quantum-state trajectories as a phase-space path integral after doubling the state space, then extremizes the resulting action to obtain boundary-conditioned most-likely paths governed by ordinary differential equations. It also confirms an application to continuous qubit measurement and quantum jumps in the Zeno regime. The requested detailed equations and derivations are absent from the supplied abstract page; a complete extraction requires the full paper at arXiv:1305.5201v2 or Phys. Rev. A 88, 042110, preferably via its PDF or TeX source.\n\n\n=======\nThe useful information in https://digitalcommons.chapman.edu/cgi/viewcontent.cgi?article=1363&context=scs_articles for user goal Extract all equations and derivations needed: general discrete and continuum path integral, action, stochastic Hamiltonian, optimal ODEs, solid-state qubit detector model, demolition/non-demolition solutions, Zeno fixed points and quantum jump instanton. as follows: \n\nEvidence in page: \nJavaScript is disabled In order to continue, you need to verify that you're not a robot by solving a CAPTCHA puzzle. The CAPTCHA puzzle requires JavaScript. Enable JavaScript and then reload the page.\n\nSummary: \nNo relevant equations or derivations are available in the provided webpage content because access is blocked by a JavaScript-dependent CAPTCHA. The actual article text or an accessible copy of the page is required to complete the requested extraction.\n\n"
+              }
+            ],
+            "started_at": "2026-08-17 14:28:52.536778+08:00",
+            "finished_at": "2026-08-17 14:32:30.394203+08:00"
+          },
+          {
+            "step_id": 3,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_AehnfrxOUv9ZJPbRkyyrKrd8",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://arxiv.org/html/1305.5201",
+                      "goal": "Extract exact equations section by section, especially equations 1-20 and figure descriptions."
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 3250.2836019848473,
+              "env_action_ms": 63585.09456703905,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_AehnfrxOUv9ZJPbRkyyrKrd8",
+                "name": "visit",
+                "content": "The useful information in https://arxiv.org/html/1305.5201 for user goal Extract exact equations section by section, especially equations 1-20 and figure descriptions. as follows: \n\nEvidence in page: \n{'paper_metadata': {'title': 'Action principle for continuous quantum measurement', 'authors': ['A. Chantasri', 'J. Dressel', 'A. N. Jordan'], 'arxiv': 'arXiv:1305.5201v2 [quant-ph], 14 Oct 2013'}, 'section_II_theoretical_formulation': {'context': 'The density operator is parametrized by q through ρ̂ = (1/N)(𝟙̂ + Σⱼ₌₁ᵈ qⱼσ̂ⱼ), with d = N² − 1. For a qubit, q = (x,y,z). Initial and final conditions are q₀ = qᴵ and qₙ = qᶠ.', 'equations': [{'number': '1', 'equation': '𝒫 = δᵈ(q₀ − qᴵ) δᵈ(qₙ − qᶠ) ∏ₖ₌₀ⁿ⁻¹ P(qₖ₊₁, rₖ | qₖ).', 'context': 'This is the joint probability density of the state sequence, measurement outcomes, and chosen final state, conditioned on the initial state.'}, {'number': '2', 'equation': 'P(qₖ₊₁, rₖ | qₖ) = P(qₖ₊₁ | qₖ, rₖ) P(rₖ | qₖ).', 'context': 'The first factor imposes the deterministic state update for a given result; the second gives the probability of that result.'}, {'number': '3', 'equation': '𝒫 = ∫𝒟p eˢ = ∫𝒟p exp[∫₀ᵀ dt (−p·q̇ + ℋ[q,p,r])].', 'context': 'This is the continuum stochastic path-integral representation of equation (1). The stochastic action is S[q,p,r] = ∫₀ᵀdt(−p·q̇ + ℋ).'}, {'number': '4', 'equation': 'ℋ[q,p,r] = p·𝓛[q,r] + ℱ[q,r] − p·(q − qᴵ)δ(t) − p·(q − qᶠ)δ(t − T).', 'context': 'The functions q(t) and p(t) act as effective coordinates and canonically conjugate momenta. The delta-function terms impose the initial and final boundary conditions.'}, {'number': '5a', 'equation': '−q̇ + 𝓛[q,r] = 0.'}, {'number': '5b', 'equation': 'ṗ + (δ/δq)(p·𝓛[q,r]) + (δ/δq)ℱ[q,r] = 0.'}, {'number': '5c', 'equation': '(δ/δr)(p·𝓛[q,r]) + (δ/δr)ℱ[q,r] = 0.'}], 'equation_5_context': 'Equations (5a)–(5c) follow by extremizing the stochastic action, subject to q(0) = qᴵ and q(T) = qᶠ. Their solution (q̄,p̄,r̄) is the most-likely path, and ℋ[q̄,p̄,r̄] is a constant of motion.'}, 'section_III_application_to_continuous_qubit_measurement': {'context': 'The qubit is represented by q = (x,y,z), with Hamiltonian Ĥ = (ε/2)σ̂₃ − (Δ/2)σ̂₁. The dimensionless detector output is r = (ℐ − Ī₀)/ΔĪ, and the measurement-time parameter is τ = S₀/(2ΔĪ²). The readout functional is ℱ[q,r] = −(r² − 2rz + 1)/(2τ).', 'equations': [{'number': '6', 'equation': 'ρ̂(t + δt) = [Ûδt ρ̂(t) Ûδt†] / Tr[Ûδt ρ̂(t) Ûδt†],', 'definitions': 'Ûδt ≡ exp(−iĤδt/ℏ) M̂δt.'}, {'number': '7', 'equation': '∂ₜρ̂ = −(i/ℏ)[Ĥ,ρ̂] + (r/2τ){σ̂₃,ρ̂} − (r/τ)⟨σ̂₃⟩ρ̂.', 'definitions': '⟨σ̂₃⟩ = Tr(σ̂₃ρ̂).'}, {'number': '8a', 'equation': 'S = ∫₀ᵀ dt (−pₓẋ − pᵧẏ − p_z ż + ℋ).'}, {'number': '8b', 'equation': 'ℋ = pₓ(−εy − xzr/τ) + pᵧ(εx + Δz − yzr/τ) + p_z[−Δy + (1 − z²)r/τ] − (r² − 2rz + 1)/(2τ).', 'context': 'The boundary-condition terms from equation (4) are omitted here.'}, {'number': '9a', 'equation': 'ẋ = −εy − xzr/τ.'}, {'number': '9b', 'equation': 'ẏ = εx + Δz − yzr/τ.'}, {'number': '9c', 'equation': 'ż = −Δy + (1 − z²)r/τ.'}, {'number': '9d', 'equation': 'ṗₓ = −εpᵧ + pₓzr/τ.'}, {'number': '9e', 'equation': 'ṗᵧ = εpₓ + Δp_z + pᵧzr/τ.'}, {'number': '9f', 'equation': 'ṗ_z = −Δpᵧ + (pₓx + pᵧy + 2p_z z − 1)r/τ.'}, {'number': '9g', 'equation': 'r = z + p_z(1 − z²) − pₓxz − pᵧyz.'}], 'equation_9_context': 'These are six ODEs plus one algebraic constraint, with boundary conditions q₀ = (xᴵ,yᴵ,zᴵ) and qᶠ = (xᶠ,yᶠ,zᶠ).', 'qnd_measurement_equations': [{'number': '10a', 'equation': 'x̄(t) = [xᴵ cos(εt) − yᴵ sin(εt)] / [cosh(r̄t/τ) + zᴵ sinh(r̄t/τ)].'}, {'number': '10b', 'equation': 'ȳ(t) = [yᴵ cos(εt) + xᴵ sin(εt)] / [cosh(r̄t/τ) + zᴵ sinh(r̄t/τ)].'}, {'number': '10c', 'equation': 'z̄(t) = [zᴵ cosh(r̄t/τ) + sinh(r̄t/τ)] / [cosh(r̄t/τ) + zᴵ sinh(r̄t/τ)].'}], 'equation_10_context': 'For the QND case Δ = 0, equations (9) imply that ṙ = 0, so the most-likely record r̄ is constant. It is fixed by the endpoints as r̄ = (τ/T)tanh⁻¹[(zᴵ − zᶠ)/(zᴵzᶠ − 1)].'}, 'section_IV_anatomy_of_a_quantum_jump': {'context': 'For pure states, the authors set ε = 0 and τ ≪ Δ⁻¹ and use x = 0, y = sinθ, z = cosθ. Thus θ = 0 represents |1⟩ and θ = π represents |2⟩.', 'equations': [{'number': '11a', 'equation': 'S = ∫₀ᵀ dt (−p_θ θ̇ + ℋ).'}, {'number': '11b', 'equation': 'ℋ = p_θ(Δ − r sinθ/τ) − (r² − 2r cosθ + 1)/(2τ).'}, {'number': '12a', 'equation': 'θ̇ = Δ − sinθ·r/τ.'}, {'number': '12b', 'equation': 'ṗ_θ = p_θ r cosθ/τ + r sinθ/τ.'}, {'number': '12c', 'equation': 'r = cosθ − p_θ sinθ.'}, {'number': '13', 'equation': 'p_θ^in ≈ { 0, for 0 < θ < Δτ;  2(θ − Δτ)/θ², for Δτ < θ < π }.'}], 'additional_exact_relations': ['After eliminating r, ℋ = a p_θ² + b p_θ + c, where a = sin²θ/(2τ), b = Δ − sinθ cosθ/τ, and c = −sin²θ/(2τ).', 'The stochastic energy is E ≡ ℋ.', 'The critical stochastic energy is E_c = −Δ²τ/2.', 'The path time is T = ∫ from θᵢ to θ_f [θ̇(θ,E)]⁻¹ dθ.', 'The associated action is S = −∫ from θᵢ to θ_f p_θ(θ,E)dθ + ET.', 'For the zero-energy instanton, S_in ≈ 2 ln(Δτ).', 'The characteristic jump time is T ≈ 4τ ln[1/(Δτ)].', 'With attempt frequency ω_att = τ⁻¹, the switching rate is γ = ω_att e^{S_in} = Δ²τ.']}, 'appendix_A_derivation_of_the_stochastic_path_integral': {'context': 'Appendix A rewrites the deterministic state-update and boundary delta functions in Fourier form and then assembles the discrete joint probability.', 'equations': [{'number': '14', 'equation': '𝒫 = C ∫⋯∫₋ᵢ∞ⁱ∞ ∏ⱼ₌₋₁ⁿ dᵈpⱼ exp[B + Σₖ₌₀ⁿ⁻¹(Lₖ + Fₖ)],', 'definitions': ['B = −p₋₁·(q₀ − qᴵ) − pₙ·(qₙ − qᶠ).', 'Lₖ = −pₖ·(qₖ₊₁ − 𝓔[qₖ,rₖ]).', 'Fₖ = ln P(rₖ | qₖ).', 'C = (1/2πi)^{d(n+2)}.']}, {'number': '15a', 'equation': '−qₖ₊₁ + 𝓔[qₖ,rₖ] = 0.'}, {'number': '15b', 'equation': '−pₖ₋₁ + (∂/∂qₖ)(pₖ·𝓔[qₖ,rₖ]) + (∂/∂qₖ)ln P(rₖ | qₖ) = 0.'}, {'number': '15c', 'equation': '(∂/∂rₖ)(pₖ·𝓔[qₖ,rₖ]) + (∂/∂rₖ)ln P(rₖ | qₖ) = 0.'}, {'number': '16', 'equation': 'P(qᶠ | qᴵ) = e^{S[q̄,p̄,r̄]} × ∫dη exp[(1/2!) ηᵀ·D²S[q̄,p̄,r̄]·η + O(η³)].', 'context': 'The vector η contains all components of q − q̄, p − p̄, and r − r̄. D²S is the matrix of second derivatives of the action at the extremum.'}, {'number': '17', 'equation': 'Max[P({rₖ}|{qₖ})] = exp[Σₖ₌₀ⁿ⁻¹ ln P(r̄ₖ | q̄ₖ)].', 'context': 'The conjugate variables act as Lagrange multipliers for the state-update and endpoint constraints. In the continuum limit, this maximum probability is proportional to e^{S[q̄,p̄,r̄]}.'}]}, 'appendix_B_continuous_qubit_measurement': {'context': 'The discrete detector distribution gives ℱ[qₖ,rₖ] = −(rₖ² − 2rₖzₖ + 1)/(2τ). Expanding the state update to first order in δt gives equations (18).', 'equations': [{'number': '18a', 'equation': 'xₖ₊₁ = xₖ + (−εyₖ − xₖzₖrₖ/τ)δt.'}, {'number': '18b', 'equation': 'yₖ₊₁ = yₖ + (εxₖ + Δzₖ − yₖzₖrₖ/τ)δt.'}, {'number': '18c', 'equation': 'zₖ₊₁ = zₖ + [−Δyₖ + (1 − zₖ²)rₖ/τ]δt.'}, {'number': '19', 'equation': 'S = B + Σₖ₌₀ⁿ⁻¹ { −pₖˣ[xₖ₊₁ − xₖ − (−εyₖ − xₖzₖrₖ/τ)δt] − pₖʸ[yₖ₊₁ − yₖ − (εxₖ + Δzₖ − yₖzₖrₖ/τ)δt] − pₖᶻ[zₖ₊₁ − zₖ − (−Δyₖ + (1 − zₖ²)rₖ/τ)δt] − (rₖ² − 2rₖzₖ + 1)δt/(2τ) }.', 'context': 'Here pₖˣ, pₖʸ, and pₖᶻ are conjugate variables, and B imposes q₀ = (xᴵ,yᴵ,zᴵ) and qₙ = (xᶠ,yᶠ,zᶠ).'}]}, 'appendix_C_qnd_measurement_case': {'context': 'For Δ = 0, the coordinate solutions are those in equation (10), while the conjugate variables can be integrated directly because the constant-readout constraint is degenerate.', 'equations': [{'number': '20a', 'equation': 'p̄ₓ(t) = [pₓᴵ cos(εt) − pᵧᴵ sin(εt)] / [cosh(r̄t/τ) + zᴵ sinh(r̄t/τ)].'}, {'number': '20b', 'equation': 'p̄ᵧ(t) = [pᵧᴵ cos(εt) + pₓᴵ sin(εt)] / [cosh(r̄t/τ) + zᴵ sinh(r̄t/τ)].'}, {'number': '20c', 'equation': 'p̄_z(t) = [r̄ − z̄ + p̄ₓx̄z̄ + p̄ᵧȳz̄] / (1 − z̄²).'}], 'equation_20_context': 'The constants pₓᴵ, pᵧᴵ, and p_zᴵ are arbitrary integration constants reflecting the degeneracy in the QND case.'}, 'figure_descriptions': [{'figure': 'Figure 1', 'caption': '(Color online) The numerical medians (black dots) of x, y, z, r and the most-likely path from Eq. (9) (colored lines) x̄, ȳ, z̄, r̄ are shown for two scenarios: (a) Δ = 0, ε = 0.5τ⁻¹, qᴵ = (1,0,0), qᶠ ≈ (0.7,0.2,0.7); (b) Δ = −0.5τ⁻¹, ε = 0, qᴵ = (1,0,0), qᶠ ≈ (0.9,0,0.5). The postselected ensemble size is 10⁴ with λ = 0.02, δt = 0.01τ and T = 0.6τ. The small dotted lines show the 40th and 60th percentile paths.', 'nearby_explanation': 'The Monte Carlo simulation draws each rₖ from P(rₖ|qₖ), updates the state with equation (6), and retains trajectories satisfying |qₙ − qᶠ| ≤ λ. The median at each time step is used as a robust estimate of the most-likely path. The simulated medians agree well with equation (9).'}, {'figure': 'Figure 2', 'caption': '(Color online) The doubled state space phase portrait for different constant stochastic energies: E < −Δ²τ/2 (red dotted), E = −Δ²τ/2 (black solid), E = 0 (blue dashed) and E > 0 (gray dotted), for Δ = 0.2τ⁻¹. The dynamics is invariant under θ → θ + π.', 'nearby_explanation': 'The critical energy E_c = −Δ²τ/2 separates paths that cross from θ = 0 to θ = π, for E > E_c, from paths that return to their pole of origin, for E < E_c. The E = 0 curve is the maximum-probability instanton. Its statistical barrier produces S_in ≈ 2ln(Δτ), jump duration T ≈ 4τln[1/(Δτ)], and switching rate γ = Δ²τ.'}, {'figure': 'Figure 3', 'caption': 'This shows the exponential of the extremized action Eq. (21) as a function of zᶠ for the QND case when zᴵ = 0.2, plotting at three different times T = 0.01τ (dotted), T = 0.5τ (dashed), and T = 2τ (solid).', 'nearby_explanation': 'At very short time, the final state remains concentrated near the initial state. At longer times the distribution broadens and its most probable final states move toward zᶠ = ±1. The long-time asymmetry is caused by zᴵ ≠ 0.'}]}\n\nSummary: \nEquations (1)–(5) construct a stochastic path integral on a canonically doubled quantum-state space and derive the extremal equations for pre- and postselected most-likely paths. Equations (6)–(10) apply the method to a continuously monitored qubit, yielding six coupled state–momentum ODEs, an optimal-readout constraint, and analytic QND trajectories. Equations (11)–(13) reduce the Zeno quantum-jump problem to a one-dimensional phase portrait and identify the zero-energy instanton, its action, duration, and switching rate. Appendices A–C provide the discrete derivation in equations (14)–(19) and the QND conjugate solutions in equation (20). Figures 1–3 respectively compare theory with postselected simulations, display the stochastic-energy phase portrait, and show how the QND endpoint probability evolves with measurement time.\n\n"
+              }
+            ],
+            "started_at": "2026-08-17 14:28:52.536778+08:00",
+            "finished_at": "2026-08-17 14:32:30.394203+08:00"
+          },
+          {
+            "step_id": 4,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_jpIy7U5tDJvZz1p39nI5Ka8V",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"p_θ^in\" \"Δτ\" quantum jump stochastic action fixed points"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 15090.31577402493,
+              "env_action_ms": 1579.5955659705214,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_jpIy7U5tDJvZz1p39nI5Ka8V",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"p_θ^in\\\" \\\"Δτ\\\" quantum jump stochastic action fixed points\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 14:28:52.536778+08:00",
+            "finished_at": "2026-08-17 14:32:30.394203+08:00"
+          },
+          {
+            "step_id": 5,
+            "assistant_content": {
+              "content": "# 1. General construction\n\nConsider an \\(N\\)-level system whose density matrix is parametrized by \\(d=N^{2}-1\\) real coordinates,\n\n\\[\n\\rho(\\mathbf q)=\\frac1N\\left(\\mathbb I+\\sum_{j=1}^{d}q_j\\sigma_j\\right),\n\\]\n\nwhere \\(\\{\\sigma_j\\}\\) are traceless Hermitian generators. For a qubit,\n\n\\[\n\\rho=\\frac12(\\mathbb I+x\\sigma_x+y\\sigma_y+z\\sigma_z),\\qquad\n\\mathbf q=(x,y,z).\n\\]\n\nSuppose the system is monitored at times \\(t_k=k\\delta t\\). During step \\(k\\), the detector produces a result \\(r_k\\), and the conditional state changes according to\n\n\\[\n\\mathbf q_{k+1}=\\mathcal E[\\mathbf q_k,r_k].\n\\]\n\nThe probability density of the result is \\(P(r_k|\\mathbf q_k)\\). The one-step joint transition probability is therefore\n\n\\[\nP(\\mathbf q_{k+1},r_k|\\mathbf q_k)\n=\n\\delta^{d}\\!\\left(\\mathbf q_{k+1}\n-\\mathcal E[\\mathbf q_k,r_k]\\right)\nP(r_k|\\mathbf q_k).\n\\]\n\nFor a trajectory beginning at \\(\\mathbf q^I\\) and postselected at \\(\\mathbf q^F\\) at time \\(T=n\\delta t\\),\n\n\\[\n\\boxed{\n\\mathcal P=\n\\delta^d(\\mathbf q_0-\\mathbf q^I)\n\\delta^d(\\mathbf q_n-\\mathbf q^F)\n\\prod_{k=0}^{n-1}\nP(\\mathbf q_{k+1},r_k|\\mathbf q_k).\n}\n\\]\n\nThus postselection enters in exactly the same way as an endpoint condition in a classical boundary-value problem.\n\n---\n\n## 1.1 Canonically doubling the state space\n\nIntroduce one conjugate variable \\(\\mathbf p_k\\) for every state-update delta function. Using an inverse Fourier/Laplace representation,\n\n\\[\n\\delta^d(\\mathbf a)\n=\n\\frac{1}{(2\\pi i)^d}\n\\int_{-i\\infty}^{i\\infty}d^d p\\,\ne^{-\\mathbf p\\cdot\\mathbf a},\n\\]\n\ngives\n\n\\[\n\\mathcal P\n=\nC\\int\\prod_{j=-1}^{n}d^d p_j\\,e^{S_d},\n\\]\n\nwith discrete stochastic action\n\n\\[\nS_d=B+\\sum_{k=0}^{n-1}(L_k+F_k),\n\\]\n\nwhere\n\n\\[\nB=-\\mathbf p_{-1}\\cdot(\\mathbf q_0-\\mathbf q^I)\n-\\mathbf p_n\\cdot(\\mathbf q_n-\\mathbf q^F),\n\\]\n\n\\[\nL_k=-\\mathbf p_k\\cdot\n\\left[\\mathbf q_{k+1}-\\mathcal E(\\mathbf q_k,r_k)\\right],\n\\]\n\nand\n\n\\[\nF_k=\\ln P(r_k|\\mathbf q_k).\n\\]\n\nThe variables \\(\\mathbf p\\) are initially integrated along imaginary contours because they represent delta functions. For saddle-point calculations, those contours are deformed through the relevant real saddle whenever this is allowed.\n\nThis doubles the \\(d\\)-dimensional quantum-state space to the \\(2d\\)-dimensional canonical phase space\n\n\\[\n(\\mathbf q,\\mathbf p).\n\\]\n\nThe momentum \\(\\mathbf p\\) is not an additional physical quantum state. It is a Lagrange multiplier or costate that quantifies how unlikely fluctuations must conspire to satisfy the final-state constraint.\n\n---\n\n# 2. Continuum stochastic path integral\n\nAssume the update has the expansion\n\n\\[\n\\mathcal E[\\mathbf q_k,r_k]\n=\n\\mathbf q_k+\\delta t\\,\\mathcal L[\\mathbf q_k,r_k]\n+O(\\delta t^2),\n\\]\n\nand write\n\n\\[\n\\ln P(r_k|\\mathbf q_k)\n=\n\\delta t\\,\\mathcal F[\\mathbf q_k,r_k]\n+\\text{normalization}.\n\\]\n\nThen\n\n\\[\nS_d\\longrightarrow\nS[\\mathbf q,\\mathbf p,r]\n=\n\\int_0^Tdt\\,\n\\left[-\\mathbf p\\cdot\\dot{\\mathbf q}\n+\\mathcal H(\\mathbf q,\\mathbf p,r)\\right],\n\\]\n\nwith stochastic Hamiltonian\n\n\\[\n\\boxed{\n\\mathcal H(\\mathbf q,\\mathbf p,r)\n=\n\\mathbf p\\cdot\\mathcal L(\\mathbf q,r)\n+\\mathcal F(\\mathbf q,r).\n}\n\\]\n\nEndpoint terms may equivalently be included in the Hamiltonian:\n\n\\[\n\\mathcal H_{\\rm full}\n=\n\\mathbf p\\cdot\\mathcal L+\\mathcal F\n-\\mathbf p\\cdot(\\mathbf q-\\mathbf q^I)\\delta(t)\n-\\mathbf p\\cdot(\\mathbf q-\\mathbf q^F)\\delta(t-T).\n\\]\n\nThe path probability conditioned on both endpoints is\n\n\\[\n\\boxed{\nP(\\mathbf q^F|\\mathbf q^I)\n=\n\\int_{\\mathbf q(0)=\\mathbf q^I}^{\\mathbf q(T)=\\mathbf q^F}\n\\mathcal D\\mathbf q\\,\\mathcal D\\mathbf p\\,\\mathcal Dr\\,\ne^{S[\\mathbf q,\\mathbf p,r]}.\n}\n\\]\n\nAny record-independent normalization has been suppressed. Unlike the real-time Feynman integral, the weight here is \\(e^S\\), not \\(e^{iS/\\hbar}\\): this is a probability path integral.\n\n---\n\n## 2.1 Recovery of stochastic master equations\n\nIntegrating over \\(\\mathbf p\\) gives\n\n\\[\n\\int\\mathcal D\\mathbf p\\,\ne^{-\\int dt\\,\\mathbf p\\cdot\n(\\dot{\\mathbf q}-\\mathcal L)}\n\\propto\n\\delta[\\dot{\\mathbf q}-\\mathcal L(\\mathbf q,r)].\n\\]\n\nTherefore the path integral enforces\n\n\\[\n\\dot{\\mathbf q}=\\mathcal L(\\mathbf q,r),\n\\]\n\nwhich is precisely the conditional stochastic state equation written in terms of the detector record.\n\nIf no final state is selected, one integrates over \\(\\mathbf q^F\\). This removes the final boundary constraint and leaves the conventional ensemble of stochastic Schrödinger/master-equation trajectories,\n\n\\[\nP[\\mathbf q,r|\\mathbf q^I]\n=\nP[r|\\mathbf q]\\,\n\\delta[\\dot{\\mathbf q}-\\mathcal L(\\mathbf q,r)].\n\\]\n\nThus the path-integral formalism does not replace quantum trajectories; it reorganizes their complete probability distribution so that two-point boundary conditions and rare-event saddle points can be treated systematically.\n\n---\n\n# 3. Action principle and optimal paths\n\nVarying\n\n\\[\nS=\\int_0^Tdt\\,[-\\mathbf p\\cdot\\dot{\\mathbf q}+\\mathcal H]\n\\]\n\nwith fixed \\(\\mathbf q(0)\\) and \\(\\mathbf q(T)\\) gives\n\n\\[\n\\delta S\n=\n\\int_0^Tdt\n\\left[\n(\\dot{\\mathbf p}+\\partial_{\\mathbf q}\\mathcal H)\n\\cdot\\delta\\mathbf q\n+\n(-\\dot{\\mathbf q}+\\partial_{\\mathbf p}\\mathcal H)\n\\cdot\\delta\\mathbf p\n+\n\\partial_r\\mathcal H\\,\\delta r\n\\right].\n\\]\n\nHence the most-probable path obeys\n\n\\[\n\\boxed{\\dot{\\mathbf q}=\\frac{\\partial\\mathcal H}{\\partial\\mathbf p}\n=\\mathcal L(\\mathbf q,r),}\n\\]\n\n\\[\n\\boxed{\\dot{\\mathbf p}=-\\frac{\\partial\\mathcal H}{\\partial\\mathbf q},}\n\\]\n\nand\n\n\\[\n\\boxed{0=\\frac{\\partial\\mathcal H}{\\partial r}.}\n\\]\n\nThe last equation selects the optimal measurement signal \\(r=\\bar r(\\mathbf q,\\mathbf p)\\). Substitution produces a reduced Hamiltonian\n\n\\[\nH_{\\rm red}(\\mathbf q,\\mathbf p)\n=\n\\mathcal H[\\mathbf q,\\mathbf p,\\bar r(\\mathbf q,\\mathbf p)].\n\\]\n\nIf the problem is time independent,\n\n\\[\n\\frac{dH_{\\rm red}}{dt}=0.\n\\]\n\nThus each optimal trajectory lies on a constant stochastic-energy surface.\n\nThe endpoint conditions are\n\n\\[\n\\mathbf q(0)=\\mathbf q^I,\\qquad\n\\mathbf q(T)=\\mathbf q^F,\n\\]\n\nwhile the endpoint momenta are adjusted so that the final state is reached. This is a Hamiltonian shooting problem.\n\nAt leading saddle order,\n\n\\[\nP(\\mathbf q^F|\\mathbf q^I)\n\\asymp\nA\\,e^{S[\\bar{\\mathbf q},\\bar{\\mathbf p},\\bar r]},\n\\]\n\nwhere \\(A\\) follows from the quadratic fluctuation determinant. Multiple saddles give a sum of such contributions and can produce several competing most-likely paths.\n\n---\n\n# 4. Continuously monitored solid-state qubit\n\nConsider a double-dot or charge qubit with Hamiltonian\n\n\\[\n\\boxed{\nH_q=\\frac{\\epsilon}{2}\\sigma_z-\\frac{\\Delta}{2}\\sigma_x.\n}\n\\]\n\nHere \\(\\epsilon\\) is the energy bias and \\(\\Delta\\) is the tunneling/Rabi coupling. A weak detector measures \\(\\sigma_z\\).\n\nLet the dimensional detector current be \\(\\mathcal I\\), with mean currents \\(\\bar I_1,\\bar I_2\\) for the two measurement eigenstates. Define\n\n\\[\n\\bar I_0=\\frac{\\bar I_1+\\bar I_2}{2},\\qquad\n\\Delta\\bar I=\\frac{\\bar I_1-\\bar I_2}{2},\n\\]\n\nand the dimensionless readout\n\n\\[\nr=\\frac{\\mathcal I-\\bar I_0}{\\Delta\\bar I}.\n\\]\n\nUsing detector noise \\(S_0\\), define the measurement time\n\n\\[\n\\boxed{\\tau=\\frac{S_0}{2(\\Delta\\bar I)^2}.}\n\\]\n\nOver a short interval \\(\\delta t\\), the two detector distributions are Gaussians centered at \\(r=\\pm1\\). Up to normalization,\n\n\\[\nP(r|\\rho)\n\\propto\n\\exp\\left[\n-\\frac{\\delta t}{2\\tau}\n(r^2-2rz+1)\n\\right],\n\\]\n\nso\n\n\\[\n\\boxed{\n\\mathcal F(\\mathbf q,r)\n=\n-\\frac{r^2-2rz+1}{2\\tau}.\n}\n\\]\n\nAn appropriate weak-measurement operator may be written as\n\n\\[\nM_r\\propto\n\\exp\\left[-\\frac{\\delta t}{4\\tau}(r-\\sigma_z)^2\\right].\n\\]\n\nThe conditional state update is\n\n\\[\n\\rho(t+\\delta t)\n=\n\\frac{\nU_{\\delta t}M_r\\rho(t)M_r^\\dagger U_{\\delta t}^\\dagger\n}{\n\\operatorname{Tr}[U_{\\delta t}M_r\\rho(t)M_r^\\dagger U_{\\delta t}^\\dagger]\n},\n\\]\n\nwhere\n\n\\[\nU_{\\delta t}=e^{-iH_q\\delta t}.\n\\]\n\nTo first order,\n\n\\[\n\\dot\\rho\n=\n-i[H_q,\\rho]\n+\\frac{r}{2\\tau}\\{\\sigma_z,\\rho\\}\n-\\frac{rz}{\\tau}\\rho.\n\\]\n\nWe set \\(\\hbar=1\\).\n\n---\n\n## 4.1 Bloch-coordinate stochastic equations\n\nWriting \\(\\rho=(\\mathbb I+x\\sigma_x+y\\sigma_y+z\\sigma_z)/2\\), one obtains\n\n\\[\n\\boxed{\\dot x=-\\epsilon y-\\frac{xzr}{\\tau},}\n\\]\n\n\\[\n\\boxed{\\dot y=\\epsilon x+\\Delta z-\\frac{yzr}{\\tau},}\n\\]\n\n\\[\n\\boxed{\\dot z=-\\Delta y+\\frac{(1-z^2)r}{\\tau}.}\n\\]\n\nThese are the deterministic state equations for a specified noisy record \\(r(t)\\).\n\nThe path action is\n\n\\[\nS=\\int_0^Tdt\\,\n[-p_x\\dot x-p_y\\dot y-p_z\\dot z+\\mathcal H],\n\\]\n\nwhere\n\n\\[\n\\boxed{\n\\begin{aligned}\n\\mathcal H={}&\np_x\\left(-\\epsilon y-\\frac{xzr}{\\tau}\\right)\n+p_y\\left(\\epsilon x+\\Delta z-\\frac{yzr}{\\tau}\\right)\\\\\n&+p_z\\left(-\\Delta y+\\frac{(1-z^2)r}{\\tau}\\right)\n-\\frac{r^2-2rz+1}{2\\tau}.\n\\end{aligned}\n}\n\\]\n\n---\n\n## 4.2 Optimal-path ODEs\n\nThe coordinate equations are\n\n\\[\n\\dot x=-\\epsilon y-\\frac{xzr}{\\tau},\n\\]\n\n\\[\n\\dot y=\\epsilon x+\\Delta z-\\frac{yzr}{\\tau},\n\\]\n\n\\[\n\\dot z=-\\Delta y+\\frac{(1-z^2)r}{\\tau}.\n\\]\n\nThe momentum equations are\n\n\\[\n\\boxed{\n\\dot p_x=-\\epsilon p_y+\\frac{p_xzr}{\\tau},\n}\n\\]\n\n\\[\n\\boxed{\n\\dot p_y=\\epsilon p_x+\\Delta p_z+\\frac{p_yzr}{\\tau},\n}\n\\]\n\n\\[\n\\boxed{\n\\dot p_z\n=\n-\\Delta p_y+\n\\frac{(p_xx+p_yy+2p_zz-1)r}{\\tau}.\n}\n\\]\n\nFinally,\n\n\\[\n0=\\frac{\\partial\\mathcal H}{\\partial r}\n\\]\n\ngives\n\n\\[\n\\boxed{\nr=z+p_z(1-z^2)-p_xxz-p_yyz.\n}\n\\]\n\nThese six first-order ODEs plus the algebraic equation for \\(r\\), subject to\n\n\\[\n(x,y,z)(0)=\\mathbf q^I,\\qquad\n(x,y,z)(T)=\\mathbf q^F,\n\\]\n\ncompletely determine the most-probable trajectory and its most-probable measurement record.\n\nThe momenta encode the bias imposed by postselection. For example, if \\(p_x=p_y=p_z=0\\), then\n\n\\[\nr=z,\n\\]\n\nwhich is the locally most-likely detector output for an unconstrained trajectory. Nonzero momenta shift the optimal noise away from its local mean so that the rare final state can be reached.\n\n---\n\n## 4.3 Relation to the Itô stochastic master equation\n\nWrite the detector result schematically as\n\n\\[\nr(t)=z(t)+\\sqrt{\\tau}\\,\\xi(t),\n\\qquad\n\\langle\\xi(t)\\xi(t')\\rangle=\\delta(t-t').\n\\]\n\nConverting the Bayesian/record equations to Itô form gives, for an ideal detector,\n\n\\[\n\\boxed{\nd\\rho\n=\n-i[H_q,\\rho]dt\n+\\frac{1}{4\\tau}\n(\\sigma_z\\rho\\sigma_z-\\rho)dt\n+\\frac{1}{2\\sqrt{\\tau}}\n\\bigl(\\sigma_z\\rho+\\rho\\sigma_z-2z\\rho\\bigr)dW.\n}\n\\]\n\nThe corresponding Bloch equations are\n\n\\[\ndx=\n\\left(-\\epsilon y-\\frac{x}{2\\tau}\\right)dt\n-\\frac{xz}{\\sqrt{\\tau}}\\,dW,\n\\]\n\n\\[\ndy=\n\\left(\\epsilon x+\\Delta z-\\frac{y}{2\\tau}\\right)dt\n-\\frac{yz}{\\sqrt{\\tau}}\\,dW,\n\\]\n\n\\[\ndz=\n-\\Delta y\\,dt+\\frac{1-z^2}{\\sqrt{\\tau}}\\,dW.\n\\]\n\nAveraging over records removes the innovation term and yields the usual unconditional master equation. This explicitly demonstrates how the ordinary SME is contained in the path-integral formulation.\n\n---\n\n# 5. Quantum non-demolition regime\n\nThe measurement is quantum non-demolition with respect to the measured observable when\n\n\\[\n\\Delta=0,\n\\]\n\nbecause then\n\n\\[\n[H_q,\\sigma_z]=0.\n\\]\n\nThe optimal equations imply that the optimal record is constant:\n\n\\[\n\\dot{\\bar r}=0.\n\\]\n\nLet \\(\\bar r\\) denote this constant. Solving the coordinate equations gives\n\n\\[\nD(t)=\n\\cosh\\left(\\frac{\\bar r t}{\\tau}\\right)\n+z^I\\sinh\\left(\\frac{\\bar r t}{\\tau}\\right),\n\\]\n\n\\[\n\\boxed{\n\\bar x(t)=\n\\frac{x^I\\cos(\\epsilon t)-y^I\\sin(\\epsilon t)}\n{D(t)},\n}\n\\]\n\n\\[\n\\boxed{\n\\bar y(t)=\n\\frac{y^I\\cos(\\epsilon t)+x^I\\sin(\\epsilon t)}\n{D(t)},\n}\n\\]\n\nand\n\n\\[\n\\boxed{\n\\bar z(t)=\n\\frac{\nz^I\\cosh(\\bar r t/\\tau)\n+\\sinh(\\bar r t/\\tau)\n}{\nD(t)\n}.\n}\n\\]\n\nEquivalently,\n\n\\[\n\\operatorname{artanh}\\bar z(t)\n=\n\\operatorname{artanh}z^I+\\frac{\\bar r t}{\\tau}.\n\\]\n\nThe endpoint \\(z(T)=z^F\\) fixes the record:\n\n\\[\n\\boxed{\n\\bar r\n=\n\\frac{\\tau}{T}\n\\left[\n\\operatorname{artanh}z^F-\n\\operatorname{artanh}z^I\n\\right].\n}\n\\]\n\nThis is equivalent to\n\n\\[\n\\bar r\n=\n\\frac{\\tau}{T}\n\\operatorname{artanh}\n\\left(\n\\frac{z^I-z^F}{z^Iz^F-1}\n\\right).\n\\]\n\n### Interpretation\n\n1. Measurement does not induce transitions between the \\(\\sigma_z\\) eigenstates.\n2. It continuously changes the observer's confidence about which eigenstate is occupied.\n3. The transverse components rotate at frequency \\(\\epsilon\\) and shrink because information about \\(\\sigma_z\\) is acquired.\n4. A rare postselected value \\(z^F\\) corresponds to an atypical but constant time-averaged detector signal.\n\nThe conjugate variables can also be integrated:\n\n\\[\np_x(t)=\n\\frac{p_x^I\\cos(\\epsilon t)-p_y^I\\sin(\\epsilon t)}{D(t)},\n\\]\n\n\\[\np_y(t)=\n\\frac{p_y^I\\cos(\\epsilon t)+p_x^I\\sin(\\epsilon t)}{D(t)},\n\\]\n\n\\[\np_z(t)=\n\\frac{\n\\bar r-\\bar z+p_x\\bar x\\bar z+p_y\\bar y\\bar z\n}{\n1-\\bar z^2\n}.\n\\]\n\nThe degeneracy of the QND solution reflects the fact that the final \\(z\\) coordinate determines the constant readout directly.\n\n---\n\n# 6. Demolition or non-QND regime\n\nWhen\n\n\\[\n\\Delta\\neq0,\n\\]\n\nthe Hamiltonian does not commute with \\(\\sigma_z\\):\n\n\\[\n[H_q,\\sigma_z]\\neq0.\n\\]\n\nThe unitary drive moves population between the detector eigenstates while the detector continually tries to localize the state. Consequently:\n\n- the optimal record is generally time dependent;\n- the coordinate and momentum sectors are fully coupled;\n- several optimal paths can sometimes connect the same endpoints;\n- strong monitoring produces long localization periods interrupted by rapid quantum jumps.\n\nFor arbitrary \\(\\epsilon,\\Delta,T,\\mathbf q^I,\\mathbf q^F\\), the solution is obtained by shooting:\n\n1. Guess \\(\\mathbf p(0)\\).\n2. Compute\n   \\[\n   r(0)=z^I+p_z(0)(1-(z^I)^2)\n   -p_x(0)x^Iz^I-p_y(0)y^Iz^I.\n   \\]\n3. Integrate the six Hamilton equations.\n4. Adjust \\(\\mathbf p(0)\\) until \\(\\mathbf q(T)=\\mathbf q^F\\).\n5. Evaluate\n   \\[\n   S_{\\rm opt}=\n   \\int_0^Tdt\\,\n   [-\\mathbf p\\cdot\\dot{\\mathbf q}+\\mathcal H].\n   \\]\n6. If several shooting solutions exist, compare their actions. The largest action gives the dominant path.\n\nFor example, choosing \\(\\epsilon=0\\) confines pure-state trajectories with \\(x=0\\) to the \\(y\\)-\\(z\\) great circle. This reduction is especially useful in the quantum-Zeno regime.\n\n---\n\n# 7. Quantum-Zeno regime and rare quantum jumps\n\nAssume\n\n\\[\n\\epsilon=0,\\qquad \\Delta\\tau\\ll1.\n\\]\n\nFor an ideal detector and a pure state on the \\(y\\)-\\(z\\) circle, write\n\n\\[\nx=0,\\qquad y=\\sin\\theta,\\qquad z=\\cos\\theta.\n\\]\n\nThen\n\n\\[\n\\theta=0\n\\]\n\ncorresponds to one measurement eigenstate, while\n\n\\[\n\\theta=\\pi\n\\]\n\ncorresponds to the other.\n\nSince\n\n\\[\n\\dot z=-\\sin\\theta\\,\\dot\\theta,\n\\]\n\nthe Bloch equations reduce to\n\n\\[\n\\boxed{\n\\dot\\theta=\\Delta-\\frac{r}{\\tau}\\sin\\theta.\n}\n\\]\n\nIntroduce its conjugate momentum \\(p_\\theta\\). The reduced action is\n\n\\[\nS=\\int_0^Tdt\\,\n[-p_\\theta\\dot\\theta+\\mathcal H],\n\\]\n\nwith\n\n\\[\n\\boxed{\n\\mathcal H(\\theta,p_\\theta,r)\n=\np_\\theta\\left(\n\\Delta-\\frac{r}{\\tau}\\sin\\theta\n\\right)\n-\\frac{r^2-2r\\cos\\theta+1}{2\\tau}.\n}\n\\]\n\nThe canonical equations are\n\n\\[\n\\boxed{\n\\dot\\theta=\n\\Delta-\\frac{r}{\\tau}\\sin\\theta,\n}\n\\]\n\n\\[\n\\boxed{\n\\dot p_\\theta=\n\\frac{r}{\\tau}\n(p_\\theta\\cos\\theta+\\sin\\theta),\n}\n\\]\n\nand variation with respect to \\(r\\) gives\n\n\\[\n\\boxed{\nr=\\cos\\theta-p_\\theta\\sin\\theta.\n}\n\\]\n\nThus the momentum shifts the jump-producing record away from its expected value \\(\\cos\\theta\\).\n\n---\n\n## 7.1 Reduced stochastic Hamiltonian\n\nEliminating \\(r\\) gives\n\n\\[\n\\boxed{\nH(\\theta,p)\n=\na(\\theta)p^2+b(\\theta)p+c(\\theta),\n}\n\\]\n\nwhere\n\n\\[\na(\\theta)=\\frac{\\sin^2\\theta}{2\\tau},\n\\]\n\n\\[\nb(\\theta)=\n\\Delta-\\frac{\\sin\\theta\\cos\\theta}{\\tau},\n\\]\n\n\\[\nc(\\theta)=\n-\\frac{\\sin^2\\theta}{2\\tau}.\n\\]\n\nTherefore\n\n\\[\n\\boxed{\nH=\n\\frac{\\sin^2\\theta}{2\\tau}p^2\n+\n\\left(\n\\Delta-\\frac{\\sin\\theta\\cos\\theta}{\\tau}\n\\right)p\n-\\frac{\\sin^2\\theta}{2\\tau}.\n}\n\\]\n\nThe phase-space equations are\n\n\\[\n\\boxed{\n\\dot\\theta=\n\\frac{\\sin^2\\theta}{\\tau}p\n+\\Delta-\\frac{\\sin\\theta\\cos\\theta}{\\tau},\n}\n\\]\n\nand\n\n\\[\n\\boxed{\n\\dot p\n=\n\\frac{r}{\\tau}(p\\cos\\theta+\\sin\\theta),\n\\qquad\nr=\\cos\\theta-p\\sin\\theta.\n}\n\\]\n\nThe stochastic energy\n\n\\[\nE=H(\\theta,p)\n\\]\n\nis conserved.\n\nFor a given \\(E\\), the momentum branches follow from the quadratic equation:\n\n\\[\n\\boxed{\np_\\pm(\\theta,E)\n=\n\\frac{\n-b(\\theta)\\pm\n\\sqrt{b^2(\\theta)-4a(\\theta)[c(\\theta)-E]}\n}{\n2a(\\theta)\n}.\n}\n\\]\n\nAlso,\n\n\\[\n\\dot\\theta=\\frac{\\partial H}{\\partial p}\n=\n2ap+b,\n\\]\n\nso\n\n\\[\n\\boxed{\n\\dot\\theta\n=\n\\pm\\sqrt{\nb^2(\\theta)-4a(\\theta)[c(\\theta)-E]\n}.\n}\n\\]\n\nThe travel time between two angles is consequently\n\n\\[\n\\boxed{\nT(E)=\n\\int_{\\theta_i}^{\\theta_f}\n\\frac{d\\theta}{\\dot\\theta(\\theta,E)}.\n}\n\\]\n\nOnce the energy satisfying the prescribed duration is found, the extremal action is\n\n\\[\n\\boxed{\nS(E)\n=\n-\\int_{\\theta_i}^{\\theta_f}\np(\\theta,E)d\\theta+ET.\n}\n\\]\n\nThis converts the two-point rare-event problem into a one-dimensional energy-selection problem.\n\n---\n\n# 8. Phase portrait and the structure of a quantum jump\n\nFixed points satisfy\n\n\\[\n\\dot\\theta=0,\\qquad \\dot p=0.\n\\]\n\nFrom\n\n\\[\n\\dot p=\\frac{r}{\\tau}(p\\cos\\theta+\\sin\\theta),\n\\]\n\nthe relevant branch has\n\n\\[\np=-\\tan\\theta.\n\\]\n\nThen\n\n\\[\nr=\\sec\\theta\n\\]\n\nand \\(\\dot\\theta=0\\) requires\n\n\\[\n\\tan\\theta_s=\\Delta\\tau.\n\\]\n\nThus there are equivalent saddle points separated by \\(\\pi\\):\n\n\\[\n\\theta_s=\\arctan(\\Delta\\tau)+n\\pi,\n\\qquad\np_s=-\\Delta\\tau.\n\\]\n\nFor \\(\\Delta\\tau\\ll1\\),\n\n\\[\n\\theta_s\\simeq n\\pi+\\Delta\\tau,\n\\qquad\np_s\\simeq-\\Delta\\tau.\n\\]\n\nTheir stochastic energy is\n\n\\[\n\\boxed{\nE_c=-\\frac{\\Delta^2\\tau}{2}.\n}\n\\]\n\nThis critical energy separates qualitatively different phase-space orbits:\n\n- \\(E<E_c\\): trajectories leave a pole region and return to it;\n- \\(E=E_c\\): separatrix trajectories approach the saddle;\n- \\(E>E_c\\): trajectories can cross from one measurement pole to the other;\n- \\(E=0\\): the dominant switching instanton.\n\nThe doubled phase space therefore exposes the jump not as an instantaneous discontinuity, but as a continuous passage along a special fluctuation-assisted orbit.\n\n---\n\n## 8.1 Zero-energy instanton\n\nFor the most probable rare jump,\n\n\\[\nE=0.\n\\]\n\nIn the strong-measurement limit \\(\\Delta\\tau\\ll1\\), the incoming instanton branch is approximately\n\n\\[\n\\boxed{\np_{\\rm in}(\\theta)\\simeq\n\\begin{cases}\n0,\n&0<\\theta<\\Delta\\tau,\\\\[1ex]\n\\dfrac{2(\\theta-\\Delta\\tau)}{\\theta^2},\n&\\Delta\\tau<\\theta<\\pi.\n\\end{cases}\n}\n\\]\n\nThis has a clear interpretation:\n\n1. **Waiting/localized part.**  \n   Near \\(\\theta=0\\), the state remains close to a measurement eigenstate and \\(p\\simeq0\\). The detector output is typical.\n\n2. **Activation away from the pole.**  \n   A rare fluctuation produces nonzero momentum. The optimal record\n   \\[\n   r=\\cos\\theta-p\\sin\\theta\n   \\]\n   deviates systematically from the ordinary readout.\n\n3. **Separatrix-guided crossing.**  \n   The state follows the zero-energy phase-space orbit toward the opposite pole.\n\n4. **Relaxation/capture.**  \n   Near \\(\\theta=\\pi\\), the measurement dynamics again dominates and localizes the state.\n\nThe instanton action is\n\n\\[\nS_{\\rm in}\n=\n-\\int p_{\\rm in}(\\theta)d\\theta,\n\\]\n\nand to logarithmic accuracy,\n\n\\[\n\\boxed{\nS_{\\rm in}\\simeq 2\\ln(\\Delta\\tau).\n}\n\\]\n\nBecause \\(\\Delta\\tau\\ll1\\), this is negative, so\n\n\\[\ne^{S_{\\rm in}}\\simeq(\\Delta\\tau)^2.\n\\]\n\nThe duration of the resolved transition is\n\n\\[\n\\boxed{\nT_{\\rm jump}\n\\simeq\n4\\tau\\ln\\left(\\frac{1}{\\Delta\\tau}\\right).\n}\n\\]\n\nThe long logarithmic factors originate from slow motion near the saddle regions. The jump is rapid compared with the mean waiting time, but it is not mathematically instantaneous.\n\nTaking the natural attempt frequency to be of order\n\n\\[\n\\omega_{\\rm att}\\sim\\frac1\\tau,\n\\]\n\nthe jump rate is\n\n\\[\n\\boxed{\n\\gamma\n\\simeq\n\\omega_{\\rm att}e^{S_{\\rm in}}\n\\simeq\n\\Delta^2\\tau.\n}\n\\]\n\nSince \\(\\gamma\\to0\\) as \\(\\tau\\to0\\), increasingly strong measurement suppresses coherent transitions: this is the quantum Zeno effect.\n\n---\n\n# 9. Physical conclusions\n\nThe construction provides the requested generalization of stochastic Schrödinger and master equations:\n\n1. **The full trajectory probability is retained.**  \n   Integrating over the conjugate fields enforces the ordinary stochastic conditional evolution.\n\n2. **Postselection becomes a boundary condition.**  \n   Both \\(\\mathbf q(0)\\) and \\(\\mathbf q(T)\\) may be fixed without attempting to evolve a noisy equation backward in time.\n\n3. **Doubling creates a canonical phase space.**  \n   The physical state \\(\\mathbf q\\) is supplemented by a costate \\(\\mathbf p\\), with stochastic Hamiltonian\n   \\[\n   \\mathcal H=\\mathbf p\\cdot\\mathcal L+\\mathcal F.\n   \\]\n\n4. **Rare trajectories are Hamiltonian saddles.**  \n   They satisfy\n   \\[\n   \\dot{\\mathbf q}=\\partial_{\\mathbf p}\\mathcal H,\\qquad\n   \\dot{\\mathbf p}=-\\partial_{\\mathbf q}\\mathcal H,\\qquad\n   \\partial_r\\mathcal H=0.\n   \\]\n\n5. **The momentum measures the effect of conditioning.**  \n   It shifts the optimal detector record away from its ordinary local mean.\n\n6. **QND dynamics is analytically solvable.**  \n   The optimal readout is constant, and the endpoint condition fixes it directly.\n\n7. **Non-QND dynamics produces transitions.**  \n   In the Zeno limit, rare jumps appear as instantons in the doubled \\((\\theta,p_\\theta)\\) phase space.\n\n8. **The Zeno jump has a resolved structure.**  \n   It is a continuous fluctuation-assisted crossing with\n   \\[\n   S_{\\rm in}\\simeq2\\ln(\\Delta\\tau),\\qquad\n   T_{\\rm jump}\\simeq4\\tau\\ln[1/(\\Delta\\tau)],\\qquad\n   \\gamma\\simeq\\Delta^2\\tau.\n   \\]\n\nThe resulting stochastic action principle is therefore a natural framework for pre- and postselected continuously monitored quantum systems, especially when the desired final state is rare and direct Monte Carlo postselection would be inefficient.\n\n**Primary reference:** A. Chantasri, J. Dressel, and A. N. Jordan, “Action Principle for Continuous Quantum Measurement,” *Phys. Rev. A* **88**, 042110 (2013), [arXiv:1305.5201](https://arxiv.org/abs/1305.5201).",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 95362.39427496912,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 14:28:52.536778+08:00",
+            "finished_at": "2026-08-17 14:32:30.394203+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 14:28:52.536778+08:00",
+        "finished_at": "2026-08-17 14:32:30.394203+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_research_rubric",
+          "correct": true,
+          "total_score": 9.65,
+          "passing_threshold": 7.0,
+          "rubric_items": [
+            {
+              "item": "Weak measurement operator definition",
+              "max_points": 0.5,
+              "awarded_points": 0.4,
+              "reason": "Gave M_r ∝ exp[-(δt/4τ)(r-σ_z)^2] and defined τ=S0/2(ΔĪ)^2, but omitted the explicit normalization prefactor (δt/2πτ)^{1/4}."
+            },
+            {
+              "item": "Quantum jump duration",
+              "max_points": 0.25,
+              "awarded_points": 0.25,
+              "reason": "Explicitly stated T_jump ≃ 4 τ ln(1/(Δτ))."
+            },
+            {
+              "item": "Qubit Hamiltonian",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Wrote H_q = (ε/2)σ_z - (Δ/2)σ_x, equivalent to the required form."
+            },
+            {
+              "item": "State vector parametrization",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Parametrized ρ via q in an orthogonal operator basis; for qubit, (x,y,z)."
+            },
+            {
+              "item": "Joint PDF with postselection",
+              "max_points": 0.25,
+              "awarded_points": 0.25,
+              "reason": "Wrote 𝒫 = δ^d(q0−qI) δ^d(qn−qF) ∏ P(q_{k+1}, r_k|q_k)."
+            },
+            {
+              "item": "Jump-angle ODEs and constraint",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Provided dotθ=Δ−(r/τ)sinθ, dot p_θ=(r/τ)(p_θ cosθ+sinθ), and r=cosθ−p_θ sinθ."
+            },
+            {
+              "item": "ln P(r|ρ) expansion",
+              "max_points": 1.0,
+              "awarded_points": 0.75,
+              "reason": "Included the leading term −(r^2−2rz+1)δt/(2τ) but did not write the (1/2)ln(δt/2πτ) normalization term explicitly."
+            },
+            {
+              "item": "Extremal ODEs for qubit (3+3) and constraint",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Gave all six ODEs and the algebraic constraint for r exactly as required."
+            },
+            {
+              "item": "General variational ODEs",
+              "max_points": 1.5,
+              "awarded_points": 1.5,
+              "reason": "Derived dot q = 𝓛, dot p + ∂_q(p·𝓛)+∂_qF=0, and ∂_r(p·𝓛)+∂_rF=0 with boundary conditions q(0)=qI, q(T)=qF."
+            },
+            {
+              "item": "Functional F[q,r]",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Explicitly wrote 𝓕[q,r]=−(r^2−2rz+1)/(2τ)."
+            },
+            {
+              "item": "θ-space stochastic Hamiltonian",
+              "max_points": 0.25,
+              "awarded_points": 0.25,
+              "reason": "Wrote 𝓗 = p_θ(Δ − r sinθ/τ) − (r^2 − 2r cosθ + 1)/(2τ)."
+            },
+            {
+              "item": "Master equation derivation",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Gave ∂_tρ = −i[H,ρ] + (r/2τ){σ_z,ρ} − (rz/τ)ρ and the discrete update ρ(t+δt)=U M ρ M† U†/Tr[…]."
+            },
+            {
+              "item": "QND most-likely path",
+              "max_points": 0.75,
+              "awarded_points": 0.75,
+              "reason": "Provided closed-form expressions for x̄(t), ȳ(t), z̄(t) with D(t)=cosh( r̄ t/τ)+zI sinh( r̄ t/τ), matching the required forms."
+            },
+            {
+              "item": "Bloch-space stochastic Hamiltonian",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Wrote 𝓗 = p_x(−εy−xzr/τ)+p_y(εx+Δz−yzr/τ)+p_z(−Δy+(1−z^2)r/τ)−(r^2−2rz+1)/2τ."
+            },
+            {
+              "item": "Hamiltonian with boundary delta terms",
+              "max_points": 0.75,
+              "awarded_points": 0.75,
+              "reason": "Included 𝓗_full = p·𝓛 + 𝓕 − p·(q−qI)δ(t) − p·(q−qF)δ(t−T)."
+            },
+            {
+              "item": "Stochastic path integral form",
+              "max_points": 0.25,
+              "awarded_points": 0.25,
+              "reason": "Wrote the path integral with S=∫(−p·q̇+𝓗)dt; integrated over q, p, r (consistent with the stated form)."
+            }
+          ],
+          "summary": "Excellent answer: it constructs the stochastic path integral with canonical doubling, derives the stochastic Hamiltonian and extremal equations, recovers the SME, and treats QND, demolition, and Zeno regimes. Nearly all rubric items are satisfied exactly; only normalization terms in the measurement operator and ln P expansion were omitted, leading to minor deductions. Overall, the response is thorough and correct."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 5,
+            "total_tool_calls": 6,
+            "avg_tool_calls_per_step": 1.2,
+            "unique_tool_count": 2,
+            "tool_names": [
+              "search",
+              "search",
+              "search",
+              "visit",
+              "visit",
+              "search"
+            ],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 5,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 5,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 5,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 5,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 5,
+            "mean_ms": 24600.6,
+            "p50_ms": 5161.6,
+            "p90_ms": 63253.6,
+            "p95_ms": 79308.0,
+            "max_ms": 95362.4
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "env_action_ms",
+            "total_steps": 4,
+            "mean_ms": 24619.1,
+            "p50_ms": 16655.8,
+            "p90_ms": 52527.3,
+            "p95_ms": 58056.2,
+            "max_ms": 63585.1
+          },
+          "score": 0
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 14:28:52.536778+08:00",
+            "finished_at": "2026-08-17 14:32:30.394203+08:00",
+            "duration_seconds": 217.86,
+            "total_steps": 5
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 5,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 5,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 5,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 5,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 6,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 6,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0,
+            "num_repeated_tools": 0,
+            "repeated_tools": []
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 1,
+            "total_steps": 5,
+            "most_repeated_tool": "search|search|search"
+          },
+          "score": 1
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 5,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

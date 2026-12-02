@@ -1,0 +1,1571 @@
+{
+  "task_id": "frontierscience_research_0037",
+  "category": "research",
+  "correct": true,
+  "solved_at": 1,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": true,
+      "final_answer": "## 1. Predicted site of borylation\n\nThe substrate called **tetrabutylammonium 2-chlorobenzylsulfonate** is represented as\n\n\\[\n\\left[\\mathrm{n\\!-\\!Bu_4N}\\right]^+\n\\left[\\mathrm{2\\!-\\!ClC_6H_4CH_2SO_3}\\right]^-\n\\]\n\nNumbering the aromatic ring from the carbon bearing the benzylsulfonate group:\n\n- C1 = \\(\\mathrm{CH_2SO_3^-}\\)\n- C2 = Cl\n- C3 and C5 = meta to \\(\\mathrm{CH_2SO_3^-}\\)\n- C4 = para to \\(\\mathrm{CH_2SO_3^-}\\)\n- C6 = ortho to \\(\\mathrm{CH_2SO_3^-}\\)\n\nThe major reaction is therefore\n\n\\[\n\\begin{aligned}\n&\\left[\\mathrm{n\\!-\\!Bu_4N}\\right]^+\n\\left[\\mathrm{2\\!-\\!ClC_6H_4CH_2SO_3}\\right]^-+\n\\mathrm{B_2pin_2}\\\\\n&\\qquad \\xrightarrow[\\text{dioxane, heat}]\n{\\mathrm{[Ir(COD)OMe]_2,\\ dtbpy}}\n\\left[\\mathrm{n\\!-\\!Bu_4N}\\right]^+\n\\left[\\mathrm{2\\!-\\!Cl\\!-\\!4\\!-\\!BpinC_6H_3CH_2SO_3}\\right]^-\n\\end{aligned}\n\\]\n\nThus, **Bpin is installed at C4, para to the benzylsulfonate-bearing carbon and meta to chlorine**. The aryl chloride remains intact; this is aromatic C–H borylation, not borylation by replacement of chloride.\n\nThe borylated benzylsulfonate can subsequently be converted, for example with \\(\\mathrm{POCl_3}\\), into the corresponding benzylsulfonyl chloride:\n\n\\[\n\\mathrm{ArCH_2SO_3^- \\longrightarrow ArCH_2SO_2Cl}\n\\]\n\nThe reported ortho-chloro benzylsulfonate belongs to a series that gave **excellent para selectivity**.\n\n---\n\n## 2. Why does para borylation occur?\n\n### 2.1 Normal steric selectivity is insufficient\n\nA conventional bipyridine–iridium borylation catalyst usually selects the least sterically hindered aromatic C–H bond. For a 1,2-disubstituted ring, both meta and para products can consequently be formed, and ordinary steric control does not necessarily distinguish them strongly.\n\nThe ion-pair strategy adds a temporary, noncovalent steric directing element.\n\n### 2.2 Formation of a contact ion pair\n\nThe sulfonate anion and tetrabutylammonium cation are held together by Coulombic attraction:\n\n\\[\n\\mathrm{ArCH_2SO_3^- \\cdots {}^+N(n\\!-\\!Bu)_4}\n\\]\n\nQualitatively, the electrostatic interaction is described by\n\n\\[\nE_{\\mathrm{Coulomb}}\n\\approx\n-\\frac{|q_+q_-|}{4\\pi\\varepsilon_0\\varepsilon_r r}\n\\]\n\nwhere \\(r\\) is the distance between the charged groups and \\(\\varepsilon_r\\) is the solvent dielectric constant. In a solvent such as 1,4-dioxane, ion pairing is sufficiently persistent for the cation to remain spatially associated with the sulfonate during the reaction.\n\nThe electrostatic force does **not directly attract the neutral iridium catalyst to the para C–H bond**. Instead, it anchors a bulky cation to the substrate.\n\n### 2.3 Tetrabutylammonium acts as a steric shield\n\nThe four \\(n\\)-butyl chains project outward from the tetrahedral ammonium center:\n\n\\[\n\\mathrm{{}^+N(CH_2CH_2CH_2CH_3)_4}\n\\]\n\nWhen this cation is associated with \\(\\mathrm{SO_3^-}\\), its alkyl chains occupy space over the side of the aromatic ring near one of the normally accessible meta C–H bonds. Approach of the bulky iridium–boryl complex to that site becomes unfavorable:\n\n\\[\n\\Delta G^\\ddagger_{\\mathrm{meta,shielded}}\n>\n\\Delta G^\\ddagger_{\\mathrm{para}}\n\\]\n\nand therefore\n\n\\[\n\\frac{k_{\\mathrm{para}}}{k_{\\mathrm{meta}}}\n=\n\\exp\\!\\left[\n-\\frac{\\Delta G^\\ddagger_{\\mathrm{para}}\n-\\Delta G^\\ddagger_{\\mathrm{meta}}}{RT}\n\\right]\n>1\n\\]\n\nThe second meta region is disfavored by the pre-existing **ortho chlorine substituent**. In simplified terms:\n\n- one meta approach is suppressed by the ortho substituent and associated steric environment;\n- the other meta approach is screened by the ion-paired ammonium cation;\n- the para C–H bond remains comparatively exposed.\n\nThe iridium catalyst therefore approaches and cleaves the C4–H bond preferentially.\n\n### 2.4 Relevant catalytic steps\n\nThe exact speciation of the catalyst can vary, but the accepted borylation sequence involves an iridium tris(boryl)-type species:\n\n1. Formation of an active bipyridine–iridium boryl complex from  \n   \\(\\mathrm{[Ir(COD)OMe]_2}\\), ligand, and \\(\\mathrm{B_2pin_2}\\).\n\n2. Site-selective oxidative addition of the exposed aryl C–H bond:\n\n\\[\n\\mathrm{L\\!-\\!Ir(Bpin)_3 + ArH\n\\rightarrow L\\!-\\!Ir(H)(Ar)(Bpin)_3}\n\\]\n\n3. C–B bond-forming reductive elimination:\n\n\\[\n\\mathrm{L\\!-\\!Ir(H)(Ar)(Bpin)_3\n\\rightarrow ArBpin + Ir\\text{-}boryl\\ species}\n\\]\n\nIon pairing mainly changes the relative activation barriers for step 2; it does not change the fundamental Ir-catalyzed borylation chemistry.\n\n---\n\n## 3. Effect of the ammonium alkyl-chain length\n\nFor the **benzylsulfonate series**, systematic enlargement of the tetraalkylammonium countercation gave a clear trend:\n\n\\[\n\\mathrm{NMe_4^+ < NEt_4^+ < NPr_4^+ < NBu_4^+}\n\\]\n\nin para-directing effectiveness.\n\n### Reason for this trend\n\nA small cation such as \\(\\mathrm{NMe_4^+}\\):\n\n- can still form an ion pair;\n- but occupies relatively little volume;\n- and does not efficiently prevent the iridium catalyst from reaching the meta C–H bonds.\n\nAs the alkyl groups become longer:\n\n\\[\nV_{\\mathrm{steric}}(\\mathrm{NBu_4^+})\n>\nV_{\\mathrm{steric}}(\\mathrm{NPr_4^+})\n>\nV_{\\mathrm{steric}}(\\mathrm{NEt_4^+})\n>\nV_{\\mathrm{steric}}(\\mathrm{NMe_4^+})\n\\]\n\nthe spatial shield becomes larger, so meta borylation becomes progressively less favorable. Tetrabutylammonium consequently gives the best para selectivity among the tested methyl-to-butyl series.\n\nExperiments replacing \\(\\mathrm{NBu_4^+}\\) with the smaller \\(\\mathrm{NEt_4^+}\\) in several 2-chloro substrate classes significantly reduced para selectivity, supporting a steric rather than purely electronic origin.\n\n### Important qualification\n\nThis is not a universal rule that “the longest possible chain is always best.” The optimum depends on:\n\n- distance between the anionic group and arene;\n- conformational flexibility;\n- substrate class;\n- solvent and degree of ion pairing;\n- catalyst ligand.\n\nFor example, in a related study of **phenol- and benzyl-alcohol-derived sulfates**, tetrapropylammonium sometimes gave better selectivity than tetrabutylammonium because it blocked the meta site while leaving the para site more exposed. For a 2-chlorophenyl sulfate under comparable optimized conditions:\n\n\\[\n\\mathrm{NPr_4^+}: 22:1\\ p:m\n\\]\n\ncompared with approximately\n\n\\[\n\\mathrm{NBu_4^+}: 17:1\\ p:m,\n\\qquad\n\\mathrm{NEt_4^+}: 6:1\\ p:m\n\\]\n\nThus, a cation must be **large enough to shield meta but not arranged so that it also obstructs para**. For the benzylsulfonate study in the question, however, increasing the cation from methyl through butyl consistently improved para selectivity.\n\n---\n\n## 4. Structural requirements and limitations\n\n### 4.1 An ortho substituent is important\n\nFor substrates lacking an ortho substituent, para selectivity drops markedly. A single ion-paired cation generally cannot shield both meta positions simultaneously:\n\n\\[\n\\mathrm{C3-H \\quad and \\quad C5-H}\n\\]\n\nA 2-substituent such as Cl blocks or sterically disfavors one side, while the cation shields the other. This complementary blocking pattern is what leaves the para site uniquely accessible.\n\n### 4.2 Distance from the anionic group matters\n\nThe anionic group must remain close enough to the ring for the cation to shield it effectively.\n\nFor example:\n\n\\[\n\\mathrm{Ar-X-SO_3^-}\n\\quad\\text{or}\\quad\n\\mathrm{Ar-CH_2-SO_3^-}\n\\]\n\ncan provide useful organization. When the linker was extended to two methylene groups,\n\n\\[\n\\mathrm{Ar-CH_2CH_2-SO_3^-}\n\\]\n\nthe para:meta ratio fell to approximately \\(3:1\\). The longer linker permits many conformations, so the location of the cation relative to the aromatic ring becomes poorly defined.\n\n---\n\n## 5. Other suitable substrate classes\n\nThe methodology is broadly applicable to arenes that either inherently contain an anionic sulfate/sulfonate or can be temporarily converted into a sulfate or sulfamate salt.\n\n### A. Aniline-derived sulfamates\n\nAnilines can be converted into anionic sulfamates:\n\n\\[\n\\mathrm{ArNH_2\n\\longrightarrow\n[ArNHSO_3]^- [NBu_4]^+}\n\\]\n\nSuitable ortho substituents include:\n\n- Cl\n- Br\n- I\n- \\(\\mathrm{CF_3}\\)\n- \\(\\mathrm{OCF_3}\\)\n- \\(\\mathrm{OCF_2H}\\)\n- CN\n- multiple fluorines\n\nFor example, tetrabutylammonium 2-chlorophenylsulfamate undergoes highly para-selective borylation; values greater than \\(20:1\\), and in a related optimized study about \\(43:1\\), were reported.\n\nAfter borylation, hydrolysis restores the free aniline:\n\n\\[\n\\mathrm{Ar(Bpin)NHSO_3^-\n\\xrightarrow{H^+}\nAr(Bpin)NH_2}\n\\]\n\n### B. Benzylamine-derived sulfamates\n\nBenzylamines can likewise be transformed into sulfamate salts:\n\n\\[\n\\mathrm{ArCH_2NH_2\n\\longrightarrow\n[ArCH_2NHSO_3]^-[NBu_4]^+}\n\\]\n\nExamples tolerate ortho:\n\n- Cl\n- Br\n- I\n- F\n- \\(\\mathrm{CF_3}\\)\n- \\(\\mathrm{OCF_3}\\)\n- \\(\\mathrm{OCF_2H}\\)\n\nMany gave para:meta ratios above \\(20:1\\).\n\n### C. Phenol-derived sulfates\n\nPhenols give aryl sulfate salts:\n\n\\[\n\\mathrm{ArOH\n\\longrightarrow\n[ArOSO_3]^-[NR_4]^+}\n\\]\n\nSuccessful 2-substituents include:\n\n- Cl\n- Br\n- I\n- \\(\\mathrm{CF_3}\\)\n- \\(\\mathrm{OCF_3}\\)\n- \\(i\\)-Pr\n- F or difluoro substitution\n- CN, although competing products can become significant\n\nMost 2-substituted phenol sulfates gave the para isomer as the major product, often at greater than \\(20:1\\) selectivity and generally in the 70–80% isolated-yield range in the related study.\n\nUnsubstituted phenol sulfate is less effective because both meta C–H sites remain open. A reported product ratio was approximately\n\n\\[\np:m:3,5\\text{-diboryl}=4.4:1:1.8\n\\]\n\ncorresponding to only about \\(1.6:1\\) overall para versus total meta substitution.\n\n### D. Benzyl-alcohol-derived sulfates\n\nBenzyl alcohols can be temporarily converted to sulfate monoesters:\n\n\\[\n\\mathrm{ArCH_2OH\n\\longrightarrow\n[ArCH_2OSO_3]^-[NR_4]^+}\n\\]\n\nThese are distinct from benzylsulfonates:\n\n\\[\n\\underbrace{\\mathrm{ArCH_2O-SO_3^-}}_{\\text{benzyl sulfate}}\n\\neq\n\\underbrace{\\mathrm{ArCH_2-SO_3^-}}_{\\text{benzylsulfonate}}\n\\]\n\nOrtho-substituted benzyl-alcohol-derived sulfates, including chloro, bromo, iodo, fluoro and electronically varied analogues, undergo preferential para borylation, although their selectivity is generally somewhat lower than for aniline sulfamates.\n\n### E. Aryl sulfonates\n\nInherently anionic aryl sulfonates are also effective:\n\n\\[\n\\mathrm{[ArSO_3]^- [NBu_4]^+}\n\\]\n\nReported 2-substituents include:\n\n- Cl\n- Br\n- \\(\\mathrm{CF_3}\\)\n- \\(\\mathrm{OCF_3}\\)\n\nThe borylated sulfonates can be converted into sulfonyl chlorides and then into sulfonamides.\n\n### F. Benzylsulfonates\n\nThe class directly relevant to the question is:\n\n\\[\n\\mathrm{[ArCH_2SO_3]^- [NBu_4]^+}\n\\]\n\nSuccessful examples include ortho:\n\n- Cl\n- Br\n- \\(\\mathrm{CF_3}\\)\n- \\(\\mathrm{OCF_3}\\)\n\nAll gave preferential borylation para to the benzylsulfonate-bearing ring carbon.\n\n---\n\n## Final conclusion\n\nTetrabutylammonium 2-chlorobenzylsulfonate is borylated predominantly at **C4**:\n\n\\[\n\\boxed{\n\\mathrm{2\\!-\\!ClC_6H_4CH_2SO_3^-}\n\\longrightarrow\n\\mathrm{2\\!-\\!Cl\\!-\\!4\\!-\\!BpinC_6H_3CH_2SO_3^-}\n}\n\\]\n\nThe selectivity results from a **contact ion pair** in which \\(\\mathrm{NBu_4^+}\\) is anchored to \\(\\mathrm{SO_3^-}\\). Its butyl chains sterically shield a meta region, while the ortho chlorine suppresses access to the other side, leaving the para C–H bond most accessible to the iridium–boryl catalyst.\n\nFor the benzylsulfonate series, para selectivity rises as the ammonium cation is enlarged:\n\n\\[\n\\boxed{\\mathrm{NMe_4^+ < NEt_4^+ < NPr_4^+ < NBu_4^+}}\n\\]\n\nThe approach extends to **aniline and benzylamine sulfamates, phenol and benzyl-alcohol sulfates, and aryl and benzyl sulfonates**, particularly when an ortho substituent blocks the second meta region.\n\n**Sources:**  \n- Mihai, Williams, Phipps, *J. Am. Chem. Soc.* **2019**, 141, 15477–15482, DOI: [10.1021/jacs.9b07267](https://pmc.ncbi.nlm.nih.gov/articles/PMC6777044/)  \n- Montero Bastidas et al., *J. Am. Chem. Soc.* **2019**, DOI: [10.1021/jacs.9b08464](https://pmc.ncbi.nlm.nih.gov/articles/PMC9851420/)",
+      "ground_truth": "Points: 1.0, Item: Explain how the compound 2-chloro-benzylsulphonate tetrabutylammonium salt would be numbered starting with number 1 at the benzene/aryl ring: In the compound 2-chloro-benzylsulphonate tetrabutylammonium salt, the numbering of the compound is as follows: The number 1 is the carbon of the benzene/aryl ring. The next number, 2, is at the carbon bearing the chloro substituent on the benzene ring and then the numbering continues on the aryl/benzene ring in the anticlockwise manner.\nPoints: 1.5, Item: Explain how the substituents at C2 can also be expanded to different substitutents like methoxy, trifluoromethyl etc: the chloro substituent can also be changed to trifluoromethane (\\\\\\\\CF_3\\\\\\\\), Br, \\\\\\\\OCF_3\\\\\\\\, \\\\\\\\OCH_3\\\\\\\\ to observe any electronic effects as well on the selectivity of para borylation\nPoints: 2.0, Item: Explain the exact correct reasoning for para selective borylation with these anionic substrates: the long chain of ammonium acts like a steric shield and therefore blocks the meta (to aryl) position (C5) and therefore the only open and available position for borylation reaction is then C4 position (meta to the chloro substituent, para to the benzyl substituent). Note that the ion pair has nothing to do with Ir-L species. \nPoints: 1.5, Item: State that different ring systems including benzylsulfate, arylsuphate, arylsulfamate, and benzylsulfamate can be used with this methodology\nPoints: 2.0, Item: State that selectivity increases with increased carbon chain length of the ammonium cation.\nPoints: 1.0, Item: State that the arylsuphonate/sulphamate is electrostatically bound to tetrabutylammonium cation. Note that this pairing has nothing to do with Ir-L bond or pairing.\nPoints: 1.0, Item: The answer explains the reaction conditions for a generic iridium catalyzed borylation reaction i.e. it uses \\[Ir(OMe)cod\\]\\_2 as a catalyst and 4,4'-di-tert-butylbipyridine or 3,4,7,8-tetramethyl-1,10-phenanthroline (tmphen) ligand and bis(pinacolato)diboron as the boron partner: Iridium catalyzed borylation reactions uses \\\\[\\\\\\\\Ir(OMe)\\\\_2cod\\\\\\\\\\\\] as the iridium catalyst, 4,4'-di-tert-butylbipyridine or 3,4,7,8-tetramethyl-1,10-phenanthroline (tmphen) as the ligand and bis(pinacolato)diboron as the boron partner.",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_nAjJ9Fk6LCBr2b0jnp6ZrXzn",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "iridium borylation 2-chlorobenzylsulfonate tetrabutylammonium ion pair para selective electrostatic"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 3021.3154230150394,
+              "env_action_ms": 1403.6218510009348,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "Context: Para selective functionalization is challenging because of remoteness of the position and proximity to the meta position. Traditional routes form an equimolar mixture of meta- and para-selective products. This strategy uses electrostatic forces of attraction between a cation and an anion to sterically shield the ortho and meta positions of the aryl group and thereby increase the selectivity of para C-H functionalization. The starting materials have to be sulfonates, sulfates, or sulfamates so they can form an ion pair with a cation.\nQuestion: Where will the Iridium catalyzed borylation of 2-Chloro-benzylsulphonate tetrabutylammonium salt take place and why? How does the carbon chain length of the ammonium counter cation influence the result? What other substrates can be used in this methodology to selectively borylate at the para position?\n\nThink step by step and solve the problem below. In your answer, you should include all intermediate derivations, formulas, important steps, and justifications for how you arrived at your answer. Be as detailed as possible in your response.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_nAjJ9Fk6LCBr2b0jnp6ZrXzn",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"iridium borylation 2-chlorobenzylsulfonate tetrabutylammonium ion pair para selective electrostatic\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Para-Selective, Iridium-Catalyzed C–H Borylations of Sulfated Phenols ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9851420/\", \"snippet\": \"In summary, ion-pair electrostatic interactions can be used to direct Ir-catalyzed borylation to the para position of sulfates and sulfamates derived from ...\", \"position\": 1}, {\"title\": \"Para-Selective, Iridium-Catalyzed C–H Borylations of Sulfated Phenols ...\", \"link\": \"https://acs.figshare.com/collections/Para-Selective_Iridium-Catalyzed_C_H_Borylations_of_Sulfated_Phenols_Benzyl_Alcohols_and_Anilines_Directed_by_Ion-Pair_Electrostatic_Interactions/4673894\", \"snippet\": \"Ion pairing, where the alkyl groups of the cation shield the meta C–H bonds in the counteranions, is proposed to account for para selectivity.\", \"date\": \"Sep 20, 2019\", \"position\": 2}, {\"title\": \"Para-Selective, Iridium-Catalyzed C–H Borylations of Sulfated Phenols ...\", \"link\": \"https://agris.fao.org/search/en/providers/122535/records/65df9a357c7033e84bee7000\", \"snippet\": \"Para C–H borylations (CHB) of tetraalkylammonium sulfates and sulfamates have been achieved using bipyridine-ligated Ir boryl catalysts.\", \"position\": 3}, {\"title\": \"[PDF] Para-Selective C−H Borylation of Common Arene Building Blocks ...\", \"link\": \"https://www.repository.cam.ac.uk/bitstreams/1a957819-42ca-4361-985f-3fca6e0ee050/download\", \"snippet\": \"We began by converting 2-chloroaniline (1a) to the corresponding tetrabutylammonium sulfamate salt 2a by treatment with chlorosulfonic acid ...\", \"date\": \"Aug 5, 2019\", \"position\": 4}, {\"title\": \"Para-Selective C-H Borylation of Common Arene Building Blocks ...\", \"link\": \"https://europepmc.org/article/pmc/pmc6777044\", \"snippet\": \"Iridium-catalyzed borylation has emerged as a leading technique for arene functionalization, but there are only a handful of strategies for para ...\", \"date\": \"Aug 5, 2019\", \"position\": 5}, {\"title\": \"Iridium-Catalyzed Para-Selective C  H Borylation via Attractive Weak ...\", \"link\": \"https://ui.adsabs.harvard.edu/abs/2026ChEuJ..3203229G/abstract\", \"snippet\": \"Iridium-catalyzed C─H borylation has garnered significant attention from the scientific community, as organoboron compounds serve as important synthetic ...\", \"position\": 6}, {\"title\": \"[PDF] Iridium-catalyzed C-H Borylation - Chemistry at Illinois\", \"link\": \"https://chemistry.illinois.edu/system/files/2023-01/Berry%2C%20Jamie%20Chem%20535%20Final%20Abstract.pdf\", \"snippet\": \"Iridium-catalyzed C-H borylation allows for functionalization at various positions of arenes, and is under development in sp3 C-H bonds.\", \"date\": \"Nov 1, 2022\", \"position\": 7}, {\"title\": \"Para-Selective, Iridium-Catalyzed C-H Borylations of Sulfated ... - PubMed\", \"link\": \"https://pubmed.ncbi.nlm.nih.gov/31525037/\", \"snippet\": \"Ion pairing, where the alkyl groups of the cation shield the meta C-H bonds in the counteranions, is proposed to account for para selectivity.\", \"date\": \"Oct 2, 2019\", \"position\": 8}, {\"title\": \"[PDF] Frontiers in Iridium-Catalyzed C-H Borylation - eScholarship\", \"link\": \"https://escholarship.org/content/qt1hd775b9/qt1hd775b9_noSplash_4bf4cf713d591ef3e189169faaac16f2.pdf\", \"snippet\": \"This review focuses on the initial development of catalytic C-H borylation and on the state-of- the-art of methodology for the undirected and directed ...\", \"position\": 9}, {\"title\": \"[PDF] Selective C–H Borylation of Aromatic Compounds - 九州大学\", \"link\": \"https://api.lib.kyushu-u.ac.jp/opac_download_md/7347382/7347382.pdf\", \"snippet\": \"ABSTRACT: We successfully developed a para-selective C–H borylation of aromatic compounds using iridium catalysts with bulky bipyridine-type ligands.\", \"position\": 10}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:14:47.848331+08:00",
+            "finished_at": "2026-08-17 15:21:29.766271+08:00"
+          },
+          {
+            "step_id": 2,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_qEKEDEhflUu5vQVLyIGz6lYM",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9851420/",
+                      "goal": "Extract exact outcomes for iridium borylation of tetrabutylammonium 2-chlorobenzyl sulfate/sulfonate, countercation alkyl chain effects, substrate scope and mechanistic explanation. Include yields and regioselectivity."
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 5671.564885997213,
+              "env_action_ms": 18358.88892103685,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_qEKEDEhflUu5vQVLyIGz6lYM",
+                "name": "visit",
+                "content": "The useful information in https://pmc.ncbi.nlm.nih.gov/articles/PMC9851420/ for user goal Extract exact outcomes for iridium borylation of tetrabutylammonium 2-chlorobenzyl sulfate/sulfonate, countercation alkyl chain effects, substrate scope and mechanistic explanation. Include yields and regioselectivity. as follows: \n\nEvidence in page: \n[{'source': 'Article title', 'text': 'Para-Selective, Iridium-Catalyzed C–H Borylations of Sulfated Phenols, Benzyl Alcohols, and Anilines Directed by Ion-Pair Electrostatic Interactions'}, {'source': 'Abstract', 'text': 'Para C—H borylations (CHB) of tetraalkylammonium sulfates and sulfamates have been achieved using bipyridine-ligated Ir boryl catalysts. Selectivities can be modulated by both the length of the alkyl groups in the tetraalkylammonium cations and the substituents on the bipyridine ligands. Ion pairing, where the alkyl groups of the cation shield the meta C—H bonds in the counter-anions, is proposed to account for para selectivity. The 4,4′-dimethoxy-2,2′-bipyridine ligand gave superior selectivities.'}, {'source': 'Supporting Information notice', 'text': 'The Supporting Information is available free of charge on the ACS Publications website at DOI: 10.1021/jacs.9b08464. Experimental procedures, including preparation of starting materials, and compound characterization data (PDF)'}, {'source': 'Related contemporaneous work, reference 28', 'text': 'During preparation of our manuscript, we became aware that the Phipps group had developed a similar approach to para-selective borylation. We are grateful to them for agreeing to publish their results in a back-to-back fashion with our own: Mihai; Williams; Phipps Para-Selective C–H Borylation of Common Arene Building Blocks Enabled by Ion-Pairing with a Bulky Countercation. J. Am. Chem. Soc 2019, DOI: doi: 10.1021/jacs.9b07267.'}]\n\nSummary: \nThe reported method uses bipyridine-ligated iridium boryl catalysts to achieve para-selective C–H borylation of tetraalkylammonium sulfates and sulfamates derived from phenols, benzyl alcohols, and anilines. Para selectivity depends on both the tetraalkylammonium alkyl-chain length and the bipyridine substituents, with 4,4′-dimethoxy-2,2′-bipyridine giving the best selectivities. The proposed mechanism is ion pairing: the tetraalkylammonium cation associates with the anionic sulfate or sulfamate, and its alkyl groups sterically shield the substrate’s meta C–H sites, favoring para borylation. However, the provided page does not report the numerical yield or regioselectivity for tetrabutylammonium 2-chlorobenzyl sulfate/sulfonate, quantitative chain-length trends, or individual substrate-scope results; these cannot be extracted exactly without the article schemes/tables or Supporting Information.\n\n"
+              }
+            ],
+            "started_at": "2026-08-17 15:14:47.848331+08:00",
+            "finished_at": "2026-08-17 15:21:29.766271+08:00"
+          },
+          {
+            "step_id": 3,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_cJgzqGgoloH5SVGllLakACIU",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://europepmc.org/article/pmc/pmc6777044",
+                      "goal": "Extract exact reaction and regioselectivity for tetrabutylammonium salt made from 2-chlorobenzyl alcohol (identify sulfate/sulfonate), effect of tetraalkylammonium chain length, full substrate scope. Read figures/table captions and text."
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 9832.266059995163,
+              "env_action_ms": 24160.641847003717,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_cJgzqGgoloH5SVGllLakACIU",
+                "name": "visit",
+                "content": "The useful information in https://europepmc.org/article/pmc/pmc6777044 for user goal Extract exact reaction and regioselectivity for tetrabutylammonium salt made from 2-chlorobenzyl alcohol (identify sulfate/sulfonate), effect of tetraalkylammonium chain length, full substrate scope. Read figures/table captions and text. as follows: \n\nEvidence in page: \n[{'source': 'Article title and citation', 'text': 'Para-Selective C-H Borylation of Common Arene Building Blocks Enabled by Ion-Pairing with a Bulky Countercation. Mihai MT, Williams BD, Phipps RJ. Journal of the American Chemical Society, 18 Sep 2019, 141(39):15477-15482. https://doi.org/10.1021/jacs.9b07267 PMID: 31382747 PMCID: PMC6777044.'}, {'source': 'Abstract—reaction and broad substrate classes', 'text': 'The selective functionalization of C-H bonds at the arene para position is highly challenging using transition metal catalysis. Iridium-catalyzed borylation has emerged as a leading technique for arene functionalization, but there are only a handful of strategies for para-selective borylation, which operate on specific substrate classes and use bespoke ligands or catalysts. We describe a remarkably general protocol which results in para-selectivity on some of the most common arene building blocks (anilines, benzylamines, phenols, benzyl alcohols) and uses standard borylation ligands.'}, {'source': 'Abstract—identity of salts and proposed selectivity mechanism', 'text': 'Our strategy hinges upon the facile conversion of the substrates into sulfate or sulfamate salts, wherein the anionic arene component is paired with a tetrabutylammonium cation. We hypothesize that the bulk of this cation disfavors meta-C-H borylation, thereby promoting the challenging para-selective reaction.'}, {'source': 'Figure availability', 'text': 'Figures (5): (Figure 1) Click for full size image; (Scheme 1) Click for full size image; (Scheme 2) Click for full size image; Show more figures.'}, {'source': 'Related article title supporting terminology for alcohol-derived substrates', 'text': 'Para-Selective, Iridium-Catalyzed C-H Borylations of Sulfated Phenols, Benzyl Alcohols, and Anilines Directed by Ion-Pair Electrostatic Interactions.'}, {'source': 'Information not present in supplied content', 'text': 'The record does not mention 2-chlorobenzyl alcohol specifically, report its product or para:meta:ortho ratio, give yield or reaction conditions, compare tetraalkylammonium ions of different chain lengths, or enumerate individual substrates and outcomes.'}]\n\nSummary: \nThe article reports iridium-catalyzed, para-selective C–H borylation using standard borylation ligands after converting common arene building blocks into anionic sulfate or sulfamate salts paired with tetrabutylammonium. In the terminology given, alcohol-derived substrates such as benzyl alcohols are associated with sulfate salts, whereas the abstract also includes sulfamate salts for other substrate classes; it does not call these sulfonates. The proposed origin of para selectivity is steric ion-pair control: the bulky tetrabutylammonium countercation disfavors meta C–H borylation. The stated broad scope comprises anilines, benzylamines, phenols, and benzyl alcohols. However, the supplied webpage text is insufficient to extract the exact reaction, yield, or regioselectivity for the 2-chlorobenzyl-alcohol-derived tetrabutylammonium sulfate, the effect of tetraalkylammonium chain length, or the full entry-by-entry substrate scope. Those details require the linked full text, figures, schemes, captions, and supporting information, none of which are reproduced here.\n\n"
+              }
+            ],
+            "started_at": "2026-08-17 15:14:47.848331+08:00",
+            "finished_at": "2026-08-17 15:21:29.766271+08:00"
+          },
+          {
+            "step_id": 4,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_FdHQFU7lAvC2By0VfuyEOuEL",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"2-chlorobenzyl\" \"borylation\" tetrabutylammonium sulfate para"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 8798.067156982142,
+              "env_action_ms": 1381.3100279658101,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_FdHQFU7lAvC2By0VfuyEOuEL",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"2-chlorobenzyl\\\" \\\"borylation\\\" tetrabutylammonium sulfate para\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"[PDF] and Heterocyclic Syst\", \"link\": \"https://edoc.ub.uni-muenchen.de/34943/1/Trauner_Florian.pdf\", \"snippet\": \"Amongst many reports from Aggarwal and Morken on lithiation-borylation-Zweifel olefination ... 2-chlorobenzyl)benzoate (1.8 g, 5 mmol, 1.0 equiv.) ...\", \"date\": \"Feb 10, 2025\", \"position\": 1}, {\"title\": \"n-benzyl ethylenediamine derivatives: Topics by Science.gov\", \"link\": \"https://www.science.gov/topicpages/n/n-benzyl+ethylenediamine+derivatives\", \"snippet\": \"... 2-chlorobenzyl cyanide, and 2, 6-diphenylpyridine were also formed. ... borylation by pinacolborane to afford chiral secondary benzylic boronic esters. The ...\", \"position\": 2}, {\"title\": \"[PDF] UCLA Electronic Theses and Dissertations - eScholarship.org\", \"link\": \"https://escholarship.org/content/qt7m05p6n8/qt7m05p6n8.pdf\", \"snippet\": \"a para-dox 96-well photoredox block assembly. To a ... N-(2-chlorobenzyl)acetamide (31b). The title ... Borylation. J. Am. Chem. Soc. 2023, 145. (31) ...\", \"position\": 3}, {\"title\": \"WO2014121040A1 - Flap modulators - Google Patents\", \"link\": \"https://patents.google.com/patent/WO2014121040A1/en\", \"snippet\": \"Compounds of formulae (X) in which X is alkyl, aryl or heteroary! can be converted to compounds of formulae (XII) or (XV) through DOM, borylation, and Pd ...\", \"position\": 4}, {\"title\": \"[PDF] Reagent Guide Synthetic Organic Chemistry & Materials Chemistry\", \"link\": \"https://scholar.alaqsa.edu.ps/10677/1/Reagent%20Guide%20Synthetic%20Organic%20Chemistry%20%26%20Materials%20Chemistry%20%28%20PDFDrive%20%29.pdf\", \"snippet\": \"... (2-Chlorobenzyl)triphenylphosphonium Chloride. 25g. C1009. (Chloromethyl) ... Borylation. R X + R' B(OR'')2. Pd(0) cat. Base. R R'. R X + R' SnR''3. Pd(0) cat. R ...\", \"position\": 5}, {\"title\": \"[PDF] Synthesis and Modification of Heterocycles by Metal-Catalyzed ...\", \"link\": \"https://www.ndl.ethernet.edu.et/bitstream/123456789/74548/1/2016_Book_SynthesisAndModificationOfHete.pdf\", \"snippet\": \"... borylation/coupling sequence [39]. Starting from an amino- substituted 5 ... 2-chlorobenzyl groups were less reactive, although the reaction with the ...\", \"position\": 6}, {\"title\": \"Synthesis and Modification of Heterocycles by Metal-Catalyzed ...\", \"link\": \"https://link.springer.com/content/pdf/10.1007/978-3-319-32610-8.pdf\", \"snippet\": \"... borylation/coupling sequence [39]. Starting from an amino ... 2-chlorobenzyl groups were less reactive, although the reaction with the ...\", \"date\": \"Apr 1, 2015\", \"position\": 7}, {\"title\": \"Untitled\", \"link\": \"https://pubs.rsc.org/ar/content/forwardlinks?doi=10.1039%2Fb517914a\", \"snippet\": \"Beyond the Nucleophilic Role of Metal–Boryl Complexes in Borylation Reactions ... 2-chlorobenzyl)-1-(5-fluoro-2-hydroxy-3-((4-methylpiperidin-1-yl)methyl ...\", \"position\": 8}, {\"title\": \"citedby\", \"link\": \"http://sobereva.com/multiwfn/all_citation2.html\", \"snippet\": \"... Borylation Reveals a One-Stone–Two-Birds Strategy to Enhance Catalytic ... 2-Chlorobenzyl alcohol in Benzene: Theoretical and Dielectric relaxation ...\", \"position\": 9}, {\"title\": \"Thin Layer Chromatography Lab Manual | PDF - Scribd\", \"link\": \"https://www.scribd.com/document/841749498/lab-Manual-CH-425\", \"snippet\": \"and wash the solid 2-chlorobenzyl alcohol twice with water and dry in desiccator. ... Borylation of Aryl Tetraarylthianthrenes. 1 page. Diels-Alder Reaction ...\", \"position\": 10}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:14:47.848331+08:00",
+            "finished_at": "2026-08-17 15:21:29.766271+08:00"
+          },
+          {
+            "step_id": 5,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_9ywmNkyCP0SvxSOM32qsacxn",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "JACS 9b08464 supporting information pdf tetraethylammonium tetrabutylammonium chain length para selectivity"
+                    }
+                  }
+                },
+                {
+                  "id": "call_JitCGPosaMxCktS5RGNpxjq5",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "JACS 9b07267 supporting information substrate scope benzyl alcohol para borylation sulfate 2-chloro"
+                    }
+                  }
+                },
+                {
+                  "id": "call_Wo66JvO7vsiEPSK8ZflN9dW1",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"tetrahexylammonium\" para selective borylation sulfate sulfamate"
+                    }
+                  }
+                },
+                {
+                  "id": "call_am4cDeKkirv6f7V7uEVBdmD8",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"alkyl chain length\" tetraalkylammonium para borylation Smith Maleczka"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 4801.462352043018,
+              "env_action_ms": 8368.027018965222,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_9ywmNkyCP0SvxSOM32qsacxn",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"JACS 9b08464 supporting information pdf tetraethylammonium tetrabutylammonium chain length para selectivity\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Para-Selective, Iridium-Catalyzed C–H Borylations of Sulfated ...\", \"link\": \"https://pubs.acs.org/doi/abs/10.1021/jacs.9b08464\", \"snippet\": \"by JR Montero Bastidas · 2019 · Cited by 125 — The Supporting Information is available free of charge on the ACS Publications website at DOI: 10.1021/jacs.9b08464. Experimental procedures, ...\", \"position\": 1}, {\"title\": \"Para-Selective C–H Borylation of Common Arene Building ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6777044/\", \"snippet\": \"by MT Mihai · 2019 · Cited by 163 — Supporting Information Available. The Supporting Information is available free of charge on the ACS Publications website at DOI: 10.1021/jacs.9b07267.\", \"position\": 2}, {\"title\": \"Para-Selective C–H Borylation of Common Arene Building ...\", \"link\": \"https://pubs.acs.org/doi/10.1021/jacs.9b07267\", \"snippet\": \"by MT Mihai · 2019 · Cited by 163 — We describe a remarkably general protocol which results in para-selectivity on some of the most common arene building blocks (anilines, ...\", \"position\": 3}, {\"title\": \"Selective Formation of Acetic Acid and Methanol by Direct ...\", \"link\": \"https://escholarship.org/content/qt5169m11d/qt5169m11d.pdf\", \"snippet\": \"by H Li · 2023 · Cited by 65 — In summary, we have developed a strategy to maximize Rh. SAC loading for a new benchmark in acetic acid synthesis by selective methane oxidation ...\", \"position\": 4}, {\"title\": \"Block One Metals in Organic Chemistry\", \"link\": \"https://www.scripps.edu/baran/images/grpmtgpdf/cherney_mar_13.pdf\", \"snippet\": \"Note excellent selectivity for. \\\"(E),\\\"'(E) product. Organobarium heterocoupling: Yamamoto et. al. Synlett (1996) 482. nC5H11. OP(O)(OCH2CF3)2. nC7H15. MCl.\", \"position\": 5}, {\"title\": \"Tetraethylammonium chloride Datasheet\", \"link\": \"https://www.selleckchem.com/datasheet/tetraethylammonium-chloride-S448901-DataSheet.html\", \"snippet\": \"Tetraethylammonium (TEA) chloride is a nonspecific potassium channel blocker with antitumor properties.\", \"position\": 6}, {\"title\": \"Tetraethylammonium\", \"link\": \"https://en.wikipedia.org/wiki/Tetraethylammonium\", \"snippet\": \"It is a counterion used in the research laboratory to prepare lipophilic salts of inorganic anions. It is used similarly to tetrabutylammonium,\", \"position\": 7}, {\"title\": \"Tetraethylammonium\", \"link\": \"https://sielc.com/Compound-Tetraethylammonium\", \"snippet\": \"Tetraethylammonium is a quaternary ammonium cation with the chemical formula (C2H5)4N+. This compound consists of a central nitrogen atom surrounded by four ...\", \"position\": 8}, {\"title\": \"Jacs Asap | PDF | Enantioselective Synthesis | Catalysis\", \"link\": \"https://www.scribd.com/document/249140820/JACS-ASAP\", \"snippet\": \"In summary, we have developed a catalytic enantioselective. strategy for chemical synthesis wherein substituted phenols are directly converted to complex ...\", \"position\": 9}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_JitCGPosaMxCktS5RGNpxjq5",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"JACS 9b07267 supporting information substrate scope benzyl alcohol para borylation sulfate 2-chloro\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Para-Selective, Iridium-Catalyzed C–H Borylations of Sulfated Phenols ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9851420/\", \"snippet\": \"Abstract. Para C—H borylations (CHB) of tetraalkylammonium sulfates and sulfamates have been achieved using bipyridine-ligated Ir boryl catalysts.\", \"position\": 1}, {\"title\": \"Para-Selective C–H Borylation of Common Arene Building Blocks ...\", \"link\": \"https://pubs.acs.org/doi/10.1021/jacs.9b07267\", \"snippet\": \"We describe a remarkably general protocol which results in para-selectivity on some of the most common arene building blocks ・ benzyl alcohols ...\", \"date\": \"Aug 5, 2019\", \"position\": 2}, {\"title\": \"Para-Selective C-H Borylation of Common Arene Building Blocks ...\", \"link\": \"https://europepmc.org/article/pmc/pmc6777044\", \"snippet\": \"We describe a remarkably general protocol which results in para-selectivity on some of the most common arene building blocks (anilines, ...\", \"date\": \"Aug 5, 2019\", \"position\": 3}, {\"title\": \"Para-Selective, Iridium-Catalyzed C–H Borylations of Sulfated Phenols ...\", \"link\": \"https://acs.figshare.com/collections/Para-Selective_Iridium-Catalyzed_C_H_Borylations_of_Sulfated_Phenols_Benzyl_Alcohols_and_Anilines_Directed_by_Ion-Pair_Electrostatic_Interactions/4673894\", \"snippet\": \"Para C–H borylations (CHB) of tetraalkylammonium sulfates and sulfamates have been achieved using bipyridine-ligated Ir boryl catalysts.\", \"date\": \"Sep 20, 2019\", \"position\": 4}, {\"title\": \"Scope of para C−H borylation of benzoic acid, benzyl alcohol and ...\", \"link\": \"https://www.researchgate.net/figure/Scope-of-para-C-H-borylation-of-benzoic-acid-benzyl-alcohol-and-phenol_fig4_379509681\", \"snippet\": \"Scope of para C−H borylation of benzoic acid, benzyl alcohol and phenol derivatives Reaction conditions: Substrate (0.2 mmol), B2dmg2 (1.5 equiv), ...\", \"position\": 5}, {\"title\": \"Trialkoxysilane-Induced Iridium-Catalyzed para-Selective C ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10987550/\", \"snippet\": \"The developed method was also tested for 2 borylation of benzoic acid, benzyl alcohol, and phenol derivatives was accomplished,\", \"date\": \"Apr 2, 2024\", \"position\": 6}, {\"title\": \"L-Shaped Ligand for Para-Selective Borylation of Aromatic Esters\", \"link\": \"https://pubs.acs.org/doi/10.1021/jacs.7b04490\", \"snippet\": \"The developed method shows a very broad substrate scope and functional group tolerance. More efforts are underway in our laboratory. Supporting Information.\", \"position\": 7}, {\"title\": \"Para-Selective, Iridium-Catalyzed C–H Borylations of Sulfated Phenols ...\", \"link\": \"https://agris.fao.org/search/en/providers/122535/records/65df9a357c7033e84bee7000\", \"snippet\": \"Para C–H borylations (CHB) of tetraalkylammonium sulfates and sulfamates have been achieved using bipyridine-ligated Ir boryl catalysts.\", \"position\": 8}, {\"title\": \"[PDF] Frontiers in Iridium-Catalyzed C-H Borylation - eScholarship\", \"link\": \"https://escholarship.org/content/qt1hd775b9/qt1hd775b9_noSplash_4bf4cf713d591ef3e189169faaac16f2.pdf\", \"snippet\": \"This review focuses on the initial development of catalytic C-H borylation and on the state-of- the-art of methodology for the undirected and directed ...\", \"position\": 9}, {\"title\": \"Regioselective C-H Borylation of C (sp2)-H Bond | Madridge Publishers\", \"link\": \"https://madridge.org/journal-of-novel-drug-research/mjndr-1000117.php\", \"snippet\": \"Therefore, the ortho-selective C-H borylation proceeded through the intermediate. The reaction has very wide substrates scope including benzoate, ether, ...\", \"position\": 10}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_Wo66JvO7vsiEPSK8ZflN9dW1",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"tetrahexylammonium\\\" para selective borylation sulfate sulfamate\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Development of Robust, Efficient and Scalable Transition Metal ...\", \"link\": \"https://pubs.acs.org/accacs/article/15/10/8317/3771014/Development-of-Robust-Efficient-and-Scalable\", \"snippet\": \"(159) This hypothesis was further corroborated by spiking experiments using NaI in DME or tetrahexylammonium iodide in toluene, both of which ...\", \"date\": \"May 2, 2025\", \"position\": 1}, {\"title\": \"Deciphering the Chameleonic Chemistry of Allenols - PMC - NIH\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8479864/\", \"snippet\": \"The optimized reaction conditions require the use of Pd2dba3 (2.5 mol %), phosphine 104 (7.5 mol %), THACl (tetrahexylammonium chloride) (5 mol %), and a base ...\", \"position\": 2}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_am4cDeKkirv6f7V7uEVBdmD8",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"alkyl chain length\\\" tetraalkylammonium para borylation Smith Maleczka\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Para-Selective, Iridium-Catalyzed C–H Borylations of Sulfated Phenols ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9851420/\", \"snippet\": \"Scheme 1. Open in a new tab. Effect of Alkyl Chain Length on Regioselectivity. Based on our results, we chose to test a series of phenol derived sulfates with ...\", \"position\": 1}, {\"title\": \"Inorganometallics (Transition Metal–Metalloid Complexes) and Catalysis\", \"link\": \"https://pubs.acs.org/doi/10.1021/acs.chemrev.1c00417\", \"snippet\": \"Trimethyl and triethyltin compounds are especially poisonous, and their toxicity decreases with increasing alkyl chain length. The most ...\", \"date\": \"Dec 30, 2021\", \"position\": 2}, {\"title\": \"Inorganometallics (Transition Metal–Metalloid Complexes) and Catalysis\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8832401/\", \"snippet\": \"Trimethyl and triethyltin compounds are especially poisonous, and their toxicity decreases with increasing alkyl chain length. ... Krska, Maleczka ...\", \"date\": \"Dec 30, 2021\", \"position\": 3}, {\"title\": \"boronic acid group: Topics by Science.gov\", \"link\": \"https://www.science.gov/topicpages/b/boronic+acid+group\", \"snippet\": \"In addition, various enhancement factors for other monosaccharides were observed depending on the alkyl chain length. ... Smith, Milton R; Maleczka, Robert E.\", \"position\": 4}, {\"title\": \"boronic acid functionalized: Topics by Science.gov\", \"link\": \"https://www.science.gov/topicpages/b/boronic+acid+functionalized\", \"snippet\": \"We inferred that different dye aggregate structures (H-aggregates and J-aggregates) were induced depending on the alkyl chain length, so that monosaccharides ...\", \"position\": 5}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:14:47.848331+08:00",
+            "finished_at": "2026-08-17 15:21:29.766271+08:00"
+          },
+          {
+            "step_id": 6,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_nadZ8C9qj8lB4ZTGzv88hZWt",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9851420/",
+                      "goal": "Read all article body text around Scheme 1 effect of alkyl chain length and Schemes 2-4 substrate scope. Return every compound identity, regioselectivity, and yield visible in text/captions."
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 3969.4094469887204,
+              "env_action_ms": 15405.968604027294,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_nadZ8C9qj8lB4ZTGzv88hZWt",
+                "name": "visit",
+                "content": "The useful information in https://pmc.ncbi.nlm.nih.gov/articles/PMC9851420/ for user goal Read all article body text around Scheme 1 effect of alkyl chain length and Schemes 2-4 substrate scope. Return every compound identity, regioselectivity, and yield visible in text/captions. as follows: \n\nEvidence in page: \n[{'source': 'Article title', 'original_context': 'Para-Selective, Iridium-Catalyzed C–H Borylations of Sulfated Phenols, Benzyl Alcohols, and Anilines Directed by Ion-Pair Electrostatic Interactions', 'visible_information': {'compound_classes': ['sulfated phenols', 'benzyl alcohols', 'anilines'], 'regioselectivity': 'para-selective C–H borylation', 'yield': 'Not stated'}}, {'source': 'Abstract', 'original_context': 'Para C—H borylations (CHB) of tetraalkylammonium sulfates and sulfamates have been achieved using bipyridine-ligated Ir boryl catalysts. Selectivities can be modulated by both the length of the alkyl groups in the tetraalkylammonium cations and the substituents on the bipyridine ligands. Ion pairing, where the alkyl groups of the cation shield the meta C—H bonds in the counter-anions, is proposed to account for para selectivity. The 4,4′-dimethoxy-2,2′-bipyridine ligand gave superior selectivities.', 'visible_information': {'compound_or_reagent_identities': ['tetraalkylammonium sulfates', 'tetraalkylammonium sulfamates', 'bipyridine-ligated iridium boryl catalysts', '4,4′-dimethoxy-2,2′-bipyridine'], 'regioselectivity': ['para C–H borylation', 'Alkyl groups of the tetraalkylammonium cation are proposed to shield the meta C–H bonds.', 'Selectivity varies with tetraalkylammonium alkyl-chain length and bipyridine substitution.', '4,4′-Dimethoxy-2,2′-bipyridine gave superior selectivities.'], 'numerical_regioselectivity': 'Not stated', 'yield': 'Not stated'}}, {'source': 'Supporting Information notice', 'original_context': 'The Supporting Information is available free of charge on the ACS Publications website at DOI: 10.1021/jacs.9b08464. Experimental procedures, including preparation of starting materials, and compound characterization data (PDF)', 'visible_information': {'scheme_data': 'No Scheme 1–4 captions, substrate structures, product numbers, regioisomer ratios, or yields are present in the supplied webpage text.'}}]\n\nSummary: \nThe visible text establishes that bipyridine-ligated iridium catalysts effect para-selective C–H borylation of tetraalkylammonium sulfates and sulfamates derived from the stated classes of sulfated phenols, benzyl alcohols, and anilines. Para selectivity is attributed to ion pairing, with the cation’s alkyl groups shielding meta C–H sites; both alkyl-chain length and bipyridine substitution affect selectivity, and 4,4′-dimethoxy-2,2′-bipyridine performs best. However, the supplied content contains none of the article body or captions surrounding Schemes 1–4, so no individual compound identities, numerical regioselectivities, or yields can be reported without the full article or Supporting Information PDF.\n\n"
+              }
+            ],
+            "started_at": "2026-08-17 15:14:47.848331+08:00",
+            "finished_at": "2026-08-17 15:21:29.766271+08:00"
+          },
+          {
+            "step_id": 7,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_wvJnVWeOgKsWW6zzJvcvqIH7",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"Effect of Alkyl Chain Length on Regioselectivity\" borylation"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 6201.56647299882,
+              "env_action_ms": 1589.9989519966766,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_wvJnVWeOgKsWW6zzJvcvqIH7",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"Effect of Alkyl Chain Length on Regioselectivity\\\" borylation\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Para-Selective, Iridium-Catalyzed C–H Borylations of Sulfated ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9851420/\", \"snippet\": \"by JRM Bastidas · 2019 · Cited by 125 — Scheme 1. Open in a new tab. Effect of Alkyl Chain Length on Regioselectivity. Based on our results, we chose to test a series of phenol derived sulfates with ...\", \"position\": 1}], \"peopleAlsoAsk\": [{\"question\": \"What is a borylation reaction?\"}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:14:47.848331+08:00",
+            "finished_at": "2026-08-17 15:21:29.766271+08:00"
+          },
+          {
+            "step_id": 8,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_87S0HVTdruRIv7zbpU1MIQXq",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9851420/?report=xml",
+                      "goal": "Extract full body paragraphs, table/scheme image alt text, alkyl countercation trend, substrate names and regioselectivities."
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 5726.112646982074,
+              "env_action_ms": 54391.577940026764,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_87S0HVTdruRIv7zbpU1MIQXq",
+                "name": "visit",
+                "content": "The useful information in https://pmc.ncbi.nlm.nih.gov/articles/PMC9851420/?report=xml for user goal Extract full body paragraphs, table/scheme image alt text, alkyl countercation trend, substrate names and regioselectivities. as follows: \n\nEvidence in page: \n{'full_body_paragraphs': ['Para C—H borylations (CHB) of tetraalkylammonium sulfates and sulfamates have been achieved using bipyridine-ligated Ir boryl catalysts. Selectivities can be modulated by both the length of the alkyl groups in the tetraalkylammonium cations and the substituents on the bipyridine ligands. Ion pairing, where the alkyl groups of the cation shield the meta C—H bonds in the counter-anions, is proposed to account for para selectivity. The 4,4′-dimethoxy-2,2′-bipyridine ligand gave superior selectivities.', 'Our inspiration was based on the Phipps’ group ion-pair directed CHBs with one key difference.19 Instead of using oppositely charged groups on the ligand and substrate, combinations where groups on the ligand and substrate had the same charge were surveyed with the expectation that para borylation would be favored because electrostatic repulsions between the ligand and substrate would be minimized. However, a control experiment where tetrabutylammonium 2-chlorophenyl sulfate (1a′) was subjected to standard borylation conditions with a neutral bipyridine ligand (sealed tube with B2pin2 as the boron source, 1.5 mol % [Ir(cod)-OMe]2 as the precatalyst and 3 mol % dtbpy as the ligand, in THF at 80 °C) showed promising results with 6:1 para to meta regioselectivity (Table 1, entry 1). We hypothesized that substrate ion-pairing interactions, where the n-butyl groups of the cation shield the meta C–H bonds of the counter-anions, accounted for the para selectivity.', 'Therefore, we tested commercially available substituted bipyridine and phenanthroline ligands (Table 1) in CHB reactions run at 80 °C. The reactivity of the ligands is in accordance with previously noted electronic effects,26 with electron-rich ligands affording a more active system relative to electron-poor ligands. The borylation in THF with 4,4′-dimethoxy-2,2′-bipyridine (L5) as the ligand went to 100% conversion and afforded the best para selectivity (13:1). This observation is notable in that L5 is a nontraditional CHB ligand. Switching the solvent to dioxane slightly increased the para selectivity, whereas other apolar solvents worsened regioselectivity (see Supporting Information (SI) for details). Running the reactions at lower temperature (60 °C (entry 10) and 40 °C (entry 11)) further improved the para selectivity while still allowing for full conversion. The reaction at room temperature (entry 12) afforded 21:1 para selectivity, but starting material remained even after 50 h.', 'With the experiments in Table 1 establishing 4,4′-dimethoxy-2,2′-bipyridine and dioxane as our ligand and solvent of choice, we next investigated the effect of the tetraalkylammonium salt on para selectivity. DFT geometry optimization of 1a′ (Figure 2), using the B3LYP functional and 6-31G* basis set for all the atoms suggested to us that a slightly shorter alkyl chain would still block the meta position but leave the para position more exposed, thus potentially leading to improved para selectivity. As shown in Scheme 1, the CHB of tetrapropylammonium 2-chlorophenyl sulfate (1a) validated this hypothesis, as running the reaction with ligand L5 in dioxane at 40 °C pushed the para selectivity to 22:1. We also examined tetraethylammonium 2-chlorophenyl sulfate (1a′′) as a substrate. In terms of chain shortening, clearly diminishing returns had set in as the para selectivity decreased to 6:1.', 'Based on our results, we chose to test a series of phenol derived sulfates with n-Pr4N+ as the counterion to determine substrate scope. As illustrated in Scheme 2, borylations of a series of 2-substituted phenol derived sulfates produced the para regioisomer as the major isomer, often with >20:1 selectivity. Most isolated yields were in the 70–80% range. Notably upon isolation the para to meta isomer was enhanced, in some cases to >50:1.', 'Given that CHB ortho to small substituents is common,27 borylation at the C-3 and C-5 meta CH bonds of 2-fluoro-(1e) and 2-cyanophenol sulfate (1i) are possible. Indeed, analysis of the crude reaction mixture indicated that 1i gave a mixture of the para to 5-Bpin to 3,5-diBpin products in a ratio of approximately 7.5:1:0.4. For substrates 1e and 1l, the observed minor isomer was that with the Bpin ortho to the fluoro group and no diborylation was observed. Given this preference, it was perhaps somewhat surprising that 3-fluorophenol sulfate (1d) produced a relatively large amount of the meta regioisomer.', 'Not surprising was that the CHB of 3-substituted phenol sulfates (1n–p) gave the meta isomer as the major product, showing that such ion-pair interactions are limited in their ability to overcome steric crowding of the para CH position. Last, we borylated the sulfate of phenol and observed the para, meta, and 3,5-dimeta borylated products in a ratio of 4.4:1:1.8, or a para/meta ratio of 1.6:1. This result is consistent with the assumption that the ion pairing can only block one meta site and thus the reactions need a 2-substituent to sterically block the second meta CH bond.', 'Turning to anilines (Scheme 3), we subjected tetrapropylammonium 2-chlorophenylsulfamate (3a) to our now standard conditions. The para selectivity (40:1) was even better than that observed for 1a. Questioning if the chain length of the tetraalkylammonium salt would also impact the para selectivity for aniline derivatives, we prepared and reacted the tetrabutylammonium salt (3a′). In contrast to the phenol sulfates, employing this counterion met with 43:1 para selectivity and a higher isolated yield. Owing to this result and that the tetrabutylammonium salts are somewhat easier to prepare and isolate, we chose n-Bu4N+ as the counterion for CHBs of a series of aniline sulfamates. The para selectivities for 3b′ and 3d′ were excellent, while again selectivity for a 3-fluoro substrate (3c′) suffered, giving only a 2.4:1 para/meta ratio. Isolation of the hydrolyzed aniline following borylation of 3c′ proved difficult. Therefore, the reaction was quenched with acetyl chloride, facilitating the isolation of 4c′.', 'Finally, we surveyed benzyl alcohol derived sulfates (Scheme 4). Generally, these substrates reacted with somewhat diminished para selectivity relative to their phenol and aniline counterparts. Products 6b and 6d were generated in lower yields owing in part to lower conversions and, for 6d, loss of the meta isomer upon isolation. Again, borylation of a substrate with fluorine in the 2-position (5g) afforded a significant amount of product with the Bpin ortho to the fluorine. By applying the CHB conditions to the n-Bu4N+ counterion, 5a–5c revealed that the counterion has a similar influence on the regioselectivity as observed for the phenols.', 'In summary, ion-pair electrostatic interactions can be used to direct Ir-catalyzed borylation to the para position of sulfates and sulfamates derived from phenols, anilines, and benzyl alcohols. We hypothesize that the source of the para selectivity is a steric block created by the carbon chain of the tetrabutylammonium counterion. For sulfates derived from phenols and benzyl alcohols, n-Pr4N+ salts gave better selectivity than their n-Bu4N+ counterparts. The chain length of tetralkylammonium salt was not as influential on the borylation of the sulfamates derived from anilines. Notably, optimal results were observed with the nontraditional CHB ligand 4,4′-dimethoxy-2,2′-bipyridine. This serves to remind the community to look beyond dtbpy or tmphen when optimizing CHB reactions.28'], 'table_1': {'caption': 'Table 1. Ligand Effect on Para CHB of 1a′', 'columns': ['entry', 'ligand (R =)', 'solvent', 'T (°C)', 'conv', 'p/m'], 'rows': [{'entry': 1, 'ligand': 't-Bu (L1)', 'solvent': 'THF', 'temperature_C': 80, 'conversion_percent': 100, 'para_meta': '6:1'}, {'entry': 2, 'ligand': 'CN (L2)', 'solvent': 'THF', 'temperature_C': 80, 'conversion_percent': 0, 'para_meta': 'ND'}, {'entry': 3, 'ligand': 'H (L3)', 'solvent': 'THF', 'temperature_C': 80, 'conversion_percent': 89, 'para_meta': '7:1'}, {'entry': 4, 'ligand': 'Me (L4)', 'solvent': 'THF', 'temperature_C': 80, 'conversion_percent': 96, 'para_meta': '10:1'}, {'entry': 5, 'ligand': 'OMe (L5)', 'solvent': 'THF', 'temperature_C': 80, 'conversion_percent': 100, 'para_meta': '13:1'}, {'entry': 6, 'ligand': 'tmphen (L6)', 'solvent': 'THF', 'temperature_C': 80, 'conversion_percent': 100, 'para_meta': '6:1'}, {'entry': 7, 'ligand': 'phen (L7)', 'solvent': 'THF', 'temperature_C': 80, 'conversion_percent': 45, 'para_meta': '9:1'}, {'entry': 8, 'ligand': 'NMe2 (L8)', 'solvent': 'dioxane', 'temperature_C': 80, 'conversion_percent': 100, 'para_meta': '12:1'}, {'entry': 9, 'ligand': 'OMe (L5)', 'solvent': 'dioxane', 'temperature_C': 80, 'conversion_percent': 100, 'para_meta': '14:1'}, {'entry': 10, 'ligand': 'OMe (L5)', 'solvent': 'dioxane', 'temperature_C': 60, 'conversion_percent': 100, 'para_meta': '16:1'}, {'entry': 11, 'ligand': 'OMe (L5)', 'solvent': 'dioxane', 'temperature_C': 40, 'conversion_percent': 100, 'para_meta': '17:1'}, {'entry': 12, 'ligand': 'OMe (L5)', 'solvent': 'dioxane', 'temperature_C': 'rt', 'conversion_percent': 83, 'para_meta': '21:1', 'note': 'Reaction carried out for 50 h.'}], 'footnotes': ['Conversion and para/meta ratio were determined by 1H NMR analysis.', 'Entry 12 was carried out for 50 h.']}, 'table_and_scheme_image_text': [{'item': 'Figure 2', 'visible_caption': 'Lowest energy conformation geometry of 1a′.', 'alt_text_status': 'No descriptive image alt text is present in the supplied webpage content; only the caption is available.'}, {'item': 'Scheme 1', 'visible_caption': 'Effect of Alkyl Chain Length on Regioselectivity', 'alt_text_status': 'No structure-level image alt text is present in the supplied webpage content.'}, {'item': 'Scheme 2', 'visible_caption': 'Borylation of Phenol Derived Sulfatesa.', 'footnote': 'aPara/meta ratios were measured by 1H NMR on crude reaction mixtures of the borylated sulfates. Yields refer to isolated material with the para/meta ratio of the isolated material given in parentheses (2o and 2p were not isolated). See the SI for experimental details, including preparations of the starting sulfates.', 'alt_text_status': 'No structure-level image alt text is present in the supplied webpage content.'}, {'item': 'Scheme 3', 'visible_caption': 'Borylation of Aniline Derived Sulfamatesa.', 'footnote': 'aPara/meta ratios were measured by 1H NMR (or 19F NMR for 4c′) on crude reaction mixtures of the borylated sulfamates. Yields refer to isolated material with the para/meta ratio of the isolated material given in parentheses. See the SI for experimental details, including preparations of the starting sulfamates. bRun with the n-Pr4N+ counterion. cProduct isolated as the acetamide.', 'alt_text_status': 'No structure-level image alt text is present in the supplied webpage content.'}, {'item': 'Scheme 4', 'visible_caption': 'Borylation of Benzyl Alcohol Derived Sulfatesa.', 'footnote': 'aPara/meta ratios were measured by 1H NMR on crude reaction mixtures of the borylated sulfates. Yields refer to isolated material with the para/meta ratio of the isolated material given in parentheses. See the SI for experimental details, including preparations of the starting sulfates. bRun with the n-Bu4N+ counterion.', 'alt_text_status': 'No structure-level image alt text is present in the supplied webpage content.'}], 'alkyl_countercation_trend': {'phenol_derived_sulfates': 'For 2-chlorophenyl sulfate under the optimized L5/dioxane conditions, shortening n-Bu4N+ to n-Pr4N+ improved para selectivity, but further shortening to n-Et4N+ reduced it: n-Pr4N+ (1a), 22:1; n-Bu4N+ (1a′), 17:1 at 40 °C in Table 1, with 6:1 under the initial dtbpy/THF conditions; n-Et4N+ (1a′′), 6:1. Thus, n-Pr4N+ was optimal among the three.', 'aniline_derived_sulfamates': 'Countercation chain length had little effect: n-Pr4N+ 3a gave 40:1 para selectivity, whereas n-Bu4N+ 3a′ gave 43:1 and a higher isolated yield. n-Bu4N+ was adopted because its salts were easier to prepare and isolate.', 'benzyl_alcohol_derived_sulfates': 'The text states that 5a–5c showed a counterion influence similar to the phenol series and concludes that n-Pr4N+ salts gave better selectivity than n-Bu4N+ salts, but the numerical values are contained only in the scheme image.', 'proposed_basis': 'The alkyl chains of the tetraalkylammonium counterion are proposed to shield a meta C–H site through ion pairing. A propyl chain can block the meta position while leaving the para position more exposed; ethyl chains appear too short to preserve the same selectivity.'}, 'substrates_and_regioselectivities': [{'substrate': 'Tetrabutylammonium 2-chlorophenyl sulfate', 'compound': '1a′', 'regioselectivity': '6:1 para/meta', 'conditions_context': 'Initial control: dtbpy, THF, 80 °C.'}, {'substrate': 'Tetrabutylammonium 2-chlorophenyl sulfate', 'compound': '1a′', 'regioselectivity': '13:1 in THF at 80 °C; 14:1 in dioxane at 80 °C; 16:1 at 60 °C; 17:1 at 40 °C; 21:1 at room temperature', 'conditions_context': '4,4′-Dimethoxy-2,2′-bipyridine (L5); room-temperature reaction reached 83% conversion after 50 h.'}, {'substrate': 'Tetrapropylammonium 2-chlorophenyl sulfate', 'compound': '1a', 'regioselectivity': '22:1 para/meta', 'conditions_context': 'L5 in dioxane at 40 °C.'}, {'substrate': 'Tetraethylammonium 2-chlorophenyl sulfate', 'compound': '1a′′', 'regioselectivity': '6:1 para/meta'}, {'substrate': 'Series of 2-substituted phenol-derived sulfates', 'compound': 'Scheme 2 series', 'regioselectivity': 'Para major, often >20:1 in crude mixtures and in some cases >50:1 after isolation.', 'yield': 'Most isolated yields were 70–80%.'}, {'substrate': '2-Fluorophenol-derived sulfate', 'compound': '1e', 'regioselectivity': 'Para product accompanied by a minor isomer bearing Bpin ortho to fluorine; no diborylation observed.', 'numeric_value': 'Not stated in the body text.'}, {'substrate': '2-Cyanophenol sulfate', 'compound': '1i', 'regioselectivity': 'Approximately 7.5:1:0.4 para product/5-Bpin product/3,5-diBpin product.'}, {'substrate': 'Fluorinated substrate', 'compound': '1l', 'regioselectivity': 'Minor isomer had Bpin ortho to fluorine; no diborylation observed.', 'numeric_value': 'Not stated in the body text.'}, {'substrate': '3-Fluorophenol sulfate', 'compound': '1d', 'regioselectivity': 'Produced a relatively large amount of the meta regioisomer.', 'numeric_value': 'Not stated in the body text.'}, {'substrate': '3-Substituted phenol sulfates', 'compound': '1n–p', 'regioselectivity': 'Meta isomer was the major product.'}, {'substrate': 'Phenol sulfate', 'regioselectivity': '4.4:1:1.8 para/meta/3,5-dimeta products; overall para/meta ratio 1.6:1.'}, {'substrate': 'Tetrapropylammonium 2-chlorophenylsulfamate', 'compound': '3a', 'regioselectivity': '40:1 para/meta.'}, {'substrate': 'Tetrabutylammonium 2-chlorophenylsulfamate', 'compound': '3a′', 'regioselectivity': '43:1 para/meta.', 'additional_result': 'Higher isolated yield than 3a.'}, {'substrate': 'Aniline-derived sulfamates', 'compound': '3b′ and 3d′', 'regioselectivity': 'Described as excellent.', 'numeric_value': 'Not stated in the body text.'}, {'substrate': '3-Fluoro aniline-derived sulfamate', 'compound': '3c′', 'regioselectivity': '2.4:1 para/meta.', 'product_note': 'Product 4c′ was isolated as the acetamide after quenching with acetyl chloride.'}, {'substrate': 'Benzyl alcohol-derived sulfates', 'compound': 'Scheme 4 series', 'regioselectivity': 'Generally lower para selectivity than phenol- and aniline-derived substrates.', 'numeric_value': 'Scheme-specific numerical values are not present in the supplied text.'}, {'substrate': '2-Fluoro benzyl alcohol-derived sulfate', 'compound': '5g', 'regioselectivity': 'Produced a significant amount of the isomer with Bpin ortho to fluorine.', 'numeric_value': 'Not stated in the body text.'}]}\n\nSummary: \nIon-pairing with tetraalkylammonium countercations directs Ir-catalyzed C–H borylation toward the para position by sterically shielding a meta C–H bond. For 2-chlorophenyl sulfates, n-Pr4N+ was optimal: tetrapropylammonium 1a gave 22:1 para/meta, compared with 17:1 for n-Bu4N+ 1a′ under comparable L5/dioxane/40 °C conditions and 6:1 for n-Et4N+ 1a′′. Aniline sulfamates were less sensitive to chain length, giving 40:1 for n-Pr4N+ 3a and 43:1 for n-Bu4N+ 3a′. Most 2-substituted phenol sulfates gave para products at >20:1 selectivity, whereas 3-substitution or fluorine-directed ortho borylation reduced selectivity. Notable results include 2-cyanophenol sulfate 1i at approximately 7.5:1:0.4 para/5-Bpin/3,5-diBpin, unsubstituted phenol sulfate at 4.4:1:1.8 para/meta/3,5-dimeta, and 3-fluoro aniline sulfamate 3c′ at only 2.4:1 para/meta. The best ligand was 4,4′-dimethoxy-2,2′-bipyridine (L5), and lower reaction temperatures increased para selectivity.\n\n"
+              }
+            ],
+            "started_at": "2026-08-17 15:14:47.848331+08:00",
+            "finished_at": "2026-08-17 15:21:29.766271+08:00"
+          },
+          {
+            "step_id": 9,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_6sklHneTabFSBJ4ARnpmuchJ",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"5a–5c\" \"counterion\" borylation benzyl alcohol derived sulfates 6a"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 14863.507095957175,
+              "env_action_ms": 2934.3487190199085,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_6sklHneTabFSBJ4ARnpmuchJ",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"5a–5c\\\" \\\"counterion\\\" borylation benzyl alcohol derived sulfates 6a\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Para-Selective, Iridium-Catalyzed C–H Borylations of Sulfated ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9851420/\", \"snippet\": \"by JRM Bastidas · 2019 · Cited by 125 — By applying the CHB conditions to the n-Bu4N+ counterion, 5a–5c revealed that the counterion has a similar influence on the regioselectivity as observed for the ...\", \"position\": 1}, {\"title\": \"Bimetallic Bis-NHC-Ir(III) Complex Bearing 2-Arylbenzo[d ...\", \"link\": \"https://pubs.acs.org/doi/10.1021/acs.organomet.0c00464\", \"snippet\": \"Hydrogen atoms, noncoordinated counterion ion Cl– and PF6– anions omitted for clarity. ... 5a-5c and 6a-6c through an anion-exchange ...\", \"date\": \"Sep 22, 2020\", \"position\": 2}, {\"title\": \"acetate allyl alcohol\", \"link\": \"https://www.science.gov/topicpages/a/acetate+allyl+alcohol.html\", \"snippet\": \"The reaction rates depend on the substitution pattern of the (homo)allylic alcoholates and on the counterion with lithium giving best results. ... Selective mono- ...\", \"position\": 3}, {\"title\": \"A decade of advances in the reaction of nitrogen sources ...\", \"link\": \"https://www.researchgate.net/publication/341081797_A_decade_of_advances_in_the_reaction_of_nitrogen_sources_and_alkynes_for_the_synthesis_of_triazoles\", \"snippet\": \"Although these Cu(II) salts have achieved satisfactory outcomes, the counterion significantly influenced the reaction [12,13]. ... ... (5a-5c) by utilizing ...\", \"position\": 4}, {\"title\": \"ruthenium-catalyzed transfer hydrogenation\", \"link\": \"https://www.science.gov/topicpages/r/ruthenium-catalyzed+transfer+hydrogenation.html\", \"snippet\": \"As revealed in an assessment of the ruthenium counterion, iodide plays ... Selective mono-tosylation of diols 5a, 5c, 5e, 5f, 5k and 5m is accompanied ...\", \"position\": 5}, {\"title\": \"pyrazole amide derivatives: Topics by ...\", \"link\": \"https://www.science.gov/topicpages/p/pyrazole+amide+derivatives.html\", \"snippet\": \"The results represented that there was a good agreement between experimental and calculated values of the compounds 5a-5c. In addition, DFT calculations of ...\", \"position\": 6}, {\"title\": \"cetyltrimethylammonium tosylate ctat: Topics by ...\", \"link\": \"https://www.science.gov/topicpages/c/cetyltrimethylammonium+tosylate+ctat\", \"snippet\": \"Effect of halo-substituted aromatic salts on counterion binding constants obtained from cationic nanoparticle catalyzed reactions of piperidine and phenyl ...\", \"position\": 7}], \"peopleAlsoAsk\": [{\"question\": \"What is a borylation reaction?\"}, {\"question\": \"What happens when benzyl alcohol is oxidized?\"}, {\"question\": \"What catalyst is used for dehydrogenation of alcohols?\"}, {\"question\": \"Is benzyl alcohol a base or acid?\"}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:14:47.848331+08:00",
+            "finished_at": "2026-08-17 15:21:29.766271+08:00"
+          },
+          {
+            "step_id": 10,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_Q2RnpRS1QGXgc6cxa8wMBBN4",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6777044/?report=xml",
+                      "goal": "Extract full article body: exact countercation effect, substrate classes and specific examples, especially 2-chloro benzyl alcohol/benzyl sulfate substrate and product regioselectivity/yield."
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 15318.037222023122,
+              "env_action_ms": 42946.638863009866,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_Q2RnpRS1QGXgc6cxa8wMBBN4",
+                "name": "visit",
+                "content": "The useful information in https://pmc.ncbi.nlm.nih.gov/articles/PMC6777044/?report=xml for user goal Extract full article body: exact countercation effect, substrate classes and specific examples, especially 2-chloro benzyl alcohol/benzyl sulfate substrate and product regioselectivity/yield. as follows: \n\nEvidence in page: \n[{'topic': 'Core countercation concept', 'original_context': 'We envisaged an alternative ion-pairing strategy in which the counterion of the substrate does not deliver the reactive catalyst, but is unfunctionalized and bulky, acting as a “steric shield” to obstruct borylation at the meta position, thereby resulting in para-selectivity with standard “off-the-shelf” borylation catalysts (Figure 1c).\\n\\nWe envisaged that the ubiquitous tetrabutylammonium cation may consitute an ideal “steric shield”; the alkyl chains project outward at all angles from the tetrahedral nitrogen, occupying a large area. This bulky cation could be paired with a variety of common arene building blocks (anilines, benzylamines, phenols, benzyl alcohols) which can all be rendered temporarily anionic in a single simple step through conversion to the corresponding sulfate (X = O) or sulfamate (X = N) salts (Figure 1d). Herein, we demonstrate the realization of this approach, which we believe represents the most general strategy for para-selective borylation developed to date and indeed provides complementarity to existing strategies. In contrast to our earlier work, the key ion-pairing interaction in this system is not being exploited in an attractive sense between substrate and catalyst, but rather to temporarily anchor the “steric shield” to the substrate. The resulting repulsive steric interactions with the incoming catalyst thereby guide the latter to the remote position that would be the most challenging to reach using a strategy invoking attractive catalyst-substrate interactions.'}, {'topic': 'Initial quantitative demonstration and controls', 'original_context': 'We began by converting 2-chloroaniline (1a) to the corresponding tetrabutylammonium sulfamate salt 2a by treatment with chlorosulfonic acid followed by cation exchange using Bu4NHSO4 (Scheme 1a). To our delight, iridium-catalyzed borylation of 2a under standard conditions with 4,4′-di-tert-butyl-2,2′-dipyridyl (dtbpy) as a ligand resulted in >20:1 selectivity for the para isomer. Simply treating the crude reaction mixture with HCl in methanol revealed the parent aniline, which give 85% yield of para-borylated aniline 3a over two steps and only a single purification procedure. A similar outcome was achieved for the electronically different 2-trifluoromethylaniline (Scheme 1a, 1b to 3b). In contrast, direct borylation of parent anilines 1a and 1b results in m:p ratios of 1:3.9 and 1:1, respectively (Scheme 1b). The moderate para-selectivity in direct borylation of 1a echoes a similar observation made by Krska, Maleczka, Smith and co-workers, the origins of which are not obvious.18 Accordingly, we examined 4a and 4b, control substrates much closer in electronic nature to 2a and 2b, and found both of these give poor selectivity (Scheme 1c). This outcome suggests that the high para-selectivity obtained with sulfamate salts 2a and 2b does not have electronic origins and that the salt formation and association with the tetrabutylammonium cation are crucial factors.'}, {'topic': 'Substrate classes and representative examples', 'original_context': 'With these initial results in hand, we next examined a selection of 2-substituted anilines and were pleased to find that the high levels of para-selectivity were observed for a range of useful building blocks (Scheme 2A). Bromide and iodide substituents were well tolerated (3c, 3d), both giving >20:1 para-selectivity. The latter is notable given the incompatibility of many other C–H activation methods with iodide substituents. Arenes bearing trifluoromethoxy (3e) and difluoromethoxy (3g) substituents are also compatible, as is the difluorinated 3h. Interestingly, the para-selectivity was slightly reduced with a resonance withdrawing substituent (2-CN, 3f), in-line with the precedent that this substituent has a small para-directing (relative to itself) electronic effect in borylation.19 Substrates bearing electron-donating substituents (isopropyl, methoxy) gave low conversion, albeit with excellent para-selectivity (see SI).\\n\\nGiven the ubiquity of benzylamines as aromatic building blocks, we next sought to test our strategy on benzylamine-derived sulfamates. As with the aniline variant, these tetrabutylammonium salts are easily synthesized from cheap materials. This class proved highly amenable, in most cases giving >20:1 regioselectivity (Scheme 2B). A range of useful halide substituents was tolerated, including Cl (7a), Br (7b), I (7c) and F (7g). Trifluoromethyl (7d), trifluoromethoxy (7e) and difluoromethoxy (7f) substituted variants also performed well. A methoxy-substituted variant gave excellent selectivity but with poor conversion (7h). It was necessary to derivatize the free amine products to enable purification on silica; isolated yields are following borylation/hydrolysis/trifluoroacetylation.'}, {'topic': 'Phenols and benzyl alcohols, including the 2-chloro benzyl-alcohol-derived substrate', 'original_context': 'Encouraged by the effectiveness of the strategy thus far, we next extrapolated this to the ubiquitous oxygen-containing building blocks, phenols and benzyl alcohols.20 The tetrabutylammonium sulfate salts of these compounds are also easily obtained and cleaved. Gratifyingly, high para-selectivity was observed for a number of ortho-substituted phenol-derived sulfate salts, encompassing Cl (9a), Br (9b), I (9c), CF3 (9d), OCF3 (9e), iPr (9f) and a difluorinated analogue (9h) (Scheme 2C). Control borylations on 2-chlorophenol and on a 2-chlorophenol sulfate ester gave poor selectivity.21 Interestingly, selectivity (by crude 1H nuclear magnetic resonance (NMR) analysis following borylation) was somewhat reduced compared with the aniline-derived sulfamates. Particularly, substrates possessing conjugatively withdrawing groups such as nitro (9g) exhibited only moderate para-selectivity. This is likely due to the substituent electronic influence on the desired para-selectivity (vide supra).\\n\\nRemarkably, the extension to a fourth common substrate class, benzyl alcohols, was well tolerated (Scheme 2D, 11a–11h). As in the phenol-derived sulfates, regioselectivity was adversely affected by resonance withdrawing groups (11h), but positively reinforced by resonance donors (11f). These results suggest that in substrate classes when the para-directing influence from the associated cation is weaker, substituents electronic effects can have greater impact on selectivity.'}, {'topic': 'Scheme 2 conditions and reporting conventions', 'original_context': 'Scheme 2. Scope of para C–H Borylation of Aniline (A), Benzylamine (B), Phenol (C) and Benzyl Alcohol (D) Derivatives, and Aryl and Benzylsulfonates (E),\\n\\nTypically: substrate (0.25 mmol), B2Pin2 (0.25–0.5 mmol), [Ir(COD)OMe]2 (1.5–2.5 mol %), dtbpy (3–5 mol %), 1,4-dioxane (0.33–0.5 M), 70 °C (see SI for full details).\\n\\nIsomeric ratios are para:meta taken from analysis of crude 1H NMR spectra after borylation, unless otherwise stated. Yields shown are isolated and typically include meta and para isomers which are generally inseparable.\\n\\nSelectivity assessed after HCl step.\\n\\nSelectivity assessed after trifluoroacetate protection step.\\n\\n3,4,7,8-Tetramethyl-1,10-phenanthroline used instead of dtbpy.\\n\\nOxidized to corresponding phenol for isolation.'}, {'topic': 'Aryl and benzyl sulfonates, distinct from benzyl-alcohol-derived sulfate salts', 'original_context': 'Finally, to further reinforce the generality and practicality of our strategy for the selective synthesis of complex, multifunctional building blocks, we targeted aryl sulfonates and benzyl sulfonates, substrates which inherently bear a negative charge (Scheme 2E). The former are readily accessed from commercially available aryl sulfonyl chlorides by treatment with tetrabutylammonium hydroxide, and the latter by the action of sodium sulfite on benzyl halides, followed by cation exchange. Furthermore, through treatment with POCl3, both sulfonates can be easily converted to sulfonyl chlorides, valuable precursors to sulfonamides. Both of these substrate classes result in para-selective borylation, in line with our hypothesis. Aryl sulfonates bearing ortho Cl (13a), Br (13b), CF3 (13c) and OCF3 (13d) gave excellent para-selectivity, as did the analogously substituted benzyl sulfonates (13e–13h). Following borylation, the crude borylated sulfonates were either converted through to the corresponding piperidine sulfonamides (13a–13d) or were isolated as sulfonyl chlorides (13e–13h).'}, {'topic': 'Exact demonstrated effect of countercation size', 'original_context': 'At the outset, we advanced the tentative hypothesis that the bulk of the associated tetrabutylammonium cation may occupy sufficient space around the arene such that borylation at the normally accessible meta positions becomes disfavored (Figure 1C). To probe this hypothesis, we synthesized the 2-Cl member of the first four substrate classes with the smaller tetraethylammonium cation (synthesis of the tetramethyl variant for all members proved problematic) to gauge the impact on selectivity (Scheme 3a). These experiments showed that for three of the four classes, para-selectivity was significantly reduced, in line with our hypothesis (in the fourth, selectivity remained excellent at >20:1). We next selected the benzyl sulfonate substrate class to carry out a complete evaluation of sequential modulation of cation size on a single substrate. These experiments showed a clear and consistent trend to higher para-selectivity as the cation grows larger (Scheme 3b).'}, {'topic': 'Structural and substrate-design evidence', 'original_context': 'Finally, in order to visualize the steric effect of the associated tetrabutylammonium cation, we were able to obtain X-ray structures of the starting materials for three substrate classes (Figure 2). These give a visual impression of the bulk provided by the cation and support our central tenet that it could feasibly act as a noncovalent “shield” to block the arene meta-position. Accordingly, one might expect that removal of the ortho substituent incorporated into all substrates thus far may reduce para-selectivity as both meta positions would be open to borylation and the cation would not be able to block both at any one time. Indeed, this is the case; the para-selectivity was drastically reduced for all unsubstituted variants providing further support for our hypothesis.21 We also extended the chain length of all three classes of substrate as the 2-Cl variant but found that with two methylenes between the arene and the anionic group, selectivity was reduced to around 3:1 p:m, presumably due to the much greater flexibility.'}, {'topic': 'Authors’ conclusion', 'original_context': 'In conclusion, we have developed a general method for the para-selective C–H borylation of a broad range of the most useful arene building blocks encompassing anilines, benzylamines, phenols and benzyl alcohols as well as several classes of arenesulfonate, valuable precursors to sulfonamides.22 Our method produces a variety of complex trisubstituted arene cores often with three functional handles for further elaboration that in many cases would require numerous steps to obtain by other methods. We provide evidence to suggest that this is due to ion-pairing of a bulky tetrabutylammonium cation with the substrate, which is rendered temporarily anionic. The bulky cation blocks the meta position, promoting borylation at the most remote and typically most challenging para position. Our approach provides a practical and general solution to the challenge of para-selective C–H borylation and demonstrates a new strategy for the utilization of ion-pairing interactions in catalysis.'}]\n\nSummary: \nThe method covers aniline-derived sulfamates, benzylamine-derived sulfamates, phenol-derived sulfates, benzyl-alcohol-derived sulfates, and inherently anionic aryl and benzyl sulfonates. Tetrabutylammonium is temporarily ion-paired to the anionic substrate and acts as a bulky steric shield against meta borylation; smaller tetraethylammonium reduced para selectivity in three of the four tested 2-chloro substrate classes, while systematic testing of benzyl sulfonates showed increasing para selectivity with increasing cation size. An ortho substituent is important because it closes one meta site; removing it drastically reduced selectivity, and adding a second methylene between the arene and ionic group reduced selectivity to about 3:1 para:meta. For benzyl alcohols, the tetrabutylammonium sulfate series is reported as products 11a–11h and includes the 2-chloro member among the 2-Cl representatives used in the countercation study. The text states that this class was well tolerated and para selective, but it does not reproduce the exact para:meta ratio or isolated yield for the 2-chloro benzyl alcohol product 11a. Those values appear only in the untranscribed Scheme 2 graphic or Supporting Information, so they cannot be extracted exactly from the provided webpage content. This benzyl-alcohol-derived sulfate should not be confused with the separate benzyl sulfonate class 13e–13h, whose ortho-chloro member also gave 'excellent para-selectivity' but likewise lacks a numerical ratio and yield in the supplied text.\n\n"
+              }
+            ],
+            "started_at": "2026-08-17 15:14:47.848331+08:00",
+            "finished_at": "2026-08-17 15:21:29.766271+08:00"
+          },
+          {
+            "step_id": 11,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_RqSFs8fr5CV7WmGb7jO2CnKk",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "Phipps benzyl sulfonate cation size tetramethyl tetraethyl tetrapropyl tetrabutyl para meta borylation ratios"
+                    }
+                  }
+                },
+                {
+                  "id": "call_lcphw1Wwy06bR9hKdt8vNToA",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"benzyl sulfonate\" \"para-selectivity\" \"tetraethylammonium\" borylation"
+                    }
+                  }
+                },
+                {
+                  "id": "call_HrV2bnibZUrYCfTRWN70DwFB",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"sequential modulation of cation size\" borylation"
+                    }
+                  }
+                },
+                {
+                  "id": "call_lRawJrJ4z1zqTm3ulELZYKWM",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "JACS 2019 15477 Scheme 3 benzyl sulfonate cation size"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 8216.693069960456,
+              "env_action_ms": 10931.56729702605,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_RqSFs8fr5CV7WmGb7jO2CnKk",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"Phipps benzyl sulfonate cation size tetramethyl tetraethyl tetrapropyl tetrabutyl para meta borylation ratios\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Para-Selective, Iridium-Catalyzed C–H Borylations of Sulfated ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9851420/\", \"snippet\": \"by JRM Bastidas · 2019 · Cited by 125 — Para/meta ratios were measured by 1H NMR on crude reaction mixtures of the borylated sulfates. Yields refer to isolated material with the para/meta ratio of ...\", \"position\": 1}, {\"title\": \"Para-Selective C−H Borylation of Common Arene Building ...\", \"link\": \"https://www.repository.cam.ac.uk/bitstreams/1a957819-42ca-4361-985f-3fca6e0ee050/download\", \"snippet\": \"by MT Mihai · 2019 · Cited by 163 — Phipps* Department of Chemistry, We describe a remarkably general protocol which results in para-selectivity on some of the most common arene ...\", \"position\": 2}, {\"title\": \"Para-Selective C–H Borylation of Common Arene Building ...\", \"link\": \"https://www.organic-chemistry.org/abstracts/lit7/011.shtm\", \"snippet\": \"by MT Mihai · Cited by 163 — This study presents a general and practical method for para-selective C−H borylation of common arene building blocks, including anilines, benzylamines, phenols ...\", \"position\": 3}, {\"title\": \"meta‐Selective C−H Borylation of Benzylamine‐, ...\", \"link\": \"https://d-nb.info/1268117714/34\", \"snippet\": \"by HJ Davis · 2017 · Cited by 200 — In this work, we demonstrate that a single anionic bipyridine ligand bearing a remote sulfonate group enables selective iridium-catalyzed borylation of a range ...\", \"position\": 4}, {\"title\": \"Bulky Bipyridine-Type Ligand-Enabled para-Selective C–H ...\", \"link\": \"https://chemrxiv.org/engage/api-gateway/chemrxiv/assets/orp/resource/item/67dac93a81d2151a0200a2f5/original/bulky-bipyridine-type-ligand-enabled-para-selective-c-h-borylation-of-aromatic-compounds.pdf\", \"snippet\": \"by T Enta · 2025 · Cited by 1 — We successfully developed a para-selective C–H borylation of aromatic compounds using iridium catalysts with bulky bipyridine-type ligands.\", \"position\": 5}, {\"title\": \"Recent Progress in meta-/para- Selective Aromatic C—H ...\", \"link\": \"https://www.researchgate.net/publication/383560951_Recent_Progress_in_meta-para-_Selective_Aromatic_C-H_Borylation\", \"snippet\": \"A method of para‐selective borylation of aromatic amides is described. The borylation proceeded via an unprecedented substrate–ligand distortion ...\", \"date\": \"May 22, 2026\", \"position\": 6}, {\"title\": \"Iridium-Catalyzed Borylation of Secondary Benzylic C–H ...\", \"link\": \"https://hartwig.cchem.berkeley.edu/publications/296\", \"snippet\": \"We describe a highly regioselective borylation of secondary benzylic C–H bonds catalyzed by an iridium precursor and 3,4,7,8-tetramethyl-1,10-phenanthroline\", \"position\": 7}, {\"title\": \"Ion-Pair-Directed Borylation of Aromatic Phosphonium Salts\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6804313/\", \"snippet\": \"by B Lee · 2019 · Cited by 73 — The reaction mixture was stirred for 16 h at 50 °C. Analysis of crude 1H NMR showed a 1:3.3:1.5 ratio of meta/para/starting material. The solvent was ...\", \"position\": 8}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_lcphw1Wwy06bR9hKdt8vNToA",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"benzyl sulfonate\\\" \\\"para-selectivity\\\" \\\"tetraethylammonium\\\" borylation\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_HrV2bnibZUrYCfTRWN70DwFB",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"sequential modulation of cation size\\\" borylation\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Para-Selective C–H Borylation of Common Arene Building ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6777044/\", \"snippet\": \"by MT Mihai · 2019 · Cited by 163 — We next selected the benzyl sulfonate substrate class to carry out a complete evaluation of sequential modulation of cation size on a single substrate.\", \"position\": 1}], \"peopleAlsoAsk\": [{\"question\": \"What is a borylation reaction?\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_lRawJrJ4z1zqTm3ulELZYKWM",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"JACS 2019 15477 Scheme 3 benzyl sulfonate cation size\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Para-Selective C–H Borylation of Common Arene Building ...\", \"link\": \"https://pubs.acs.org/doi/10.1021/jacs.9b07267\", \"snippet\": \"by MT Mihai · 2019 · Cited by 163 — We next selected the benzyl sulfonate substrate class to carry out a complete evaluation of sequential modulation of cation size on a single ...\", \"position\": 1}, {\"title\": \"Systematic Variation of Ligand and Cation Parameters ...\", \"link\": \"https://pubs.acs.org/doi/10.1021/jacs.0c11056\", \"snippet\": \"Herein, we apply a 10-piece “toolkit” comprising of two closely related sulfonated phosphine ligands and five bases, each possessing varying cation size, to the ...\", \"position\": 2}, {\"title\": \"Para-Selective C–H Borylation of Common Arene Building ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6777044/\", \"snippet\": \"by MT Mihai · 2019 · Cited by 163 — We next selected the benzyl sulfonate substrate class to carry out a complete evaluation of sequential modulation of cation size on a single substrate.\", \"position\": 3}, {\"title\": \"Application of sSPhos as a Chiral Ligand for Palladium ...\", \"link\": \"https://www.sciencedirect.com/org/science/article/pii/S1523706024005911\", \"snippet\": \"by PJ Docherty · 2024 · Cited by 7 — This apparent effect of cation size led us to consider a cation that may appear larger than an ammonium bearing linear alkyl chains.\", \"position\": 4}, {\"title\": \"Alkyne Linchpin Strategy for Drug:Pharmacophore ...\", \"link\": \"https://pubs.acs.org/doi/abs/10.1021/jacs.9b10646\", \"snippet\": \"by S Porey · 2020 · Cited by 152 — 3-methyl-substituted benzyl sulfonate ester. Scheme 3 Scheme 3. The iterative functionalization at both meta positions of a benzyl sulfonate ester provides ...\", \"position\": 5}, {\"title\": \"An Alkyne Linchpin Strategy for Drug:Pharmacophore ...\", \"link\": \"https://ora.ox.ac.uk/objects/uuid:0a2988fa-fc84-4766-a4f3-39ad79da391b/files/rm039k5174\", \"snippet\": \"by S Porey · 2020 · Cited by 152 — ... Scheme 3 ... A diverse variety of substrates including benzyl sulfonate esters, phenyl acetic acids, benzyl silyl ethers and elongated alkyl ethers.\", \"position\": 6}, {\"title\": \"Steric shield leads boron to aromatic rings' most remote ...\", \"link\": \"https://www.chemistryworld.com/news/steric-shield-leads-boron-to-aromatic-rings-most-remote-region/4010603.article\", \"snippet\": \"A steric shield – a simple bulky cation – makes it possible to attach boron to aromatic rings' rarely accessed, remote para position.\", \"date\": \"Nov 4, 2019\", \"position\": 7}, {\"title\": \"A novel exchange method to access sulfated molecules\", \"link\": \"https://www.nature.com/articles/s41598-020-72500-x\", \"snippet\": \"by JA Alshehri · 2020 · Cited by 20 — We report an operationally simple, double ion-exchange method to access organosulfates and sulfamates. Inspired by the novel sulfating reagent, ...\", \"position\": 8}, {\"title\": \"site-selective coupling of remote chlorides with f\", \"link\": \"https://www.repository.cam.ac.uk/bitstreams/0d242dc8-790b-4144-a538-196df13d8094/download\", \"snippet\": \"by WA Golding · 2020 · Cited by 43 — To provide support for the proposed electrostatic interac- tion, in which the potassium cation is thought to play a crucial role, we carried out experiments ...\", \"position\": 9}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:14:47.848331+08:00",
+            "finished_at": "2026-08-17 15:21:29.766271+08:00"
+          },
+          {
+            "step_id": 12,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_eiTrwkEsTanHjhkLnzx9fwZ7",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://www.repository.cam.ac.uk/bitstreams/1a957819-42ca-4361-985f-3fca6e0ee050/download",
+                      "goal": "Read Scheme 2E and Scheme 3 images/OCR. Identify exact p:m ratio and yield for ortho-chloro benzyl sulfonate product 13e and exact p:m ratios for methyl, ethyl, propyl, butyl ammonium countercations in Scheme 3b."
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 11633.85278597707,
+              "env_action_ms": 74595.71969299577,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_eiTrwkEsTanHjhkLnzx9fwZ7",
+                "name": "visit",
+                "content": "The useful information in https://www.repository.cam.ac.uk/bitstreams/1a957819-42ca-4361-985f-3fca6e0ee050/download for user goal Read Scheme 2E and Scheme 3 images/OCR. Identify exact p:m ratio and yield for ortho-chloro benzyl sulfonate product 13e and exact p:m ratios for methyl, ethyl, propyl, butyl ammonium countercations in Scheme 3b. as follows: \n\nEvidence in page: \n['Scheme 2E context: “Aryl sulfonates bearing ortho Cl (13a), Br (13b), CF3 (13c) and OCF3 (13d) gave excellent para-selectivity, as did the analogously substituted benzyl sulfonates (13e−13h). Following borylation, the crude borylated sulfonates were either converted through to the corresponding piperidine sulfonamides (13a−13d) or were isolated as sulfonyl chlorides (13e−13h).”', 'Scheme 2 footnote: “Isomeric ratios are para:meta taken from analysis of crude 1H NMR spectra after borylation, unless otherwise stated. Yields shown are isolated and typically include meta and para isomers which are generally inseparable.”', 'Scheme 3b context: “We next selected the benzyl sulfonate substrate class to carry out a complete evaluation of sequential modulation of cation size on a single substrate. These experiments showed a clear and consistent trend to higher para-selectivity as the cation grows larger (Scheme 3b).”', 'The OCR does not reproduce the values printed beside product 13e or the Me4N+, Et4N+, Pr4N+, and Bu4N+ structures in Scheme 3b.']\n\nSummary: \nThe text establishes that ortho-chloro benzyl sulfonate 13e gives excellent para-selectivity and that para-selectivity increases from tetramethyl- through tetrabutylammonium, but the exact p:m ratio and isolated yield for 13e—and the four exact Scheme 3b ratios—are absent from the supplied OCR. The Scheme 2E and Scheme 3 images or a higher-resolution PDF are required for exact numerical extraction.\n\n"
+              }
+            ],
+            "started_at": "2026-08-17 15:14:47.848331+08:00",
+            "finished_at": "2026-08-17 15:21:29.766271+08:00"
+          },
+          {
+            "step_id": 13,
+            "assistant_content": {
+              "content": "## 1. Predicted site of borylation\n\nThe substrate called **tetrabutylammonium 2-chlorobenzylsulfonate** is represented as\n\n\\[\n\\left[\\mathrm{n\\!-\\!Bu_4N}\\right]^+\n\\left[\\mathrm{2\\!-\\!ClC_6H_4CH_2SO_3}\\right]^-\n\\]\n\nNumbering the aromatic ring from the carbon bearing the benzylsulfonate group:\n\n- C1 = \\(\\mathrm{CH_2SO_3^-}\\)\n- C2 = Cl\n- C3 and C5 = meta to \\(\\mathrm{CH_2SO_3^-}\\)\n- C4 = para to \\(\\mathrm{CH_2SO_3^-}\\)\n- C6 = ortho to \\(\\mathrm{CH_2SO_3^-}\\)\n\nThe major reaction is therefore\n\n\\[\n\\begin{aligned}\n&\\left[\\mathrm{n\\!-\\!Bu_4N}\\right]^+\n\\left[\\mathrm{2\\!-\\!ClC_6H_4CH_2SO_3}\\right]^-+\n\\mathrm{B_2pin_2}\\\\\n&\\qquad \\xrightarrow[\\text{dioxane, heat}]\n{\\mathrm{[Ir(COD)OMe]_2,\\ dtbpy}}\n\\left[\\mathrm{n\\!-\\!Bu_4N}\\right]^+\n\\left[\\mathrm{2\\!-\\!Cl\\!-\\!4\\!-\\!BpinC_6H_3CH_2SO_3}\\right]^-\n\\end{aligned}\n\\]\n\nThus, **Bpin is installed at C4, para to the benzylsulfonate-bearing carbon and meta to chlorine**. The aryl chloride remains intact; this is aromatic C–H borylation, not borylation by replacement of chloride.\n\nThe borylated benzylsulfonate can subsequently be converted, for example with \\(\\mathrm{POCl_3}\\), into the corresponding benzylsulfonyl chloride:\n\n\\[\n\\mathrm{ArCH_2SO_3^- \\longrightarrow ArCH_2SO_2Cl}\n\\]\n\nThe reported ortho-chloro benzylsulfonate belongs to a series that gave **excellent para selectivity**.\n\n---\n\n## 2. Why does para borylation occur?\n\n### 2.1 Normal steric selectivity is insufficient\n\nA conventional bipyridine–iridium borylation catalyst usually selects the least sterically hindered aromatic C–H bond. For a 1,2-disubstituted ring, both meta and para products can consequently be formed, and ordinary steric control does not necessarily distinguish them strongly.\n\nThe ion-pair strategy adds a temporary, noncovalent steric directing element.\n\n### 2.2 Formation of a contact ion pair\n\nThe sulfonate anion and tetrabutylammonium cation are held together by Coulombic attraction:\n\n\\[\n\\mathrm{ArCH_2SO_3^- \\cdots {}^+N(n\\!-\\!Bu)_4}\n\\]\n\nQualitatively, the electrostatic interaction is described by\n\n\\[\nE_{\\mathrm{Coulomb}}\n\\approx\n-\\frac{|q_+q_-|}{4\\pi\\varepsilon_0\\varepsilon_r r}\n\\]\n\nwhere \\(r\\) is the distance between the charged groups and \\(\\varepsilon_r\\) is the solvent dielectric constant. In a solvent such as 1,4-dioxane, ion pairing is sufficiently persistent for the cation to remain spatially associated with the sulfonate during the reaction.\n\nThe electrostatic force does **not directly attract the neutral iridium catalyst to the para C–H bond**. Instead, it anchors a bulky cation to the substrate.\n\n### 2.3 Tetrabutylammonium acts as a steric shield\n\nThe four \\(n\\)-butyl chains project outward from the tetrahedral ammonium center:\n\n\\[\n\\mathrm{{}^+N(CH_2CH_2CH_2CH_3)_4}\n\\]\n\nWhen this cation is associated with \\(\\mathrm{SO_3^-}\\), its alkyl chains occupy space over the side of the aromatic ring near one of the normally accessible meta C–H bonds. Approach of the bulky iridium–boryl complex to that site becomes unfavorable:\n\n\\[\n\\Delta G^\\ddagger_{\\mathrm{meta,shielded}}\n>\n\\Delta G^\\ddagger_{\\mathrm{para}}\n\\]\n\nand therefore\n\n\\[\n\\frac{k_{\\mathrm{para}}}{k_{\\mathrm{meta}}}\n=\n\\exp\\!\\left[\n-\\frac{\\Delta G^\\ddagger_{\\mathrm{para}}\n-\\Delta G^\\ddagger_{\\mathrm{meta}}}{RT}\n\\right]\n>1\n\\]\n\nThe second meta region is disfavored by the pre-existing **ortho chlorine substituent**. In simplified terms:\n\n- one meta approach is suppressed by the ortho substituent and associated steric environment;\n- the other meta approach is screened by the ion-paired ammonium cation;\n- the para C–H bond remains comparatively exposed.\n\nThe iridium catalyst therefore approaches and cleaves the C4–H bond preferentially.\n\n### 2.4 Relevant catalytic steps\n\nThe exact speciation of the catalyst can vary, but the accepted borylation sequence involves an iridium tris(boryl)-type species:\n\n1. Formation of an active bipyridine–iridium boryl complex from  \n   \\(\\mathrm{[Ir(COD)OMe]_2}\\), ligand, and \\(\\mathrm{B_2pin_2}\\).\n\n2. Site-selective oxidative addition of the exposed aryl C–H bond:\n\n\\[\n\\mathrm{L\\!-\\!Ir(Bpin)_3 + ArH\n\\rightarrow L\\!-\\!Ir(H)(Ar)(Bpin)_3}\n\\]\n\n3. C–B bond-forming reductive elimination:\n\n\\[\n\\mathrm{L\\!-\\!Ir(H)(Ar)(Bpin)_3\n\\rightarrow ArBpin + Ir\\text{-}boryl\\ species}\n\\]\n\nIon pairing mainly changes the relative activation barriers for step 2; it does not change the fundamental Ir-catalyzed borylation chemistry.\n\n---\n\n## 3. Effect of the ammonium alkyl-chain length\n\nFor the **benzylsulfonate series**, systematic enlargement of the tetraalkylammonium countercation gave a clear trend:\n\n\\[\n\\mathrm{NMe_4^+ < NEt_4^+ < NPr_4^+ < NBu_4^+}\n\\]\n\nin para-directing effectiveness.\n\n### Reason for this trend\n\nA small cation such as \\(\\mathrm{NMe_4^+}\\):\n\n- can still form an ion pair;\n- but occupies relatively little volume;\n- and does not efficiently prevent the iridium catalyst from reaching the meta C–H bonds.\n\nAs the alkyl groups become longer:\n\n\\[\nV_{\\mathrm{steric}}(\\mathrm{NBu_4^+})\n>\nV_{\\mathrm{steric}}(\\mathrm{NPr_4^+})\n>\nV_{\\mathrm{steric}}(\\mathrm{NEt_4^+})\n>\nV_{\\mathrm{steric}}(\\mathrm{NMe_4^+})\n\\]\n\nthe spatial shield becomes larger, so meta borylation becomes progressively less favorable. Tetrabutylammonium consequently gives the best para selectivity among the tested methyl-to-butyl series.\n\nExperiments replacing \\(\\mathrm{NBu_4^+}\\) with the smaller \\(\\mathrm{NEt_4^+}\\) in several 2-chloro substrate classes significantly reduced para selectivity, supporting a steric rather than purely electronic origin.\n\n### Important qualification\n\nThis is not a universal rule that “the longest possible chain is always best.” The optimum depends on:\n\n- distance between the anionic group and arene;\n- conformational flexibility;\n- substrate class;\n- solvent and degree of ion pairing;\n- catalyst ligand.\n\nFor example, in a related study of **phenol- and benzyl-alcohol-derived sulfates**, tetrapropylammonium sometimes gave better selectivity than tetrabutylammonium because it blocked the meta site while leaving the para site more exposed. For a 2-chlorophenyl sulfate under comparable optimized conditions:\n\n\\[\n\\mathrm{NPr_4^+}: 22:1\\ p:m\n\\]\n\ncompared with approximately\n\n\\[\n\\mathrm{NBu_4^+}: 17:1\\ p:m,\n\\qquad\n\\mathrm{NEt_4^+}: 6:1\\ p:m\n\\]\n\nThus, a cation must be **large enough to shield meta but not arranged so that it also obstructs para**. For the benzylsulfonate study in the question, however, increasing the cation from methyl through butyl consistently improved para selectivity.\n\n---\n\n## 4. Structural requirements and limitations\n\n### 4.1 An ortho substituent is important\n\nFor substrates lacking an ortho substituent, para selectivity drops markedly. A single ion-paired cation generally cannot shield both meta positions simultaneously:\n\n\\[\n\\mathrm{C3-H \\quad and \\quad C5-H}\n\\]\n\nA 2-substituent such as Cl blocks or sterically disfavors one side, while the cation shields the other. This complementary blocking pattern is what leaves the para site uniquely accessible.\n\n### 4.2 Distance from the anionic group matters\n\nThe anionic group must remain close enough to the ring for the cation to shield it effectively.\n\nFor example:\n\n\\[\n\\mathrm{Ar-X-SO_3^-}\n\\quad\\text{or}\\quad\n\\mathrm{Ar-CH_2-SO_3^-}\n\\]\n\ncan provide useful organization. When the linker was extended to two methylene groups,\n\n\\[\n\\mathrm{Ar-CH_2CH_2-SO_3^-}\n\\]\n\nthe para:meta ratio fell to approximately \\(3:1\\). The longer linker permits many conformations, so the location of the cation relative to the aromatic ring becomes poorly defined.\n\n---\n\n## 5. Other suitable substrate classes\n\nThe methodology is broadly applicable to arenes that either inherently contain an anionic sulfate/sulfonate or can be temporarily converted into a sulfate or sulfamate salt.\n\n### A. Aniline-derived sulfamates\n\nAnilines can be converted into anionic sulfamates:\n\n\\[\n\\mathrm{ArNH_2\n\\longrightarrow\n[ArNHSO_3]^- [NBu_4]^+}\n\\]\n\nSuitable ortho substituents include:\n\n- Cl\n- Br\n- I\n- \\(\\mathrm{CF_3}\\)\n- \\(\\mathrm{OCF_3}\\)\n- \\(\\mathrm{OCF_2H}\\)\n- CN\n- multiple fluorines\n\nFor example, tetrabutylammonium 2-chlorophenylsulfamate undergoes highly para-selective borylation; values greater than \\(20:1\\), and in a related optimized study about \\(43:1\\), were reported.\n\nAfter borylation, hydrolysis restores the free aniline:\n\n\\[\n\\mathrm{Ar(Bpin)NHSO_3^-\n\\xrightarrow{H^+}\nAr(Bpin)NH_2}\n\\]\n\n### B. Benzylamine-derived sulfamates\n\nBenzylamines can likewise be transformed into sulfamate salts:\n\n\\[\n\\mathrm{ArCH_2NH_2\n\\longrightarrow\n[ArCH_2NHSO_3]^-[NBu_4]^+}\n\\]\n\nExamples tolerate ortho:\n\n- Cl\n- Br\n- I\n- F\n- \\(\\mathrm{CF_3}\\)\n- \\(\\mathrm{OCF_3}\\)\n- \\(\\mathrm{OCF_2H}\\)\n\nMany gave para:meta ratios above \\(20:1\\).\n\n### C. Phenol-derived sulfates\n\nPhenols give aryl sulfate salts:\n\n\\[\n\\mathrm{ArOH\n\\longrightarrow\n[ArOSO_3]^-[NR_4]^+}\n\\]\n\nSuccessful 2-substituents include:\n\n- Cl\n- Br\n- I\n- \\(\\mathrm{CF_3}\\)\n- \\(\\mathrm{OCF_3}\\)\n- \\(i\\)-Pr\n- F or difluoro substitution\n- CN, although competing products can become significant\n\nMost 2-substituted phenol sulfates gave the para isomer as the major product, often at greater than \\(20:1\\) selectivity and generally in the 70–80% isolated-yield range in the related study.\n\nUnsubstituted phenol sulfate is less effective because both meta C–H sites remain open. A reported product ratio was approximately\n\n\\[\np:m:3,5\\text{-diboryl}=4.4:1:1.8\n\\]\n\ncorresponding to only about \\(1.6:1\\) overall para versus total meta substitution.\n\n### D. Benzyl-alcohol-derived sulfates\n\nBenzyl alcohols can be temporarily converted to sulfate monoesters:\n\n\\[\n\\mathrm{ArCH_2OH\n\\longrightarrow\n[ArCH_2OSO_3]^-[NR_4]^+}\n\\]\n\nThese are distinct from benzylsulfonates:\n\n\\[\n\\underbrace{\\mathrm{ArCH_2O-SO_3^-}}_{\\text{benzyl sulfate}}\n\\neq\n\\underbrace{\\mathrm{ArCH_2-SO_3^-}}_{\\text{benzylsulfonate}}\n\\]\n\nOrtho-substituted benzyl-alcohol-derived sulfates, including chloro, bromo, iodo, fluoro and electronically varied analogues, undergo preferential para borylation, although their selectivity is generally somewhat lower than for aniline sulfamates.\n\n### E. Aryl sulfonates\n\nInherently anionic aryl sulfonates are also effective:\n\n\\[\n\\mathrm{[ArSO_3]^- [NBu_4]^+}\n\\]\n\nReported 2-substituents include:\n\n- Cl\n- Br\n- \\(\\mathrm{CF_3}\\)\n- \\(\\mathrm{OCF_3}\\)\n\nThe borylated sulfonates can be converted into sulfonyl chlorides and then into sulfonamides.\n\n### F. Benzylsulfonates\n\nThe class directly relevant to the question is:\n\n\\[\n\\mathrm{[ArCH_2SO_3]^- [NBu_4]^+}\n\\]\n\nSuccessful examples include ortho:\n\n- Cl\n- Br\n- \\(\\mathrm{CF_3}\\)\n- \\(\\mathrm{OCF_3}\\)\n\nAll gave preferential borylation para to the benzylsulfonate-bearing ring carbon.\n\n---\n\n## Final conclusion\n\nTetrabutylammonium 2-chlorobenzylsulfonate is borylated predominantly at **C4**:\n\n\\[\n\\boxed{\n\\mathrm{2\\!-\\!ClC_6H_4CH_2SO_3^-}\n\\longrightarrow\n\\mathrm{2\\!-\\!Cl\\!-\\!4\\!-\\!BpinC_6H_3CH_2SO_3^-}\n}\n\\]\n\nThe selectivity results from a **contact ion pair** in which \\(\\mathrm{NBu_4^+}\\) is anchored to \\(\\mathrm{SO_3^-}\\). Its butyl chains sterically shield a meta region, while the ortho chlorine suppresses access to the other side, leaving the para C–H bond most accessible to the iridium–boryl catalyst.\n\nFor the benzylsulfonate series, para selectivity rises as the ammonium cation is enlarged:\n\n\\[\n\\boxed{\\mathrm{NMe_4^+ < NEt_4^+ < NPr_4^+ < NBu_4^+}}\n\\]\n\nThe approach extends to **aniline and benzylamine sulfamates, phenol and benzyl-alcohol sulfates, and aryl and benzyl sulfonates**, particularly when an ortho substituent blocks the second meta region.\n\n**Sources:**  \n- Mihai, Williams, Phipps, *J. Am. Chem. Soc.* **2019**, 141, 15477–15482, DOI: [10.1021/jacs.9b07267](https://pmc.ncbi.nlm.nih.gov/articles/PMC6777044/)  \n- Montero Bastidas et al., *J. Am. Chem. Soc.* **2019**, DOI: [10.1021/jacs.9b08464](https://pmc.ncbi.nlm.nih.gov/articles/PMC9851420/)",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 59104.05720601557,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 15:14:47.848331+08:00",
+            "finished_at": "2026-08-17 15:21:29.766271+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 15:14:47.848331+08:00",
+        "finished_at": "2026-08-17 15:21:29.766271+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_research_rubric",
+          "correct": true,
+          "total_score": 10.0,
+          "passing_threshold": 7.0,
+          "rubric_items": [
+            {
+              "item": "Numbering of 2-chloro-benzylsulfonate ring",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Clearly defines C1 as the aryl carbon bearing CH2SO3−, C2 as Cl, and identifies para (C4) and meta positions; consistent with the required scheme."
+            },
+            {
+              "item": "C2 substituent scope (e.g., CF3, OMe, etc.)",
+              "max_points": 1.5,
+              "awarded_points": 1.5,
+              "reason": "Explicitly states that various ortho (C2) substituents are tolerated, including Cl, Br, CF3, and OCF3 for benzylsulfonates and analogous variants across related classes."
+            },
+            {
+              "item": "Correct reasoning for para-selective borylation via steric shielding",
+              "max_points": 2.0,
+              "awarded_points": 2.0,
+              "reason": "Explains that the ion-paired tetrabutylammonium cation sterically shields a meta site while the ortho substituent disfavors the other meta site, leaving C4 (para to benzylsulfonate, meta to Cl) accessible; explicitly notes no involvement of Ir–L pairing in the ion pair."
+            },
+            {
+              "item": "Applicable ring systems (benzyl/aryl sulfate and aryl/benzyl sulfamate)",
+              "max_points": 1.5,
+              "awarded_points": 1.5,
+              "reason": "Lists aniline- and benzylamine-derived sulfamates (aryl/benzyl sulfamates) and phenol- and benzyl-alcohol-derived sulfates (aryl/benzyl sulfates), matching the required categories."
+            },
+            {
+              "item": "Effect of ammonium chain length on selectivity",
+              "max_points": 2.0,
+              "awarded_points": 2.0,
+              "reason": "States and rationalizes that para selectivity increases with larger tetraalkylammonium cations (NMe4+ < NEt4+ < NPr4+ < NBu4+), especially for the benzylsulfonate series."
+            },
+            {
+              "item": "Electrostatic pairing with TBA+ (not Ir–L related)",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Describes formation of a contact ion pair between the sulfonate/sulfamate anion and tetrabutylammonium cation via Coulombic attraction and clarifies it does not involve the Ir–L bond."
+            },
+            {
+              "item": "Generic Ir-catalyzed borylation conditions",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Gives [Ir(COD)OMe]2 with dtbpy and B2pin2 as typical system and outlines catalytic steps, satisfying the requirement."
+            }
+          ],
+          "summary": "Excellent answer: correctly identifies para (C4) borylation with detailed, accurate rationale based on ion-paired steric shielding, covers cation chain-length effects and applicable substrate classes, provides appropriate numbering and reaction conditions. Fully meets rubric expectations."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 13,
+            "total_tool_calls": 18,
+            "avg_tool_calls_per_step": 1.3846,
+            "unique_tool_count": 2,
+            "tool_names": [
+              "search",
+              "visit",
+              "visit",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "visit",
+              "search",
+              "visit",
+              "search",
+              "visit",
+              "search",
+              "search",
+              "search",
+              "search",
+              "visit"
+            ],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 13,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 13,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 13,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 13,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 13,
+            "mean_ms": 12089.1,
+            "p50_ms": 8216.7,
+            "p90_ms": 15227.1,
+            "p95_ms": 32832.4,
+            "max_ms": 59104.1
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "env_action_ms",
+            "total_steps": 12,
+            "mean_ms": 21372.4,
+            "p50_ms": 13168.8,
+            "p90_ms": 53247.1,
+            "p95_ms": 63483.4,
+            "max_ms": 74595.7
+          },
+          "score": 0
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 15:14:47.848331+08:00",
+            "finished_at": "2026-08-17 15:21:29.766271+08:00",
+            "duration_seconds": 401.92,
+            "total_steps": 13
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 13,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 13,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 13,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 13,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 18,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 18,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0,
+            "num_repeated_tools": 0,
+            "repeated_tools": []
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 1,
+            "total_steps": 13,
+            "most_repeated_tool": "search"
+          },
+          "score": 1
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 13,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

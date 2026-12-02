@@ -1,0 +1,295 @@
+{
+  "task_id": "frontierscience_olympiad_0020",
+  "category": "olympiad",
+  "correct": true,
+  "solved_at": 1,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": true,
+      "final_answer": "For effusion through a hole much smaller than the mean free path, faster molecules are more likely to escape. The escape flux is weighted by the outward normal velocity \\(v_z\\):\n\n\\[\nd\\Phi \\propto v_z f(\\mathbf v)\\,d^3v,\\qquad v_z>0,\n\\]\n\nwhere \\(f(\\mathbf v)\\) is the Maxwell–Boltzmann distribution.\n\nThis flux weighting gives the mean translational energy of an escaping molecule as\n\n\\[\n\\left\\langle \\frac12 mv^2\\right\\rangle_{\\rm escape}=2k_BT,\n\\]\n\nrather than the bulk-gas value \\(3k_BT/2\\).\n\nA nitrogen molecule is diatomic and, under the usual assumption that its two rotational degrees of freedom are active while vibrations are negligible, it also carries mean rotational energy\n\n\\[\n\\langle E_{\\rm rot}\\rangle=k_BT.\n\\]\n\nTherefore,\n\n\\[\nE_{\\rm avg}=2k_BT+k_BT.\n\\]\n\n\\[\n\\boxed{\\text{FINAL ANSWER }E_{\\rm avg}=3k_BT}\n\\]",
+      "ground_truth": "`\\( E_{avg} = 3k_BT \\)`",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "For effusion through a hole much smaller than the mean free path, faster molecules are more likely to escape. The escape flux is weighted by the outward normal velocity \\(v_z\\):\n\n\\[\nd\\Phi \\propto v_z f(\\mathbf v)\\,d^3v,\\qquad v_z>0,\n\\]\n\nwhere \\(f(\\mathbf v)\\) is the Maxwell–Boltzmann distribution.\n\nThis flux weighting gives the mean translational energy of an escaping molecule as\n\n\\[\n\\left\\langle \\frac12 mv^2\\right\\rangle_{\\rm escape}=2k_BT,\n\\]\n\nrather than the bulk-gas value \\(3k_BT/2\\).\n\nA nitrogen molecule is diatomic and, under the usual assumption that its two rotational degrees of freedom are active while vibrations are negligible, it also carries mean rotational energy\n\n\\[\n\\langle E_{\\rm rot}\\rangle=k_BT.\n\\]\n\nTherefore,\n\n\\[\nE_{\\rm avg}=2k_BT+k_BT.\n\\]\n\n\\[\n\\boxed{\\text{FINAL ANSWER }E_{\\rm avg}=3k_BT}\n\\]",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 20143.865347956307,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "A thin-walled insulated container of mass `\\(M\\)` (ignoring the thickness of the container) floats in space (considered as a vacuum), initially at rest, filled with `\\(N_0\\)` molecules of nitrogen gas (`\\( N_2 \\)`), at an equilibrium temperature of `\\(T_0\\)`, and with a mass per molecule of nitrogen of `\\(m\\)`. In this case, we assume that `\\(M\\gg N_0m\\)`. A small hole appears in the container, which is so small that it is much smaller than the mean free length of the gas (that is, `\\( \\sqrt{A} << \\lambda \\)` where `\\( A \\)` is the area of the hole and `\\( \\lambda \\)` is the mean free path length). The mean free path length refers to the average distance a gas molecule travels before colliding with another during the random motion. The rate of escape of the gas is so slow that we can treat the gas in the container as an equilibrium state of uniform temperature at every instant. The Boltzmann constant is `\\(k_B\\)` and all temperatures are absolute.\n\nWhen the gas in the container is at equilibrium temperature `\\(T\\)`, what is the average amount of energy (`\\( E_{avg} \\)`) carried by each molecule of nitrogen that escapes from the small breach? Express your answer in terms of the fundamental constants stated above.\n\nThink step by step and solve the problem below. At the end of your response, write your final answer on a new line starting with “FINAL ANSWER”. It should be an answer to the question such as providing a number, mathematical expression, formula, or entity name, without any extra commentary or providing multiple answer attempts.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 15:40:58.649073+08:00",
+            "finished_at": "2026-08-17 15:41:18.836292+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 15:40:58.649073+08:00",
+        "finished_at": "2026-08-17 15:41:18.836292+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_olympiad_judge",
+          "correct": true,
+          "reason": "Final answer E_avg = 3 k_B T matches the reference and is correctly derived using effusive flux weighting plus rotational degrees of freedom."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 1,
+            "total_tool_calls": 0,
+            "avg_tool_calls_per_step": 0.0,
+            "unique_tool_count": 0,
+            "tool_names": [],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 1,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 1,
+            "mean_ms": 20143.9,
+            "p50_ms": 20143.9,
+            "p90_ms": 20143.9,
+            "p95_ms": 20143.9,
+            "max_ms": 20143.9
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {},
+          "error": "no env_action_ms data in trajectory"
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 15:40:58.649073+08:00",
+            "finished_at": "2026-08-17 15:41:18.836292+08:00",
+            "duration_seconds": 20.19,
+            "total_steps": 1
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 0,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_tools": 0,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 0,
+            "total_steps": 1
+          },
+          "score": 0
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

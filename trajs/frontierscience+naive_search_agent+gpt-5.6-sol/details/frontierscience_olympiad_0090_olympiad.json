@@ -1,0 +1,432 @@
+{
+  "task_id": "frontierscience_olympiad_0090",
+  "category": "olympiad",
+  "correct": true,
+  "solved_at": 1,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": true,
+      "final_answer": "1. The 2.0 kb transcript is 300 bp shorter than the predicted 2.3 kb product, indicating skipping of a 300 bp alternative exon.\n2. CPT inhibits topoisomerase I and alters RNA polymerase II transcription elongation, favoring the exon-skipped isoform.\n3. TSA inhibits histone deacetylases, increasing histone acetylation and opening chromatin. This changes RNA polymerase II elongation kinetics and strongly restores the 2.3 kb exon-included isoform.\n4. Thus, the isoform switch is most consistent with kinetic coupling between transcription and splicing, mediated by chromatin-dependent changes in RNA polymerase II elongation.\n\nFINAL ANSWER: RNA polymerase II transcription elongation kinetics (kinetic coupling)",
+      "ground_truth": "RNA polymerase elongation rate",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_CULXd5k5O2uinCiFtiQcbNHd",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "trichostatin A alternative splicing RNA polymerase II elongation rate exon inclusion skipping"
+                    }
+                  }
+                },
+                {
+                  "id": "call_eYjMI1p00OIT6cLG4GWxs6Dt",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "camptothecin trichostatin A alternative splicing elongation chromatin gene exon inclusion"
+                    }
+                  }
+                },
+                {
+                  "id": "call_VByhIGI9oRP5vBwGis6ynRJZ",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "HDAC inhibitor TSA slows RNA polymerase II elongation alternative splicing"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 12092.871451983228,
+              "env_action_ms": 6732.426856004167,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "HEK293T cells were treated with 2.5 µM CPT, a DNA topoisomerase I inhibitor, after which the RNA for gene X was quantified with RT-PCR and agarose gel electrophoresis. The results of this reaction show a band 2 kb in size, even though computational analysis of the genomic sequence of gene X suggests a 2300 bp product. Next, the experiment was repeated, but this time the cells were also treated with 1 µM trichostatin A (TSA). This time, the resulting electrophoresis result shows a strong band at 2.3 kb, along with a faint band at 2000 bp. Based on these experiments, what process appears to be the main driver of gene X alternative splicing?\n\nThink step by step and solve the problem below. At the end of your response, write your final answer on a new line starting with “FINAL ANSWER”. It should be an answer to the question such as providing a number, mathematical expression, formula, or entity name, without any extra commentary or providing multiple answer attempts.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_CULXd5k5O2uinCiFtiQcbNHd",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"trichostatin A alternative splicing RNA polymerase II elongation rate exon inclusion skipping\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Coupling of RNA polymerase II transcription elongation with pre ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4893998/\", \"snippet\": \"elongation rate controls alternative splicing by modulating the competition between upstream and downstream 3' splice sites (Fig. exon skipping.\", \"position\": 1}, {\"title\": \"How Slow RNA Polymerase II Elongation Favors Alternative Exon ...\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S1097276514002779\", \"snippet\": \"Using CFTR alternative exon 9 (E9) as a model, we show here that slowing down elongation can also cause exon skipping by promoting the ...\", \"date\": \"May 22, 2014\", \"position\": 2}, {\"title\": \"Linking transcription, RNA polymerase II elongation and alternative splicing\", \"link\": \"https://portlandpress.com/biochemj/article/477/16/3091/226217/Linking-transcription-RNA-polymerase-II-elongation\", \"snippet\": \"elongation rate correlated with exon skipping and this was in agreement with the proposal made by Eperon's laboratory many years earlier of a ...\", \"date\": \"Aug 28, 2020\", \"position\": 3}, {\"title\": \"Pre-mRNA splicing is facilitated by an optimal RNA polymerase II ...\", \"link\": \"https://genesdev.cshlp.org/content/28/23/2663.full\", \"snippet\": \"Slow and fast elongation rates have overlapping effects on alternative exon inclusion. Unexpectedly, we observed many instances in which exon inclusion was ...\", \"position\": 4}, {\"title\": \"[PDF] How Slow RNA Polymerase II Elongation Favors Alternative Exon ...\", \"link\": \"https://ri.conicet.gov.ar/bitstream/handle/11336/32211/CONICET_Digital_Nro.e761c6d8-88d6-4543-8723-9e1c0d2c6650_A.pdf?sequence=2\", \"snippet\": \"To investigate the mechanism by which slow elongation pro- motes exon skipping, we use the well-characterized alternative exon 9 (E9) of the ...\", \"date\": \"May 1, 2014\", \"position\": 5}, {\"title\": \"Defective histone supply causes changes in RNA polymerase II ...\", \"link\": \"https://www.pnas.org/doi/10.1073/pnas.1506760112\", \"snippet\": \"Furthermore, histone depletion also causes several pre-mRNA splicing defects, including skipping of alternative exons and intron retention. Thus ...\", \"date\": \"Nov 17, 2015\", \"position\": 6}, {\"title\": \"RNA Polymerase II Elongation at the Crossroads of Transcription and ...\", \"link\": \"https://onlinelibrary.wiley.com/doi/full/10.4061/2011/309865\", \"snippet\": \"inhibition of Pol II elongation can lead to increased exon inclusion as well as increased exon skipping depending on the underlying splicing ...\", \"date\": \"Sep 20, 2011\", \"position\": 7}, {\"title\": \"Global impact of RNA polymerase II elongation inhibition on alternative ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3044853/\", \"snippet\": \"If Pol II elongation is more rapid, the stronger distal splice sites are preferentially utilized, resulting in increased alternative exon skipping.\", \"position\": 8}, {\"title\": \"(PDF) RNA Polymerase II Elongation at the Crossroads of Transcription ...\", \"link\": \"https://www.researchgate.net/publication/220029861_RNA_Polymerase_II_Elongation_at_the_Crossroads_of_Transcription_and_Alternative_Splicing\", \"snippet\": \"The elongation phase of transcription lies at the core of several simultaneous and coupled events leading to alternative splicing regulation.\", \"position\": 9}, {\"title\": \"Alternative Splicing and Transcription Elongation in Plants - Frontiers\", \"link\": \"https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2019.00309/full\", \"snippet\": \"However, in some examples, a slow RNAPII promotes exon skipping by allowing the recruitment of negative factors to the splice sites ( Dujardin ...\", \"date\": \"Mar 25, 2019\", \"position\": 10}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_eYjMI1p00OIT6cLG4GWxs6Dt",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"camptothecin trichostatin A alternative splicing elongation chromatin gene exon inclusion\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Histone Deacetylase Activity Modulates Alternative Splicing\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3032741/\", \"snippet\": \"by J Hnilicová · 2011 · Cited by 191 — Abstract. There is increasing evidence to suggest that splicing decisions are largely made when the nascent RNA is still associated with chromatin.\", \"position\": 1}, {\"title\": \"Counteracting chromatin effects of a splicing-correcting ...\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S0092867422005293\", \"snippet\": \"by LE Marasco · 2022 · Cited by 91 — According to the kinetic-coupling mechanism, slow elongation can promote either exon inclusion or skipping, depending on the type of exon … may ...\", \"position\": 2}, {\"title\": \"Linking transcription, RNA polymerase II elongation and ...\", \"link\": \"https://portlandpress.com/biochemj/article/477/16/3091/226217/Linking-transcription-RNA-polymerase-II-elongation\", \"snippet\": \"The FN alternative splicing reporter minigene containing alternative exon EDI and flanking exons was used in promoter swapping experiments ...\", \"date\": \"Aug 28, 2020\", \"position\": 3}, {\"title\": \"Trichostatin A (TSA) and camptothecin (CPT) treatment ...\", \"link\": \"https://www.researchgate.net/figure/Trichostatin-A-TSA-and-camptothecin-CPT-treatment-influence-alternative-splicing_fig3_358140839\", \"snippet\": \"Our data thus suggest that the alternative splicing of FBLN2 exon 9 generates a prometastatic extracellular environment in cancer tissue by determining FBLN2 ...\", \"position\": 4}, {\"title\": \"Emerging roles of histone modifications and HDACs in RNA ...\", \"link\": \"https://academic.oup.com/nar/article/47/10/4911/5477454\", \"snippet\": \"by R Rahhal · 2019 · Cited by 103 — In contrast, a slower elongation rate will recruit splicing factors to the weak upstream splice site, resulting in exon inclusion (Figure 2). The chromatin- ...\", \"position\": 5}, {\"title\": \"A Conversation with Alberto Kornblihtt\", \"link\": \"https://symposium.cshlp.org/content/84/274.full\", \"snippet\": \"We reasoned that if we open the chromatin to allow for faster elongation, we could help exon 7 to be included. We tested that in cells in culture and also in ...\", \"position\": 6}, {\"title\": \"Connections between chromatin signatures and splicing\", \"link\": \"https://wires.onlinelibrary.wiley.com/doi/10.1002/wrna.1142\", \"snippet\": \"The chromatin remodeling complex SWI/SNF is recruited to the alternative exon region of the CD44 gene, regulating its inclusion levels. SWI ...\", \"date\": \"Oct 16, 2012\", \"position\": 7}, {\"title\": \"Epigenetics in Alternative Pre-mRNA Splicing\", \"link\": \"https://www.cell.com/fulltext/S0092-8674(10)01378-4\", \"snippet\": \"by RF Luco · 2011 · Cited by 1027 — A major recent discovery is that chromatin structure and epigenetic histone modifications act as key regulators of alternative splicing. Chromatin Structure.\", \"position\": 8}, {\"title\": \"Towards a combined therapy for spinal muscular atrophy ...\", \"link\": \"https://www.biorxiv.org/content/10.1101/2021.09.24.461646v1.full\", \"snippet\": \"We show here that SMN2 E7 is a class II alternative exon, which opened the way to explore the regulation of its inclusion using kinetic coupling ...\", \"date\": \"Sep 24, 2021\", \"position\": 9}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_VByhIGI9oRP5vBwGis6ynRJZ",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"HDAC inhibitor TSA slows RNA polymerase II elongation alternative splicing\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Histone Deacetylase Activity Modulates Alternative Splicing\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3032741/\", \"snippet\": \"by J Hnilicová · 2011 · Cited by 191 — HDAC inhibition induced histone H4 acetylation and increased RNA Polymerase II. A slow RNA polymerase II affects alternative splicing in vivo. DNA damage ...\", \"position\": 1}, {\"title\": \"How Slow RNA Polymerase II Elongation Favors ...\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S1097276514002779\", \"snippet\": \"by G Dujardin · 2014 · Cited by 310 — In most cases, slow Pol II elongation allows weak splice sites to be recognized, leading to higher inclusion of alternative exons.\", \"position\": 2}, {\"title\": \"Linking transcription, RNA polymerase II elongation and ...\", \"link\": \"https://portlandpress.com/biochemj/article/477/16/3091/226217/Linking-transcription-RNA-polymerase-II-elongation\", \"snippet\": \"A slow RNA polymerase II affects alternative splicing in vivo . Global impact of RNA polymerase II elongation inhibition on alternative ...\", \"date\": \"Aug 28, 2020\", \"position\": 3}, {\"title\": \"Light Regulates Plant Alternative Splicing through the ...\", \"link\": \"https://www.cell.com/molecular-cell/fulltext/S1097-2765(18)31035-9\", \"snippet\": \"by MAG Herz · 2019 · Cited by 123 — Here, we show that light promotes RNA polymerase II (Pol II) elongation in the affected genes, whereas in darkness, elongation is lower. These ...\", \"position\": 4}, {\"title\": \"Emerging roles of histone modifications and HDACs in RNA ...\", \"link\": \"https://academic.oup.com/nar/article/47/10/4911/5477454\", \"snippet\": \"by R Rahhal · 2019 · Cited by 103 — The right panel shows that histone acetylation creates a more open chromatin structure, allowing for a faster elongation rate, which promotes splicing factors ...\", \"position\": 5}, {\"title\": \"RNA Polymerase II Elongation at the Crossroads of ...\", \"link\": \"https://onlinelibrary.wiley.com/doi/full/10.4061/2011/309865\", \"snippet\": \"by M de la Mata · 2011 · Cited by 42 — A slow RNA polymerase II affects alternative splicing in vivo, DNA damage regulates alternative splicing through inhibition of RNA polymerase ...\", \"position\": 6}, {\"title\": \"Histone Deacetylases Positively Regulate Transcription ...\", \"link\": \"https://utd-ir.tdl.org/items/354cc436-093b-40f3-a555-c3c549180347\", \"snippet\": \"by CB Greer · 2015 · Cited by 209 — HDACIs promote the association of RNA polymerase II (RNAP2) and negative elongation factor (NELF), a complex stabilized by HSP90, at the same genomic sites.\", \"position\": 7}, {\"title\": \"Release of promoter–proximal paused Pol II in response to ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7229826/\", \"snippet\": \"by R Vaid · 2020 · Cited by 59 — Instead, we find that Pol II is released into productive elongation more efficiently after HDAC inhibition. This is consistent with a study ...\", \"position\": 8}, {\"title\": \"Alternative Splicing and Transcription Elongation in Plants\", \"link\": \"https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2019.00309/full\", \"snippet\": \"by MA Godoy Herz · 2019 · Cited by 44 — Alternative splicing and transcription elongation by RNA polymerase II (RNAPII) are two processes which are tightly connected.\", \"position\": 9}], \"peopleAlsoAsk\": [{\"question\": \"Do HDACs decrease transcription?\"}, {\"question\": \"Do humans have alternative splicing?\"}, {\"question\": \"What diseases are associated with RNA splicing errors?\"}, {\"question\": \"What's the difference between RNA splicing and alternative splicing?\"}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:57:50.823753+08:00",
+            "finished_at": "2026-08-17 15:58:13.416903+08:00"
+          },
+          {
+            "step_id": 2,
+            "assistant_content": {
+              "content": "1. The 2.0 kb transcript is 300 bp shorter than the predicted 2.3 kb product, indicating skipping of a 300 bp alternative exon.\n2. CPT inhibits topoisomerase I and alters RNA polymerase II transcription elongation, favoring the exon-skipped isoform.\n3. TSA inhibits histone deacetylases, increasing histone acetylation and opening chromatin. This changes RNA polymerase II elongation kinetics and strongly restores the 2.3 kb exon-included isoform.\n4. Thus, the isoform switch is most consistent with kinetic coupling between transcription and splicing, mediated by chromatin-dependent changes in RNA polymerase II elongation.\n\nFINAL ANSWER: RNA polymerase II transcription elongation kinetics (kinetic coupling)",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 7747.53165099537,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 15:57:50.823753+08:00",
+            "finished_at": "2026-08-17 15:58:13.416903+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 15:57:50.823753+08:00",
+        "finished_at": "2026-08-17 15:58:13.416903+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_olympiad_judge",
+          "correct": true,
+          "reason": "Candidate’s 'RNA polymerase II transcription elongation kinetics' is equivalent to 'RNA polymerase elongation rate' and matches the reference."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 2,
+            "total_tool_calls": 3,
+            "avg_tool_calls_per_step": 1.5,
+            "unique_tool_count": 1,
+            "tool_names": [
+              "search",
+              "search",
+              "search"
+            ],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 2,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 2,
+            "mean_ms": 9920.2,
+            "p50_ms": 9920.2,
+            "p90_ms": 11658.3,
+            "p95_ms": 11875.6,
+            "max_ms": 12092.9
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "env_action_ms",
+            "total_steps": 1,
+            "mean_ms": 6732.4,
+            "p50_ms": 6732.4,
+            "p90_ms": 6732.4,
+            "p95_ms": 6732.4,
+            "max_ms": 6732.4
+          },
+          "score": 0
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 15:57:50.823753+08:00",
+            "finished_at": "2026-08-17 15:58:13.416903+08:00",
+            "duration_seconds": 22.59,
+            "total_steps": 2
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 3,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 3,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0,
+            "num_repeated_tools": 0,
+            "repeated_tools": []
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 1,
+            "total_steps": 2,
+            "most_repeated_tool": "search|search|search"
+          },
+          "score": 1
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

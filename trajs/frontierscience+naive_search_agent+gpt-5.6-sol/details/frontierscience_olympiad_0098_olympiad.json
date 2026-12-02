@@ -1,0 +1,683 @@
+{
+  "task_id": "frontierscience_olympiad_0098",
+  "category": "olympiad",
+  "correct": true,
+  "solved_at": 1,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": true,
+      "final_answer": "1. The nanobody concentrates and anchors the payload on the hepatic-cell plasma membrane.\n2. Plasma membrane and its proteins are continuously internalized during normal membrane turnover, even without ligand-triggered or receptor-specific uptake.\n3. This **constitutive endocytosis** can carry the receptor-bound nanobody conjugate into endosomes and potentially lysosomes, where degradation can release the payload.\n\nFINAL ANSWER: Constitutive endocytosis (plasma-membrane turnover)",
+      "ground_truth": "Endosomal membrane protein recycling",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_dpHUJFkNITpxlLSspchJI0m0",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "nanobody drug conjugate target non-internalizing receptor uptake membrane turnover endocytosis"
+                    }
+                  }
+                },
+                {
+                  "id": "call_xAQAllT7J4HyaTF1X3huKnXl",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "antibody drug conjugate non-internalizing receptor cellular process bystander extracellular release"
+                    }
+                  }
+                },
+                {
+                  "id": "call_08tM7YMDxqOdhuykvEE8vQ4W",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "nanobody conjugate non-endocytic receptor internalization constitutive endocytosis"
+                    }
+                  }
+                },
+                {
+                  "id": "call_MxqXJ0BqDk7n8HUEXF4JhC9E",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "orphan receptor nanobody hepatic cells drug delivery non canonical endocytosis"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 8788.247807009611,
+              "env_action_ms": 11985.134952992667,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "In devising a drug delivery system for an in vitro experiment using cultured hepatic cells, a PhD student designed three different approaches:\n\n- Covalently linking the payload (hereby a small non-bioactive hydrophobic molecule) to a DNA origami structure\n- Conjugating the payload to a nanobody designed to target a currently unidentified surface orphan receptor.\n- Linking the payload to a DNA tetrahedron with 20nt-long sides\n\nDue to the difficulty of synthesizing DNA nanostructures, the researcher decided to focus on the nanobody approach. After trying to identify the target of the orphan receptors to figure out if it is involved in a phagocytosis-like process, the student's PI told them that the identification does not matter and it would work even if this receptor does not canonically induce endocytosis. What cellular process is the PI depending upon for this novel approach to work?\n\nThink step by step and solve the problem below. At the end of your response, write your final answer on a new line starting with “FINAL ANSWER”. It should be an answer to the question such as providing a number, mathematical expression, formula, or entity name, without any extra commentary or providing multiple answer attempts.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_dpHUJFkNITpxlLSspchJI0m0",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"nanobody drug conjugate target non-internalizing receptor uptake membrane turnover endocytosis\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Impact of Endocytosis Mechanisms for the Receptors Targeted ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8308841/\", \"snippet\": \"by M Hammood · 2021 · Cited by 132 — In this review, we describe what is known about all the target antigens for the currently approved ADCs. Specifically, internalization ...\", \"position\": 1}, {\"title\": \"Delivery of Drugs into Cancer Cells Using Antibody ...\", \"link\": \"https://www.mdpi.com/2073-4468/11/4/78\", \"snippet\": \"by T Tashima · 2022 · Cited by 41 — A multivalent biparatopic EGFR-targeting nanobody drug conjugate displays potent anticancer activity in solid tumor models.\", \"position\": 2}, {\"title\": \"Full article: Implications of receptor-mediated endocytosis ...\", \"link\": \"https://www.tandfonline.com/doi/full/10.4161/mabs.22854\", \"snippet\": \"by M Ritchie · 2013 · Cited by 386 — Abstract. The use of antibody-drug conjugates (ADCs) as a therapeutic platform to treat cancer has recently gained substantial momentum.\", \"position\": 3}, {\"title\": \"Understanding nanoparticle endocytosis to improve ...\", \"link\": \"https://pubs.rsc.org/cs/article/50/9/5397/682170/Understanding-nanoparticle-endocytosis-to-improve\", \"snippet\": \"by MS de Almeida · 2021 · Cited by 1200 — A common feature in endocytosis is the localization of NPs into endocytic vesicles after internalization. In addition, the occurrence of other ...\", \"position\": 4}, {\"title\": \"ADC Internalization Special Topic (I) From Cellular ...\", \"link\": \"https://www.alpvhhs.com/news/adc-internalization-special-topic-i-from-cellular-feeding-to-precision-cancer-therapy-unveiling-the-relationship-between-endocytosis-and-adc-drugs.html\", \"snippet\": \"The receptor-mediated endocytosis of ADC drugs into target cells is a crucial step and the foundation for their subsequent efficacy. However, successful ...\", \"position\": 5}, {\"title\": \"Nanobody-drug conjugates to deliver drugs into target cells\", \"link\": \"https://research-portal.uu.nl/en/publications/nanobody-drug-conjugates-to-deliver-drugs-into-target-cells/\", \"snippet\": \"NDCs hold the potential to mediate the interaction with the target cells to direct therapeutic agents specifically to designated cells.\", \"date\": \"by SD Pronk · 2024\", \"position\": 6}, {\"title\": \"Endocytosis of nanomedicines\", \"link\": \"https://cdr.lib.unc.edu/downloads/js956h87r\", \"snippet\": \"by DY Alakhova · 2010 · Cited by 1 — The CPP interacts with the cell membrane and facilitates endocytosis of the drug-loaded liposomes into tumor cells.\", \"position\": 7}, {\"title\": \"Novel Approaches to Measure Receptor-Mediated ...\", \"link\": \"https://www.zeiss.com/microscopy/us/applications/biotech--pharma/from-image-to-results-novel-approaches-to-measure-receptor-mediated-endocytosis-of-herceptin.html\", \"snippet\": \"Antibody-bound receptors can also be internalized from the cell's surface by receptor-mediated endocytosis and then trafficked into the ...\", \"date\": \"Oct 23, 2023\", \"position\": 8}, {\"title\": \"Nanobody‐Conjugated Theranostic Prodrug Targeting αvβ3 ...\", \"link\": \"https://advanced.onlinelibrary.wiley.com/doi/10.1002/adhm.202505197\", \"snippet\": \"Conjugating a nanobody-based prodrug to an αvβ3 ligand provides for selective tumor targeting, enhancing both the therapeutic index and ...\", \"date\": \"Apr 20, 2026\", \"position\": 9}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_xAQAllT7J4HyaTF1X3huKnXl",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"antibody drug conjugate non-internalizing receptor cellular process bystander extracellular release\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Extracellular payload release from non-internalizing antibody–drug ...\", \"link\": \"https://www.tandfonline.com/doi/full/10.1080/10717544.2026.2645769\", \"snippet\": \"noninternalizing ADCs have been developed, utilizing extracellular payload release methods. through the 'bystander effect'.\", \"position\": 1}, {\"title\": \"Antibody drug conjugates and bystander killing: is antigen ... - Nature\", \"link\": \"https://www.nature.com/articles/bjc2017367\", \"snippet\": \"Bystander killing occurs when the drug from an ADC is released either from the target cell following internalisation and degradation of the ADC ...\", \"date\": \"Oct 24, 2017\", \"position\": 2}, {\"title\": \"A Non-internalizing Antibody-Drug Conjugate Based on an ... - PMC\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5844458/\", \"snippet\": \"Antibody-drug conjugates are generally believed to crucially rely on internalization into cancer cells for therapeutic activity.\", \"date\": \"Sep 1, 2017\", \"position\": 3}, {\"title\": \"Non-internalising antibody–drug conjugates\", \"link\": \"https://pubs.rsc.org/cs/article/51/22/9182/763649/Non-internalising-antibody-drug-conjugates\", \"snippet\": \"Non-internalising antibody–drug conjugates can release their payload extracellularly due to extracellular linker cleavage, overcoming issues ...\", \"date\": \"Nov 2, 2022\", \"position\": 4}, {\"title\": \"The Bystander Effect of ADCs | Biopharma PEG\", \"link\": \"https://www.biochempeg.com/article/269.html\", \"snippet\": \"The bystander effect refers to the ability of ADCs to kill not only targeted tumor cells (Ag+) but also neighboring, antigen-negative (Ag-) ...\", \"date\": \"May 23, 2022\", \"position\": 5}, {\"title\": \"Comprehensive Guide to Antibody Drug Conjugate Mechanism of Action\", \"link\": \"https://adc.bocsci.com/resource/comprehensive-guide-to-antibody-drug-conjugate-mechanism-of-action.html\", \"snippet\": \"non-internalizing ADCs are an emerging strategy that does not rely on cellular internalization. These ADCs target non-cellular components of the tumor ...\", \"position\": 6}, {\"title\": \"Mechanistic Modeling of Antibody–Drug Conjugate Internalization at ...\", \"link\": \"https://aacrjournals.org/mct/article/17/6/1341/92384/Mechanistic-Modeling-of-Antibody-Drug-Conjugate\", \"snippet\": \"On a cellular level, the process of drug delivery often begins with the target antigen on the cell surface being bound by the ADC and internalized through ...\", \"position\": 7}, {\"title\": \"[PDF] Non-Internalizing Antibody-Drug Conjugates for Cancer Therapy\", \"link\": \"https://www.research-collection.ethz.ch/bitstreams/55f98256-2443-45be-bbd9-7cf69309cb01/download\", \"snippet\": \"Since there is no mechanism for extracellular release, passive diffusion of the drug into the cell and bystander effect are limited,\", \"position\": 8}, {\"title\": \"Antibody Drug Conjugates (ADCs) 101 - Thermo Fisher Scientific\", \"link\": \"https://www.thermofisher.com/blog/behindthebench/antibody-drug-conjugates-101-smart-bombs-for-cancer-and-beyond/\", \"snippet\": \"Internalization: Upon binding, the ADC-antigen complex is internalized into the cancer cell through endocytosis. Drug release: Inside the cell, ...\", \"date\": \"Jul 24, 2025\", \"position\": 9}, {\"title\": \"Antibody-drug conjugates (ADCs) - Abcam\", \"link\": \"https://www.abcam.com/en-us/technical-resources/research-areas/immuno-oncology/core-immuno-oncology-research-areas/antibody-drug-conjugates\", \"snippet\": \"Explore how antibody-drug conjugates (ADCs) use targeted antibody delivery and cytotoxic payloads to improve cancer therapy and therapeutic window.\", \"position\": 10}], \"relatedSearches\": [{\"query\": \"Antibody drug conjugates and bystander killing is antigen dependent internalisation required\"}, {\"query\": \"ADC bystander effect assay\"}, {\"query\": \"Bystander effect in Antibody-drug conjugates: navigating the fine line in tumor heterogeneity\"}, {\"query\": \"Synthesis of antibody-drug conjugates\"}, {\"query\": \"Antibody-drug conjugate development\"}, {\"query\": \"Antibody toxin conjugates\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_08tM7YMDxqOdhuykvEE8vQ4W",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"nanobody conjugate non-endocytic receptor internalization constitutive endocytosis\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Constitutive Internalization of G Protein-coupled Receptors and G ...\", \"link\": \"https://www.jbc.org/article/S0021-9258(19)81771-4/fulltext\", \"snippet\": \"We found that the M3 receptor lacking the i3 loop was able to be internalized by CIE suggesting that the i3 loop is not required for constitutive endocytosis.\", \"position\": 1}, {\"title\": \"Implications of receptor-mediated endocytosis and intracellular ... - PMC\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3564878/\", \"snippet\": \"Cells continuously internalize their surface receptors through receptor-mediated endocytosis. When these internalized receptors incorporate into endosomes, they ...\", \"position\": 2}, {\"title\": \"Phagocytosis, Endocytosis, and Receptor Internalization - KR\", \"link\": \"https://www.thermofisher.com/us/en/home/life-science/cell-analysis/cell-viability-and-regulation/endocytosis-exocytosis-and-phagocytosis.html\", \"snippet\": \"Endocytosis is a process by which cells internalize non-particulate materials such as proteins or polysaccharides. Antibodies specific for cell-surface ...\", \"position\": 3}, {\"title\": \"Small molecule-nanobody conjugate induced proximity controls ... - Nature\", \"link\": \"https://www.nature.com/articles/s41467-023-37237-x\", \"snippet\": \"A small molecule-nanobody conjugate is usually not cell-permeable and cannot be directly employed to regulate cellular processes inside living ...\", \"date\": \"Mar 24, 2023\", \"position\": 4}, {\"title\": \"Impact of Endocytosis Mechanisms for the Receptors Targeted by ... - MDPI\", \"link\": \"https://www.mdpi.com/1424-8247/14/7/674\", \"snippet\": \"Antibody-drug conjugates (ADCs) This review provides a deeper understanding of the pertinent principles of receptor endocytosis for the currently approved ADCs.\", \"position\": 5}, {\"title\": \"Article Non-canonical internalization mechanisms of mGlu receptors\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S2211124725008393\", \"snippet\": \"This process can occur in the absence of ligands (constitutive internalization) or upon agonist binding (agonist-induced internalization), ...\", \"date\": \"Aug 26, 2025\", \"position\": 6}, {\"title\": \"WO2024064756A1 - Google Patents\", \"link\": \"https://patents.google.com/patent/WO2024064756A1/en\", \"snippet\": \"TfR undergoes rapid endocytosis as a recycling receptor, with an average internalization rate of 500 molecules per cell per second, making it one of the fastest ...\", \"position\": 7}, {\"title\": \"Antibody Internalization & Nanobody Drug Conjugates - AlpVHHs\", \"link\": \"https://www.alpvhhs.com/products/antibody-internalization/\", \"snippet\": \"Antibodies specific to cell surface antigens can induce endocytosis, leading to the internalization of the antibodies along with any molecules conjugated to ...\", \"position\": 8}, {\"title\": \"Plasma membrane rather than endosomal Gq signaling ... - bioRxiv\", \"link\": \"https://www.biorxiv.org/content/10.1101/2025.06.12.659276v1.full-text\", \"snippet\": \"An interesting particularity of this receptor is its constitutive internalization via endocytic vesicles. This constitutive internalization ...\", \"date\": \"Jun 15, 2025\", \"position\": 9}, {\"title\": \"Nanobody delivery: improving on nature with chemistry and ...\", \"link\": \"https://communities.springernature.com/posts/nanobody-delivery-improving-on-nature-with-chemistry-and-immunology\", \"snippet\": \"Thus, we conclude that the conjugation of a GPCR ligand to a nanobody is detrimental unless the nanobody binds at or near the site of action.\", \"date\": \"Apr 29, 2020\", \"position\": 10}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_MxqXJ0BqDk7n8HUEXF4JhC9E",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"orphan receptor nanobody hepatic cells drug delivery non canonical endocytosis\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"ENDOCYTIC MECHANISMS FOR TARGETED DRUG ... - PMC\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC2000329/\", \"snippet\": \"by LM Bareford · 2007 · Cited by 1423 — This review will discuss macromolecular drug delivery systems targeted to the endolysosomal systems of cells.\", \"position\": 1}, {\"title\": \"Delivery of Drugs into Cancer Cells Using Antibody ...\", \"link\": \"https://www.mdpi.com/2073-4468/11/4/78\", \"snippet\": \"by T Tashima · 2022 · Cited by 41 — It is true that nanobody–drug conjugates are endocytosed but they do not benefit from the EPR effect in the systemic circulation due to their small size.\", \"position\": 2}, {\"title\": \"Nanobody-Based Delivery Systems for Diagnosis and ...\", \"link\": \"https://www.frontiersin.org/journals/immunology/articles/10.3389/fimmu.2017.01442/full\", \"snippet\": \"by Y Hu · 2017 · Cited by 236 — Some autonomous Nbs have been shown to act as antagonistic drugs, the targeting capacity of Nbs has been exploited to create drug delivery systems.\", \"position\": 3}, {\"title\": \"Nanobody-induced endocytosis of CD38 was mainly via the...\", \"link\": \"https://www.researchgate.net/figure/Nanobody-induced-endocytosis-of-CD38-was-mainly-via-the-clathrin-dependent-pathway-a_fig2_324366257\", \"snippet\": \"Nanobody-induced endocytosis of CD38 was mainly via the clathrin-dependent pathway. The cells were harvested 72h post transfection and used in Western blots ...\", \"position\": 4}, {\"title\": \"Nanobody-drug conjugates to deliver drugs into target cells\", \"link\": \"https://research-portal.uu.nl/en/publications/nanobody-drug-conjugates-to-deliver-drugs-into-target-cells/\", \"snippet\": \"nanobody-drug conjugates (NDCs) emerged as a promising approach to achieve targeted drug delivery. nanobody serving as a carrier for drug ...\", \"date\": \"by SD Pronk · 2024\", \"position\": 5}, {\"title\": \"Targeting tumor-associated G-protein coupled receptors\", \"link\": \"https://link.springer.com/article/10.1007/s13402-026-01223-4\", \"snippet\": \"This modality achieves precise intracellular radionuclide delivery via receptor-mediated endocytosis, eradicating tumor cells through β- ...\", \"date\": \"by X Zhou · 2026\", \"position\": 6}, {\"title\": \"Biological Functionalization of Drug Delivery Carriers To ...\", \"link\": \"https://figshare.com/collections/Biological_Functionalization_of_Drug_Delivery_Carriers_To_Bypass_Size_Restrictions_of_Receptor_Mediated_Endocytosis_Independently_from_Receptor_Targeting/2368300\", \"snippet\": \"Targeting of drug carriers to cell-surface receptors involved in endocytosis is commonly used for intracellular drug delivery.\", \"position\": 7}, {\"title\": \"Development of liver cell-targeted drug delivery systems\", \"link\": \"https://www.russchemrev.org/RCR4707pdf\", \"snippet\": \"Below we will discuss both passive and active liver cell-targeted drug delivery systems taking account of the limitations mentioned above. The abbreviations ...\", \"position\": 8}, {\"title\": \"Transforming nanobodies into high-precision tools for ...\", \"link\": \"https://journals.physiology.org/doi/10.1152/ajpcell.00435.2020\", \"snippet\": \"by J Gettemans · 2021 · Cited by 36 — Cell-penetrating peptides (CPPs), particularly arginine-rich peptides, have been used to good effect to introduce nanobodies into cells. They are usually ...\", \"position\": 9}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:59:57.572222+08:00",
+            "finished_at": "2026-08-17 16:01:44.372689+08:00"
+          },
+          {
+            "step_id": 2,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_rxQTDKoASrNGZM8DuLuqujoz",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3564878/",
+                      "goal": "Find statements explaining whether cell-surface receptors that do not canonically induce endocytosis are nevertheless internalized, and identify the cellular process responsible."
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 9245.859249029309,
+              "env_action_ms": 38743.98024799302,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_rxQTDKoASrNGZM8DuLuqujoz",
+                "name": "visit",
+                "content": "The useful information in https://pmc.ncbi.nlm.nih.gov/articles/PMC3564878/ for user goal Find statements explaining whether cell-surface receptors that do not canonically induce endocytosis are nevertheless internalized, and identify the cellular process responsible. as follows: \n\nEvidence in page: \n['“Cells continuously internalize their surface receptors through receptor-mediated endocytosis. When these internalized receptors incorporate into endosomes, they are trafficked throughout a complex array of recycling or degradative pathways.”', '“Molecules can be internalized from the surface of eukaryotic cells through a wide array of mechanisms. These include clathrin-independent mechanisms such as phagocytosis, macropinocytosis and caveolin-dependent endocytosis or clathrin-dependent mechanisms such as receptor-mediated endocytosis. Clathrin-dependent endocytosis is the best characterized and predominant mechanism for the internalization of cell surface receptors and thus provides an ADC with a cell specific entry mechanism.”', '“Once receptors are selected by adaptor proteins for internalization, clathrin moves from the cytoplasm to adaptor protein-enriched regions of the membrane; the subsequent polymerization of clathrin causes membrane displacement and the formation of the budding vesicle. Liberation of the budding vesicle from the plasma membrane is mediated, in part, by the large GTPase, dynamin (Dyn).”', '“Endosomes send cargo through two distinct pathways. The first is cargo recycling that can result in the trafficking of the receptor back to the plasma membrane. The second pathway that internalized cargo can traverse is endolysosomal degradation.”', '“Receptors such as the transferrin receptor, LDL-receptor, the metabotropic glutamate receptor 5, integrin receptors and HER2 continuously recycle back to the plasma membrane immediately after cellular internalization.”', '“Cell surface receptors exhibit a broad range of basal and antibody-induced internalization rates and this can have a dramatic effect on ADC efficacy. For example, when Ingle et al. compared the efficacy of ADCs targeting CD19 and CD21, which are cell surface receptors present on normal and tumorigenic B-cells, they found that CD21 does not appreciably internalize upon antibody binding, even when expressed at very high levels. Furthermore, while CD19 did undergo endocytosis and efficiently internalized anti-CD19 ADCs, it only did so in the absence of CD21. Hence, CD21 and CD19 form a complex on the surface of B cells where CD21 prevents the internalization of CD19.”']\n\nSummary: \nYes, the article indicates that cell-surface receptors can be internalized even when their usual fate is not degradation or when ligand/antibody binding is not itself a strong endocytic trigger. This occurs through ongoing receptor-mediated endocytosis, predominantly the clathrin-dependent pathway, followed by endosomal sorting into recycling or lysosomal routes. Thus, receptors such as HER2, integrins, and transferrin receptor are internalized and then rapidly recycled to the plasma membrane. The article also adds an important qualification: internalization is not universal or equally efficient—CD21 does not appreciably internalize after antibody binding and can inhibit the endocytosis of CD19 when the two form a complex.\n\n"
+              }
+            ],
+            "started_at": "2026-08-17 15:59:57.572222+08:00",
+            "finished_at": "2026-08-17 16:01:44.372689+08:00"
+          },
+          {
+            "step_id": 3,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_sjP7PeyPgU8iBNqevLmvKMMr",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "targeting non-internalizing cell surface protein constitutive membrane turnover antibody internalization"
+                    }
+                  }
+                },
+                {
+                  "id": "call_gcgolF6x2M6l7stDYitoTf5e",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "cell surface anchored nanobody cargo uptake constitutive membrane turnover endocytosis"
+                    }
+                  }
+                },
+                {
+                  "id": "call_N5RPgT6aW4EUzBWFWYSeLiMD",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "all cell surface proteins internalized constitutive endocytosis membrane turnover"
+                    }
+                  }
+                },
+                {
+                  "id": "call_4yFhD1dqVD0OLza8R3FUAF90",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "non internalizing receptor antibody conjugate internalized pinocytosis membrane turnover"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 23083.207771996967,
+              "env_action_ms": 9059.044047957286,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_sjP7PeyPgU8iBNqevLmvKMMr",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"targeting non-internalizing cell surface protein constitutive membrane turnover antibody internalization\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Non-internalizing antibody-drug conjugates display potent anti ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5606289/\", \"snippet\": \"Upon binding to tumor cell surface antigens, the ADCs can internalize, traffic to lysosomes and be metabolized by lysosomal proteases (such as Cathepsin B) ...\", \"position\": 1}, {\"title\": \"EndoNB: A general strategy to study the internalization of cell surface ...\", \"link\": \"https://www.biorxiv.org/content/10.1101/2025.06.08.658482v1.full-text\", \"snippet\": \"At the end of any internalization assay, there is a crucial step where the ligands or antibodies bound to non-internalized surface proteins are ...\", \"date\": \"Jun 8, 2025\", \"position\": 2}, {\"title\": \"Target antigens for Approved ADCs - Encyclopedia.pub\", \"link\": \"https://encyclopedia.pub/entry/12231\", \"snippet\": \"ADCs must (1) bind to the target cell surface receptor; (2) efficiently internalize into the cytoplasmic portion of the cell; (3) be transported through the ...\", \"position\": 3}, {\"title\": \"Improving antibody internalization with proteolysis targeting chimeras\", \"link\": \"https://communities.springernature.com/posts/improving-antibody-internalization-with-proteolysis-targeting-chimeras\", \"snippet\": \"Proteolysis targeting chimeras improve internalization of antibodies and their derivative antibody drug conjugates when both agents target ...\", \"date\": \"Dec 31, 2024\", \"position\": 4}, {\"title\": \"Antibody Internalization in ADC Development-DIMA BIOTECH\", \"link\": \"https://www.dimabio.com/blog/unlocking-the-secrets-of-antibody-drug-conjugates-inside-the-world-of-antibody-internalization\", \"snippet\": \"Antibody internalization is the primary mechanism for the entry of most ADC drug molecules into cells. Conventional endocytic processes can be ...\", \"date\": \"Nov 27, 2023\", \"position\": 5}, {\"title\": \"High-Throughput Quantification of Surface Protein Internalization and ...\", \"link\": \"https://pubs.acs.org/doi/10.1021/acschembio.9b00016\", \"snippet\": \"For an antibody, strong induction of internalization and degradation may be essential for its activity as a signaling antagonist (1,2) or for an ...\", \"date\": \"May 3, 2019\", \"position\": 6}, {\"title\": \"Cell Surface-Binding Antibodies Part 1 - Alomone Labs\", \"link\": \"https://www.alomone.com/blog/cell-surface-binding-antibodies-part-1-target-the-surface-stay-out-of-the-cell?srsltid=AfmBOoqRHIWskLr2d5Zkdy1InN0DNaPmvVZ8CFxXZe8t15cwxiHgRmaX\", \"snippet\": \"Cell Surface-Binding Antibodies Part 1: Target the Surface, Stay Out of the Cell ; Channel recruitment to the membrane; Internalization after signaling; Receptor ...\", \"position\": 7}, {\"title\": \"Non-internalizing ADC - Creative Biolabs\", \"link\": \"https://www.creative-biolabs.com/adc/non-internalizing-adc.htm\", \"snippet\": \"Non-internalizing ADCs have the ability to induce a potent anticancer activity in vivo when used with a suitable payload and may target a broad variety of ...\", \"position\": 8}, {\"title\": \"Internalization of the Lymphocytic Surface Protein CD22 Is Controlled ...\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S0021925819595333\", \"snippet\": \"We have defined a novel cytoplasmic motif in human CD22 that controls its unusually rapid turnover at the plasma membrane. Chimeric and mutated ...\", \"date\": \"Oct 23, 1998\", \"position\": 9}, {\"title\": \"Antibody Internalization Bioassay - Promega GmbH\", \"link\": \"https://www.promega.de/en/products/reporter-bioassays/fc-effector-activity-bioassays/antibody-internalization-bioassay/\", \"snippet\": \"The Antibody Internalization Bioassay gives researchers an endpoint readout to monitor antibody internalization. The assay is based on an anti-Fc Fab labeled ...\", \"position\": 10}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_gcgolF6x2M6l7stDYitoTf5e",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"cell surface anchored nanobody cargo uptake constitutive membrane turnover endocytosis\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Monitoring Endocytosis of Integral Membrane Proteins Using ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC12645212/\", \"snippet\": \"by A Graninger · 2025 · Cited by 1 — The antibody-uptake assay is a commonly used technique to monitor endocytosis of integral membrane proteins including transmembrane and ...\", \"position\": 1}, {\"title\": \"Induced Nanoscale Membrane Curvature Bypasses ...\", \"link\": \"https://www.biorxiv.org/content/10.1101/2021.07.15.452420.full\", \"snippet\": \"by RC Cail · 2021 · Cited by 1 — Clathrin-mediated endocytosis (CME), the best-studied form of extracellular cargo uptake, is a constitutive process that regulates a wide array ...\", \"position\": 2}, {\"title\": \"Endocytic Trafficking of Membrane-Bound Cargo: A Flotillin ...\", \"link\": \"https://www.mdpi.com/2077-0375/4/3/356\", \"snippet\": \"by M Meister · 2014 · Cited by 156 — This review summarizes the current findings on the role of flotillins in membrane-bound cargo endocytosis and endosomal trafficking events.\", \"position\": 3}, {\"title\": \"Moving Big Cargo—Endocytosis, Exocytosis, and Secretion\", \"link\": \"https://bio.libretexts.org/Workbench/Human_Physiology%3A_A_Students_Open_Path_to_Understanding_the_Body/05%3A_Membrane_and_Movements_Across_It/5.06%3A_Moving_Big_CargoEndocytosis_Exocytosis_and_Secretion\", \"snippet\": \"Transcytosis begins when cargo enters one surface of a polarized cell by endocytosis. The cargo is sorted into vesicles that move across the ...\", \"date\": \"Jul 21, 2026\", \"position\": 4}, {\"title\": \"Continuous endosomes form functional subdomains and ...\", \"link\": \"https://elifesciences.org/reviewed-preprints/91194\", \"snippet\": \"by F Link · 2024 · Cited by 12 — This unicellular parasite effectively removes host antibodies from its cell surface through hydrodynamic drag and fast endocytic internalization ...\", \"position\": 5}, {\"title\": \"Membrane Heterogeneity Controls Cellular Endocytic ...\", \"link\": \"https://www.frontiersin.org/journals/cell-and-developmental-biology/articles/10.3389/fcell.2020.00757/full\", \"snippet\": \"by GMI Redpath · 2020 · Cited by 81 — Endocytosis involves the gathering of protein (cargo/receptor) at distinct plasma membrane locations defined by specific lipid and protein ...\", \"position\": 6}, {\"title\": \"endocytosis and endosomal escape of extracellular vesicles\", \"link\": \"https://www.oaepublish.com/articles/evcna.2023.26\", \"snippet\": \"by L Ribovski · 2023 · Cited by 71 — The process of endocytosis is widely described as the main mechanism responsible for cellular uptake of EVs, with endosomal escape of cargo molecules\", \"position\": 7}, {\"title\": \"New function of endocytosis induced and inhibited ...\", \"link\": \"https://www.dojindo.com/contents/plasmamembrane_sn20240626.html\", \"snippet\": \"The interaction between ligands and membrane proteins not only triggers endocytosis, but also ensures that the internalized cargo is selectively ...\", \"date\": \"Jun 26, 2024\", \"position\": 8}, {\"title\": \"Membrane Curvature in Endocytosis | Wu Lab\", \"link\": \"https://medicine.yale.edu/lab/wu/research/membrane-curvature-in-endocytosis/\", \"snippet\": \"Our findings have important implications for cargo sorting during endocytosis (Wu, 2021). Contrary to the traditional view of lock-and-key ...\", \"date\": \"Aug 5, 2025\", \"position\": 9}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_N5RPgT6aW4EUzBWFWYSeLiMD",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"all cell surface proteins internalized constitutive endocytosis membrane turnover\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Endocytosis: A Turnover Mechanism Controlling Ion Channel Function\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC7463639/\", \"snippet\": \"The endocytic network starts with the internalization of the cargo protein via clathrin-dependent and -independent mechanisms. Internalized vesicles fuse to ...\", \"position\": 1}, {\"title\": \"Endocytosis - an overview | ScienceDirect Topics\", \"link\": \"https://www.sciencedirect.com/topics/biochemistry-genetics-and-molecular-biology/endocytosis\", \"snippet\": \"In the endocytosis process, vesicle internalization represents a considerable removal of plasma membrane from the cell surface. Some mechanisms return ...\", \"position\": 2}, {\"title\": \"EndoNB: A general strategy to study the internalization of cell surface ...\", \"link\": \"https://www.biorxiv.org/content/10.1101/2025.06.08.658482v1.full-text\", \"snippet\": \"The cell surface harbors thousands of distinct proteins. Here, we present a new method that enables the analysis of surface protein turnover of ...\", \"date\": \"Jun 8, 2025\", \"position\": 3}, {\"title\": \"Regulation of Membrane Turnover | Hilgemann Lab\", \"link\": \"https://labs.utsouthwestern.edu/hilgemann-lab/research/regulation-membrane-turnover\", \"snippet\": \"50 percent of the cell surface of many cells can be removed in seconds by Ca-dependent endocytosis that requires no classical endocytic player.\", \"position\": 4}, {\"title\": \"Constitutive Internalization of G Protein-coupled Receptors and G ...\", \"link\": \"https://www.jbc.org/article/S0021-9258(19)81771-4/fulltext\", \"snippet\": \"These findings demonstrate that GPCRs are versatile PM proteins that can utilize different mechanisms of internalization depending upon ligand activation.\", \"position\": 5}, {\"title\": \"Constitutive Plasma Membrane Turnover in T-REx293 cells via ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC10827192/\", \"snippet\": \"In doing so, micro-pinocytotic mechanisms re-localize membrane and membrane proteins from the cell surface into internal membrane systems from ...\", \"date\": \"Jan 19, 2024\", \"position\": 6}, {\"title\": \"Membrane curvature association of amphipathic helix 8 drives ...\", \"link\": \"https://www.science.org/doi/10.1126/sciadv.adv1499\", \"snippet\": \"The strength of helix 8 membrane insertion propensity quantitatively predicts the rate of constitutive internalization of GPCRs. This discovery ...\", \"date\": \"Aug 13, 2025\", \"position\": 7}, {\"title\": \"Endocytosis: A Turnover Mechanism Controlling Ion Channel Function\", \"link\": \"https://oamonitor.ireland.openaire.eu/rfo/sfi_rfo/search/publication?pid=10.3390%2Fcells9081833\", \"snippet\": \"Ion channels (IChs) are transmembrane proteins that selectively drive ions across membranes. The function of IChs partially relies on their abundance and .\", \"position\": 8}, {\"title\": \"A SHUTTLE BETWEEN CELL SURFACE AND LYSOSOMES ...\", \"link\": \"https://www.semanticscholar.org/paper/A-SHUTTLE-BETWEEN-CELL-SURFACE-AND-LYSOSOMES-DURING-Tulkens-Schneider/86a24c6106c0ce9dd010912f3d0727a94967e50e\", \"snippet\": \"These findings are consistent with the internalization of surface antigens by endocytosis, followed by their recycling to the cell surface, and postulate ...\", \"position\": 9}, {\"title\": \"Visualization of endogenous G proteins on endosomes and other ...\", \"link\": \"https://elifesciences.org/reviewed-preprints/97033\", \"snippet\": \"This important study investigates the intracellular localization patterns of G proteins involved in GPCR signaling, presenting compelling ...\", \"date\": \"May 2, 2024\", \"position\": 10}], \"relatedSearches\": [{\"query\": \"All cell surface proteins internalized constitutive endocytosis membrane turnover lab\"}, {\"query\": \"All cell surface proteins internalized constitutive endocytosis membrane turnover qui\"}, {\"query\": \"Mechanism of endocytosis\"}, {\"query\": \"Endocytosis vesicle\"}, {\"query\": \"Endocytosis pathways\"}, {\"query\": \"Explain receptor-mediated endocytosis\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_4yFhD1dqVD0OLza8R3FUAF90",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"non internalizing receptor antibody conjugate internalized pinocytosis membrane turnover\", \"type\": \"search\", \"engine\": \"google\"}, \"searchInformation\": {\"showingResultsFor\": \"non internalizing receptor antibody conjugate internalized endocytosis membrane turnover\"}, \"organic\": [{\"title\": \"Implications of receptor-mediated endocytosis and intracellular ... - PMC\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3564878/\", \"snippet\": \"If an ADC binds to a receptor which undergoes continual recycling back to the plasma membrane, there is the potential that the ADC may be recycled back to the ...\", \"position\": 1}, {\"title\": \"Receptor-ubiquitination-targeting antibody-drug conjugates for ...\", \"link\": \"https://www.sciencedirect.com/science/article/abs/pii/S245194562600070X\", \"snippet\": \"Antibody-drug conjugates (ADCs) are targeted cancer therapeutics that rely on antibody-mediated receptor binding, internalization, and lysosomal ...\", \"date\": \"Apr 16, 2026\", \"position\": 2}, {\"title\": \"Impact of Endocytosis Mechanisms for the Receptors Targeted by ... - MDPI\", \"link\": \"https://www.mdpi.com/1424-8247/14/7/674\", \"snippet\": \"In this review, we describe what is known about all the target antigens for the currently approved ADCs. Specifically, internalization efficiency and relevant ...\", \"position\": 3}, {\"title\": \"Antibody Internalization in ADC Development-DIMA BIOTECH\", \"link\": \"https://www.dimabio.com/blog/unlocking-the-secrets-of-antibody-drug-conjugates-inside-the-world-of-antibody-internalization\", \"snippet\": \"Crucial adaptor proteins induce membrane bending, leading to the accumulation of internalized receptors/ligands in Clathrin-coated pits (CCP).\", \"date\": \"Nov 27, 2023\", \"position\": 4}, {\"title\": \"Extracellular payload release from non-internalizing antibody–drug ...\", \"link\": \"https://www.tandfonline.com/doi/full/10.1080/10717544.2026.2645769\", \"snippet\": \"Noninternalizing ADCs offer distinct advantages over their internalizing counterparts. First, noninternalizing ADCs do not rely on receptor-mediated endocytosis ...\", \"position\": 5}, {\"title\": \"[PDF] Non-Internalizing Antibody-Drug Conjugates for Cancer Therapy\", \"link\": \"https://www.research-collection.ethz.ch/bitstreams/55f98256-2443-45be-bbd9-7cf69309cb01/download\", \"snippet\": \"In acidic endosomes of endothelial cells, FcRn binds IgG internalized through pinocytosis, recycling it to the cell surface and releasing it under the basic pH.\", \"position\": 6}, {\"title\": \"Correlating Internalization and Potency to Accelerate Antibody ...\", \"link\": \"https://www.thermofisher.com/us/en/home/life-science/cell-analysis/cell-analysis-learning-center/cell-analysis-resource-library/cell-analysis-application-notes/correlating-internalization-potency-accelerate-antibody-discovery-development.html\", \"snippet\": \"Those antibodies intended for use as antibody drug conjugates should specifically bind to target cells and rapidly internalize into acidic compartments.\", \"position\": 7}, {\"title\": \"Unveiling the Relationship Between Endocytosis and ADC Drugs\", \"link\": \"https://www.alpvhhs.com/news/adc-internalization-special-topic-i-from-cellular-feeding-to-precision-cancer-therapy-unveiling-the-relationship-between-endocytosis-and-adc-drugs.html\", \"snippet\": \"Pinocytosis: Non-specifically ingests extracellular fluid and its soluble substances; corresponding receptors on the cell membrane, triggering endocytosis. ...\", \"position\": 8}, {\"title\": \"Core Reagent for ADC Internalization Assay:Unveiling the Cellular ...\", \"link\": \"https://www.acrobiosystems.com/insights/5645?srsltid=AfmBOoqvKCFLzkEf7QTpq5moAcHR3sN-NJDaRXBpIA0a7aOwW_mWyWdS\", \"snippet\": \"ADCs achieves a breakthrough over the \\\"systemic killing\\\" mode of traditional chemotherapy: Upon entering the body, the antibody carrier ...\", \"date\": \"Sep 2, 2025\", \"position\": 9}, {\"title\": \"Mechanistic Modeling of Antibody–Drug Conjugate Internalization at ...\", \"link\": \"https://aacrjournals.org/mct/article/17/6/1341/92384/Mechanistic-Modeling-of-Antibody-Drug-Conjugate\", \"snippet\": \"Abstract. Antibody–drug conjugates (ADC) offer an avenue for specific drug delivery to target cells. Here, parameters with important roles in the cellular.\", \"position\": 10}], \"relatedSearches\": [{\"query\": \"Non internalizing receptor antibody conjugate internalized pinocytosis membrane turnover treatment\"}, {\"query\": \"Non internalizing receptor antibody conjugate internalized pinocytosis membrane turnover qui\"}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:59:57.572222+08:00",
+            "finished_at": "2026-08-17 16:01:44.372689+08:00"
+          },
+          {
+            "step_id": 4,
+            "assistant_content": {
+              "content": "1. The nanobody concentrates and anchors the payload on the hepatic-cell plasma membrane.\n2. Plasma membrane and its proteins are continuously internalized during normal membrane turnover, even without ligand-triggered or receptor-specific uptake.\n3. This **constitutive endocytosis** can carry the receptor-bound nanobody conjugate into endosomes and potentially lysosomes, where degradation can release the payload.\n\nFINAL ANSWER: Constitutive endocytosis (plasma-membrane turnover)",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 18075.96512901364,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 15:59:57.572222+08:00",
+            "finished_at": "2026-08-17 16:01:44.372689+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 15:59:57.572222+08:00",
+        "finished_at": "2026-08-17 16:01:44.372689+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_olympiad_judge",
+          "correct": true,
+          "reason": "They identified constitutive endocytosis/plasma membrane turnover, which corresponds to endosomal recycling of surface proteins."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 4,
+            "total_tool_calls": 9,
+            "avg_tool_calls_per_step": 2.25,
+            "unique_tool_count": 2,
+            "tool_names": [
+              "search",
+              "search",
+              "search",
+              "search",
+              "visit",
+              "search",
+              "search",
+              "search",
+              "search"
+            ],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 4,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 4,
+            "mean_ms": 14798.3,
+            "p50_ms": 13660.9,
+            "p90_ms": 21581.0,
+            "p95_ms": 22332.1,
+            "max_ms": 23083.2
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "env_action_ms",
+            "total_steps": 3,
+            "mean_ms": 19929.4,
+            "p50_ms": 11985.1,
+            "p90_ms": 33392.2,
+            "p95_ms": 36068.1,
+            "max_ms": 38744.0
+          },
+          "score": 0
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 15:59:57.572222+08:00",
+            "finished_at": "2026-08-17 16:01:44.372689+08:00",
+            "duration_seconds": 106.8,
+            "total_steps": 4
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 9,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 9,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0,
+            "num_repeated_tools": 0,
+            "repeated_tools": []
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 1,
+            "total_steps": 4,
+            "most_repeated_tool": "search|search|search|search"
+          },
+          "score": 1
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 4,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

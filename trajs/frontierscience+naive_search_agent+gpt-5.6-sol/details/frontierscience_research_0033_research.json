@@ -1,0 +1,1398 @@
+{
+  "task_id": "frontierscience_research_0033",
+  "category": "research",
+  "correct": true,
+  "solved_at": 1,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": true,
+      "final_answer": "## Overview\n\nMaleimide polyacetylene (mPA) is best viewed as an **electron-deficient polyacetylene in which every second backbone alkene belongs to an N-alkyl maleimide ring**. Its idealized repeat unit can be represented as\n\n\\[\n\\boxed{\\left[-\\mathrm{CH{=}CH-C(CO)_2NR{=}C(CO)_2NR-}\\right]}\n\\]\n\nmore transparently as an alternating sequence of\n\n\\[\n\\boxed{\\text{vinylene} \\;-\\; \\text{maleimide alkene} \\;-\\; \\text{vinylene} \\;-\\; \\text{maleimide alkene}}\n\\]\n\nwhere the two carbonyl groups and the imide nitrogen belong to the same five-membered maleimide ring.\n\nThe synthesis separates two normally incompatible operations:\n\n1. **Construct a soluble, well-defined polymer under nonconjugated conditions by ROMP.**\n2. **Unmask the fully conjugated backbone by oxidative dehydrogenation of every dihydromaleimide unit.**\n\nThis is a precursor-polymer strategy analogous in spirit to classical soluble-precursor routes to polyacetylene, but here the “masked” unit is converted into a strongly electron-deficient maleimide alkene.\n\n---\n\n# a) Why use a two-stage precursor ROMP route?\n\n## 1. Direct polymerization of the final conjugated repeat unit would be difficult\n\nA fully conjugated maleimide–vinylene polymer presents several synthetic problems:\n\n- It becomes rigid and strongly π-stacked as conjugation develops.\n- It is likely to have poor solubility.\n- Electron-poor maleimide alkenes are susceptible to nucleophilic addition and other side reactions.\n- Conventional step-growth coupling would require difunctional monomers of exceptionally high purity and exact stoichiometric balance.\n- Step-growth polymerization generally gives broad molecular-weight distributions and limited control of end groups and chain length.\n- Direct acetylene polymerization would have to control both regiochemistry and the regular placement of maleimide groups.\n\nThe precursor polymer \\(P\\), by contrast, contains saturated dihydromaleimide units that interrupt π conjugation:\n\n\\[\n\\left[-\\mathrm{CH{=}CH-C_\\alpha(H)-C_\\beta(H)-}\\right]_n\n\\]\n\nwith \\(C_\\alpha\\) and \\(C_\\beta\\) incorporated into the imide ring. These \\(sp^3\\) centers make the chain more flexible and soluble. Thus polymer synthesis and processing occur before the rigid conjugated structure is generated.\n\n---\n\n## 2. The fused cyclobutene encodes the desired sequence\n\nThe monomer is a cyclobutene fused to an N-alkyl dihydromaleimide/succinimide framework. Ring-opening metathesis of a cyclobutene produces one unsaturated polymer-backbone segment per monomer:\n\n\\[\nn\\,M\n\\xrightarrow[\\text{ROMP}]{\\text{Mo alkylidene}}\nP\n\\]\n\nNo small molecule is eliminated. The arrangement of atoms in the cyclic monomer fixes the repeat-unit connectivity, so ROMP automatically furnishes the required alternating sequence:\n\n\\[\n\\boxed{\\text{vinylene} \\;-\\; \\text{dihydromaleimide}}\n\\]\n\nAfter oxidation, this becomes\n\n\\[\n\\boxed{\\text{vinylene} \\;-\\; \\text{maleimide}}\n\\]\n\nConsequently, the alternation is not statistical and does not depend on matching the reactivity ratios of two separate monomers.\n\n---\n\n## 3. Ring strain supplies the thermodynamic driving force\n\nROMP is driven primarily by relief of cyclobutene ring strain. In simplified thermodynamic form,\n\n\\[\n\\Delta G_p=\\Delta H_p-T\\Delta S_p\n\\]\n\nPolymerization carries an unfavorable entropy term, but opening the highly strained four-membered ring gives a sufficiently negative \\(\\Delta H_p\\) to make polymerization favorable.\n\nThe fused-ring structure also makes ROMP chemoselective: the metathesis-active cyclobutene alkene is opened while the carbonyl functionality remains intact.\n\n---\n\n## 4. Why a Mo-based Schrock catalyst?\n\nThe catalyst is a high-activity, early-transition-metal **molybdenum alkylidene of the Schrock type**, generally represented as\n\n\\[\n\\mathrm{Mo(NAr)(CHR')(OR'')_2}\n\\]\n\nSuch catalysts undergo olefin metathesis through the Chauvin sequence:\n\n1. Coordination of the cyclobutene alkene to the Mo alkylidene.\n2. \\([2+2]\\) cycloaddition to form a metallacyclobutane.\n3. Cycloreversion in the opposite direction, opening the ring and generating a new chain-end Mo alkylidene.\n4. Repetition of the insertion cycle.\n\nSchematically,\n\n\\[\n\\mathrm{Mo{=}CHR + C{=}C_{ring}}\n\\rightleftharpoons\n\\text{metallacyclobutane}\n\\rightarrow\n\\mathrm{opened\\ chain{-}Mo{=}CHR}\n\\]\n\n### Advantages of the Mo catalyst in this system\n\n#### High activity toward the cyclobutene\n\nSchrock Mo alkylidenes are particularly effective for strained-ring ROMP and can react rapidly enough to favor propagation over chain transfer or catalyst decomposition.\n\n#### Controlled or living character\n\nWhen initiation is fast relative to propagation and termination is suppressed,\n\n\\[\nM_n^{\\mathrm{theory}}\n\\approx\n\\left(\\frac{[M]_0}{[I]_0}\\right)(\\text{conversion})(M_{\\mathrm{repeat}})\n+M_{\\mathrm{end\\ groups}}\n\\]\n\nThus the monomer-to-initiator ratio controls chain length. A narrow dispersity,\n\n\\[\nĐ=\\frac{M_w}{M_n},\n\\]\n\nindicates that chains initiate and grow with relatively similar histories. The reported approach gives precursor polymers with controlled molecular weight and low dispersity.\n\n#### Stereochemical control\n\nBackbone alkene geometry matters because trans-rich vinylene sequences generally reduce steric congestion and favor extended conformations. An appropriately chosen Mo alkylidene can give better control over alkene geometry than a less selective metathesis system.\n\n#### Why not simply use a common Ru–Grubbs catalyst?\n\nRu catalysts are often more tolerant of polar functionality, but tolerance is not the only consideration. The electron-poor, fused cyclobutene requires:\n\n- high propagation activity,\n- favorable initiation/propagation kinetics,\n- limited chain transfer,\n- and useful stereoselectivity.\n\nThe chosen Mo catalyst evidently provides the best balance for this monomer. The monomer’s imide is N-alkylated, which is important because it removes an acidic imide N–H that could protonolyze the highly basic Mo alkylidene. The carbonyl groups remain a potential coordination challenge, but their incorporation into an N-substituted imide makes the monomer sufficiently compatible under controlled, dry conditions.\n\n---\n\n## 5. The precursor route separates synthesis from conjugation\n\nThe strategy can be summarized as follows:\n\n\\[\n\\underbrace{\\text{strained, soluble monomer}}_{M}\n\\xrightarrow{\\mathrm{controlled\\ ROMP}}\n\\underbrace{\\text{soluble, flexible precursor}}_{P}\n\\xrightarrow{\\mathrm{-2H/repeat}}\n\\underbrace{\\text{rigid, planar, conjugated mPA}}_{\\text{functional material}}\n\\]\n\nThis permits:\n\n- molecular-weight control before aggregation begins;\n- solution characterization of \\(P\\);\n- solution or film processing of \\(P\\);\n- post-polymerization generation of mPA;\n- preservation of the exact sequence encoded in the monomer.\n\n---\n\n# b) Mechanism of the mild TEA/oxidant conversion\n\n## 1. The structural transformation is oxidative dehydrogenation\n\nEach precursor repeat contains an N-alkyl dihydromaleimide, formally a 2,3-dihydromaleimide or substituted succinimide unit:\n\n\\[\n\\mathrm{-C_\\alpha(H)-C_\\beta(H)-}\n\\]\n\nOxidation removes one hydrogen from each carbon and installs a double bond:\n\n\\[\n\\mathrm{-C_\\alpha(H)-C_\\beta(H)-}\n\\longrightarrow\n\\mathrm{-C_\\alpha{=}C_\\beta-}+2H^++2e^-\n\\]\n\nTherefore, per repeat unit,\n\n\\[\n\\boxed{P\\!-\\!H_2 \\rightarrow mPA+2H^++2e^-}\n\\]\n\nand the oxidant accepts the two reducing equivalents.\n\nThis new maleimide double bond joins the pre-existing ROMP-derived vinylene units into a continuous π system.\n\n---\n\n## 2. Why are the C–H bonds unusually acidic?\n\nThe key is not that TEA is intrinsically a strong base. It is that the relevant protons are activated by **two neighboring imide carbonyls**.\n\nDeprotonation gives an enolate-like anion whose charge is delocalized:\n\n\\[\n\\mathrm{C_\\alpha^- - C_\\beta(H)}\n\\leftrightarrow\n\\mathrm{C_\\alpha=C_\\beta(H)-C(O^-) }\n\\]\n\nwith analogous resonance involving the other imide carbonyl. More generally,\n\n\\[\n\\ce{P-H + Et3N <=> P^- + Et3NH+}\n\\]\n\nAlthough the equilibrium concentration of \\(P^-\\) may be modest, the anion is rapidly trapped by the oxidant. Consumption of \\(P^-\\) shifts the deprotonation equilibrium to the right by Le Châtelier’s principle.\n\nThus mildness follows from three coupled effects:\n\n1. **High kinetic/thermodynamic acidity** of the α-imide C–H bonds.\n2. **Resonance stabilization** of the conjugate base.\n3. **Irreversible or strongly favorable oxidation/trapping** of that conjugate base.\n\nTEA and Hünig’s base, whose conjugate acids have \\(pK_a\\) values of roughly 10–11 in water, were reported to be effective. A much stronger base is unnecessary and could promote chain cleavage, nucleophilic addition, or imide-ring side reactions.\n\n---\n\n## 3. General base-assisted two-electron mechanism\n\nA useful formal mechanism for an outer-sphere oxidant such as TCNQ is an E–C–E–C or C–E–C–E sequence: proton transfer and electron transfer occur in coupled steps.\n\n### Step 1: First deprotonation\n\n\\[\n\\ce{P-H2 + Et3N <=> P-H^- + Et3NH+}\n\\]\n\nThe resulting monoanion is an imide-stabilized enolate.\n\n### Step 2: First electron transfer\n\n\\[\n\\ce{P-H^- + Ox -> P-H^. + Ox^{.-}}\n\\]\n\nFor TCNQ,\n\n\\[\n\\ce{TCNQ + e^- -> TCNQ^{.-}}\n\\]\n\nThe polymer intermediate is now an α-carbon-centered radical or a resonance-delocalized ketyl/enoxy radical.\n\n### Step 3: Removal of the second proton\n\nThe remaining proton on the adjacent carbon is more readily removed because formation of the maleimide π bond is now favorable:\n\n\\[\n\\ce{P-H^. + Et3N -> P^{.-} + Et3NH+}\n\\]\n\n### Step 4: Second electron transfer\n\n\\[\n\\ce{P^{.-} + Ox -> mPA + Ox^{.-}}\n\\]\n\nor, if one acceptor can undergo a net two-electron reduction,\n\n\\[\n\\ce{P-H2 + 2Et3N + Ox\n-> mPA + 2Et3NH+ + Ox^{2-}}\n\\]\n\nExact oxidant protonation and ion-pairing depend on solvent and stoichiometry, so the safest net description is\n\n\\[\n\\boxed{\\ce{P-H2 + Ox ->[base] mPA + OxH2/reduced\\ Ox}}\n\\]\n\nThe important mechanistic point is that the base is enabling deprotonation, while the oxidant removes the electrons and prevents simple reprotonation.\n\n---\n\n## 4. TCNQ as the oxidant\n\nTCNQ, 7,7,8,8-tetracyanoquinodimethane, is a strong electron acceptor:\n\n\\[\n\\ce{TCNQ + e^- -> TCNQ^{.-}}\n\\]\n\nThe radical anion is strongly stabilized by delocalization over the quinodimethane core and four cyano groups. This makes electron transfer from the imide enolate favorable.\n\nA mechanistic sequence is therefore:\n\n\\[\n\\ce{dihydromaleimide ->[Et3N] enolate}\n\\]\n\n\\[\n\\ce{enolate + TCNQ -> alpha\\ radical + TCNQ^{.-}}\n\\]\n\nfollowed by a second deprotonation/electron-transfer event to form the maleimide alkene.\n\nThe redox process may be stepwise rather than a concerted removal of “H\\(_2\\).” Radical intermediates need not accumulate because subsequent deprotonation and oxidation are rapid and formation of the conjugated product is strongly favored.\n\n---\n\n## 5. Iodine can operate by an enolate-halogenation/elimination pathway\n\nWith \\(\\ce{I2}\\), an additional, chemically intuitive pathway is available.\n\n### Step 1: Enolate formation\n\n\\[\n\\ce{P-H2 + Et3N <=> P-H^- + Et3NH+}\n\\]\n\n### Step 2: Electrophilic iodination\n\nThe carbon-centered resonance form of the enolate attacks iodine:\n\n\\[\n\\ce{P-H^- + I2 -> P(H)-I + I^-}\n\\]\n\nThis installs an α-iodo substituent.\n\n### Step 3: Base-induced elimination\n\nTEA removes the adjacent proton, and iodide leaves:\n\n\\[\n\\ce{P(H)-I + Et3N -> mPA + Et3NH+ + I^-}\n\\]\n\nCombining the steps gives the approximate net equation\n\n\\[\n\\boxed{\\ce{P-H2 + I2 + 2Et3N\n-> mPA + 2Et3NH+ I^-}}\n\\]\n\nThis is formally dehydrogenation because the two polymer hydrogens end up as ammonium protons and iodine is reduced to iodide.\n\nIodine can also form charge-transfer complexes with trialkylamines, such as \\(\\ce{Et3N\\cdot I2}\\) or related polyiodide species. These complexes can modify both the electrophilicity and redox potential of iodine. Consequently, the actual system may contain contributions from:\n\n- enolate iodination followed by E2/E1cb elimination;\n- single-electron oxidation by an iodine–amine complex;\n- radical-ion-pair chemistry.\n\nThe α-iodination/elimination sequence is the clearest closed-shell representation, while the redox description correctly captures the overall electron balance.\n\n---\n\n## 6. Why oxidation occurs under unusually mild conditions\n\nOrdinary alkane-to-alkene dehydrogenation is difficult:\n\n\\[\n\\ce{RCH2-CH2R -> RCH=CHR + H2}\n\\]\n\nbecause strong, unactivated C–H bonds must be broken. This system is fundamentally different.\n\n### Factors lowering the barrier\n\n1. **Both hydrogens are α to an imide carbonyl system.**\n2. **The conjugate base is resonance stabilized.**\n3. **The first oxidation further acidifies the neighboring C–H bond.**\n4. **The product alkene is strongly stabilized as a maleimide.**\n5. **The product extends conjugation through the entire polymer.**\n6. **TCNQ radical anion or iodide is a stable reduced product.**\n7. **Acid is trapped as \\(\\ce{Et3NH+}\\), suppressing the reverse reaction.**\n\nThe overall free energy can be decomposed schematically as\n\n\\[\n\\Delta G_{\\mathrm{overall}}\n=\n\\Delta G_{\\mathrm{deprotonation}}\n+\n\\Delta G_{\\mathrm{electron\\ transfer}}\n+\n\\Delta G_{\\mathrm{conjugation}}\n+\n\\Delta G_{\\mathrm{ion\\ pairing/trapping}}\n\\]\n\nEven if isolated deprotonation by TEA is only marginally favorable, the other terms make the coupled process favorable.\n\n---\n\n## 7. Why TEA alone is not the true oxidant\n\nTEA cannot account for the required electron balance. It can accept protons but cannot, by itself, efficiently accept two electrons while remaining a stable product.\n\nThus\n\n\\[\n\\ce{P-H2 + 2Et3N -> mPA + 2Et3NH+}\n\\]\n\nis incomplete because charge is not balanced. The oxidant is required to accept the electrons:\n\n\\[\n\\ce{Ox + 2e^- -> Ox^{2-}}\n\\]\n\nor through two sequential one-electron events.\n\nConversely, oxidant without base may react slowly because the neutral dihydromaleimide is a substantially poorer electron donor than its enolate. The synergy is therefore:\n\n\\[\n\\boxed{\\text{base generates the oxidizable species; oxidant traps it}}\n\\]\n\n---\n\n## 8. Propagation along a polymer chain\n\nThe reaction is repeated independently at nominally every dihydromaleimide site:\n\n\\[\n\\ce{[-V-DH2-]_{n}\n->[-2nH,\\ Ox/base]\n[-V-M-]_{n}}\n\\]\n\nwhere\n\n- \\(V\\) = pre-existing vinylene,\n- \\(DH_2\\) = dihydromaleimide,\n- \\(M\\) = maleimide alkene.\n\nPartial conversion would produce conjugated segments separated by residual \\(sp^3\\) defects:\n\n\\[\n\\ce{V-M-V-M-V-DH2-V-M}\n\\]\n\nSuch defects would limit conjugation length and act as carrier traps. High conversion is therefore essential for good conductivity.\n\n---\n\n# c) Structure–property relationships\n\n## 1. Maleimide strongly lowers the LUMO\n\nA maleimide contains an alkene conjugated to two carbonyl groups:\n\n\\[\n\\ce{O=C-C=C-C=O}\n\\]\n\nwithin an imide ring. Both carbonyl groups withdraw electron density through inductive and resonance effects. The alkene \\(\\pi^\\ast\\) orbital mixes with carbonyl \\(\\pi^\\ast\\) orbitals, stabilizing the acceptor orbital.\n\nEmbedding these units repeatedly into the backbone gives a low-lying delocalized conduction-band/LUMO manifold. The reported LUMO is approximately\n\n\\[\n\\boxed{E_{\\mathrm{LUMO}}\\approx -4.35\\ \\mathrm{eV}}\n\\]\n\nrelative to vacuum.\n\nWhen inferred from a reduction onset measured against ferrocene, the commonly used estimate has the form\n\n\\[\nE_{\\mathrm{LUMO}}\n\\approx\n-\\left(E_{\\mathrm{red,onset}}^{\\mathrm{vs\\,Fc/Fc^+}}+4.8\\right)\\mathrm{eV}\n\\]\n\nwith the numerical vacuum reference varying somewhat by convention.\n\n---\n\n## 2. Why a low LUMO promotes n-type behavior\n\nn-Doping is electron transfer from a donor dopant \\(D\\) to the polymer:\n\n\\[\n\\ce{D + mPA -> D^{.+} + mPA^{.-}}\n\\]\n\nor, for hydride-transfer dopants, through an initial hydride/proton-transfer sequence followed by electron transfer.\n\nThe thermodynamic driving force increases as the polymer electron affinity becomes larger. Qualitatively,\n\n\\[\n\\Delta G_{\\mathrm{ET}}\n\\sim\nIP(D)-EA(\\mathrm{mPA})-\\text{stabilization terms}\n\\]\n\nA more negative LUMO corresponds to a larger electron affinity and therefore easier reduction.\n\nThe injected electron forms a polaron:\n\n\\[\n\\ce{mPA + e^- -> mPA^{.-}}\n\\]\n\nAt higher doping, polarons or bipolarons produce electronic states within the gap and can merge into a partially filled transport band.\n\n---\n\n## 3. Ambient stability\n\nMany n-type polymers have LUMOs that are too shallow. Their reduced states transfer electrons readily to oxygen or water:\n\n\\[\n\\ce{Polymer^{.-} + O2 -> Polymer + O2^{.-}}\n\\]\n\nA LUMO around \\(-4.35\\) eV makes reduction of the neutral polymer favorable while making the added electron more tightly bound. This suppresses, though does not absolutely eliminate, dedoping by atmospheric oxygen and moisture.\n\nTherefore the maleimide unit serves two functions:\n\n- it enables n-doping by raising electron affinity;\n- it improves persistence of the n-doped state under ambient conditions.\n\n---\n\n## 4. Planarity is as important as electron affinity\n\nConductivity is\n\n\\[\n\\boxed{\\sigma=nq\\mu}\n\\]\n\nwhere\n\n- \\(n\\) is mobile-carrier concentration,\n- \\(q\\) is carrier charge,\n- \\(\\mu\\) is mobility.\n\nA low LUMO can increase \\(n\\) by enabling efficient doping, but high conductivity also requires a large \\(\\mu\\).\n\n### Why mPA can remain planar\n\nThe electron-withdrawing groups are not bulky pendent substituents attached to a polyacetylene backbone. Instead, the carbonyl groups are incorporated into a compact cyclic maleimide unit. This gives:\n\n- \\(sp^2\\)-hybridized maleimide carbons;\n- a locally planar five-membered imide ring;\n- direct conjugation between maleimide and vinylene units;\n- little steric crowding at the backbone;\n- fewer low-energy torsional degrees of freedom than in aryl-rich polymers.\n\nThe N-alkyl group projects mainly away from the conjugated plane. It supplies solubility without placing a bulky substituent directly between adjacent π units.\n\n---\n\n## 5. Consequences of planarity\n\n### Intrachain delocalization\n\nFor neighboring \\(p\\) orbitals, electronic coupling approximately follows\n\n\\[\nt(\\theta)\\propto \\cos\\theta\n\\]\n\nwhere \\(\\theta\\) is the torsion between adjacent conjugated units. At \\(\\theta\\approx0^\\circ\\),\n\n\\[\n\\cos\\theta\\approx1,\n\\]\n\nso orbital overlap is maximized. Twisting toward \\(90^\\circ\\) nearly eliminates coupling.\n\nA planar backbone therefore gives:\n\n- longer effective conjugation length;\n- lower reorganization energy;\n- broader electronic bands;\n- less localization of added electrons;\n- better polaron transport.\n\n### Interchain transport\n\nPlanar chains can pack with useful π–π contacts. Interchain transfer is critical because macroscopic current rarely travels along one uninterrupted chain.\n\nThe mobility can be described qualitatively as increasing with intermolecular electronic coupling \\(V\\). In a hopping picture,\n\n\\[\nk_{\\mathrm{ET}}\n\\propto\n|V|^2\n\\exp\\left[\n-\\frac{(\\Delta G^\\circ+\\lambda)^2}\n{4\\lambda k_BT}\n\\right]\n\\]\n\nwhere \\(\\lambda\\) is reorganization energy. Planarity generally increases \\(V\\) and lowers structural contributions to \\(\\lambda\\).\n\n---\n\n## 6. Balance between solubility and packing\n\nThe N-alkyl substituent is necessary for monomer and precursor solubility, but it must be chosen carefully:\n\n- a longer or branched alkyl group can improve processing;\n- excessive steric bulk can increase interchain distance;\n- bulky chains can reduce crystallinity and π overlap;\n- very short groups may produce an insoluble precursor or final polymer.\n\nThus the N-substituent offers a modular handle to tune:\n\n\\[\n\\text{solubility} \\leftrightarrow \\text{packing} \\leftrightarrow \\text{mobility}\n\\]\n\nwithout substantially altering the electron-deficient maleimide core.\n\n---\n\n## 7. Conductivity result\n\nThe reported n-doped conductivity is\n\n\\[\n\\boxed{\\sigma \\approx 22\\ \\mathrm{S\\,cm^{-1}}}\n\\]\n\nThis value is consistent with the simultaneous optimization of both terms in\n\n\\[\n\\sigma=nq\\mu:\n\\]\n\n- low LUMO and strong electron affinity give a high achievable electron concentration \\(n\\);\n- planar, continuous conjugation supports a useful mobility \\(\\mu\\).\n\nThe oxidation reagent used to generate mPA should not be confused automatically with the later n-dopant. TCNQ and iodine are electron acceptors and serve as oxidants during dehydrogenation; n-doping of mPA requires net electron donation to the completed polymer.\n\n---\n\n# d) Overall significance\n\n## 1. It solves a central design conflict in n-type polymers\n\nThe usual strategy for lowering a polymer LUMO is to attach strongly electron-withdrawing groups. However, such substituents often create steric repulsion and twist the backbone:\n\n\\[\n\\text{strong electron withdrawal}\n\\quad\\text{but}\\quad\n\\text{poor planarity and mobility}\n\\]\n\nmPA avoids that trade-off by incorporating the acceptor directly into a compact, planar ring:\n\n\\[\n\\boxed{\\text{low LUMO}+\\text{planarity}+\\text{continuous conjugation}}\n\\]\n\n---\n\n## 2. It transfers the strengths of ROMP to conjugated polymers\n\nROMP offers:\n\n- predictable sequence;\n- molecular-weight control;\n- relatively low dispersity;\n- possible end-group control;\n- rapid polymerization;\n- access to block or more elaborate precursor architectures.\n\nThese advantages are normally harder to obtain by direct synthesis of rigid conjugated polymers.\n\nThe critical conceptual innovation is that ROMP need not directly generate the complete conjugated system. It can create a precisely organized, processable “latent” backbone that is subsequently aromatized or dehydrogenated.\n\n---\n\n## 3. The post-polymerization oxidation is unusually efficient\n\nConversion of a saturated polymer segment to an alkene often requires harsh oxidants, high temperatures, or halogenation/elimination sequences. Here, the imide carbonyl groups preactivate the necessary C–H bonds, allowing TEA plus a mild electron acceptor to perform the conversion.\n\nThe reaction is therefore an example of **substrate-enabled mild oxidation**:\n\n\\[\n\\text{acidic C–H}\n\\rightarrow\n\\text{enolate}\n\\rightarrow\n\\text{electron transfer/trapping}\n\\rightarrow\n\\text{conjugated alkene}\n\\]\n\nThis may be generalizable to other precursor polymers containing activated methylene or methine sites.\n\n---\n\n## 4. It addresses the historical asymmetry of polyacetylene\n\nConventional polyacetylene can become extraordinarily conductive when p-doped, but its n-doped form is much less effective and less stable. mPA changes the intrinsic electronic character of the backbone rather than relying solely on the dopant.\n\nReplacing part of the hydrocarbon polyacetylene sequence with maleimide units:\n\n- increases electron affinity;\n- stabilizes anions/polarons;\n- lowers the LUMO;\n- maintains a planar carbon-rich transport pathway;\n- improves ambient viability of n-type conduction.\n\n---\n\n## 5. Broader opportunities\n\nThe platform permits systematic modification at several levels:\n\n- N-alkyl groups for solubility, packing, or surface energy;\n- chain length through monomer/catalyst ratio;\n- block copolymers through living ROMP;\n- film patterning by precursor deposition followed by oxidation;\n- variation of fused electron-withdrawing rings;\n- tuning oxidation extent to control conjugation length;\n- selection of n-dopants to optimize carrier density and stability.\n\nIt could also support precursor-based fabrication: deposit or pattern soluble \\(P\\), then convert it in place to the less soluble, conjugated mPA.\n\n---\n\n# Final mechanistic and materials summary\n\nThe complete strategy is:\n\n\\[\n\\boxed{\nnM\n\\xrightarrow[\\text{strain release}]{\\text{Mo-Schrock ROMP}}\nP\n\\xrightarrow[\\text{TCNQ or }I_2]{\\text{TEA},\\,-2H/\\text{repeat}}\nmPA\n}\n\\]\n\nThe Mo alkylidene converts the strained fused cyclobutene into a sequence-controlled, soluble precursor with controlled molecular weight. TEA then accesses small equilibrium concentrations of an imide-stabilized enolate. TCNQ removes electrons by sequential electron transfer, while iodine can trap the enolate by iodination followed by base-induced elimination, with radical/charge-transfer pathways also possible. Removal of two hydrogen atoms from every dihydromaleimide installs maleimide double bonds and completes the conjugated backbone.\n\nThe final material combines:\n\n\\[\nE_{\\mathrm{LUMO}}\\approx-4.35\\ \\mathrm{eV},\n\\qquad\n\\sigma_{\\mathrm{n-doped}}\\approx22\\ \\mathrm{S\\,cm^{-1}},\n\\]\n\nwith a planar alternating vinylene–maleimide skeleton. Its significance lies not merely in producing one conductive polymer, but in demonstrating a general solution to a major n-type materials problem: **electron deficiency can be built directly into a planar polyacetylene-like backbone without sacrificing synthetic control or precursor processability**.\n\n**Primary reference:** H. M. Bergman and T. M. Swager, “Maleimide Polyacetylene: A Highly Conductive n-Type Polymer,” *J. Am. Chem. Soc.* **2025**, 147, 12392–12396, DOI: [10.1021/jacs.5c01955](https://doi.org/10.1021/jacs.5c01955).",
+      "ground_truth": "Points: 1.0, Item: Conductivity: Role of Planarity: \n\nExplains the importance of backbone planarity for high conductivity by explicitly linking it to efficient \\\\(\\\\pi\\\\)-orbital overlap enabling both effective intrachain charge delocalization AND favorable interchain charge transport (e.g., via \\\\(\\\\pi\\\\)-stacking).\nPoints: 1.0, Item: Electronic Structure: Consequence of Low LUMO: \n\nExplicitly links the low LUMO energy level to both facilitating facile n-doping (reduction) (0.5 points) AND enhancing the electrochemical stability of the resulting negatively charged (anionic/polaronic) states on the polymer backbone (0.5 points).\nPoints: 1.0, Item: Electronic Structure: LUMO Lowering Mechanism: \n\nAttributes the lowering of the LUMO energy level in mPA primarily to the strong electron-withdrawing nature of the conjugated maleimide carbonyl groups (0.5 points), referencing both their inductive (-I) and resonance (-M) effects (0.5 points)\nPoints: 1.0, Item: Mechanism: CT Complex Postulation: \n\nExplicitly proposes the formation of a Charge-Transfer (CT) complex between TEA and the oxidant AND identifies this complex formation as the key element that allows the weakly basic TEA to effectively initiate the transformation despite the high pKa of the `\\( \\alpha \\)`-protons.\nPoints: 1.0, Item: Mechanism: Initial Activation Step: \n\nDescribes the initial step involving the CT complex interacting with polymer P to achieve activation of the C-H bond or transient/partial proton abstraction, emphasizing that full stoichiometric deprotonation by TEA alone is unlikely and unnecessary in this proposed synergistic mechanism.\nPoints: 1.0, Item: Mechanism: Redox Transformation & Oxidant Function:\n\nAccurately identifies the P \\\\(\\\\rightarrow\\\\) mPA conversion as a net two-electron, two-proton oxidation (dehydrogenation) per dihydro-maleimide repeat unit, involving the conversion of sp3 hybridized carbons alpha to the carbonyls to sp2 carbons to form the intramolecular C=C double bond within the maleimide ring. \n\nExplicitly states that the thermodynamic driving force for this transformation is the formation of the highly stable, extended \\\\(\\\\pi\\\\)-conjugated system along the polymer backbone. \n\nCorrectly identifies the role of the oxidant (TCNQ or I₂) as the stoichiometric terminal electron acceptor, specifying that it undergoes a two-electron reduction (per equivalent of double bond formed) to its corresponding reduced form (e.g., TCNQ²⁻ or 2I⁻), thereby enabling the overall redox transformation.\nPoints: 1.0, Item: Molecular Structure: Planarity Analysis:\n\nCorrectly argues for the high degree of backbone planarity in mPA by referencing the inherent planarity of both the vinylene units and the maleimide rings, AND notes the absence of significant steric hindrance directly on the conjugated backbone that would force twisting.\nPoints: 1.0, Item: Rationale for Catalyst Choice: \n\nCorrectly identifies the need for a high-activity ROMP catalyst for the strained cyclobutene monomer AND explicitly states that Mo-based Schrock catalysts possess significantly higher reactivity for such monomers compared to Ru-based Grubbs catalysts.\nPoints: 1.0, Item: Rationale for Precursor Strategy: \n\nProvides a comprehensive, chemically detailed rationale citing all three major advantages: \n\n(i) Quantifies the processability advantage by explicitly linking the solubility of precursor P (due to its sp3 carbons disrupting conjugation/packing and the N-alkyl groups) to its suitability for solution-based processing techniques (e.g., film casting), contrasting this with the expected rigidity, strong interchain interactions, and poor solubility of the fully conjugated mPA target which would hinder direct processing (1/3 points)\n\n(ii) Explains that living/controlled ROMP provides precise control over `\\( M_n \\)`  and low Đ, which is critical for optimizing charge transport in semiconductors (by ensuring chain uniformity and minimizing defects/end-groups) and device reproducibility, explicitly contrasting this with the typical lack of such control in Ziegler-Natta or other direct polyacetylene polymerizations (1/3 points)\n\n(iii) Highlights that the precursor route guarantees the regioregularity and specific alternating sequence defined by monomer M is perfectly preserved in mPA via selective backbone modification, avoiding potential side reactions or structural scrambling common in direct polymerization of functionalized acetylenes  (1/3 points)\nPoints: 1.0, Item: Significance: Overcoming Specific n-Type Polymer Limitations:\n\nArticulates the significance by explaining how the mPA system provides a synergistic solution to the often-competing demands (the \"trilemma\") in high-performance n-type polymer design. Must explicitly discuss how: \n\n(i) the maleimide structure provides extreme electron deficiency (very low LUMO) necessary for air-stable n-doping and potentially favorable device energetics, addressing stability issues common in prior low-LUMO polymers\n\n(ii) the alternating vinylene-maleimide backbone architecture inherently maintains high planarity, overcoming the steric twisting often introduced by electron-withdrawing substituents in other PA analogues, thus facilitating efficient charge transport\n\n(iii) the ROMP precursor synthetic strategy enables architectural control (`\\( M_n \\)`  ​, Đ) and processability, circumventing synthetic limitations faced by many rigid conjugated polymers.",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_hlJank36tKWgo5xYfQ5ALpaw",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"maleimide polyacetylene\" ROMP TCNQ triethylamine Schrock catalyst"
+                    }
+                  }
+                },
+                {
+                  "id": "call_xYCUql5PP8k7HJZS92dOxrsB",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "poly(maleimide) polyacetylene cyclobutene ROMP oxidation triethylamine iodine TCNQ"
+                    }
+                  }
+                },
+                {
+                  "id": "call_j4JFqZIdwNTt6YgDiWviKCRG",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"dihydromaleimide\" ROMP polymer oxidation conjugated polymer"
+                    }
+                  }
+                },
+                {
+                  "id": "call_ZYokFtyWOBBgntU3g3ihnhe4",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "maleimide-fused cyclobutene monomer Schrock catalyst ROMP"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 7759.43782995455,
+              "env_action_ms": 10713.415791047737,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "Context: The development of stable, high-conductivity n-type conjugated polymers is crucial for advancing organic electronics but lags behind p-type materials. Polyacetylene analogues are attractive targets, but incorporating electron-withdrawing groups to achieve low LUMO energies often disrupts backbone planarity essential for conductivity. Novel synthetic strategies are needed to create well-defined, planar, electron-deficient conjugated polymers.\nQuestion: Maleimide Polyacetylene (mPA), featuring an alternating vinylene (-CH=CH-) unit and N-alkylated maleimide unit backbone, is synthesized via a two-stage strategy:\n\n1. ROMP: A N-alkylated maleimide-fused cyclobutene monomer (M) is polymerized using a Mo-based Schrock catalyst to yields a soluble, non-conjugated precursor polymer (P) containing alternating vinylene and N-alkylated dihydro-maleimide units. \n2. Oxidation: The precursor P is converted to the fully conjugated mPA using triethylamine (TEA) and a mild oxidant (e.g., TCNQ or I₂).\n\n\nProvide a comprehensive chemical analysis of this system, addressing:\na) The strategic rationale for employing the two-stage precursor ROMP approach and the specific catalyst choice.\nb) The complete mechanistic basis for the conversion of the precursor polymer P to mPA under the notably mild TEA/oxidant conditions.\nc) The key structure-property relationships in mPA that determine its electronic characteristics (LUMO level, n-type behavior) and potential for electrical conductivity (backbone planarity).\nd) The overall significance of this approach for developing n-type conjugated polymers.\n\nThink step by step and solve the problem below. In your answer, you should include all intermediate derivations, formulas, important steps, and justifications for how you arrived at your answer. Be as detailed as possible in your response.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_hlJank36tKWgo5xYfQ5ALpaw",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"maleimide polyacetylene\\\" ROMP TCNQ triethylamine Schrock catalyst\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Maleimide Polyacetylene: A Highly Conductive n‑Type Polymer\", \"link\": \"https://pubs.acs.org/doi/abs/10.1021/jacs.5c01955\", \"snippet\": \"by HM Bergman · 2025 · Cited by 12 — Maleimide polyacetylene represents a new strongly electron deficient and highly conductive n-type polymer scaffold. It is accessed ...\", \"position\": 1}, {\"title\": \"Seed2.0 Model Card: Towards Intelligence Frontier for Real-World ...\", \"link\": \"https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/seed2/Seed2.0%20Model%20Card(2).pdf\", \"snippet\": \"Maleimide Polyacetylene Analysis. To further evaluate Seed2.0's capabilities, we examine its performance on a more challenging task: analyzing a high ...\", \"position\": 2}], \"peopleAlsoAsk\": [{\"question\": \"What is polyacetylene used for?\"}, {\"question\": \"What are polyacetylenes?\"}, {\"question\": \"What is the solubility of polyacetylene?\"}, {\"question\": \"What are the types of conducting polymers?\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_xYCUql5PP8k7HJZS92dOxrsB",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"poly(maleimide) polyacetylene cyclobutene ROMP oxidation triethylamine iodine TCNQ\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Maleimide Polyacetylene: A Highly Conductive n‑Type Polymer\", \"link\": \"https://pubs.acs.org/doi/abs/10.1021/jacs.5c01955\", \"snippet\": \"by HM Bergman · 2025 · Cited by 12 — We approached the synthesis of mPA via ROMP of a cyclobutene monomer ... Evidence for the Existence of a 2:1 Triethylamine-Iodine Complex.\", \"position\": 1}, {\"title\": \"Maleimide Polyacetylene: A Highly Conductive n-Type ...\", \"link\": \"https://www.researchgate.net/publication/390602818_Maleimide_Polyacetylene_A_Highly_Conductive_n-Type_Polymer\", \"snippet\": \"we employ a ring‐opening metathesis polymerization (ROMP) protocol ・ the triethylamine-iodine system ・ the measured heat of reaction of the amine and iodine ...\", \"position\": 2}, {\"title\": \"Cyclic Polyacetylene - PMC - NIH\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8614158/\", \"snippet\": \"by Z Miao · 2021 · Cited by 93 — Cyclic polyacetylene (c-PA) is synthesized for the first time. the c-PA contains >99% trans-double bonds, sized at −94 °C. iodine-doped polyacetylene.\", \"position\": 3}, {\"title\": \"Ring-Opening Metathesis Polymerization (ROMP)\", \"link\": \"https://thesis.caltech.edu/11084/1/Maughon_BR_1998.pdf\", \"snippet\": \"Synthetic methodology was developed for the synthesis of a wide variety of 3-functionalized cyclobutenes containing ether, ester, alcohol, amine, amide, ROMP ...\", \"position\": 4}, {\"title\": \"Soluble polyacetylenes by the ring-opening methathesis ...\", \"link\": \"https://ui.adsabs.harvard.edu/abs/1991PhDT.......193G/abstract\", \"snippet\": \"by EJ Ginsburg · 1991 — The resulting high molecular weight polyacetylenes have a substituent located at every eighth carbon atom, on the average. This substitution pattern allows ...\", \"position\": 5}, {\"title\": \"Jianbo Wang's Group Developed a New Method for End- ...\", \"link\": \"https://www.chem.pku.edu.cn/en/News/f5a92132448e4061ab07ff009b7512c6.htm\", \"snippet\": \"As an important polymerization method, ring opening metathesis polymerization(ROMP) has been widely used in scientific research and industrial ...\", \"date\": \"Jul 2, 2024\", \"position\": 6}, {\"title\": \"Controlled Ring-Opening Metathesis of 8-Membered Cyclic ...\", \"link\": \"https://acs.digitellinc.com/p/s/controlled-ring-opening-metathesis-of-8-membered-cyclic-olefins-through-the-addition-of-excess-ligand-127192\", \"snippet\": \"Here, we present a strategy for reducing the propensity for side reactions by performing ROMP of cis,cis-1,5-cyclooctadiene, trans-cyclooctene, and 1-butyl- ...\", \"position\": 7}, {\"title\": \"Main group functionalized polymers through ring-opening ...\", \"link\": \"https://par.nsf.gov/servlets/purl/10319898\", \"snippet\": \"by J McQuade · 2022 · Cited by 38 — In this review, we highlight recent developments in ring-opening metathesis polymerization (ROMP) as a versatile and advantageous method for the generation of ...\", \"position\": 8}, {\"title\": \"synthesis and modification of an epoxide-containing polymer\", \"link\": \"https://shsu-ir.tdl.org/server/api/core/bitstreams/8fa993fd-b031-462f-9aa8-5c6f9ea3f49a/content\", \"snippet\": \"by JV Liyanage · 2023 — Liyanage, Janangi V., Synthesis and modification of an Epoxide-containing polymer prepared using Ring Opening Metathesis Polymerization (ROMP), ...\", \"position\": 9}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_j4JFqZIdwNTt6YgDiWviKCRG",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"dihydromaleimide\\\" ROMP polymer oxidation conjugated polymer\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_ZYokFtyWOBBgntU3g3ihnhe4",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"maleimide-fused cyclobutene monomer Schrock catalyst ROMP\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Strain-Driven Ring-Opening Metathesis Polymerization\", \"link\": \"https://pubs.acs.org/chreay/article/126/7/4318/5149714/Strain-Driven-Ring-Opening-Metathesis\", \"snippet\": \"A negative ΔHp is necessary for ROMP in cases where cyclic monomers also have negative TΔSp values. If the magnitude of this strain energy is ...\", \"date\": \"Mar 26, 2026\", \"position\": 1}, {\"title\": \"Ring-Opening Metathesis Polymerization - ScienceDirect.com\", \"link\": \"https://www.sciencedirect.com/topics/engineering/ring-opening-metathesis-polymerization\", \"snippet\": \"The route involves synthesizing a substituted cyclobutene monomer that undergoes ROMP to give a soluble precursor that can be converted to polyacetylene in situ\", \"position\": 2}, {\"title\": \"Hydrazine-Catalysed Ring–Opening Metathesis Polymerization Of ... - PMC\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11934103/\", \"snippet\": \"Here we describe a highly efficient metal-free ROMP of cyclobutenes using hydrazine catalysis. hydrazine-catalysis can be highly effective for the well- ...\", \"position\": 3}, {\"title\": \"ROMP: Ring-opening Metathesis Polymerization | Grubbs Catalyst\", \"link\": \"https://www.youtube.com/watch?v=IX73S_gHPhE\", \"snippet\": \"In 2005, Yves Chauvin, Robert H. Grubbs, and Richard R. Schrock shared the Nobel Prize in chemistry for their work regarding the development ...\", \"date\": \"Jan 7, 2026\", \"position\": 4}, {\"title\": \"Metal-Free ROMP - Boydston Research Group\", \"link\": \"https://boydston.chem.wisc.edu/category/publications/metal-free-romp/\", \"snippet\": \"Photoredox-mediated metal-free ring-opening metathesis polymerization (MF-ROMP) is a convenient metal-free method to produce a variety of ROMP polymers.\", \"position\": 5}, {\"title\": \"Chemically recyclable oxygen-protective polymers ...\", \"link\": \"https://www.cell.com/chem/fulltext/S2451-9294(23)00270-X\", \"snippet\": \"In this study, we report a new class of chemically recyclable polymers using elaborately designed cyclohexene monomers to control the ...\", \"date\": \"Jun 21, 2023\", \"position\": 6}, {\"title\": \"Controlled Ring-Opening Metathesis of 8-Membered Cyclic Olefins ...\", \"link\": \"https://acs.digitellinc.com/p/s/controlled-ring-opening-metathesis-of-8-membered-cyclic-olefins-through-the-addition-of-excess-ligand-127192\", \"snippet\": \"ROMP is governed in part by the ring-strain of the monomer: highly strained cyclic species such as norbornene or cyclobutene have a favorable forward ROMP ...\", \"position\": 7}, {\"title\": \"Selective ring-opening metathesis polymerization (ROMP) of ...\", \"link\": \"https://www.beilstein-journals.org/bjoc/articles/15/4\", \"snippet\": \"At 0 °C in THF in the presence of Grubbs first generation catalyst, cyclobutene derivatives undergo ROMP readily, whereas norbornene derivatives ...\", \"date\": \"Jan 3, 2019\", \"position\": 8}, {\"title\": \"Ring-Opening Metathesis Polymerization (ROMP)\", \"link\": \"https://www.ilpi.com/organomet/romp.html\", \"snippet\": \"The reaction uses strained cyclic olefins to produce stereoregular and monodisperse polymers and co-polymers. Mechanism. The mechanism of the ROMP reaction ...\", \"position\": 9}, {\"title\": \"Ring-opening metathesis polymerization (ROMP) of ...\", \"link\": \"https://authors.library.caltech.edu/records/n9xn8-m2576\", \"snippet\": \"Highly active late transition metal catalysts should also open the way to the metathesis of functionalized acyclic olefins. Previous studies in our group have ...\", \"position\": 10}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:11:05.868880+08:00",
+            "finished_at": "2026-08-17 15:16:14.223857+08:00"
+          },
+          {
+            "step_id": 2,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_7PsklCsngn9QS4pqk3YZHwo3",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://pubs.acs.org/doi/abs/10.1021/jacs.5c01955",
+                      "goal": "Extract all available article details, especially synthesis, catalyst identity, oxidation mechanism, computational/experimental electronic properties, conductivity, structures and numerical values."
+                    }
+                  }
+                },
+                {
+                  "id": "call_cAJsOoGIFxuVjAYCfVN8fT4i",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "JACS 5c01955 PDF supporting information mPA Bergman"
+                    }
+                  }
+                },
+                {
+                  "id": "call_aMhRTHd6TRWZq5yaBZuaD5zS",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "DOI 10.1021/jacs.5c01955 LUMO conductivity maleimide polyacetylene"
+                    }
+                  }
+                },
+                {
+                  "id": "call_f0IrlfVCcL9Mq1CpBcEpyZ7Z",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "Henry M Bergman Maleimide Polyacetylene highly conductive n-type polymer PDF"
+                    }
+                  }
+                },
+                {
+                  "id": "call_IGXAyVWkECVzVsENaS2Z7JpQ",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "site:chemrxiv.org \"Maleimide Polyacetylene\""
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 9645.037757989485,
+              "env_action_ms": 40618.69331309572,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_7PsklCsngn9QS4pqk3YZHwo3",
+                "name": "visit",
+                "content": "The useful information in https://pubs.acs.org/doi/abs/10.1021/jacs.5c01955 for user goal Extract all available article details, especially synthesis, catalyst identity, oxidation mechanism, computational/experimental electronic properties, conductivity, structures and numerical values. as follows: \n\nEvidence in page: \n{'article_details': {'title': 'Maleimide Polyacetylene: A Highly Conductive n‑Type Polymer', 'article_type': 'Communication', 'authors': ['Harrison M. Bergman', 'Timothy M. Swager'], 'corresponding_author': 'Timothy M. Swager', 'journal': 'Journal of the American Chemical Society', 'year': 2025, 'volume': 147, 'issue': 15, 'pages': '12392–12396', 'publication_date_online': 'April 08, 2025', 'issue_date': 'April 16, 2025', 'doi': 'https://doi.org/10.1021/jacs.5c01955', 'access_status': 'Available to Purchase; pay-per-view price shown as $48.00', 'subjects': ['Polymers', 'Electrical Conductivity', 'Organic Polymers', 'Plastics', 'Conjugated Polymers']}, 'full_relevant_abstract': 'Despite significant interest in conjugated polymers for a wide range of applications in electronics, n-type materials have lagged in performance relative to their p-type counterparts. Polyacetylene is a promising scaffold for addressing this deficiency, as the most conductive conjugated polymer to date when p-doped. However, it displays orders of magnitude lower conductivity in the n-doped state and is not stable under ambient conditions. The systematic introduction of electron-withdrawing groups to the backbone could solve this issue, but few such examples exist. Herein, we address this gap by introducing maleimide polyacetylene (mPA) as a new n-type conjugated polymer. The alternating vinylene-maleimide sequence introduces strongly electron-withdrawing groups to the polyacetylene core while retaining backbone planarity, conferring both ambient stability (LUMO = −4.35 eV) and good conductivity (σ = 22 S/cm) in the n-doped state. The versatile synthetic approach uses ring opening metathesis polymerization to generate nonconjugated precursor polymers with low dispersity and controlled molecular weight. These are then converted to mPA by an unusual base-mediated oxidation that leverages the acidity of the maleimide α-protons.', 'structure_and_design': {'material': 'Maleimide polyacetylene', 'abbreviation': 'mPA', 'polymer_type': 'n-type conjugated polymer', 'reported_backbone_sequence': 'Alternating vinylene-maleimide sequence', 'design_feature': 'Strongly electron-withdrawing maleimide groups are introduced into the polyacetylene core while retaining backbone planarity.', 'claimed_effect': 'The combination is reported to confer ambient stability and good n-doped conductivity.', 'chemical_drawings_available_in_supplied_text': False}, 'synthesis_and_oxidation': {'first_step': 'Ring opening metathesis polymerization is used to generate nonconjugated precursor polymers.', 'precursor_characteristics': 'Low dispersity and controlled molecular weight.', 'conversion_step': 'The nonconjugated precursor polymers are converted to conjugated mPA by an unusual base-mediated oxidation.', 'oxidation_basis': 'The oxidation leverages the acidity of the maleimide α-protons.', 'catalyst_identity': 'Not specified in the supplied webpage content.', 'metathesis_catalyst_loading': 'Not specified.', 'monomer_identity_or_structure': 'Not given beyond its relationship to the resulting maleimide-containing precursor and mPA.', 'base_or_oxidant_identity': 'Not specified.', 'solvent_temperature_time_and_yield': 'Not specified.', 'detailed_mechanism': 'Not provided. Only the mechanistic rationale that the base-mediated oxidation leverages acidic maleimide α-protons is stated.'}, 'electronic_and_transport_properties': {'LUMO': {'value': -4.35, 'unit': 'eV', 'context': 'Presented as supporting ambient stability.'}, 'n_doped_conductivity': {'value': 22, 'unit': 'S/cm', 'symbol': 'σ', 'context': 'Conductivity of mPA in the n-doped state.'}, 'ambient_stability': 'Reported qualitatively; no lifetime, retention percentage, or test conditions are supplied.', 'backbone_planarity': 'Reported qualitatively; no numerical structural or torsional data are supplied.', 'doping_agent_and_doping_level': 'Not specified.', 'conductivity_method_and_sample_geometry': 'Not specified.', 'computational_method': 'Not specified.', 'experimental_method_for_LUMO': 'Not specified.', 'other_energy_levels_or_band_gap': 'Not specified.'}, 'supporting_information': {'availability_statement': 'The Supporting Information is available free of charge at https://pubs.acs.org/doi/10.1021/jacs.5c01955.', 'description': 'Experimental procedures and characterization data (PDF)', 'access_in_supplied_page': 'The embedded figshare area states, “Sorry we could not load your data” and “You do not currently have access to this content.” Consequently, its experimental and characterization details are not present in the supplied webpage text.'}, 'metrics_shown': {'total_views': 6325, 'pageviews': 4104, 'pdf_downloads': 2221, 'crossref_citations': 11, 'note': 'The metrics block says “Since 6/1/2026”; another embedded Supporting Information block separately displays 362 views, 0 shares, and 1100 downloads.'}}\n\nSummary: \nBergman and Swager report maleimide polyacetylene (mPA), an n-type conjugated polymer with an alternating vinylene–maleimide backbone. Electron-withdrawing maleimide units are incorporated while preserving backbone planarity, yielding a reported LUMO of −4.35 eV, qualitative ambient stability, and n-doped conductivity of 22 S/cm. Synthesis proceeds by ring-opening metathesis polymerization to low-dispersity, molecular-weight-controlled nonconjugated precursors, followed by an unusual base-mediated oxidation that exploits acidic maleimide α-protons to form conjugated mPA. The supplied page does not identify the metathesis catalyst, base or oxidant, reaction conditions, exact structures, molecular-weight/dispersity values, dopant, conductivity protocol, detailed oxidation mechanism, or computational and experimental methods used to determine the electronic properties; those details are presumably in the full article or its listed experimental-procedures and characterization PDF.\n\n"
+              },
+              {
+                "tool_call_id": "call_cAJsOoGIFxuVjAYCfVN8fT4i",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"JACS 5c01955 PDF supporting information mPA Bergman\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Maleimide Polyacetylene: A Highly Conductive n‑Type Polymer\", \"link\": \"https://pubs.acs.org/doi/abs/10.1021/jacs.5c01955\", \"snippet\": \"The Supporting Information is available free of charge at https://pubs.acs.org/doi/10.1021/jacs.5c01955. Experimental procedures and ...\", \"date\": \"Apr 8, 2025\", \"position\": 1}, {\"title\": \"Maleimide Polyacetylene: A Highly Conductive n-Type Polymer - PubMed\", \"link\": \"https://pubmed.ncbi.nlm.nih.gov/40196996/\", \"snippet\": \"Authors Harrison M Bergman 1 , .5c01955 Abstract. Polyacetylene is a promising scaffold the most conductive conjugated polymer to date when p-doped. maleimide ...\", \"position\": 2}, {\"title\": \"Maleimide Polyacetylene: A Highly Conductive n-Type Polymer\", \"link\": \"https://swagergroup.mit.edu/biblio/maleimide-polyacetylene-a-highly-conductive-n-type-polymer/\", \"snippet\": \"Bergman, Harrison M. Swager, Timothy M. Journal Journal of the American Chemical Society /jacs.5c01955\", \"position\": 3}, {\"title\": \"Maleimide Polyacetylene: A Highly Conductive n-Type Polymer\", \"link\": \"https://www.researchgate.net/publication/390602818_Maleimide_Polyacetylene_A_Highly_Conductive_n-Type_Polymer\", \"snippet\": \"Harrison M Bergman and others published Maleimide Polyacetylene: Journal of the American Chemical Society 147(15) DOI:10.1021/jacs.5c01955 Authors: Harrison M ...\", \"position\": 4}, {\"title\": \"Maleimide-Fused Polyacetylene\", \"link\": \"https://oamonitor.ireland.openaire.eu/national/search/publication?pid=10.1055%2Fa-2601-5613\", \"snippet\": \"Maleimide Polyacetylene: A Highly Conductive n-Type Polymer description … 21/jacs.5c01955 pmid: This indicator reflects the \\\"current\\\" impact/attention\", \"position\": 5}, {\"title\": \"[PDF] Symmetric Monomer Polymerization to Boost E\", \"link\": \"https://documentserver.uhasselt.be/bitstream/1942/48737/1/jacs.pdf\", \"snippet\": \"The Supporting Information is available free of charge at https://pubs.acs.org/doi/10.1021/jacs.5c19024.\", \"date\": \"Mar 13, 2026\", \"position\": 6}, {\"title\": \"Swager Group\", \"link\": \"https://x.com/SwagerGroup/status/1909733609130389745\", \"snippet\": \"Just a few hours ago in @J_A_C_S, our postdoc @Bergy_Dunitz introduces maleimide polyacetylene (mPA), a new n-type conjugated polymer with good ...\", \"date\": \"Apr 8, 2025\", \"position\": 7}, {\"title\": \"[PDF] How Polymer Acid Templates Impact the Properties of Conducting ...\", \"link\": \"https://pccm.princeton.edu/sites/g/files/toruqf2196/files/media/irg-2a_04-loo2017.pdf\", \"snippet\": \"Polymer acids are increasingly used as dopants/counterions to access and stabilize the electrically conducting states of conducting polymers.\", \"date\": \"Aug 30, 2017\", \"position\": 8}, {\"title\": \"Path to the Synthesis of Polyacetylene Films with Metallic Luster\", \"link\": \"https://riviste.fupress.net/index.php/subs/article/view/1426\", \"snippet\": \"This note sheds light on the true history of the synthesis of polyacetylene films. PDF. References. The Nobel Prize in Chemistry 2000, 2021, ...\", \"date\": \"Mar 7, 2022\", \"position\": 9}, {\"title\": \"[PDF] Highly Conducting π-Conjugated Molecular Junctions Covalently ...\", \"link\": \"http://fzu.cz/~vazquez/PDF/JACS_133_17160_2011.pdf\", \"snippet\": \"ABSTRACT: We measure electronic conductance through single conjugated molecules bonded to Au metal electrodes.\", \"date\": \"Sep 22, 2011\", \"position\": 10}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_aMhRTHd6TRWZq5yaBZuaD5zS",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"DOI 10.1021/jacs.5c01955 LUMO conductivity maleimide polyacetylene\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Maleimide Polyacetylene: A Highly Conductive n-Type Polymer - PubMed\", \"link\": \"https://pubmed.ncbi.nlm.nih.gov/40196996/\", \"snippet\": \"Maleimide Polyacetylene: A Highly Conductive n-Type Polymer. J Am Chem Soc. 2025 Apr 16;147(15):12392-12396. doi: 10.1021/jacs.5c01955. Epub 2025 Apr 8.\", \"position\": 1}, {\"title\": \"Maleimide Polyacetylene: A Highly Conductive n‑Type Polymer\", \"link\": \"https://pubs.acs.org/doi/abs/10.1021/jacs.5c01955\", \"snippet\": \"The alternating vinylene-maleimide sequence introduces strongly electron-withdrawing groups to the polyacetylene core while retaining backbone ...\", \"date\": \"Apr 8, 2025\", \"position\": 2}, {\"title\": \"Maleimide-Fused Polyacetylene\", \"link\": \"https://www.thieme-connect.com/products/ejournals/pdf/10.1055/a-2601-5613.pdf\", \"snippet\": \"Maleimide Polyacetylene: A Highly Conductive n‐Type Polymer. DOI: 10.1021/jacs.5c01955. A novel n-type conductive polymer is designed and ...\", \"date\": \"Jun 23, 2025\", \"position\": 3}, {\"title\": \"Maleimide Polyacetylene: A Highly Conductive n-Type Polymer\", \"link\": \"https://swagergroup.mit.edu/biblio/maleimide-polyacetylene-a-highly-conductive-n-type-polymer/\", \"snippet\": \"Maleimide Polyacetylene: A Highly Conductive n-Type Polymer ... Abstract. URL. https://doi.org/10.1021/jacs.5c01955. DOI. http://dx.doi.org/10.1021/jacs.5c01955.\", \"position\": 4}, {\"title\": \"Maleimide Polyacetylene: A Highly Conductive n-Type Polymer\", \"link\": \"https://www.researchgate.net/publication/390602818_Maleimide_Polyacetylene_A_Highly_Conductive_n-Type_Polymer\", \"snippet\": \"Maleimide Polyacetylene: A Highly Conductive n-Type Polymer. Journal of the American Chemical Society 147(15) DOI:10.1021/jacs.5c01955 … lower LUMO levels,\", \"position\": 5}, {\"title\": \"Maleimide-Fused Polyacetylene\", \"link\": \"https://oamonitor.ireland.openaire.eu/national/search/publication?pid=10.1055%2Fa-2601-5613\", \"snippet\": \"Maleimide Polyacetylene: A Highly Conductive n-Type Polymer description ・ doi: 10.1021/jacs.5c01955 pmid: 40196996 ・ s the \\\"current\\\" impact/attention\", \"position\": 6}, {\"title\": \"[PDF] Theoretical investigations on the geometric and electronic structures ...\", \"link\": \"https://www.expresspolymlett.com/letolt_EPL.php?file=EPL-0001145&mi=c\", \"snippet\": \"The LUMO- HOMO gap of the anionic PA molecule decreases with the increase of external EF. polyacetylene, electronic structure,\", \"position\": 7}, {\"title\": \"Maleimide Polyacetylene: A Highly Conductive n-Type Polymer - KiSTi\", \"link\": \"https://scienceon.kisti.re.kr/srch/selectPORSrchArticle.do?cn=NART134755328\", \"snippet\": \"Maleimide Polyacetylene: A Highly Conductive n-Type Polymer. Polyacetylene is a promising scaffold … 10.1021/jacs.5c01955\", \"position\": 8}, {\"title\": \"Maleimide-Substituted Polyacetylene: A New Highly Conductive n-Type ...\", \"link\": \"https://mrs.digitellinc.com/p/s/el160602-maleimide-substituted-polyacetylene-a-new-highly-conductive-n-type-polymer-42788\", \"snippet\": \"06.02: Maleimide-Substituted Polyacetylene: A New Highly Conductive n-Type Polymer ... conductive polymer with a low LUMO of -4.2 eV. The maleimide unit is also a ...\", \"position\": 9}, {\"title\": \"[PDF] Solvent-Induced Morphology Control of Polymer Assemblies with ... - Pure\", \"link\": \"https://pure.tue.nl/ws/files/365654973/luo-et-al-2025-solvent-induced-morphology-control-of-polymer-assemblies-with-improved-photothermal-features.pdf\", \"snippet\": \"The Supporting Information is available free of charge at https://pubs.acs.org/doi/10.1021/jacs.5c08355. Detailed experimental conditions and ...\", \"position\": 10}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_f0IrlfVCcL9Mq1CpBcEpyZ7Z",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"Henry M Bergman Maleimide Polyacetylene highly conductive n-type polymer PDF\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Maleimide Polyacetylene: A Highly Conductive n-Type Polymer - PubMed\", \"link\": \"https://pubmed.ncbi.nlm.nih.gov/40196996/\", \"snippet\": \"Polyacetylene is a promising scaffold for addressing this deficiency, as the most conductive conjugated polymer to date when p-doped.\", \"position\": 1}, {\"title\": \"Maleimide Polyacetylene: A Highly Conductive n-Type Polymer\", \"link\": \"https://swagergroup.mit.edu/biblio/maleimide-polyacetylene-a-highly-conductive-n-type-polymer/\", \"snippet\": \"Maleimide Polyacetylene: A Highly Conductive n-Type Polymer ; Publication Type. Journal Article ; Year of Publication. 2025 ; Journal. Journal of the American ...\", \"position\": 2}, {\"title\": \"Maleimide Polyacetylene: A Highly Conductive n-Type Polymer\", \"link\": \"https://www.researchgate.net/publication/390602818_Maleimide_Polyacetylene_A_Highly_Conductive_n-Type_Polymer\", \"snippet\": \"Harrison M Bergman and others published Maleimide Polyacetylene: A Highly Conductive n-Type Polymer. Full-text Paper PDF … a copy directly from the authors. ...\", \"position\": 3}, {\"title\": \"Maleimide-Substituted Polyacetylene: A New Highly Conductive n-Type ...\", \"link\": \"https://mrs.digitellinc.com/p/s/el160602-maleimide-substituted-polyacetylene-a-new-highly-conductive-n-type-polymer-42788\", \"snippet\": \"Polyacetylenes (PAs) are attractive as high conductivity polymers, holding the record for highest reported conductivity in an organic semiconductor.\", \"position\": 4}, {\"title\": \"Strain-Driven Ring-Opening Metathesis Polymerization\", \"link\": \"https://pubs.acs.org/chreay/article/126/7/4318/5149714/Strain-Driven-Ring-Opening-Metathesis\", \"snippet\": \". In this review, we explore the evolution and current landscape of strain-driven ROMP, Bergman , H. M. M. Maleimide Polyacetylene: A Highly ...\", \"date\": \"Mar 26, 2026\", \"position\": 5}, {\"title\": \"[PDF] Fall POLY Graphical Abstracts - ACS Division of Polymer Chemistry\", \"link\": \"https://polyacs.org/wp-content/uploads/2018/07/POLY-Graphical-Abstracts-Fall-2018_Reduced.pdf\", \"snippet\": \"NRL-developed poly(carborane-siloxane-acetylenes) are two classes of high performance thermosetting functional polymers intended for use in advanced ...\", \"position\": 6}, {\"title\": \"Poly(Pyridinium Phenylene)s: Water-Soluble N-Type Polymers\", \"link\": \"https://www.researchgate.net/publication/38112539_PolyPyridinium_Phenylenes_Water-Soluble_N-Type_Polymers\", \"snippet\": \"The high conductivity is attributed to the planar structure. Maleimide Polyacetylene: A Highly Conductive n-Type Polymer ‐conductivity of up to 7.6×10−4 S\", \"position\": 7}, {\"title\": \"Self-Assembled Monolayer - Springer Nature\", \"link\": \"https://link.springer.com/content/pdf/10.1007%2F978-3-642-29648-2_35.pdf\", \"snippet\": \"Definition Monolayer immobilized on a solid surface by chemical adsorption and/or chemical reaction. Polymerization Condensation H Self-Assembled Monolayer, ...\", \"position\": 8}, {\"title\": \"Biobased Monomers, Polymers, and Materials 9780841227675 ...\", \"link\": \"https://dokumen.pub/biobased-monomers-polymers-and-materials-9780841227675-9780841227743.html\", \"snippet\": \"The use of MBL in solid polymer electrolyte is also shown with an aim to obtain a polymer electrolyte with high conductivity but small temperature dependence.\", \"position\": 9}, {\"title\": \"[PDF] Graphical Abstracts - Division of Polymer Chemistry (POLY)\", \"link\": \"https://polyacs.org/wp-content/uploads/2021/07/2016-Fall-Graphical-Abstracts.pdf\", \"snippet\": \"This presentation will describe our most recent findings exploring the use of tethered peptide based growth factors on enhancing healing in bone to tendon ...\", \"position\": 10}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_IGXAyVWkECVzVsENaS2Z7JpQ",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"site:chemrxiv.org \\\"Maleimide Polyacetylene\\\"\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Accessing Stable Pyridinium Nanohoops with Low-Lying ...\", \"link\": \"https://chemrxiv.org/doi/pdf/10.26434/chemrxiv.15000392\", \"snippet\": \"by TW Price · Cited by 1 — Additionally, 5 was found to have a similar reduction potential onset (Vonset = –0.75 V) as the highly conductive n-type maleimide polyacetylene polymer.\", \"position\": 1}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:11:05.868880+08:00",
+            "finished_at": "2026-08-17 15:16:14.223857+08:00"
+          },
+          {
+            "step_id": 3,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_oaHXz7pEOXCYHnQfDswuoILc",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"jacs.5c01955.s001\""
+                    }
+                  }
+                },
+                {
+                  "id": "call_hiWPziaOywd1vSI0cdeFV3w9",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"Maleimide Polyacetylene\" \"triethylamine\" mechanism"
+                    }
+                  }
+                },
+                {
+                  "id": "call_GEjw6p7j10QrWfBH0owvvbot",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"Maleimide Polyacetylene\" iodine TCNQ Mo catalyst"
+                    }
+                  }
+                },
+                {
+                  "id": "call_CVum7p5vqHqFUpSZmFjPxL64",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://acs.figshare.com/ndownloader/files/",
+                      "goal": "Determine access pattern if possible for supporting information DOI 10.1021/jacs.5c01955."
+                    }
+                  }
+                },
+                {
+                  "id": "call_3s8xuXH1v2XNsJl1MGQVEUOI",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://www.thieme-connect.com/products/ejournals/pdf/10.1055/a-2601-5613.pdf",
+                      "goal": "Extract chemical structures and concise synthesis/mechanism/property details concerning maleimide-fused polyacetylene."
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 5526.298957003746,
+              "env_action_ms": 35645.21558606066,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_oaHXz7pEOXCYHnQfDswuoILc",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"jacs.5c01955.s001\\\"\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_hiWPziaOywd1vSI0cdeFV3w9",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"Maleimide Polyacetylene\\\" \\\"triethylamine\\\" mechanism\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Maleimide Polyacetylene: A Highly Conductive n‑Type Polymer\", \"link\": \"https://pubs.acs.org/doi/abs/10.1021/jacs.5c01955\", \"snippet\": \"by HM Bergman · 2025 · Cited by 12 — Maleimide Polyacetylene: A Highly Conductive n‑Type Polymer ... Triethylamine (TEA) and Hünig's base (pKa = 10–11) were found to be ...\", \"position\": 1}, {\"title\": \"Maleimide Polyacetylene: A Highly Conductive n-Type ...\", \"link\": \"https://www.researchgate.net/publication/390602818_Maleimide_Polyacetylene_A_Highly_Conductive_n-Type_Polymer\", \"snippet\": \"Download Citation | On Apr 8, 2025, Harrison M Bergman and others published Maleimide Polyacetylene ... Calorimetric studies of the triethylamine-iodine system in ...\", \"position\": 2}, {\"title\": \"Seed2.0 Model Card: Towards Intelligence Frontier for Real-World ...\", \"link\": \"https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/seed2/Seed2.0%20Model%20Card(2).pdf\", \"snippet\": \"mechanism ... Maleimide Polyacetylene Analysis. To further ... process, the model correctly identifies that triethylamine alone is too weak a base to drive a simple ...\", \"position\": 3}], \"peopleAlsoAsk\": [{\"question\": \"How are maleimides synthesized?\"}, {\"question\": \"What is polyacetylene used for?\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_GEjw6p7j10QrWfBH0owvvbot",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"Maleimide Polyacetylene\\\" iodine TCNQ Mo catalyst\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Maleimide Polyacetylene: A Highly Conductive n‑Type Polymer\", \"link\": \"https://pubs.acs.org/doi/abs/10.1021/jacs.5c01955\", \"snippet\": \"by HM Bergman · 2025 · Cited by 12 — Maleimide polyacetylene represents a new strongly electron deficient and highly conductive n-type polymer scaffold. It is accessed ...\", \"position\": 1}, {\"title\": \"Maleimide Polyacetylene: A Highly Conductive n-Type ...\", \"link\": \"https://www.researchgate.net/publication/390602818_Maleimide_Polyacetylene_A_Highly_Conductive_n-Type_Polymer\", \"snippet\": \"Maleimide Polyacetylene: A Highly Conductive n-Type Polymer. April 2025; Journal of the American Chemical Society 147(15). DOI:10.1021/jacs.5c01955.\", \"position\": 2}, {\"title\": \"Progress in Conducting Polymers: Synthesis, Stability, and ...\", \"link\": \"https://chemistry-europe.onlinelibrary.wiley.com/doi/abs/10.1002/cssc.202501277\", \"snippet\": \"by H Cai · 2026 · Cited by 4 — Swager, “Maleimide Polyacetylene: A Highly Conductive n-Type Polymer,” Journal of the American Chemical Society 147 (2025): 12392–12396.\", \"position\": 3}, {\"title\": \"Untitled\", \"link\": \"https://pubs.rsc.org/sw/content/forwardlinks?doi=10.1039%2Fc7tc01680h\", \"snippet\": \"Maleimide Polyacetylene: A Highly Conductive n-Type Polymer. Harrison M. Bergman and Timothy M. Swager. J. Am. Chem. Soc., 2025, 147, 12392. DOI: 10.1021/jacs ...\", \"position\": 4}], \"peopleAlsoAsk\": [{\"question\": \"What is polyacetylene used for?\"}, {\"question\": \"What is polyacetylene?\"}, {\"question\": \"What is the solubility of polyacetylene?\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_CVum7p5vqHqFUpSZmFjPxL64",
+                "name": "visit",
+                "content": "The useful information in https://acs.figshare.com/ndownloader/files/ for user goal Determine access pattern if possible for supporting information DOI 10.1021/jacs.5c01955. as follows: \n\nEvidence in page: \n403 Forbidden\n\nSummary: \nNo access details can be extracted from the webpage because access was forbidden. The likely ACS supporting-information landing path is https://pubs.acs.org/doi/suppl/10.1021/jacs.5c01955, and the probable direct PDF URL is https://pubs.acs.org/doi/suppl/10.1021/jacs.5c01955/suppl_file/ja5c01955_si_001.pdf. These URLs follow common ACS naming conventions but cannot be verified from the provided content.\n\n"
+              },
+              {
+                "tool_call_id": "call_3s8xuXH1v2XNsJl1MGQVEUOI",
+                "name": "visit",
+                "content": "The useful information in https://www.thieme-connect.com/products/ejournals/pdf/10.1055/a-2601-5613.pdf for user goal Extract chemical structures and concise synthesis/mechanism/property details concerning maleimide-fused polyacetylene. as follows: \n\nEvidence in page: \nSynfacts 2025; 21(07): 682\nDOI: 10.1055/a-2601-5613\nSynthesis of Materials and Unnatural Products\nMaleimide-Fused Polyacetylene\n\nAuthors\nContributor(s):\nDahui Zhao\nYanning Cheng\n\nFurther Information\nAbstract\nFull Text\nBuy Article\nPermissions and Reprints\n\nKeywords\nconductive polymers - maleimides - polyacetylenes - ring-opening metathesis\n\nPublication History\nArticle published online:\n23 June 2025\n\nSummary: \nThis SYNFACTS article concerns a maleimide-fused polyacetylene in the area of materials and unnatural-product synthesis. The indexed terms identify it as a conductive polymer involving maleimide and polyacetylene structural motifs and associate its preparation with ring-opening metathesis. However, the supplied page contains no chemical structures, monomer or catalyst identities, reaction conditions, mechanistic steps, yields, or measured material properties. Those details would require access to the abstract, full text, or PDF for DOI 10.1055/a-2601-5613.\n\n"
+              }
+            ],
+            "started_at": "2026-08-17 15:11:05.868880+08:00",
+            "finished_at": "2026-08-17 15:16:14.223857+08:00"
+          },
+          {
+            "step_id": 4,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_E4ZPOTEeyPXYnL9ffNMVIPDi",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": [
+                        "https://pubs.acs.org/doi/suppl/10.1021/jacs.5c01955/suppl_file/ja5c01955_si_001.pdf",
+                        "https://acs.figshare.com/articles/journal_contribution/Supplementary_material_for_Maleimide_Polyacetylene_A_Highly_Conductive_n-Type_Polymer_/",
+                        "https://acs.figshare.com/collections/Maleimide_Polyacetylene_A_Highly_Conductive_n-Type_Polymer/"
+                      ],
+                      "goal": "Retrieve SI and extract exact catalyst, polymerization conditions, oxidation mechanism/control experiments, spectra, energy levels, DFT geometry, doping and conductivity."
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 8634.871477959678,
+              "env_action_ms": 53460.88155900361,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_E4ZPOTEeyPXYnL9ffNMVIPDi",
+                "name": "visit",
+                "content": "The useful information in https://pubs.acs.org/doi/suppl/10.1021/jacs.5c01955/suppl_file/ja5c01955_si_001.pdf for user goal Retrieve SI and extract exact catalyst, polymerization conditions, oxidation mechanism/control experiments, spectra, energy levels, DFT geometry, doping and conductivity. as follows: \n\nEvidence in page: \n[{'section': 'Article identification', 'content': 'Harrison M. Bergman; Timothy M. Swager. “Maleimide Polyacetylene: A Highly Conductive n‑Type Polymer.” Journal of the American Chemical Society (2025) 147 (15): 12392–12396. Published April 08, 2025. DOI: https://doi.org/10.1021/jacs.5c01955.'}, {'section': 'Supporting Information availability', 'content': '“The Supporting Information is available free of charge at https://pubs.acs.org/doi/10.1021/jacs.5c01955. Experimental procedures and characterization data (PDF).”'}, {'section': 'SI retrieval limitation', 'content': 'The page states: “Sorry we could not load your data.” It identifies “sifile1- pdf file” and then displays: “You do not currently have access to this content. ACS Login. Log In.” Thus, the actual SI text, figures, spectra, tables, and procedures are absent from the provided webpage content.'}, {'section': 'Catalyst and polymerization', 'content': 'The abstract provides only the general method: “The versatile synthetic approach uses ring opening metathesis polymerization to generate nonconjugated precursor polymers with low dispersity and controlled molecular weight.” No catalyst name, catalyst loading, monomer concentration, solvent, temperature, reaction time, quench, molecular weights, or dispersity values are given in the supplied content.'}, {'section': 'Oxidation mechanism', 'content': 'The abstract states that the nonconjugated precursor polymers “are then converted to mPA by an unusual base-mediated oxidation that leverages the acidity of the maleimide α-protons.” This supports a mechanism initiated or enabled by deprotonation at the maleimide α-position, but the oxidant, base, stoichiometry, intermediates, proposed elementary steps, and control experiments are not reported in the webpage text.'}, {'section': 'Electronic structure and stability', 'content': 'The alternating vinylene–maleimide sequence is described as introducing “strongly electron-withdrawing groups to the polyacetylene core while retaining backbone planarity,” which confers “ambient stability (LUMO = −4.35 eV).” The webpage does not specify how the LUMO was measured or calculated, and it gives no HOMO value, optical/electrochemical gap, cyclic-voltammetry details, or complete energy-level diagram.'}, {'section': 'DFT geometry', 'content': 'The only geometry-related statement is that the polymer retains “backbone planarity.” No DFT method, functional, basis set, oligomer length, optimized coordinates, bond-length alternation, torsion angles, orbital plots, or computed energy levels are included.'}, {'section': 'Doping and conductivity', 'content': 'The abstract reports “good conductivity (σ = 22 S/cm) in the n-doped state.” It also contrasts this result with conventional polyacetylene, which “displays orders of magnitude lower conductivity in the n-doped state and is not stable under ambient conditions.” The supplied content does not identify the n-dopant, doping procedure, dopant concentration, film preparation, annealing, atmosphere, conductivity method, device geometry, replicate statistics, or maximum-versus-average status of the 22 S/cm value.'}, {'section': 'Spectroscopy and characterization', 'content': 'The webpage says the SI contains “Experimental procedures and characterization data,” but it reproduces no NMR, IR, UV–vis–NIR, Raman, EPR, XPS, electrochemical, GPC/SEC, thermal, diffraction, or conductivity spectra/data.'}]\n\nSummary: \nThe article introduces maleimide polyacetylene (mPA), an n-type conjugated polymer containing an alternating vinylene–maleimide backbone. Nonconjugated precursor polymers are prepared by ring-opening metathesis polymerization with reportedly low dispersity and controlled molecular weight, then converted to mPA through an unusual base-mediated oxidation that exploits acidic maleimide α-protons. The electron-withdrawing maleimide units and retained backbone planarity provide a reported LUMO of −4.35 eV, ambient stability, and n-doped conductivity of 22 S/cm. However, the supplied webpage does not contain the SI PDF, so it cannot provide the exact ROMP catalyst or conditions, oxidation reagents and controls, spectra, full energy-level data, DFT geometry, dopant/protocol, or conductivity measurement details. Those items require retrieval of the SI PDF linked at https://pubs.acs.org/doi/10.1021/jacs.5c01955.\n\n\n=======\nThe useful information in https://acs.figshare.com/articles/journal_contribution/Supplementary_material_for_Maleimide_Polyacetylene_A_Highly_Conductive_n-Type_Polymer_/ for user goal Retrieve SI and extract exact catalyst, polymerization conditions, oxidation mechanism/control experiments, spectra, energy levels, DFT geometry, doping and conductivity. as follows: \n\nEvidence in page: \n403 Forbidden\n\nSummary: \nThe requested catalyst, polymerization conditions, oxidation mechanism and control experiments, spectra, energy levels, DFT geometry, doping, and conductivity cannot be extracted from the supplied content because the webpage returned a 403 Forbidden response. An accessible webpage, supplementary-information PDF, DOI, or uploaded document is required.\n\n\n=======\nThe useful information in https://acs.figshare.com/collections/Maleimide_Polyacetylene_A_Highly_Conductive_n-Type_Polymer/ for user goal Retrieve SI and extract exact catalyst, polymerization conditions, oxidation mechanism/control experiments, spectra, energy levels, DFT geometry, doping and conductivity. as follows: \n\nEvidence in page: \n403 Forbidden\n\nSummary: \nNo relevant scientific information could be extracted because the webpage is inaccessible. A working webpage, SI file, DOI, article title, or uploaded PDF is required to retrieve the requested experimental and computational details.\n\n"
+              }
+            ],
+            "started_at": "2026-08-17 15:11:05.868880+08:00",
+            "finished_at": "2026-08-17 15:16:14.223857+08:00"
+          },
+          {
+            "step_id": 5,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_DbTreTRFi63eIq7SxQGnDxyu",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"leverages the acidity of the maleimide α-protons\""
+                    }
+                  }
+                },
+                {
+                  "id": "call_5Z8UrVrOPYFmQlfMRhMTmBE8",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"TEA and Hünig's base\" \"maleimide\" oxidation polymer"
+                    }
+                  }
+                },
+                {
+                  "id": "call_hF6I82aGUb7rNGC7jOnf52iM",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"base-mediated oxidation\" succinimide maleimide TCNQ"
+                    }
+                  }
+                },
+                {
+                  "id": "call_A553UFSYcIbrxAmyuJWpuYeH",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "oxidation succinimide to maleimide triethylamine iodine mechanism"
+                    }
+                  }
+                },
+                {
+                  "id": "call_pKyz4UyRcxg8cRZ33YyJ8tTQ",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "dehydrogenation succinimides maleimides iodine triethylamine"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 13335.245235008188,
+              "env_action_ms": 10691.411581996363,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_DbTreTRFi63eIq7SxQGnDxyu",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"leverages the acidity of the maleimide α-protons\\\"\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Maleimide Polyacetylene: A Highly Conductive n-Type ...\", \"link\": \"https://pubmed.ncbi.nlm.nih.gov/40196996/\", \"snippet\": \"by HM Bergman · 2025 · Cited by 12 — These are then converted to mPA by an unusual base-mediated oxidation that leverages the acidity of the maleimide α-protons.\", \"position\": 1}, {\"title\": \"Maleimide Polyacetylene: A Highly Conductive n‑Type Polymer\", \"link\": \"https://pubs.acs.org/doi/abs/10.1021/jacs.5c01955\", \"snippet\": \"by HM Bergman · 2025 · Cited by 12 — These are then converted to mPA by an unusual base-mediated oxidation that leverages the acidity of the maleimide α-protons. Visual Abstract.\", \"position\": 2}, {\"title\": \"Maleimide Polyacetylene: A Highly Conductive n-Type Polymer\", \"link\": \"https://scienceon.kisti.re.kr/srch/selectPORSrchArticle.do?cn=NART134755328\", \"snippet\": \"... leverages the acidity of the maleimide α-protons.[FIG OMISSION]. Despite significant interest in conjugated polymers for a wide range of applications in ...\", \"position\": 3}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_5Z8UrVrOPYFmQlfMRhMTmBE8",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"TEA and Hünig's base\\\" \\\"maleimide\\\" oxidation polymer\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Maleimide Polyacetylene: A Highly Conductive n‑Type Polymer\", \"link\": \"https://pubs.acs.org/doi/abs/10.1021/jacs.5c01955\", \"snippet\": \"by HM Bergman · 2025 · Cited by 12 — ... oxidation. Triethylamine (TEA) and Hünig's base (pKa = 10–11) were found to be optimal, furnishing 5b rapidly and in high conversion as ...\", \"position\": 1}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_hF6I82aGUb7rNGC7jOnf52iM",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"base-mediated oxidation\\\" succinimide maleimide TCNQ\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"BJOC - Search Results\", \"link\": \"https://beilstein-journals.org/bjoc/keywordsearch?sv=thiophenes\", \"snippet\": \"by RA Irgashev · 2025 — The coordination of AlCl3 with the phthalimide/succinimide ... Scheme 3: The organocatalysed photoredox base-mediated oxidation of thiols to disulfides.\", \"position\": 1}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_A553UFSYcIbrxAmyuJWpuYeH",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"oxidation succinimide to maleimide triethylamine iodine mechanism\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Tunable degradation of maleimide-thiol adducts in reducing ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3220410/\", \"snippet\": \"Scheme 1 illustrates the likely mechanism for the covalent bond transfer from the initial succinimide thioether compound (1) to a stable glutathione ...\", \"position\": 1}, {\"title\": \"Maleimide Reaction Chemistry - Vector Labs\", \"link\": \"https://vectorlabs.com/maleimide-reaction-chemistry/?srsltid=AfmBOorWfzfbWv27ffehe82CO3XRnN39Sd_xv1AG5VVmHoDyXqcs_u97\", \"snippet\": \"maleimide moiety begins reacting with free amines (e.g., lysine). if thiolation has occurred, the ring-opened succinamic acid thioether is stable.\", \"position\": 2}, {\"title\": \"Thiol-Maleimide “Click” Chemistry: Evaluating the Influence of Solvent ...\", \"link\": \"https://www.researchgate.net/publication/274013083_Thiol-Maleimide_Click_Chemistry_Evaluating_the_Influence_of_Solvent_Initiator_and_Thiol_on_the_Reaction_Mechanism_Kinetics_and_Selectivity\", \"snippet\": \"The mechanism and kinetics of thiol-maleimide “click” reactions carried out under a variety of conditions have been investigated ...\", \"date\": \"May 31, 2026\", \"position\": 3}, {\"title\": \"The Thiol-Maleimide Reaction: A Guide - Bachem\", \"link\": \"https://www.bachem.com/knowledge-center/the-thiol-maleimide-reaction-a-guide/\", \"snippet\": \"A thiol-group (commonly from a cysteine residue) attacks the electron-deficient double bond of the maleimide, forming a stable succinimidyl thioether linkage.\", \"position\": 4}, {\"title\": \"What Is Maleimide? Structure, Reactivity & Applications - PurePEG\", \"link\": \"https://purepeg.com/maleimide-chemistry-guide/\", \"snippet\": \"After conjugation, the thiosuccinimide adduct itself can undergo ring opening (hydrolysis of one of the two amide bonds in the succinimide ring) ...\", \"date\": \"Jun 10, 2026\", \"position\": 5}, {\"title\": \"Sulfhydryl-Reactive Crosslinker Chemistry - Thermo Fisher Scientific\", \"link\": \"https://www.thermofisher.com/us/en/home/life-science/protein-biology/protein-biology-learning-center/protein-biology-resource-library/pierce-protein-methods/sulfhydryl-reactive-crosslinker-chemistry.html\", \"snippet\": \"The maleimide group reacts specifically with sulfhydryl groups when the pH of the reaction mixture is between 6.5 and 7.5; the result is formation of a stable ...\", \"position\": 6}, {\"title\": \"Synthesis of Hydroxysuccinimide Substituted Indolin-3-ones via One ...\", \"link\": \"https://pubs.acs.org/doi/10.1021/acs.joc.1c01485\", \"snippet\": \"Presented herein is a one-pot cascade reaction of o-alkynylnitrobenzenes with maleimides leading to the formation of hydroxysuccinimide ...\", \"date\": \"Sep 30, 2021\", \"position\": 7}, {\"title\": \"Improving the Stability of Maleimide–Thiol Conjugation for Drug Targeting\", \"link\": \"https://creativepegworks.com/blog/maleimide-thiol-conjugation-for-drug-targeting?srsltid=AfmBOoqss2QwHqlqyOMEqyGiQ2ECH7mZciUgTRFnH_IOoKOjO6qLYERC\", \"snippet\": \"A new strategy to overcome such retro-Michael exchange processes of maleimide–thiol conjugates by stabilization of the thiosuccinimide via a transcyclization ...\", \"position\": 8}, {\"title\": \"Maleimide - Wikipedia\", \"link\": \"https://en.wikipedia.org/wiki/Maleimide\", \"snippet\": \"Maleimide is a chemical compound with the formula H 2C 2(CO) 2NH (see diagram). This unsaturated imide is an important building block in organic synthesis.\", \"position\": 9}, {\"title\": \"Advances in Enaminomaleimides Chemistry: Synthesis, Chemical ...\", \"link\": \"https://chemistry-europe.onlinelibrary.wiley.com/doi/10.1002/ceur.202500220\", \"snippet\": \"The reaction begins with an aza-Michael addition followed by a double ester aminolysis in the presence of a catalytic amount of K2CO3, affording ...\", \"date\": \"Aug 8, 2025\", \"position\": 10}], \"relatedSearches\": [{\"query\": \"Oxidation succinimide to maleimide triethylamine iodine mechanism lab\"}, {\"query\": \"Maleimide thiol reaction mechanism\"}, {\"query\": \"Maleimide hydrolysis mechanism\"}, {\"query\": \"Maleimide thiol reaction protocol\"}, {\"query\": \"Maleimide Thiol reaction Michael addition\"}, {\"query\": \"Thiol-maleimide reaction conditions\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_pKyz4UyRcxg8cRZ33YyJ8tTQ",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"dehydrogenation succinimides maleimides iodine triethylamine\", \"type\": \"search\", \"engine\": \"google\"}, \"searchInformation\": {\"showingResultsFor\": \"dehydrogenation succinimides maleimides iodide triethylamine\"}, \"organic\": [{\"title\": \"Iodide-Dependent Selective Dehydroaromatization Affording ...\", \"link\": \"https://pubs.acs.org/doi/10.1021/acs.orglett.3c02638\", \"snippet\": \"A novel and selective synthesis of polycyclic fused maleimides from easily available raw materials under metal-free conditions is presented.\", \"date\": \"Sep 21, 2023\", \"position\": 1}, {\"title\": \"Iodide-Dependent Selective Dehydroaromatization Affording ...\", \"link\": \"https://pubmed.ncbi.nlm.nih.gov/37732874/\", \"snippet\": \"A novel and selective synthesis of polycyclic fused maleimides from easily available raw materials under metal-free conditions is presented.\", \"date\": \"Oct 6, 2023\", \"position\": 2}, {\"title\": \"Advances in Enaminomaleimides Chemistry: Synthesis, Chemical ...\", \"link\": \"https://chemistry-europe.onlinelibrary.wiley.com/doi/10.1002/ceur.202500220\", \"snippet\": \"Enaminomaleimides are versatile building blocks for the construction of functionalized heterocycles. Their unique nucleophilic character, ...\", \"date\": \"Aug 8, 2025\", \"position\": 3}, {\"title\": \"(PDF) 3,4-Disubstituted maleimides: synthesis and biological activity\", \"link\": \"https://www.academia.edu/92587973/3_4_Disubstituted_maleimides_synthesis_and_biological_activity\", \"snippet\": \"This review is devoted to methods for the synthesis of 3,4-disubstituted maleimides-compounds that often show pronounced biological activity.\", \"position\": 4}, {\"title\": \"Synthesis of succinimides - Organic Chemistry Portal\", \"link\": \"https://www.organic-chemistry.org/synthesis/heterocycles/succinimides.shtm\", \"snippet\": \"A manganese pincer complex catalyzes a dehydrogenative coupling of diols and amines to form cyclic imides. The reaction forms hydrogen gas as the sole byproduct ...\", \"position\": 5}, {\"title\": \"Succinimide - an overview | ScienceDirect Topics\", \"link\": \"https://www.sciencedirect.com/topics/medicine-and-dentistry/succinimide\", \"snippet\": \"Succinimide is the common reaction intermediate for Asn deamidation. The reaction of GMBS with an amine-containing molecule yields a maleimide-activated ...\", \"position\": 6}, {\"title\": \"Maleimide - Wikipedia\", \"link\": \"https://en.wikipedia.org/wiki/Maleimide\", \"snippet\": \"Maleimide is a chemical compound with the formula H 2C 2(CO) 2NH (see diagram). This unsaturated imide is an important building block in organic synthesis.\", \"position\": 7}, {\"title\": \"Triethylamine-Promoted Oxidative Cyclodimerization of 2H-Azirine-2 ...\", \"link\": \"https://www.mdpi.com/1420-3049/28/11/4315\", \"snippet\": \"In this work, we report an unprecedented dimerization reaction of 2H-azirine-2-carboxylates to pyrimidine-4,6-dicarboxylates under heating in ...\", \"date\": \"May 24, 2023\", \"position\": 8}, {\"title\": \"Copper(II)-Catalyzed [2+2+2] Annulation of Enaminones with ...\", \"link\": \"https://www.authorea.com/doi/full/10.22541/au.171781085.51347093\", \"snippet\": \"An efficient copper-catalyzed annulation of enaminones with maleimides has been developed. This reaction provides a practical approach towards ...\", \"date\": \"Jun 8, 2024\", \"position\": 9}, {\"title\": \"Preparation process of N-substituted maleimides - Google Patents\", \"link\": \"https://patents.google.com/patent/EP0403240A1/en\", \"snippet\": \"A process for the preparation of N-substituted maleimides by conducting heat-dehydration and dehydrating imidization of N-substituted maleamic acids under ...\", \"position\": 10}], \"relatedSearches\": [{\"query\": \"Dehydrogenation succinimides maleimides iodine triethylamine mechanism\"}, {\"query\": \"Dehydrogenation succinimides maleimides iodine triethylamine lab\"}, {\"query\": \"Long term stabilization of maleimide thiol conjugates\"}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:11:05.868880+08:00",
+            "finished_at": "2026-08-17 15:16:14.223857+08:00"
+          },
+          {
+            "step_id": 6,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_rDpAnFWCtN1QA43JiJlqxmvB",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "site:pubs.acs.org/doi/10.1021/jacs.5c01955 \"TCNQ\""
+                    }
+                  }
+                },
+                {
+                  "id": "call_WnXuizd4wYvQ8XBj3OSZ4Xrl",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "site:pubs.acs.org/doi/10.1021/jacs.5c01955 \"iodine\""
+                    }
+                  }
+                },
+                {
+                  "id": "call_xwAZQbGx9HP2ESQAhNuV4MJd",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "site:pubs.acs.org/doi/10.1021/jacs.5c01955 \"Schrock\""
+                    }
+                  }
+                },
+                {
+                  "id": "call_kOKd6Ymu8GkrDLcscBsfFVlV",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "site:pubs.acs.org/doi/10.1021/jacs.5c01955 \"5b\""
+                    }
+                  }
+                },
+                {
+                  "id": "call_EIDjefaEJMwkMjLp4jsMfKMf",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "site:pubs.acs.org/doi/10.1021/jacs.5c01955 \"pKa\""
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 12979.082047997508,
+              "env_action_ms": 8581.856820150279,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_rDpAnFWCtN1QA43JiJlqxmvB",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"site:pubs.acs.org/doi/10.1021/jacs.5c01955 \\\"TCNQ\\\"\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_WnXuizd4wYvQ8XBj3OSZ4Xrl",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"site:pubs.acs.org/doi/10.1021/jacs.5c01955 \\\"iodine\\\"\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_xwAZQbGx9HP2ESQAhNuV4MJd",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"site:pubs.acs.org/doi/10.1021/jacs.5c01955 \\\"Schrock\\\"\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_kOKd6Ymu8GkrDLcscBsfFVlV",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"site:pubs.acs.org/doi/10.1021/jacs.5c01955 \\\"5b\\\"\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_EIDjefaEJMwkMjLp4jsMfKMf",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"site:pubs.acs.org/doi/10.1021/jacs.5c01955 \\\"pKa\\\"\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:11:05.868880+08:00",
+            "finished_at": "2026-08-17 15:16:14.223857+08:00"
+          },
+          {
+            "step_id": 7,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_DhMZDF07mAcvduIJxYdqmMZe",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"furnishing 5b rapidly\" oxidation"
+                    }
+                  }
+                },
+                {
+                  "id": "call_BNDc5njslbDYtKfsan0V8qWd",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"TCNQ\" \"Hünig's base\" oxidation dehydrogenation"
+                    }
+                  }
+                },
+                {
+                  "id": "call_Cqsnl82SepU8MDea4QvVlO9S",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"triethylamine-iodine system\" maleimide polyacetylene heat reaction"
+                    }
+                  }
+                },
+                {
+                  "id": "call_nYf2mQ42WgNtx3oxuCI8jwaD",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"Maleimide Polyacetylene\" dehydrogenation mechanism enolate"
+                    }
+                  }
+                },
+                {
+                  "id": "call_NTdIOXctpReBn1SHeuYQbzfR",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"Maleimide Polyacetylene\" \"22 S/cm\" doped"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 18120.875312015414,
+              "env_action_ms": 14003.376032051165,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_DhMZDF07mAcvduIJxYdqmMZe",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"furnishing 5b rapidly\\\" oxidation\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Maleimide Polyacetylene: A Highly Conductive n‑Type Polymer\", \"link\": \"https://pubs.acs.org/doi/abs/10.1021/jacs.5c01955\", \"snippet\": \"Triethylamine (TEA) and Hünig's base (pKa = 10–11) were found to be optimal, furnishing 5b rapidly and in high conversion as determined by 1H ...\", \"date\": \"Apr 8, 2025\", \"position\": 1}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_BNDc5njslbDYtKfsan0V8qWd",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"TCNQ\\\" \\\"Hünig's base\\\" oxidation dehydrogenation\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Recent Advances in Heterocyclic Nanographenes and Other ... - PMC\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC8759089/\", \"snippet\": \"... TCNQ, MeCN, reflux, 20 h; (f) 2,3,5,6-tetrafluoro-7,7,8,8 ... In the presence of Hünig's base, the iminium salt 221.1a was deprotonated to give the ...\", \"position\": 1}, {\"title\": \"Studies of hydrogen isotope scrambling during the ...\", \"link\": \"https://analyticalsciencejournals.onlinelibrary.wiley.com/doi/10.1002/jlcr.3878\", \"snippet\": \"In our hands N,N-diisopropylethylamine (Hünig's base, DIPEA) proved the most effective trialkylamine. ... (TCNQ), and indeed, we have ...\", \"date\": \"Sep 4, 2020\", \"position\": 2}, {\"title\": \"Dithiin - an overview | ScienceDirect Topics\", \"link\": \"https://www.sciencedirect.com/topics/pharmacology-toxicology-and-pharmaceutical-science/dithiin\", \"snippet\": \"... Hünig's base gives the 1,4-benzodithiin (177) in relatively modest ... However, 7,7′,8,8′-tetracyanoquinodimethane (TCNQ) complexes and I3 salts of ...\", \"position\": 3}, {\"title\": \"Chuan-Feng Chen · Yun Shen - Helicene Chemistry - Springer Nature\", \"link\": \"https://link.springer.com/content/pdf/10.1007/978-3-662-53168-6.pdf\", \"snippet\": \"other electron deficient molecules were used, like TCNQ [38], TAPM [39], TABA ... helicene 106 via double electrophilic borylation with the help of Hünig's base ...\", \"position\": 4}, {\"title\": \"PL:1 THE APPLICATION OF PHOTOREDOX CATALYSIS TO ...\", \"link\": \"https://www.researchgate.net/profile/Konstantin-German-2/publication/294633916_2014-Book-of-Abstracts-MCMC2014/data/56c2b3ee08ae2dc3eb884d9a/2014-Book-of-Abstracts-MCMC2014.pdf\", \"snippet\": \"... (TCNQ), to a receptor solution leads to formation of deeply-colored ... Hünig's base. Inorganic bases such as potassium and cesium carbonates gave ...\", \"position\": 5}, {\"title\": \"Recent Advances in Heterocyclic Nanographenes and Other ...\", \"link\": \"https://www.academia.edu/86934369/Recent_Advances_in_Heterocyclic_Nanographenes_and_Other_Polycyclic_Heteroaromatic_Compounds\", \"snippet\": \"... TCNQ, MeCN, reflux, 20 h; (f) 2,3,5, etrafluoro-7,7,8,8 ... Hünig's base, the iminium Ac2O, malononitrile, reﬂux. salt 221.1a was deprotonated to give ...\", \"position\": 6}, {\"title\": \"Comprehensive Organometallic Chemistry IV. Volume 14\", \"link\": \"https://dokumen.pub/comprehensive-organometallic-chemistry-iv-volume-14-applications-iii-materials-science-nanoscience-polymer-science-and-surface-chemistry-14-9780128202067.html\", \"snippet\": \"... (TCNQ) had a significantly increased conductivity of 1 10−4 S cm−1.204 ... Hünig's base to give 225a-f. Derivatives 225a-c were of modest molecular ...\", \"position\": 7}, {\"title\": \"ChemInform Abstract: Use of Bromine and Bromo-Organic Compounds in ...\", \"link\": \"https://www.academia.edu/74742200/ChemInform_Abstract_Use_of_Bromine_and_Bromo_Organic_Compounds_in_Organic_Synthesis\", \"snippet\": \"used, whereas Hünig's base was found to be the best choice for Calo et al. ... TCNQ Adduct: A of 3,5-Dimethyl Pyrazoles by Ultrasound Irradiation using N ...\", \"position\": 8}, {\"title\": \"Benzene-1,3,5-triyl)tris(1-phenyl-1H ...\", \"link\": \"https://www.researchgate.net/publication/339433324_33'3''-Benzene-135-triyltris1-phenyl-1H-benzoe124triazin-4-yl_A_C3_symmetrical_Blatter-type_triradical\", \"snippet\": \"100 °C in the presence of N,N-diisopropylethylamine (Hünig's base) (1 equiv.) ... (TCNQ), 11 and was the inspiration behind the charge-separated zwitterionic ...\", \"position\": 9}, {\"title\": \"Applied Organic Chemistry: Reaction Mechanisms and Experimental ...\", \"link\": \"https://dokumen.pub/applied-organic-chemistry-reaction-mechanisms-and-experimental-procedures-in-medicinal-chemistry-9783527347858-9783527828159-9783527828173-9783527828166.html\", \"snippet\": \"... (Hünig's Base) 627 4-Dimethylaminopyridine (N,N′ -Dimethylaminopyridine) ... TCNQ TEA 7,7,8,8-Tetracyano-paraquinodimethane. N N N CN NC CN NC CN\", \"position\": 10}], \"relatedSearches\": [{\"query\": \"Tcnq hünig's base oxidation dehydrogenation reaction\"}, {\"query\": \"Tcnq hünig's base oxidation dehydrogenation mechanism\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_Cqsnl82SepU8MDea4QvVlO9S",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"triethylamine-iodine system\\\" maleimide polyacetylene heat reaction\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Maleimide Polyacetylene: A Highly Conductive n-Type Polymer\", \"link\": \"https://www.researchgate.net/publication/390602818_Maleimide_Polyacetylene_A_Highly_Conductive_n-Type_Polymer\", \"snippet\": \"Calorimetric studies of the triethylamine-iodine system in n-heptane revealed that the measured heat of reaction of the amine and iodine to form a 1:1 ...\", \"position\": 1}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_nYf2mQ42WgNtx3oxuCI8jwaD",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"Maleimide Polyacetylene\\\" dehydrogenation mechanism enolate\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Advancing the Synthesis of Conjugated Polymers via ...\", \"link\": \"https://www.chinesechemsoc.org/doi/10.31635/ccschem.026.202607969\", \"snippet\": \"As another classic nucleophilic addition-dehydration reaction ... Bergman H. M.; Swager T. M.Maleimide Polyacetylene: A Highly Conductive n-Type ...\", \"date\": \"by F Ye · 2026\", \"position\": 1}, {\"title\": \"Strain-Driven Ring-Opening Metathesis Polymerization\", \"link\": \"https://pubs.acs.org/chreay/article/126/7/4318/5149714/Strain-Driven-Ring-Opening-Metathesis\", \"snippet\": \"... enol ether formation during polymerization and hydrogenation. ... H. M.. ;. Swager. ,. T. M.. Maleimide Polyacetylene: A Highly Conductive n-Type ...\", \"date\": \"Mar 26, 2026\", \"position\": 2}], \"peopleAlsoAsk\": [{\"question\": \"How are maleimides synthesized?\"}, {\"question\": \"What is the chemical structure of polyacetylene?\"}, {\"question\": \"What is ring opening metathesis polymerization?\"}, {\"question\": \"What are the applications of polyacetylene?\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_NTdIOXctpReBn1SHeuYQbzfR",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"Maleimide Polyacetylene\\\" \\\"22 S/cm\\\" doped\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Maleimide Polyacetylene: A Highly Conductive n-Type ...\", \"link\": \"https://pubmed.ncbi.nlm.nih.gov/40196996/\", \"snippet\": \"by HM Bergman · 2025 · Cited by 12 — Maleimide Polyacetylene: A Highly Conductive n-Type Polymer. J ... 22 S/cm) in the n-doped state. The versatile synthetic approach uses ...\", \"position\": 1}, {\"title\": \"Maleimide Polyacetylene: A Highly Conductive n‑Type Polymer\", \"link\": \"https://pubs.acs.org/doi/abs/10.1021/jacs.5c01955\", \"snippet\": \"by HM Bergman · 2025 · Cited by 12 — Maleimide Polyacetylene: A Highly Conductive n‑Type Polymer ... 22 S/cm) in the n-doped state. The versatile synthetic approach uses ...\", \"position\": 2}, {\"title\": \"Maleimide Polyacetylene: A Highly Conductive n-Type Polymer\", \"link\": \"https://scienceon.kisti.re.kr/srch/selectPORSrchArticle.do?cn=NART134755328\", \"snippet\": \"... 22 S/cm) in the n-doped state. The versatile synthetic approach uses ring opening metathesis polymerization to generate nonconjugated precursor polymers ...\", \"position\": 3}, {\"title\": \"Advancing the Synthesis of Conjugated Polymers via ...\", \"link\": \"https://www.chinesechemsoc.org/doi/10.31635/ccschem.026.202607969\", \"snippet\": \"... doped electrical conductivity of 22 S cm−1. ADMET proceeds through ... Bergman H. M.; Swager T. M.Maleimide Polyacetylene: A Highly Conductive n- ...\", \"date\": \"by F Ye · 2026\", \"position\": 4}], \"peopleAlsoAsk\": [{\"question\": \"What is polyacetylene used for?\"}, {\"question\": \"What is polyacetylene?\"}, {\"question\": \"What is the solubility of polyacetylene?\"}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:11:05.868880+08:00",
+            "finished_at": "2026-08-17 15:16:14.223857+08:00"
+          },
+          {
+            "step_id": 8,
+            "assistant_content": {
+              "content": "## Overview\n\nMaleimide polyacetylene (mPA) is best viewed as an **electron-deficient polyacetylene in which every second backbone alkene belongs to an N-alkyl maleimide ring**. Its idealized repeat unit can be represented as\n\n\\[\n\\boxed{\\left[-\\mathrm{CH{=}CH-C(CO)_2NR{=}C(CO)_2NR-}\\right]}\n\\]\n\nmore transparently as an alternating sequence of\n\n\\[\n\\boxed{\\text{vinylene} \\;-\\; \\text{maleimide alkene} \\;-\\; \\text{vinylene} \\;-\\; \\text{maleimide alkene}}\n\\]\n\nwhere the two carbonyl groups and the imide nitrogen belong to the same five-membered maleimide ring.\n\nThe synthesis separates two normally incompatible operations:\n\n1. **Construct a soluble, well-defined polymer under nonconjugated conditions by ROMP.**\n2. **Unmask the fully conjugated backbone by oxidative dehydrogenation of every dihydromaleimide unit.**\n\nThis is a precursor-polymer strategy analogous in spirit to classical soluble-precursor routes to polyacetylene, but here the “masked” unit is converted into a strongly electron-deficient maleimide alkene.\n\n---\n\n# a) Why use a two-stage precursor ROMP route?\n\n## 1. Direct polymerization of the final conjugated repeat unit would be difficult\n\nA fully conjugated maleimide–vinylene polymer presents several synthetic problems:\n\n- It becomes rigid and strongly π-stacked as conjugation develops.\n- It is likely to have poor solubility.\n- Electron-poor maleimide alkenes are susceptible to nucleophilic addition and other side reactions.\n- Conventional step-growth coupling would require difunctional monomers of exceptionally high purity and exact stoichiometric balance.\n- Step-growth polymerization generally gives broad molecular-weight distributions and limited control of end groups and chain length.\n- Direct acetylene polymerization would have to control both regiochemistry and the regular placement of maleimide groups.\n\nThe precursor polymer \\(P\\), by contrast, contains saturated dihydromaleimide units that interrupt π conjugation:\n\n\\[\n\\left[-\\mathrm{CH{=}CH-C_\\alpha(H)-C_\\beta(H)-}\\right]_n\n\\]\n\nwith \\(C_\\alpha\\) and \\(C_\\beta\\) incorporated into the imide ring. These \\(sp^3\\) centers make the chain more flexible and soluble. Thus polymer synthesis and processing occur before the rigid conjugated structure is generated.\n\n---\n\n## 2. The fused cyclobutene encodes the desired sequence\n\nThe monomer is a cyclobutene fused to an N-alkyl dihydromaleimide/succinimide framework. Ring-opening metathesis of a cyclobutene produces one unsaturated polymer-backbone segment per monomer:\n\n\\[\nn\\,M\n\\xrightarrow[\\text{ROMP}]{\\text{Mo alkylidene}}\nP\n\\]\n\nNo small molecule is eliminated. The arrangement of atoms in the cyclic monomer fixes the repeat-unit connectivity, so ROMP automatically furnishes the required alternating sequence:\n\n\\[\n\\boxed{\\text{vinylene} \\;-\\; \\text{dihydromaleimide}}\n\\]\n\nAfter oxidation, this becomes\n\n\\[\n\\boxed{\\text{vinylene} \\;-\\; \\text{maleimide}}\n\\]\n\nConsequently, the alternation is not statistical and does not depend on matching the reactivity ratios of two separate monomers.\n\n---\n\n## 3. Ring strain supplies the thermodynamic driving force\n\nROMP is driven primarily by relief of cyclobutene ring strain. In simplified thermodynamic form,\n\n\\[\n\\Delta G_p=\\Delta H_p-T\\Delta S_p\n\\]\n\nPolymerization carries an unfavorable entropy term, but opening the highly strained four-membered ring gives a sufficiently negative \\(\\Delta H_p\\) to make polymerization favorable.\n\nThe fused-ring structure also makes ROMP chemoselective: the metathesis-active cyclobutene alkene is opened while the carbonyl functionality remains intact.\n\n---\n\n## 4. Why a Mo-based Schrock catalyst?\n\nThe catalyst is a high-activity, early-transition-metal **molybdenum alkylidene of the Schrock type**, generally represented as\n\n\\[\n\\mathrm{Mo(NAr)(CHR')(OR'')_2}\n\\]\n\nSuch catalysts undergo olefin metathesis through the Chauvin sequence:\n\n1. Coordination of the cyclobutene alkene to the Mo alkylidene.\n2. \\([2+2]\\) cycloaddition to form a metallacyclobutane.\n3. Cycloreversion in the opposite direction, opening the ring and generating a new chain-end Mo alkylidene.\n4. Repetition of the insertion cycle.\n\nSchematically,\n\n\\[\n\\mathrm{Mo{=}CHR + C{=}C_{ring}}\n\\rightleftharpoons\n\\text{metallacyclobutane}\n\\rightarrow\n\\mathrm{opened\\ chain{-}Mo{=}CHR}\n\\]\n\n### Advantages of the Mo catalyst in this system\n\n#### High activity toward the cyclobutene\n\nSchrock Mo alkylidenes are particularly effective for strained-ring ROMP and can react rapidly enough to favor propagation over chain transfer or catalyst decomposition.\n\n#### Controlled or living character\n\nWhen initiation is fast relative to propagation and termination is suppressed,\n\n\\[\nM_n^{\\mathrm{theory}}\n\\approx\n\\left(\\frac{[M]_0}{[I]_0}\\right)(\\text{conversion})(M_{\\mathrm{repeat}})\n+M_{\\mathrm{end\\ groups}}\n\\]\n\nThus the monomer-to-initiator ratio controls chain length. A narrow dispersity,\n\n\\[\nĐ=\\frac{M_w}{M_n},\n\\]\n\nindicates that chains initiate and grow with relatively similar histories. The reported approach gives precursor polymers with controlled molecular weight and low dispersity.\n\n#### Stereochemical control\n\nBackbone alkene geometry matters because trans-rich vinylene sequences generally reduce steric congestion and favor extended conformations. An appropriately chosen Mo alkylidene can give better control over alkene geometry than a less selective metathesis system.\n\n#### Why not simply use a common Ru–Grubbs catalyst?\n\nRu catalysts are often more tolerant of polar functionality, but tolerance is not the only consideration. The electron-poor, fused cyclobutene requires:\n\n- high propagation activity,\n- favorable initiation/propagation kinetics,\n- limited chain transfer,\n- and useful stereoselectivity.\n\nThe chosen Mo catalyst evidently provides the best balance for this monomer. The monomer’s imide is N-alkylated, which is important because it removes an acidic imide N–H that could protonolyze the highly basic Mo alkylidene. The carbonyl groups remain a potential coordination challenge, but their incorporation into an N-substituted imide makes the monomer sufficiently compatible under controlled, dry conditions.\n\n---\n\n## 5. The precursor route separates synthesis from conjugation\n\nThe strategy can be summarized as follows:\n\n\\[\n\\underbrace{\\text{strained, soluble monomer}}_{M}\n\\xrightarrow{\\mathrm{controlled\\ ROMP}}\n\\underbrace{\\text{soluble, flexible precursor}}_{P}\n\\xrightarrow{\\mathrm{-2H/repeat}}\n\\underbrace{\\text{rigid, planar, conjugated mPA}}_{\\text{functional material}}\n\\]\n\nThis permits:\n\n- molecular-weight control before aggregation begins;\n- solution characterization of \\(P\\);\n- solution or film processing of \\(P\\);\n- post-polymerization generation of mPA;\n- preservation of the exact sequence encoded in the monomer.\n\n---\n\n# b) Mechanism of the mild TEA/oxidant conversion\n\n## 1. The structural transformation is oxidative dehydrogenation\n\nEach precursor repeat contains an N-alkyl dihydromaleimide, formally a 2,3-dihydromaleimide or substituted succinimide unit:\n\n\\[\n\\mathrm{-C_\\alpha(H)-C_\\beta(H)-}\n\\]\n\nOxidation removes one hydrogen from each carbon and installs a double bond:\n\n\\[\n\\mathrm{-C_\\alpha(H)-C_\\beta(H)-}\n\\longrightarrow\n\\mathrm{-C_\\alpha{=}C_\\beta-}+2H^++2e^-\n\\]\n\nTherefore, per repeat unit,\n\n\\[\n\\boxed{P\\!-\\!H_2 \\rightarrow mPA+2H^++2e^-}\n\\]\n\nand the oxidant accepts the two reducing equivalents.\n\nThis new maleimide double bond joins the pre-existing ROMP-derived vinylene units into a continuous π system.\n\n---\n\n## 2. Why are the C–H bonds unusually acidic?\n\nThe key is not that TEA is intrinsically a strong base. It is that the relevant protons are activated by **two neighboring imide carbonyls**.\n\nDeprotonation gives an enolate-like anion whose charge is delocalized:\n\n\\[\n\\mathrm{C_\\alpha^- - C_\\beta(H)}\n\\leftrightarrow\n\\mathrm{C_\\alpha=C_\\beta(H)-C(O^-) }\n\\]\n\nwith analogous resonance involving the other imide carbonyl. More generally,\n\n\\[\n\\ce{P-H + Et3N <=> P^- + Et3NH+}\n\\]\n\nAlthough the equilibrium concentration of \\(P^-\\) may be modest, the anion is rapidly trapped by the oxidant. Consumption of \\(P^-\\) shifts the deprotonation equilibrium to the right by Le Châtelier’s principle.\n\nThus mildness follows from three coupled effects:\n\n1. **High kinetic/thermodynamic acidity** of the α-imide C–H bonds.\n2. **Resonance stabilization** of the conjugate base.\n3. **Irreversible or strongly favorable oxidation/trapping** of that conjugate base.\n\nTEA and Hünig’s base, whose conjugate acids have \\(pK_a\\) values of roughly 10–11 in water, were reported to be effective. A much stronger base is unnecessary and could promote chain cleavage, nucleophilic addition, or imide-ring side reactions.\n\n---\n\n## 3. General base-assisted two-electron mechanism\n\nA useful formal mechanism for an outer-sphere oxidant such as TCNQ is an E–C–E–C or C–E–C–E sequence: proton transfer and electron transfer occur in coupled steps.\n\n### Step 1: First deprotonation\n\n\\[\n\\ce{P-H2 + Et3N <=> P-H^- + Et3NH+}\n\\]\n\nThe resulting monoanion is an imide-stabilized enolate.\n\n### Step 2: First electron transfer\n\n\\[\n\\ce{P-H^- + Ox -> P-H^. + Ox^{.-}}\n\\]\n\nFor TCNQ,\n\n\\[\n\\ce{TCNQ + e^- -> TCNQ^{.-}}\n\\]\n\nThe polymer intermediate is now an α-carbon-centered radical or a resonance-delocalized ketyl/enoxy radical.\n\n### Step 3: Removal of the second proton\n\nThe remaining proton on the adjacent carbon is more readily removed because formation of the maleimide π bond is now favorable:\n\n\\[\n\\ce{P-H^. + Et3N -> P^{.-} + Et3NH+}\n\\]\n\n### Step 4: Second electron transfer\n\n\\[\n\\ce{P^{.-} + Ox -> mPA + Ox^{.-}}\n\\]\n\nor, if one acceptor can undergo a net two-electron reduction,\n\n\\[\n\\ce{P-H2 + 2Et3N + Ox\n-> mPA + 2Et3NH+ + Ox^{2-}}\n\\]\n\nExact oxidant protonation and ion-pairing depend on solvent and stoichiometry, so the safest net description is\n\n\\[\n\\boxed{\\ce{P-H2 + Ox ->[base] mPA + OxH2/reduced\\ Ox}}\n\\]\n\nThe important mechanistic point is that the base is enabling deprotonation, while the oxidant removes the electrons and prevents simple reprotonation.\n\n---\n\n## 4. TCNQ as the oxidant\n\nTCNQ, 7,7,8,8-tetracyanoquinodimethane, is a strong electron acceptor:\n\n\\[\n\\ce{TCNQ + e^- -> TCNQ^{.-}}\n\\]\n\nThe radical anion is strongly stabilized by delocalization over the quinodimethane core and four cyano groups. This makes electron transfer from the imide enolate favorable.\n\nA mechanistic sequence is therefore:\n\n\\[\n\\ce{dihydromaleimide ->[Et3N] enolate}\n\\]\n\n\\[\n\\ce{enolate + TCNQ -> alpha\\ radical + TCNQ^{.-}}\n\\]\n\nfollowed by a second deprotonation/electron-transfer event to form the maleimide alkene.\n\nThe redox process may be stepwise rather than a concerted removal of “H\\(_2\\).” Radical intermediates need not accumulate because subsequent deprotonation and oxidation are rapid and formation of the conjugated product is strongly favored.\n\n---\n\n## 5. Iodine can operate by an enolate-halogenation/elimination pathway\n\nWith \\(\\ce{I2}\\), an additional, chemically intuitive pathway is available.\n\n### Step 1: Enolate formation\n\n\\[\n\\ce{P-H2 + Et3N <=> P-H^- + Et3NH+}\n\\]\n\n### Step 2: Electrophilic iodination\n\nThe carbon-centered resonance form of the enolate attacks iodine:\n\n\\[\n\\ce{P-H^- + I2 -> P(H)-I + I^-}\n\\]\n\nThis installs an α-iodo substituent.\n\n### Step 3: Base-induced elimination\n\nTEA removes the adjacent proton, and iodide leaves:\n\n\\[\n\\ce{P(H)-I + Et3N -> mPA + Et3NH+ + I^-}\n\\]\n\nCombining the steps gives the approximate net equation\n\n\\[\n\\boxed{\\ce{P-H2 + I2 + 2Et3N\n-> mPA + 2Et3NH+ I^-}}\n\\]\n\nThis is formally dehydrogenation because the two polymer hydrogens end up as ammonium protons and iodine is reduced to iodide.\n\nIodine can also form charge-transfer complexes with trialkylamines, such as \\(\\ce{Et3N\\cdot I2}\\) or related polyiodide species. These complexes can modify both the electrophilicity and redox potential of iodine. Consequently, the actual system may contain contributions from:\n\n- enolate iodination followed by E2/E1cb elimination;\n- single-electron oxidation by an iodine–amine complex;\n- radical-ion-pair chemistry.\n\nThe α-iodination/elimination sequence is the clearest closed-shell representation, while the redox description correctly captures the overall electron balance.\n\n---\n\n## 6. Why oxidation occurs under unusually mild conditions\n\nOrdinary alkane-to-alkene dehydrogenation is difficult:\n\n\\[\n\\ce{RCH2-CH2R -> RCH=CHR + H2}\n\\]\n\nbecause strong, unactivated C–H bonds must be broken. This system is fundamentally different.\n\n### Factors lowering the barrier\n\n1. **Both hydrogens are α to an imide carbonyl system.**\n2. **The conjugate base is resonance stabilized.**\n3. **The first oxidation further acidifies the neighboring C–H bond.**\n4. **The product alkene is strongly stabilized as a maleimide.**\n5. **The product extends conjugation through the entire polymer.**\n6. **TCNQ radical anion or iodide is a stable reduced product.**\n7. **Acid is trapped as \\(\\ce{Et3NH+}\\), suppressing the reverse reaction.**\n\nThe overall free energy can be decomposed schematically as\n\n\\[\n\\Delta G_{\\mathrm{overall}}\n=\n\\Delta G_{\\mathrm{deprotonation}}\n+\n\\Delta G_{\\mathrm{electron\\ transfer}}\n+\n\\Delta G_{\\mathrm{conjugation}}\n+\n\\Delta G_{\\mathrm{ion\\ pairing/trapping}}\n\\]\n\nEven if isolated deprotonation by TEA is only marginally favorable, the other terms make the coupled process favorable.\n\n---\n\n## 7. Why TEA alone is not the true oxidant\n\nTEA cannot account for the required electron balance. It can accept protons but cannot, by itself, efficiently accept two electrons while remaining a stable product.\n\nThus\n\n\\[\n\\ce{P-H2 + 2Et3N -> mPA + 2Et3NH+}\n\\]\n\nis incomplete because charge is not balanced. The oxidant is required to accept the electrons:\n\n\\[\n\\ce{Ox + 2e^- -> Ox^{2-}}\n\\]\n\nor through two sequential one-electron events.\n\nConversely, oxidant without base may react slowly because the neutral dihydromaleimide is a substantially poorer electron donor than its enolate. The synergy is therefore:\n\n\\[\n\\boxed{\\text{base generates the oxidizable species; oxidant traps it}}\n\\]\n\n---\n\n## 8. Propagation along a polymer chain\n\nThe reaction is repeated independently at nominally every dihydromaleimide site:\n\n\\[\n\\ce{[-V-DH2-]_{n}\n->[-2nH,\\ Ox/base]\n[-V-M-]_{n}}\n\\]\n\nwhere\n\n- \\(V\\) = pre-existing vinylene,\n- \\(DH_2\\) = dihydromaleimide,\n- \\(M\\) = maleimide alkene.\n\nPartial conversion would produce conjugated segments separated by residual \\(sp^3\\) defects:\n\n\\[\n\\ce{V-M-V-M-V-DH2-V-M}\n\\]\n\nSuch defects would limit conjugation length and act as carrier traps. High conversion is therefore essential for good conductivity.\n\n---\n\n# c) Structure–property relationships\n\n## 1. Maleimide strongly lowers the LUMO\n\nA maleimide contains an alkene conjugated to two carbonyl groups:\n\n\\[\n\\ce{O=C-C=C-C=O}\n\\]\n\nwithin an imide ring. Both carbonyl groups withdraw electron density through inductive and resonance effects. The alkene \\(\\pi^\\ast\\) orbital mixes with carbonyl \\(\\pi^\\ast\\) orbitals, stabilizing the acceptor orbital.\n\nEmbedding these units repeatedly into the backbone gives a low-lying delocalized conduction-band/LUMO manifold. The reported LUMO is approximately\n\n\\[\n\\boxed{E_{\\mathrm{LUMO}}\\approx -4.35\\ \\mathrm{eV}}\n\\]\n\nrelative to vacuum.\n\nWhen inferred from a reduction onset measured against ferrocene, the commonly used estimate has the form\n\n\\[\nE_{\\mathrm{LUMO}}\n\\approx\n-\\left(E_{\\mathrm{red,onset}}^{\\mathrm{vs\\,Fc/Fc^+}}+4.8\\right)\\mathrm{eV}\n\\]\n\nwith the numerical vacuum reference varying somewhat by convention.\n\n---\n\n## 2. Why a low LUMO promotes n-type behavior\n\nn-Doping is electron transfer from a donor dopant \\(D\\) to the polymer:\n\n\\[\n\\ce{D + mPA -> D^{.+} + mPA^{.-}}\n\\]\n\nor, for hydride-transfer dopants, through an initial hydride/proton-transfer sequence followed by electron transfer.\n\nThe thermodynamic driving force increases as the polymer electron affinity becomes larger. Qualitatively,\n\n\\[\n\\Delta G_{\\mathrm{ET}}\n\\sim\nIP(D)-EA(\\mathrm{mPA})-\\text{stabilization terms}\n\\]\n\nA more negative LUMO corresponds to a larger electron affinity and therefore easier reduction.\n\nThe injected electron forms a polaron:\n\n\\[\n\\ce{mPA + e^- -> mPA^{.-}}\n\\]\n\nAt higher doping, polarons or bipolarons produce electronic states within the gap and can merge into a partially filled transport band.\n\n---\n\n## 3. Ambient stability\n\nMany n-type polymers have LUMOs that are too shallow. Their reduced states transfer electrons readily to oxygen or water:\n\n\\[\n\\ce{Polymer^{.-} + O2 -> Polymer + O2^{.-}}\n\\]\n\nA LUMO around \\(-4.35\\) eV makes reduction of the neutral polymer favorable while making the added electron more tightly bound. This suppresses, though does not absolutely eliminate, dedoping by atmospheric oxygen and moisture.\n\nTherefore the maleimide unit serves two functions:\n\n- it enables n-doping by raising electron affinity;\n- it improves persistence of the n-doped state under ambient conditions.\n\n---\n\n## 4. Planarity is as important as electron affinity\n\nConductivity is\n\n\\[\n\\boxed{\\sigma=nq\\mu}\n\\]\n\nwhere\n\n- \\(n\\) is mobile-carrier concentration,\n- \\(q\\) is carrier charge,\n- \\(\\mu\\) is mobility.\n\nA low LUMO can increase \\(n\\) by enabling efficient doping, but high conductivity also requires a large \\(\\mu\\).\n\n### Why mPA can remain planar\n\nThe electron-withdrawing groups are not bulky pendent substituents attached to a polyacetylene backbone. Instead, the carbonyl groups are incorporated into a compact cyclic maleimide unit. This gives:\n\n- \\(sp^2\\)-hybridized maleimide carbons;\n- a locally planar five-membered imide ring;\n- direct conjugation between maleimide and vinylene units;\n- little steric crowding at the backbone;\n- fewer low-energy torsional degrees of freedom than in aryl-rich polymers.\n\nThe N-alkyl group projects mainly away from the conjugated plane. It supplies solubility without placing a bulky substituent directly between adjacent π units.\n\n---\n\n## 5. Consequences of planarity\n\n### Intrachain delocalization\n\nFor neighboring \\(p\\) orbitals, electronic coupling approximately follows\n\n\\[\nt(\\theta)\\propto \\cos\\theta\n\\]\n\nwhere \\(\\theta\\) is the torsion between adjacent conjugated units. At \\(\\theta\\approx0^\\circ\\),\n\n\\[\n\\cos\\theta\\approx1,\n\\]\n\nso orbital overlap is maximized. Twisting toward \\(90^\\circ\\) nearly eliminates coupling.\n\nA planar backbone therefore gives:\n\n- longer effective conjugation length;\n- lower reorganization energy;\n- broader electronic bands;\n- less localization of added electrons;\n- better polaron transport.\n\n### Interchain transport\n\nPlanar chains can pack with useful π–π contacts. Interchain transfer is critical because macroscopic current rarely travels along one uninterrupted chain.\n\nThe mobility can be described qualitatively as increasing with intermolecular electronic coupling \\(V\\). In a hopping picture,\n\n\\[\nk_{\\mathrm{ET}}\n\\propto\n|V|^2\n\\exp\\left[\n-\\frac{(\\Delta G^\\circ+\\lambda)^2}\n{4\\lambda k_BT}\n\\right]\n\\]\n\nwhere \\(\\lambda\\) is reorganization energy. Planarity generally increases \\(V\\) and lowers structural contributions to \\(\\lambda\\).\n\n---\n\n## 6. Balance between solubility and packing\n\nThe N-alkyl substituent is necessary for monomer and precursor solubility, but it must be chosen carefully:\n\n- a longer or branched alkyl group can improve processing;\n- excessive steric bulk can increase interchain distance;\n- bulky chains can reduce crystallinity and π overlap;\n- very short groups may produce an insoluble precursor or final polymer.\n\nThus the N-substituent offers a modular handle to tune:\n\n\\[\n\\text{solubility} \\leftrightarrow \\text{packing} \\leftrightarrow \\text{mobility}\n\\]\n\nwithout substantially altering the electron-deficient maleimide core.\n\n---\n\n## 7. Conductivity result\n\nThe reported n-doped conductivity is\n\n\\[\n\\boxed{\\sigma \\approx 22\\ \\mathrm{S\\,cm^{-1}}}\n\\]\n\nThis value is consistent with the simultaneous optimization of both terms in\n\n\\[\n\\sigma=nq\\mu:\n\\]\n\n- low LUMO and strong electron affinity give a high achievable electron concentration \\(n\\);\n- planar, continuous conjugation supports a useful mobility \\(\\mu\\).\n\nThe oxidation reagent used to generate mPA should not be confused automatically with the later n-dopant. TCNQ and iodine are electron acceptors and serve as oxidants during dehydrogenation; n-doping of mPA requires net electron donation to the completed polymer.\n\n---\n\n# d) Overall significance\n\n## 1. It solves a central design conflict in n-type polymers\n\nThe usual strategy for lowering a polymer LUMO is to attach strongly electron-withdrawing groups. However, such substituents often create steric repulsion and twist the backbone:\n\n\\[\n\\text{strong electron withdrawal}\n\\quad\\text{but}\\quad\n\\text{poor planarity and mobility}\n\\]\n\nmPA avoids that trade-off by incorporating the acceptor directly into a compact, planar ring:\n\n\\[\n\\boxed{\\text{low LUMO}+\\text{planarity}+\\text{continuous conjugation}}\n\\]\n\n---\n\n## 2. It transfers the strengths of ROMP to conjugated polymers\n\nROMP offers:\n\n- predictable sequence;\n- molecular-weight control;\n- relatively low dispersity;\n- possible end-group control;\n- rapid polymerization;\n- access to block or more elaborate precursor architectures.\n\nThese advantages are normally harder to obtain by direct synthesis of rigid conjugated polymers.\n\nThe critical conceptual innovation is that ROMP need not directly generate the complete conjugated system. It can create a precisely organized, processable “latent” backbone that is subsequently aromatized or dehydrogenated.\n\n---\n\n## 3. The post-polymerization oxidation is unusually efficient\n\nConversion of a saturated polymer segment to an alkene often requires harsh oxidants, high temperatures, or halogenation/elimination sequences. Here, the imide carbonyl groups preactivate the necessary C–H bonds, allowing TEA plus a mild electron acceptor to perform the conversion.\n\nThe reaction is therefore an example of **substrate-enabled mild oxidation**:\n\n\\[\n\\text{acidic C–H}\n\\rightarrow\n\\text{enolate}\n\\rightarrow\n\\text{electron transfer/trapping}\n\\rightarrow\n\\text{conjugated alkene}\n\\]\n\nThis may be generalizable to other precursor polymers containing activated methylene or methine sites.\n\n---\n\n## 4. It addresses the historical asymmetry of polyacetylene\n\nConventional polyacetylene can become extraordinarily conductive when p-doped, but its n-doped form is much less effective and less stable. mPA changes the intrinsic electronic character of the backbone rather than relying solely on the dopant.\n\nReplacing part of the hydrocarbon polyacetylene sequence with maleimide units:\n\n- increases electron affinity;\n- stabilizes anions/polarons;\n- lowers the LUMO;\n- maintains a planar carbon-rich transport pathway;\n- improves ambient viability of n-type conduction.\n\n---\n\n## 5. Broader opportunities\n\nThe platform permits systematic modification at several levels:\n\n- N-alkyl groups for solubility, packing, or surface energy;\n- chain length through monomer/catalyst ratio;\n- block copolymers through living ROMP;\n- film patterning by precursor deposition followed by oxidation;\n- variation of fused electron-withdrawing rings;\n- tuning oxidation extent to control conjugation length;\n- selection of n-dopants to optimize carrier density and stability.\n\nIt could also support precursor-based fabrication: deposit or pattern soluble \\(P\\), then convert it in place to the less soluble, conjugated mPA.\n\n---\n\n# Final mechanistic and materials summary\n\nThe complete strategy is:\n\n\\[\n\\boxed{\nnM\n\\xrightarrow[\\text{strain release}]{\\text{Mo-Schrock ROMP}}\nP\n\\xrightarrow[\\text{TCNQ or }I_2]{\\text{TEA},\\,-2H/\\text{repeat}}\nmPA\n}\n\\]\n\nThe Mo alkylidene converts the strained fused cyclobutene into a sequence-controlled, soluble precursor with controlled molecular weight. TEA then accesses small equilibrium concentrations of an imide-stabilized enolate. TCNQ removes electrons by sequential electron transfer, while iodine can trap the enolate by iodination followed by base-induced elimination, with radical/charge-transfer pathways also possible. Removal of two hydrogen atoms from every dihydromaleimide installs maleimide double bonds and completes the conjugated backbone.\n\nThe final material combines:\n\n\\[\nE_{\\mathrm{LUMO}}\\approx-4.35\\ \\mathrm{eV},\n\\qquad\n\\sigma_{\\mathrm{n-doped}}\\approx22\\ \\mathrm{S\\,cm^{-1}},\n\\]\n\nwith a planar alternating vinylene–maleimide skeleton. Its significance lies not merely in producing one conductive polymer, but in demonstrating a general solution to a major n-type materials problem: **electron deficiency can be built directly into a planar polyacetylene-like backbone without sacrificing synthetic control or precursor processability**.\n\n**Primary reference:** H. M. Bergman and T. M. Swager, “Maleimide Polyacetylene: A Highly Conductive n-Type Polymer,” *J. Am. Chem. Soc.* **2025**, 147, 12392–12396, DOI: [10.1021/jacs.5c01955](https://doi.org/10.1021/jacs.5c01955).",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 111510.01941401046,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 15:11:05.868880+08:00",
+            "finished_at": "2026-08-17 15:16:14.223857+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 15:11:05.868880+08:00",
+        "finished_at": "2026-08-17 15:16:14.223857+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_research_rubric",
+          "correct": true,
+          "total_score": 8.17,
+          "passing_threshold": 7.0,
+          "rubric_items": [
+            {
+              "item": "Conductivity: Role of Planarity",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Explicitly links planarity to intrachain delocalization (cos theta dependence) and interchain transport via pi-stacking, even invoking a Marcus-like hopping expression."
+            },
+            {
+              "item": "Electronic Structure: Consequence of Low LUMO",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Connects low LUMO to facile n-doping and to improved ambient stability of anionic/polaronic states (reduced tendency to transfer electrons to O2/H2O)."
+            },
+            {
+              "item": "Electronic Structure: LUMO Lowering Mechanism",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Attributes LUMO lowering primarily to the maleimide carbonyls and explicitly cites both inductive (−I) and resonance (−M) effects and pi* mixing."
+            },
+            {
+              "item": "Mechanism: CT Complex Postulation",
+              "max_points": 1.0,
+              "awarded_points": 0.5,
+              "reason": "Mentions amine–iodine CT complexes as possible contributors but does not present CT complex formation as the key enabling element nor propose a TEA–TCNQ CT complex."
+            },
+            {
+              "item": "Mechanism: Initial Activation Step",
+              "max_points": 1.0,
+              "awarded_points": 0.5,
+              "reason": "Emphasizes that full stoichiometric deprotonation by TEA is unnecessary and that small equilibrium deprotonation is trapped by the oxidant, but does not describe initial activation via a TEA–oxidant CT complex."
+            },
+            {
+              "item": "Mechanism: Redox Transformation & Oxidant Function",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Correctly identifies net 2e−/2H+ dehydrogenation per unit (sp3 to sp2 to form the maleimide C=C), cites conjugation gain as driving force, and assigns the oxidants as terminal electron acceptors (TCNQ via stepwise ET; I2 to 2 I−)."
+            },
+            {
+              "item": "Molecular Structure: Planarity Analysis",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Argues planarity from inherently planar vinylene and maleimide units and notes minimal steric hindrance on the backbone; N-alkyl substituent projects away."
+            },
+            {
+              "item": "Rationale for Catalyst Choice",
+              "max_points": 1.0,
+              "awarded_points": 0.5,
+              "reason": "States need for high-activity ROMP for strained cyclobutene and that Mo Schrock alkylidenes are particularly effective; contrasts with Ru catalysts but does not explicitly state higher reactivity vs Grubbs."
+            },
+            {
+              "item": "Rationale for Precursor Strategy",
+              "max_points": 1.0,
+              "awarded_points": 0.67,
+              "reason": "Addresses (i) processability via soluble sp3-interrupted, N-alkylated precursor and contrast with insoluble mPA; (iii) monomer-encoded alternating sequence preserved. For (ii), discusses living ROMP control of Mn and Đ but does not explicitly link this control to improved charge transport/device reproducibility."
+            },
+            {
+              "item": "Significance: Overcoming Specific n-Type Polymer Limitations",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Articulates the trilemma solution: deep LUMO for air-stable n-doping from maleimide, planar alternating backbone for transport, and ROMP-precursor strategy for architectural control and processability."
+            }
+          ],
+          "summary": "A thorough and technically strong analysis that clearly covers planarity–conductivity links, low-LUMO origins and consequences, the redox dehydrogenation mechanism, and the strategic ROMP precursor approach. Minor gaps include not making a TEA–oxidant CT complex the key enabling step and not explicitly stating Mo–Schrock > Ru–Grubbs reactivity for strained monomers; also the link between living ROMP control and device-level transport/reproducibility is not explicit. Overall, the response meets most criteria well."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 8,
+            "total_tool_calls": 30,
+            "avg_tool_calls_per_step": 3.75,
+            "unique_tool_count": 2,
+            "tool_names": [
+              "search",
+              "search",
+              "search",
+              "search",
+              "visit",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "visit",
+              "visit",
+              "visit",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search"
+            ],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 8,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 8,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 8,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 8,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 8,
+            "mean_ms": 23438.9,
+            "p50_ms": 11312.1,
+            "p90_ms": 46137.6,
+            "p95_ms": 78823.8,
+            "max_ms": 111510.0
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "env_action_ms",
+            "total_steps": 7,
+            "mean_ms": 24816.4,
+            "p50_ms": 14003.4,
+            "p90_ms": 45755.6,
+            "p95_ms": 49608.2,
+            "max_ms": 53460.9
+          },
+          "score": 0
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 15:11:05.868880+08:00",
+            "finished_at": "2026-08-17 15:16:14.223857+08:00",
+            "duration_seconds": 308.35,
+            "total_steps": 8
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 8,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 8,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 8,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 8,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 30,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 30,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0,
+            "num_repeated_tools": 0,
+            "repeated_tools": []
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 1,
+            "total_steps": 8,
+            "most_repeated_tool": "search|search|search|search"
+          },
+          "score": 1
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 8,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

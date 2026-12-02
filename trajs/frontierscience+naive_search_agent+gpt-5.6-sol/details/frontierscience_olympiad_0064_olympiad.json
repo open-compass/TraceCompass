@@ -1,0 +1,295 @@
+{
+  "task_id": "frontierscience_olympiad_0064",
+  "category": "olympiad",
+  "correct": true,
+  "solved_at": 1,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": true,
+      "final_answer": "Let the coefficients be\n\n\\[\naI_4O_9+bOH^- \\rightarrow cI^-+dIO_3^-+eH_2O.\n\\]\n\nGiven \\(I_4O_9:OH^-=1:4\\),\n\n\\[\nb=4a.\n\\]\n\nBalance hydrogen:\n\n\\[\nb=2e \\quad\\Rightarrow\\quad e=2a.\n\\]\n\nBalance oxygen:\n\n\\[\n9a+b=3d+e.\n\\]\n\nSubstituting \\(b=4a\\) and \\(e=2a\\):\n\n\\[\n13a=3d+2a \\quad\\Rightarrow\\quad d=\\frac{11a}{3}.\n\\]\n\nBalance iodine:\n\n\\[\n4a=c+d,\n\\]\n\nso\n\n\\[\nc=4a-\\frac{11a}{3}=\\frac a3.\n\\]\n\nThe smallest value making all coefficients integers is \\(a=3\\). Thus,\n\n\\[\nb=12,\\qquad c=1,\\qquad d=11,\\qquad e=6.\n\\]\n\nFINAL ANSWER \\(\\displaystyle 3I_4O_9+12OH^- \\rightarrow I^-+11IO_3^-+6H_2O\\)",
+      "ground_truth": "\\\\(3 I_4O_9 + 12 OH^- \\\\rightarrow I^- + 11 IO_3^- + 6 H_2O\\\\)",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "Let the coefficients be\n\n\\[\naI_4O_9+bOH^- \\rightarrow cI^-+dIO_3^-+eH_2O.\n\\]\n\nGiven \\(I_4O_9:OH^-=1:4\\),\n\n\\[\nb=4a.\n\\]\n\nBalance hydrogen:\n\n\\[\nb=2e \\quad\\Rightarrow\\quad e=2a.\n\\]\n\nBalance oxygen:\n\n\\[\n9a+b=3d+e.\n\\]\n\nSubstituting \\(b=4a\\) and \\(e=2a\\):\n\n\\[\n13a=3d+2a \\quad\\Rightarrow\\quad d=\\frac{11a}{3}.\n\\]\n\nBalance iodine:\n\n\\[\n4a=c+d,\n\\]\n\nso\n\n\\[\nc=4a-\\frac{11a}{3}=\\frac a3.\n\\]\n\nThe smallest value making all coefficients integers is \\(a=3\\). Thus,\n\n\\[\nb=12,\\qquad c=1,\\qquad d=11,\\qquad e=6.\n\\]\n\nFINAL ANSWER \\(\\displaystyle 3I_4O_9+12OH^- \\rightarrow I^-+11IO_3^-+6H_2O\\)",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 6150.117668963503,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "Balance the reaction: \\\\(I_4O_9 + OH^− \\\\rightarrow I^− + IO_3^− + H_2O\\\\) given that the stoichiometry ratio of \\\\(I_4O_9 : OH^- = 1 : 4\\\\), using integer coefficients that do not have any common factor.\n\nThink step by step and solve the problem below. At the end of your response, write your final answer on a new line starting with “FINAL ANSWER”. It should be an answer to the question such as providing a number, mathematical expression, formula, or entity name, without any extra commentary or providing multiple answer attempts.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 15:51:18.229339+08:00",
+            "finished_at": "2026-08-17 15:51:24.424141+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 15:51:18.229339+08:00",
+        "finished_at": "2026-08-17 15:51:24.424141+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_olympiad_judge",
+          "correct": true,
+          "reason": "Final equation matches the reference, honors the 1:4 ratio, and balances atoms and charge with integer coefficients having no common factor."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 1,
+            "total_tool_calls": 0,
+            "avg_tool_calls_per_step": 0.0,
+            "unique_tool_count": 0,
+            "tool_names": [],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 1,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 1,
+            "mean_ms": 6150.1,
+            "p50_ms": 6150.1,
+            "p90_ms": 6150.1,
+            "p95_ms": 6150.1,
+            "max_ms": 6150.1
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {},
+          "error": "no env_action_ms data in trajectory"
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 15:51:18.229339+08:00",
+            "finished_at": "2026-08-17 15:51:24.424141+08:00",
+            "duration_seconds": 6.19,
+            "total_steps": 1
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 0,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_tools": 0,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 0,
+            "total_steps": 1
+          },
+          "score": 0
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

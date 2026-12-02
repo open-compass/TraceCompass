@@ -1,0 +1,1236 @@
+{
+  "task_id": "frontierscience_research_0023",
+  "category": "research",
+  "correct": false,
+  "solved_at": null,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": false,
+      "final_answer": "## Short answer\n\nAt approximately \\(2~\\mu\\text{g mL}^{-1}\\), the most defensible ranking is\n\n\\[\n\\boxed{\\text{palmitic acid }(C16{:}0)\\;\\approx\\;\\text{stearic acid }(C18{:}0)\n\\;>\\;\\text{linoleic acid }(C18{:}2)\n\\;\\gg\\;\\text{capric acid }(C10{:}0)\\;\\approx\\;\\text{caproic acid }(C6{:}0)}\n\\]\n\nThus:\n\n- **Most destructive:** the long-chain saturated fatty acids, palmitic and stearic.\n- **Intermediate:** long-chain polyunsaturated linoleic acid.\n- **Least destructive:** short- and medium-chain caproic and capric acids, which may have little measurable effect at this concentration.\n\nGlyceryl monooleate and glyceryl dioleate should both be foam-negative, but **glyceryl monooleate would generally be expected to produce the more immediate, reproducible loss of foam stability at trace addition to beer** because it is more amphiphilic and disperses/adsorbs more readily at the air–beer interface. Dioleate is less water-dispersible and its effect will depend strongly on whether it forms an effective oil-droplet/aggregate antifoam phase.\n\nFor a beer deliberately designed to generate and retain as little foam as possible, the most appropriate fatty-acid class from those considered is:\n\n\\[\n\\boxed{\\text{long-chain saturated fatty acids, especially }C16{:}0\\text{ and }C18{:}0}\n\\]\n\nThat is a physicochemical conclusion only; flavor, haze, oxidation, regulatory, and processing consequences would also have to be considered.\n\n---\n\n# 1. Why lipids destabilize beer foam\n\nBeer foam is principally stabilized by an interfacial film containing:\n\n- surface-active beer proteins and polypeptides,\n- hop-derived iso-\\(\\alpha\\)-acids,\n- carbohydrates and other macromolecules.\n\nThese species form a relatively elastic and cohesive layer around each gas bubble. A stable film resists:\n\n1. **Drainage** of liquid out of the foam,\n2. **Disproportionation** or Ostwald ripening,\n3. **Film rupture**, and\n4. **Bubble coalescence**.\n\nLipids can destroy the film by at least two distinct mechanisms.\n\n## 1.1 Competitive interfacial adsorption\n\nAn amphiphilic fatty acid can enter the protein-covered air–water interface. Its hydrocarbon chain points toward the gas/nonpolar region, while its carboxyl group remains toward the aqueous phase.\n\nThis disrupts protein–protein interactions and lowers interfacial elasticity. Conceptually,\n\n\\[\nE_s=\\frac{d\\gamma}{d\\ln A},\n\\]\n\nwhere:\n\n- \\(E_s\\) is the surface dilatational elasticity,\n- \\(\\gamma\\) is surface tension,\n- \\(A\\) is interfacial area.\n\nA lipid-contaminated protein film often has a smaller restoring response when stretched or compressed. That increases the probability of local thinning, rupture, and bubble coalescence.\n\nThis mechanism is especially relevant to dispersed long-chain unsaturated fatty acids such as linoleic acid.\n\n## 1.2 Aggregate or film-bridging antifoam action\n\nHighly hydrophobic lipids can form particles, crystals, or droplets rather than remaining molecularly dissolved. If such an aggregate contacts both surfaces of a thin foam film, it can bridge the film and initiate rupture.\n\nThe capillary pressure driving drainage of a curved film is approximately\n\n\\[\n\\Delta P=\\frac{2\\gamma}{R},\n\\]\n\nwhere \\(R\\) is the bubble radius. Once a hydrophobic aggregate enters a sufficiently thin film, local wetting and dewetting can open a hole. The hole expands, and adjacent bubbles coalesce.\n\nExperimental work on beer reports that palmitic and stearic acids are particularly effective through this aggregate/film-bridging mechanism. They damage foam strongly even when changes in bulk interfacial rheology are relatively small.\n\n---\n\n# 2. Structural comparison of the five fatty acids\n\n| Fatty acid | Notation | Carbon atoms | Double bonds | Approx. molar mass |\n|---|---:|---:|---:|---:|\n| Caproic acid | \\(C6{:}0\\) | 6 | 0 | \\(116.16\\ \\text{g mol}^{-1}\\) |\n| Capric acid | \\(C10{:}0\\) | 10 | 0 | \\(172.27\\ \\text{g mol}^{-1}\\) |\n| Palmitic acid | \\(C16{:}0\\) | 16 | 0 | \\(256.42\\ \\text{g mol}^{-1}\\) |\n| Stearic acid | \\(C18{:}0\\) | 18 | 0 | \\(284.48\\ \\text{g mol}^{-1}\\) |\n| Linoleic acid | \\(C18{:}2\\) | 18 | 2 cis | \\(280.45\\ \\text{g mol}^{-1}\\) |\n\nThe main structural variables are:\n\n1. **Chain length:** longer chains increase hydrophobicity.\n2. **Saturation:** saturated chains pack more efficiently and more readily form ordered hydrophobic aggregates.\n3. **Unsaturation:** cis double bonds introduce chain kinks, disrupt crystalline packing, and keep the lipid more fluid.\n4. **Physical state and dispersibility:** an effective foam inhibitor must reach or enter the foam film.\n\n---\n\n# 3. Conversion of \\(2~\\mu\\text{g mL}^{-1}\\) to molar concentration\n\nFirst note that\n\n\\[\n2~\\mu\\text{g mL}^{-1}\n=2~\\text{mg L}^{-1}\n=2.0\\times10^{-3}~\\text{g L}^{-1}.\n\\]\n\nThe molar concentration is\n\n\\[\nC=\\frac{2.0\\times10^{-3}\\ \\text{g L}^{-1}}{M_W}.\n\\]\n\n## 3.1 Caproic acid\n\n\\[\nC_{\\mathrm{C6:0}}\n=\n\\frac{2.0\\times10^{-3}}{116.16}\n=\n1.72\\times10^{-5}\\ \\text{mol L}^{-1}\n\\]\n\n\\[\n\\boxed{C_{\\mathrm{C6:0}}\\approx17.2~\\mu\\text{M}}\n\\]\n\n## 3.2 Capric acid\n\n\\[\nC_{\\mathrm{C10:0}}\n=\n\\frac{2.0\\times10^{-3}}{172.27}\n=\n1.16\\times10^{-5}\\ \\text{mol L}^{-1}\n\\]\n\n\\[\n\\boxed{C_{\\mathrm{C10:0}}\\approx11.6~\\mu\\text{M}}\n\\]\n\n## 3.3 Palmitic acid\n\n\\[\nC_{\\mathrm{C16:0}}\n=\n\\frac{2.0\\times10^{-3}}{256.42}\n=\n7.80\\times10^{-6}\\ \\text{mol L}^{-1}\n\\]\n\n\\[\n\\boxed{C_{\\mathrm{C16:0}}\\approx7.80~\\mu\\text{M}}\n\\]\n\n## 3.4 Stearic acid\n\n\\[\nC_{\\mathrm{C18:0}}\n=\n\\frac{2.0\\times10^{-3}}{284.48}\n=\n7.03\\times10^{-6}\\ \\text{mol L}^{-1}\n\\]\n\n\\[\n\\boxed{C_{\\mathrm{C18:0}}\\approx7.03~\\mu\\text{M}}\n\\]\n\n## 3.5 Linoleic acid\n\n\\[\nC_{\\mathrm{C18:2}}\n=\n\\frac{2.0\\times10^{-3}}{280.45}\n=\n7.13\\times10^{-6}\\ \\text{mol L}^{-1}\n\\]\n\n\\[\n\\boxed{C_{\\mathrm{C18:2}}\\approx7.13~\\mu\\text{M}}\n\\]\n\nInterestingly, the short-chain acids are present at the greatest number of molecules per liter. Nevertheless, they are the least damaging. Therefore, the ranking cannot be explained simply by molar concentration; **hydrophobicity, interfacial partitioning, aggregation, and physical state dominate**.\n\n---\n\n# 4. Ranking and justification\n\n## 4.1 Palmitic acid and stearic acid: most destructive\n\n\\[\n\\boxed{C16{:}0\\approx C18{:}0}\n\\]\n\nBoth are:\n\n- long-chain,\n- highly hydrophobic,\n- saturated,\n- capable of ordered packing and aggregate formation,\n- effective film-bridging antifoams.\n\nBeer-foam studies report that \\(C16{:}0\\) and \\(C18{:}0\\) damage foam very effectively. Light-scattering results indicate increased aggregate formation, supporting a mechanical film-bridging mechanism.\n\nIt is generally not justified to assert a universal strict order between palmitic and stearic acid. Their relative effect can change with:\n\n- temperature,\n- ethanol concentration,\n- beer pH,\n- addition solvent,\n- mixing history,\n- crystallization state,\n- native protein and lipid content.\n\nStearic acid is more hydrophobic, which could favor stronger antifoam action, but it is also less dispersible. Palmitic acid may form more accessible aggregates in some beer matrices. Accordingly, the evidence supports treating them as a top-ranked pair:\n\n\\[\n\\boxed{\\text{palmitic}\\approx\\text{stearic}}\n\\]\n\nrather than claiming that one must always be stronger.\n\n## 4.2 Linoleic acid: strongly destructive, but generally below the saturated long-chain pair\n\n\\[\n\\boxed{C18{:}2}\n\\]\n\nLinoleic acid has the same general chain length as stearic acid but contains two cis double bonds. These double bonds create bends in the chain:\n\n\\[\n\\text{straight saturated chain}\n\\longrightarrow\n\\text{kinked unsaturated chain}.\n\\]\n\nThe kinks reduce close packing and lower the melting point. Linoleic acid is therefore more fluid and less likely than stearic acid to form the same ordered, rigid hydrophobic particles.\n\nIt is nevertheless strongly foam-negative because it:\n\n- partitions toward the air–beer interface,\n- inserts into the protein film,\n- reduces film elasticity,\n- increases coalescence.\n\nThus its dominant action is more consistent with **molecular interfacial disruption** than with the strong aggregate-bridging action of palmitic and stearic acids.\n\nLinoleic acid can be extremely destructive in some model beers. One study found no measurable foam at approximately \\(2.5\\) ppm linoleic acid. The exact response is matrix-dependent, however, because beer proteins can bind linoleic acid and partially neutralize it.\n\n## 4.3 Capric acid and caproic acid: least destructive\n\n\\[\n\\boxed{C10{:}0\\approx C6{:}0}\n\\]\n\nExperimental beer work found that fatty acids from \\(C6\\) through \\(C10\\) produced little or no measurable foam-stability loss over the studied concentration range.\n\nTheir shorter chains make them:\n\n- less hydrophobic,\n- more soluble in the aqueous beer phase,\n- less prone to form antifoam aggregates,\n- less strongly retained in the foam lamella.\n\nA useful qualitative partitioning relation is\n\n\\[\nK_{\\mathrm{interface/water}}\n=\n\\frac{[\\text{fatty acid}]_{\\mathrm{interface}}}\n{[\\text{fatty acid}]_{\\mathrm{water}}}.\n\\]\n\nAs chain length increases, this interfacial partition coefficient generally increases markedly. Shorter-chain compounds spend a larger fraction of their time in the bulk aqueous phase and are less effective at destroying protein films.\n\nCapric acid is more hydrophobic than caproic acid, so one might predict\n\n\\[\n\\text{capric}>\\text{caproic}\n\\]\n\non purely structural grounds. At the stated trace concentration, however, both may fall below the threshold for a measurable foam effect. Therefore, the experimentally defensible ranking is a near-tie:\n\n\\[\n\\boxed{\\text{capric}\\approx\\text{caproic}}\n\\]\n\nwith capric acid possibly being slightly more foam-negative if a very sensitive assay resolves the difference.\n\n---\n\n# 5. Overall ranking\n\nCombining the results:\n\n\\[\n\\boxed{\n\\text{palmitic acid}\\approx\\text{stearic acid}\n>\n\\text{linoleic acid}\n\\gg\n\\text{capric acid}\\approx\\text{caproic acid}\n}\n\\]\n\nIf a strict sequence must be written, a reasonable—but less certain—structural prediction is\n\n\\[\n\\boxed{\n\\text{stearic}\\gtrsim\\text{palmitic}\n>\n\\text{linoleic}\n>\n\\text{capric}\n>\n\\text{caproic}\n}\n\\]\n\nThe first version, with ties, better reflects the experimental evidence.\n\n---\n\n# 6. Effect of beer pH and fatty-acid ionization\n\nBeer commonly has a pH around \\(4.0\\)–\\(4.5\\). Fatty-acid carboxyl groups generally have apparent \\(pK_a\\) values near \\(4.8\\), although aggregation and chain length can shift the effective value.\n\nThe Henderson–Hasselbalch equation is\n\n\\[\n\\mathrm{pH}=pK_a+\\log\\left(\\frac{[\\mathrm{RCOO^-}]}{[\\mathrm{RCOOH}]}\\right).\n\\]\n\nAt pH \\(4.2\\) and \\(pK_a=4.8\\),\n\n\\[\n\\frac{[\\mathrm{RCOO^-}]}{[\\mathrm{RCOOH}]}\n=\n10^{4.2-4.8}\n=\n10^{-0.6}\n\\approx0.251.\n\\]\n\nThe ionized fraction is\n\n\\[\nf_{\\mathrm{ionized}}\n=\n\\frac{0.251}{1+0.251}\n\\approx0.20.\n\\]\n\nTherefore, in this simplified calculation, approximately 20% is ionized and 80% is formally protonated. The protonated long-chain form is highly hydrophobic and favors interfaces or aggregates. Actual speciation may differ because the acids are associated with proteins, micelles, particles, or one another rather than behaving as ideal dilute solutes.\n\n---\n\n# 7. Glyceryl monooleate versus glyceryl dioleate\n\n## 7.1 Structures\n\nGlyceryl monooleate, or monoolein, contains:\n\n- one oleoyl chain,\n- one ester linkage,\n- two free glycerol hydroxyl groups.\n\nGlyceryl dioleate contains:\n\n- two oleoyl chains,\n- two ester linkages,\n- one free hydroxyl group.\n\nConsequently:\n\n\\[\n\\text{monooleate is more amphiphilic and water-dispersible}\n\\]\n\nwhereas\n\n\\[\n\\text{dioleate is more oil-like and hydrophobic}.\n\\]\n\n## 7.2 Equal-mass comparison\n\nApproximate molar masses are:\n\n\\[\nM_W(\\text{monooleate})\\approx356.5~\\text{g mol}^{-1}\n\\]\n\n\\[\nM_W(\\text{dioleate})\\approx621.0~\\text{g mol}^{-1}.\n\\]\n\nAt \\(2~\\mu\\text{g mL}^{-1}\\):\n\n### Monooleate\n\n\\[\nC_{\\mathrm{GMO}}\n=\n\\frac{2.0\\times10^{-3}}{356.5}\n=\n5.61~\\mu\\text{M}.\n\\]\n\nIt carries one oleoyl chain per molecule, so its acyl-chain concentration is also\n\n\\[\n5.61~\\mu\\text{M oleoyl chains}.\n\\]\n\n### Dioleate\n\n\\[\nC_{\\mathrm{GDO}}\n=\n\\frac{2.0\\times10^{-3}}{621.0}\n=\n3.22~\\mu\\text{M}.\n\\]\n\nIt carries two oleoyl chains per molecule:\n\n\\[\n2(3.22)=6.44~\\mu\\text{M oleoyl chains}.\n\\]\n\nThus, at equal mass:\n\n- monooleate provides more lipid molecules,\n- dioleate provides slightly more total oleoyl chains.\n\nThe deciding factor is therefore not merely acyl-chain amount, but physical state and access to the interface.\n\n## 7.3 Expected foam behavior\n\n### Glyceryl monooleate\n\nMonooleate is a low-molecular-weight nonionic surfactant and is known to act as a defoamer in protein-foam systems. Its relatively polar glycerol head makes it more likely to:\n\n- disperse through the beer,\n- migrate rapidly to newly formed bubble surfaces,\n- compete with beer proteins for interfacial area,\n- insert into and plasticize the protein film,\n- reduce film elasticity.\n\nTherefore, at trace concentration and without special emulsification:\n\n\\[\n\\boxed{\\text{glyceryl monooleate is expected to cause the more immediate and reproducible foam loss.}}\n\\]\n\n### Glyceryl dioleate\n\nDioleate is less soluble and less readily dispersed. If it remains as large separated oil droplets, much of it may fail to reach the thin foam films, producing a weaker or more variable effect.\n\nHowever, if dioleate is finely dispersed into suitably sized droplets or aggregates, it can become an effective antifoam through:\n\n- droplet entry into a foam film,\n- bridging of the two film surfaces,\n- local dewetting,\n- film rupture.\n\nAccordingly, dioleate could rival or even exceed monooleate under conditions that optimize its dispersion and droplet size.\n\nThe safest conclusion is:\n\n\\[\n\\boxed{\n\\begin{aligned}\n&\\text{Both should reduce beer-foam stability;}\\\\\n&\\text{monooleate should usually act more readily at trace addition;}\\\\\n&\\text{dioleate is more dependent on emulsification and physical state.}\n\\end{aligned}}\n\\]\n\nA universal intrinsic ranking cannot be assigned without specifying whether the comparison is at equal mass, equal molarity, equal oleoyl content, and with what dispersion method.\n\n---\n\n# 8. Which fatty-acid class should be used to minimize foam?\n\nFrom the classes in the question:\n\n- short-chain saturated,\n- medium-chain saturated,\n- long-chain saturated,\n- long-chain polyunsaturated,\n\nthe best choice for deliberately minimizing foam retention is:\n\n\\[\n\\boxed{\\text{long-chain saturated fatty acids}}\n\\]\n\nespecially:\n\n\\[\n\\boxed{\\text{palmitic acid }(C16{:}0)\\text{ and stearic acid }(C18{:}0)}.\n\\]\n\nThey combine:\n\n1. High hydrophobicity,\n2. Low aqueous solubility,\n3. Strong aggregate formation,\n4. Efficient entry/bridging in foam films,\n5. Rapid bubble coalescence.\n\nStrictly, “foam generation” and “foam stability” are not identical. These acids may not prevent every bubble from being generated during pouring; instead, they make the bubbles collapse so rapidly that little persistent head remains. The observable result is nevertheless a low-foaming beer.\n\nOne important practical qualification is that simply adding insoluble fatty-acid crystals is not guaranteed to produce reproducible antifoam performance. Antifoam activity depends on:\n\n- particle or droplet size,\n- dispersion,\n- wetting characteristics,\n- crystallization,\n- temperature,\n- beer composition.\n\nLong-chain saturated fatty acids would therefore need to be introduced in a controlled physical form.\n\n---\n\n# 9. Final conclusions\n\n1. **Ranking at approximately \\(2~\\mu\\text{g mL}^{-1}\\):**\n\n   \\[\n   \\boxed{\\text{palmitic}\\approx\\text{stearic}>\\text{linoleic}\\gg\\text{capric}\\approx\\text{caproic}}\n   \\]\n\n2. **Reason:**  \n   Long-chain saturated acids form hydrophobic aggregates that rupture foam films by bridging. Linoleic acid disrupts the protein-covered interface and lowers surface elasticity. \\(C6\\)–\\(C10\\) acids are insufficiently hydrophobic and have little effect at the stated concentration.\n\n3. **Monooleate versus dioleate:**  \n   Both are foam-negative. Monooleate should generally have the faster and more reproducible effect because it is more amphiphilic and reaches the protein interface more readily. Dioleate may be strongly antifoaming if finely dispersed but is more physical-state dependent.\n\n4. **Formulation for minimal foam:**\n\n   \\[\n   \\boxed{\\text{Use a controlled dispersion of long-chain saturated fatty acids, especially }C16{:}0\\text{ or }C18{:}0.}\n   \\]\n\n### Key literature\n\n- Wilde et al., *Destabilization of Beer Foam by Lipids: Structural and Interfacial Effects*: [University of Surrey record](https://openresearch.surrey.ac.uk/esploro/outputs/journalArticle/Destabilization-of-beer-foam-by-lipids/99977415402346)\n- Cooper et al., *Role of Beer Lipid-Binding Proteins in Preventing Lipid Destabilization of Beer Foam*: [PubMed](https://pubmed.ncbi.nlm.nih.gov/12475284/)\n- Ang and Bamforth, *Foam Inhibitors from Specialty Malts*: [eScholarship PDF](https://escholarship.org/content/qt2ng0k3p1/qt2ng0k3p1_noSplash_056f703ea13de2d859ce6ec0d3f70b87.pdf)",
+      "ground_truth": "Points: 1.0, Item: Correctly explains that long chain fatty acids are able to penetrate and destabilize protein film in beer foam better than medium chain fatty acids\nPoints: 1.0, Item: Correctly explains that medium chain fatty acids are generally least destructive to beer foam due to differences in solubility\nPoints: 1.0, Item: Correctly explains that there is a slightly diminished effect with polyunsaturated fatty acids of equal chain length due to differences in hydrophilicty\nPoints: 1.0, Item: Correctly ranks capric acid as the least destructive to beer foam\nPoints: 1.0, Item: Correctly ranks caproic acid as the 4th most destructive to beer foam\nPoints: 1.0, Item: Correctly ranks linoleic acid as the 2nd most destructive to beer foam\nPoints: 1.0, Item: Correctly ranks palmitic acid as the 3rd most destructive to beer foam\nPoints: 1.0, Item: Correctly ranks stearic acid as the most destructive to beer foam\nPoints: 1.0, Item: Correctly states that glyceryl dioleate would be more destructive to beer foam than glyceryl monooleate due to differences in hydrophicity, despite both being amphiphilic\nPoints: 1.0, Item: Correctly states that long chain fatty acids are the class of lipids that would be formulated with beer that would generate the least amount of foam",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_8tlvp6IeOMk6ZJ5Ndlt7t9Rv",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "beer foam stability fatty acids caproic capric palmitic stearic linoleic 2 μg/ml"
+                    }
+                  }
+                },
+                {
+                  "id": "call_Hbb2wG3s26LQkjXwdAHG8qPn",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "effect fatty acid chain length unsaturation beer foam stability linoleic acid capric acid"
+                    }
+                  }
+                },
+                {
+                  "id": "call_2tINxBdt6Pg9jhcfymoaWwkf",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "glyceryl monooleate glyceryl dioleate beer foam stability"
+                    }
+                  }
+                },
+                {
+                  "id": "call_hElACsJ44I9v3GO3PS3HtNZ9",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "beer foam suppression saturated unsaturated fatty acids chain length foam damaging"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 5798.862716008443,
+              "env_action_ms": 11089.508822013158,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "Context: A commercial beer typically contains lipids containing short and medium-chain fatty acids, monounsaturated fatty acids, and polyunsaturated fatty acids.\nQuestion: Small amounts (\\~ 2 µg/mL) of fatty acids are added to the beer. Rank the order of lipids from most destructive to least destructive to beer foam stability and provide reasoning:\n\n- Caproic acid\n- Capric acid\n- Palmitic acid\n- Stearic acid\n- Linoleic acid\n\nWhat would be the expected effect on foam stability when adding glyceryl monooleate vs glyceryl dioleate?\n\nIf you want to design a beer with as little foam generation as possible, which class of fatty acids should be formulated into beer?\n\nThink step by step and solve the problem below. In your answer, you should include all intermediate derivations, formulas, important steps, and justifications for how you arrived at your answer. Be as detailed as possible in your response.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_8tlvp6IeOMk6ZJ5Ndlt7t9Rv",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"beer foam stability fatty acids caproic capric palmitic stearic linoleic 2 μg/ml\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Determination of free fatty acids in beer wort\", \"link\": \"https://www.sciencedirect.com/science/article/abs/pii/S030881461301697X\", \"snippet\": \"by E Bravi · 2014 · Cited by 43 — Lipids content of beer affects the ability to form a stable head of foam and plays an important role in beer staling. linoleic and linolenic acids ・ μg/L ・ ...\", \"position\": 1}, {\"title\": \"Influence of Fatty Acids on Foaming Properties of Cider\", \"link\": \"https://pubs.acs.org/doi/10.1021/jf030202p\", \"snippet\": \"Caprylic acid has a positive correlation with foam stability, whereas linolenic, pentadecanoic, and palmitic acid are the fatty acids that best define the foam ...\", \"position\": 2}, {\"title\": \"Role of beer lipid-binding proteins in preventing ...\", \"link\": \"https://pubmed.ncbi.nlm.nih.gov/12475284/\", \"snippet\": \"by DJ Cooper · 2002 · Cited by 52 — The negative effect of fatty acids on the foam stability of beer has been assessed. Long-chain fatty acids are far more damaging than short-chain fatty ...\", \"position\": 3}, {\"title\": \"Destabilization of Beer Foam by Lipids: Structural and ...\", \"link\": \"https://www.researchgate.net/publication/286355752_Destabilization_of_Beer_Foam_by_Lipids_Structural_and_Interfacial_Effects\", \"snippet\": \"Mechanisms in which fatty acids destabilize beer foam have been studied. Foam stability of a pilot-brewed beer was measured in the presence ...\", \"date\": \"Feb 6, 2026\", \"position\": 4}, {\"title\": \"Free Fatty Acid Determination in Alcoholic and Non ...\", \"link\": \"https://www.mdpi.com/2297-8739/12/5/114\", \"snippet\": \"by C Mantzourani · 2025 · Cited by 2 — Palmitic acid was again the most predominant FA, in quantities between 5.6 and 15.0 μg/mL, followed by oleic acid (5.0 to 11.9 μg/mL) and ...\", \"position\": 5}, {\"title\": \"Rapid colorimetric micromethod for free fatty acids\", \"link\": \"https://www.jlr.org/article/S0022-2275(20)38880-5/pdf\", \"snippet\": \"by RD Mackenzie · 1967 · Cited by 73 — Fatty acids were: caproic (Matheson,. Coleman, and Bell, Cincinnati, Ohio), lauric, myristic, palmitic, stearic, oleic, and linolenic (Applied Science.\", \"position\": 6}, {\"title\": \"Lipids\", \"link\": \"https://chemed.chem.purdue.edu/genchem/topicreview/bp/1biochem/lipids6.html\", \"snippet\": \"fatty acids ; CH3(CH2)6CO2H · Caprylic acid ; CH3(CH2)8CO2H · Capric acid ; CH3(CH2)10CO2H · Lauric acid ; CH3(CH2)12CO2H · Myristic acid ; CH3(CH2)14CO2H · Palmitic acid.\", \"position\": 7}, {\"title\": \"fatty acids, | The Oxford Companion to Beer\", \"link\": \"https://www.beerandbrewing.com/dictionary/eBpr7IQM8E\", \"snippet\": \"Fatty acids are relevant in brewing because they negatively affect the organoleptic stability of beer during aging. fatty acids such as linoleic and linolenic ...\", \"position\": 8}, {\"title\": \"Safety Assessment of Fatty Acids & ...\", \"link\": \"https://www.cir-safety.org/sites/default/files/Fatty%20Acids.pdf\", \"snippet\": \"main fatty acids being palmitic (C16), stearic (C18) and longer ... Capric Acid; 5 to20 µg/ml with metabolic activation and 39 to 156 µg ...\", \"date\": \"Feb 1, 2019\", \"position\": 9}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_Hbb2wG3s26LQkjXwdAHG8qPn",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"effect fatty acid chain length unsaturation beer foam stability linoleic acid capric acid\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Profiling of free fatty acids in wort using an isolator column-assisted ...\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S0889157525000298\", \"snippet\": \"Unsaturated fatty acids can suppress or even prevent gushing, Medium and long chain fatty acids from C10 to C18 are considered detrimental to foam stability. ...\", \"position\": 1}, {\"title\": \"Role of beer lipid-binding proteins in preventing lipid destabilization of ...\", \"link\": \"https://pubmed.ncbi.nlm.nih.gov/12475284/\", \"snippet\": \"The negative effect of fatty acids on the foam stability of beer has been assessed. Long-chain fatty acids are far more damaging than short-chain fatty acids on ...\", \"position\": 2}, {\"title\": \"Full article: Lipids in Beer: The Good, The Bad, and The Ugly\", \"link\": \"https://www.tandfonline.com/doi/full/10.1080/03610470.2025.2591551\", \"snippet\": \"This review explores the diverse impact of lipids across malting, brewing, and fermentation, including their influence on yeast metabolism, foam stability, ...\", \"position\": 3}, {\"title\": \"Destabilization of Beer Foam by Lipids: Structural and Interfacial Effects\", \"link\": \"https://www.researchgate.net/publication/286355752_Destabilization_of_Beer_Foam_by_Lipids_Structural_and_Interfacial_Effects\", \"snippet\": \"The fatty acid chain length varied from C 6 to C18, C18:1, and C18:2. While C6 to C10 fatty acids had no impact on the foam stability over ...\", \"date\": \"Feb 6, 2026\", \"position\": 4}, {\"title\": \"fatty acids, | The Oxford Companion to Beer\", \"link\": \"https://www.beerandbrewing.com/dictionary/eBpr7IQM8E\", \"snippet\": \"Fatty acids are relevant in brewing because they negatively affect the organoleptic stability of beer during aging. The breakdown of unsaturated fatty acids ...\", \"position\": 5}, {\"title\": \"[PDF] Experimental investigation of the effect of fatty acids configuration, chain ...\", \"link\": \"https://www.econstor.eu/bitstream/10419/243628/1/1671085736.pdf\", \"snippet\": \"The effect of fatty acid configuration, chain length, branching and degree of unsaturation on cold flow and critical properties of biodiesel was experimentally ...\", \"position\": 6}, {\"title\": \"Free Fatty Acid Determination in Alcoholic and Non-Alcoholic Beers ...\", \"link\": \"https://www.mdpi.com/2297-8739/12/5/114\", \"snippet\": \"The majority of the predominant long-chain FAs, beer can affect yeast growth and metabolism, while also having an impact on foam stability [2].\", \"date\": \"May 1, 2025\", \"position\": 7}, {\"title\": \"Destabilization of beer foam by lipids: Structural and interfacial effects\", \"link\": \"https://openresearch.surrey.ac.uk/esploro/outputs/journalArticle/Destabilization-of-beer-foam-by-lipids/99977415402346?institution=44SUR_INST&skipUsageReporting=true&recordUsage=false\", \"snippet\": \"The fatty acid chain length. C(6) to C(10) fatty acids had no impact on the foam stability the longer-chain fatty acids were more destructive. ...\", \"date\": \"Sep 1, 2003\", \"position\": 8}, {\"title\": \"Determination of free fatty acids in beer - ScienceDirect.com\", \"link\": \"https://www.sciencedirect.com/science/article/abs/pii/S0308814616311864\", \"snippet\": \"Free fatty acids (FFA) content of beer affects the ability to form a stable head of foam and plays an important role in beer staling.\", \"position\": 9}, {\"title\": \"Long-Chain vs. Medium- and Short-Chain Fatty Acids\", \"link\": \"https://www.creative-proteomics.com/resource/long-vs-short-chain-fatty-acids.htm\", \"snippet\": \"Explore how long-chain, medium-chain, and short-chain fatty acids differ in digestion and metabolism, affecting overall health and nutrition.\", \"position\": 10}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_2tINxBdt6Pg9jhcfymoaWwkf",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"glyceryl monooleate glyceryl dioleate beer foam stability\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"GLYCERYL MONOOLEATE\", \"link\": \"https://www.atamanchemicals.com/glyceryl-monooleate_u25369/\", \"snippet\": \"Glyceryl Monooleate helps to prepare stable emulsion. Glyceryl Monooleate also acts as antifoaming agents for protein foams. Glyceryl Monooleate can be used ...\", \"position\": 1}, {\"title\": \"Glycerol Monooleate - Agricultural Marketing Service\", \"link\": \"https://www.ams.usda.gov/sites/default/files/media/Glycerin%20Oleate%20TR.pdf\", \"snippet\": \"Glycerol monooleate is a synthetic compound that is considered a monoglyceride. The petitioned purpose is for use as a 2 defoamer, but the ...\", \"date\": \"Sep 25, 2001\", \"position\": 2}, {\"title\": \"Effect of Glyceryl Monoolein Addition on the Foaming ...\", \"link\": \"https://www.mdpi.com/2310-2861/8/11/705\", \"snippet\": \"by EG Andriotis · 2022 · Cited by 11 — The results show that oleofoams containing 5% MGO retained their foam characteristics even after 3 months of storage under different ...\", \"position\": 3}, {\"title\": \"Glyceryl Monooleate Vs Monostearate: Formulation Guide\", \"link\": \"https://www.chemicalbull.com/blogs/glyceryl-monooleate-vs-glyceryl-monostearate-gmo-vs-gms-comparison-for-formulators?srsltid=AfmBOorYZqXmBFZZdwX2VAhgtL4KlEKjkQ7MiJjU6MLtOCdvvvXsIzre\", \"snippet\": \"Glyceryl Monostearate is selected when a formulation needs structure, thickness, stability, and creamy texture. It is one of the most widely ...\", \"date\": \"Jun 19, 2026\", \"position\": 4}, {\"title\": \"Glycerol Mono-oleate, Glyceryl Monooleate EP BP USP ...\", \"link\": \"http://mubychem.com/glycerolmonooleatemanufacturers.html\", \"snippet\": \"Stability: It is stable in room temperature in closed containers under normal storage & handling. Conditions of instability: Incompatible materials, Excess heat ...\", \"position\": 5}, {\"title\": \"Glycerol Oleate - an overview | ScienceDirect Topics\", \"link\": \"https://www.sciencedirect.com/topics/medicine-and-dentistry/glycerol-oleate\", \"snippet\": \"Glyceryl monooleate, They are used by the baking industry as dough conditioners and crumb softeners. Functions in food include control of fat crystallization ...\", \"position\": 6}, {\"title\": \"a case application in low-fat chocolate - PMC\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC12774721/\", \"snippet\": \"by L Ma · 2025 · Cited by 3 — glyceryl monostearate (GMS) storage stability of oleofoams were determined, ological properties and stability to its full-fat products.\", \"position\": 7}, {\"title\": \"Glyceryl Monooleate\", \"link\": \"https://www.mpbio.com/sg/glyceryl-monooleate?srsltid=AfmBOooyuHAGs1IwG7WrWmqA7OZnrmeDOGQ2w4TU6UU7QSCIhWp-kKv0\", \"snippet\": \"Monoolein (1-Oleoyl-rac-glycerol) is used in the development of monoolein-based nanoparticulate liquid dispersions as possible vehicles for drug delivery.\", \"position\": 8}, {\"title\": \"Effect of Glyceryl Monoolein Addition on the Foaming ...\", \"link\": \"https://www.pharmaexcipients.com/news/foaming-properties-whipped-oleogels/\", \"snippet\": \"All formulations were whipped to form oleofoams that were evaluated for their storage stability for prolonged period at different temperatures.\", \"date\": \"Nov 6, 2022\", \"position\": 9}], \"relatedSearches\": [{\"query\": \"Glycerol monooleate uses\"}, {\"query\": \"Glycerol monooleate cas\"}, {\"query\": \"Glycerol monooleate HLB\"}, {\"query\": \"Glycerol monooleate molecular weight\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_hElACsJ44I9v3GO3PS3HtNZ9",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"beer foam suppression saturated unsaturated fatty acids chain length foam damaging\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Role of Beer Lipid-Binding Proteins in Preventing Lipid ...\", \"link\": \"https://pubs.acs.org/doi/abs/10.1021/jf0203996\", \"snippet\": \"by DJ Cooper · 2002 · Cited by 52 — These data suggest that saturated long-chain fatty acids have a more negative effect on foam stability than unsaturated fatty acids. saturated fatty acids have ...\", \"position\": 1}, {\"title\": \"Role of beer lipid-binding proteins in preventing ...\", \"link\": \"https://pubmed.ncbi.nlm.nih.gov/12475284/\", \"snippet\": \"by DJ Cooper · 2002 · Cited by 52 — Long-chain fatty acids are far more damaging than short-chain fatty acids on the foam stability of beer at the concentrations employed.\", \"position\": 2}, {\"title\": \"Destabilization of Beer Foam by Lipids: Structural and ...\", \"link\": \"https://www.researchgate.net/publication/286355752_Destabilization_of_Beer_Foam_by_Lipids_Structural_and_Interfacial_Effects\", \"snippet\": \"The saturated fatty acids, C16:0 and C18:0, damaged the foam very effectively but did not influence the surface rheology. Long chain, saturated ...\", \"date\": \"Feb 6, 2026\", \"position\": 3}, {\"title\": \"Full article: Lipids in Beer: The Good, The Bad, and The Ugly\", \"link\": \"https://www.tandfonline.com/doi/full/10.1080/03610470.2025.2591551\", \"snippet\": \"by SJ Britton · 2026 · Cited by 1 — Indeed, it has been observed that some lipids are more detrimental to foam stability and others to lacing.Citation More specifically, it was shown that the ...\", \"position\": 4}, {\"title\": \"Understanding the Science Behind Beer Foam\", \"link\": \"https://byo.com/articles/beer-foam-advanced-brewing/\", \"snippet\": \"One of the most damaging types of lipids are the hydroperoxides formed by the malt enzyme lipoxygenase acting on linolenic acid (a common malt lipid). Lipids ...\", \"position\": 5}, {\"title\": \"Determination of free fatty acids in beer wort\", \"link\": \"https://www.sciencedirect.com/science/article/abs/pii/S030881461301697X\", \"snippet\": \"by E Bravi · 2014 · Cited by 43 — The damaging effect of lipids on beer foam has been widely documented (Dickie et al., 2001, Roberts et al., 1978, Van Nierop et al., 2004). Furthermore, the ...\", \"position\": 6}, {\"title\": \"Lipids\", \"link\": \"https://brewingforward.com/wiki/Lipids\", \"snippet\": \"[8] In particular, both foam retention and lacing are reduced by longer chain fatty acids, while shorter chain fatty acids (C10 and shorter) ...\", \"date\": \"Apr 26, 2025\", \"position\": 7}, {\"title\": \"Foam inhibitors from specialty malts\", \"link\": \"https://escholarship.org/content/qt2ng0k3p1/qt2ng0k3p1_noSplash_056f703ea13de2d859ce6ec0d3f70b87.pdf\", \"snippet\": \"A foaming test using a model beer has been developed to quantify the magnitude of this inhibitory effect. A new method for evaluating foam-damaging effect by ...\", \"date\": \"by JK Ang · 2014\", \"position\": 8}, {\"title\": \"Destabilization of beer foam by lipids: Structural and interfacial ...\", \"link\": \"https://openresearch.surrey.ac.uk/esploro/outputs/journalArticle/Destabilization-of-beer-foam-by-lipids/99977415402346?institution=44SUR_INST&skipUsageReporting=true&recordUsage=false\", \"snippet\": \"by PJ Wilde · 2003 · Cited by 52 — These data suggest that the fatty acids adsorbed into the protein-stabilized surface weakened the adsorbed film, resulting in an increased ...\", \"position\": 9}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 14:52:23.844705+08:00",
+            "finished_at": "2026-08-17 14:55:56.231942+08:00"
+          },
+          {
+            "step_id": 2,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_w3m6qzKeQRMilknea9NxsqL4",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"Destabilization of beer foam by lipids\" monoolein diolein"
+                    }
+                  }
+                },
+                {
+                  "id": "call_OAKYdD0wQhdOSBV0K8lzqswH",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"glyceryl dioleate\" \"foam stability\" beer"
+                    }
+                  }
+                },
+                {
+                  "id": "call_VSkV6fvTCXl5CjkhbSxGB2Pn",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"monooleate\" \"dioleate\" beer foam"
+                    }
+                  }
+                },
+                {
+                  "id": "call_XNEjHCwnsDvD0ri7dvGdleAE",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://openresearch.surrey.ac.uk/esploro/outputs/journalArticle/Destabilization-of-beer-foam-by-lipids/99977415402346?institution=44SUR_INST&skipUsageReporting=true&recordUsage=false",
+                      "goal": "Extract detailed results: rank C6, C10, C16, C18, C18:2 effects at about 2 micrograms/mL; glycerol monooleate vs dioleate; mechanisms and conclusions."
+                    }
+                  }
+                },
+                {
+                  "id": "call_AINwO2QVFoUeUxl6jeEktkYI",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://pubmed.ncbi.nlm.nih.gov/12475284/",
+                      "goal": "Extract detailed claims about saturated vs unsaturated, chain length, concentrations, lipid-binding proteins and beer foam."
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 5343.949934991542,
+              "env_action_ms": 60840.53018403938,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_w3m6qzKeQRMilknea9NxsqL4",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"Destabilization of beer foam by lipids\\\" monoolein diolein\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Destabilization of Beer Foam by Lipids: Structural and ...\", \"link\": \"https://www.researchgate.net/publication/286355752_Destabilization_of_Beer_Foam_by_Lipids_Structural_and_Interfacial_Effects\", \"snippet\": \"For example, free fatty acids are effective destabilisers in beer foams (Wilde et al., 2003) . Free fatty acids can be released and solubilised ...\", \"date\": \"Feb 6, 2026\", \"position\": 1}, {\"title\": \"Destabilization of beer foam by lipids: Structural and interfacial ...\", \"link\": \"https://openresearch.surrey.ac.uk/esploro/outputs/journalArticle/Destabilization-of-beer-foam-by-lipids/99977415402346?institution=44SUR_INST&skipUsageReporting=true&recordUsage=false\", \"snippet\": \"by PJ Wilde · 2003 · Cited by 52 — Mechanisms in which fatty acids destabilize beer foam have been studied. Foam stability of a pilot-brewed beer was measured in the presence ...\", \"position\": 2}, {\"title\": \"Destabilization of Beer Foam by Lipids: Structural and ...\", \"link\": \"https://www.semanticscholar.org/paper/Destabilization-of-Beer-Foam-by-Lipids%3A-Structural-Wilde-Husband/81b75de5e1b0a26983a8072a376f7ce3cc855fdc\", \"snippet\": \"a lipid binding protein from wheat to degassed beer was shown to significantly reduce lipid induced destabilisation of beer foam.\", \"date\": \"Sep 1, 2003\", \"position\": 3}, {\"title\": \"Destabilization of Beer Foam by Lipids: Structural and ...\", \"link\": \"https://discovery.researcher.life/article/destabilization-of-beer-foam-by-lipids-structural-and-interfacial-effects/283ab4b5c8ff341b85c687ed92638823\", \"snippet\": \"Thus, C12 to C14, C18:1, and C18:2 reduced foam stability and the surface elasticity of beer. These data suggest that the fatty acids adsorbed ...\", \"date\": \"Sep 1, 2003\", \"position\": 4}], \"peopleAlsoAsk\": [{\"question\": \"How to quickly get rid of beer foam?\"}, {\"question\": \"Can alcohol dissolve lipids?\"}, {\"question\": \"Why do Germans like so much foam in their beer?\"}, {\"question\": \"Does beer foam still get you drunk?\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_OAKYdD0wQhdOSBV0K8lzqswH",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"glyceryl dioleate\\\" \\\"foam stability\\\" beer\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"US10213384B2 - Foamable vehicles and pharmaceutical compositions ...\", \"link\": \"https://patents.google.com/patent/US10213384B2/en\", \"snippet\": \"Mono- and diglycerides, such as glyceryl monooleate, glyceryl ricinoleate, glyceryl laurate, glyceryl dilaurate, glyceryl dioleate ... foam stability or quality.\", \"position\": 1}, {\"title\": \"[PDF] ( 12 ) United States Patent - Googleapis.com\", \"link\": \"https://patentimages.storage.googleapis.com/de/f8/66/aeb481ac95f678/US10213384.pdf\", \"snippet\": \"rate , glyceryl dioleate , glyceryl mono / dioleate , glyceryl laurate ... ethanol did not appear to affect the foam stability or quality . disappeared ...\", \"position\": 2}, {\"title\": \"Foamable vehicle and pharmaceutical compositions comprising aprotic ...\", \"link\": \"https://patents.google.com/patent/WO2010125470A2/en\", \"snippet\": \"- Mono- and diglycerides, such as glyceryl monooleate, glyceryl ricinoleate, glyceryl laurate, glyceryl dilaurate, glyceryl dioleate ... foam stability or quality ...\", \"position\": 3}, {\"title\": \"emulsifying agents: Topics by Science.gov\", \"link\": \"https://www.science.gov/topicpages/e/emulsifying+agents\", \"snippet\": \"... foam stability (−0.60) as well as between foam stability (FS) and EAI ... Hydrated diacylglycerol-PEG lipid conjugates, glyceryl dioleate-PEG12 (GDO ...\", \"position\": 4}, {\"title\": \"and diglycerides E472d Tartaric acid esters of mono - Facebook\", \"link\": \"https://www.facebook.com/groups/1500771786898412/posts/2218361748472742/\", \"snippet\": \"... Glyceryl dioleate Glyceryl Dimyristate Glyceryl distearate Glyceryl ... foam stability, and spreadability →Creates consistently smooth ...\", \"date\": \"Jan 29, 2020\", \"position\": 5}, {\"title\": \"[PDF] | HAI LAMA AT MATARUN ATLI MATUMA MATH - Googleapis.com\", \"link\": \"https://patentimages.storage.googleapis.com/4f/3b/5b/6ec215cdd244dd/US9884017.pdf\", \"snippet\": \"rate , glyceryl dioleate , glyceryl mono / dioleate , glyceryl ... did not appear to affect the foam stability or quality . It can ...\", \"date\": \"Jun 30, 2017\", \"position\": 6}, {\"title\": \"Handbook of Food Additives, Third Edition - PDF Free Download\", \"link\": \"https://epdf.pub/handbook-of-food-additives-third-edition-5ea7ac55e2d30.html\", \"snippet\": \"... foam stability, controls ice crystal growth and syneresis, adds visc. and ... Descrip.: Glyceryl dioleate CAS 25637-84-7; EINECS/ELINCS 247-144-2 Uses ...\", \"position\": 7}], \"relatedSearches\": [{\"query\": \"Glyceryl dioleate foam stability beer review\"}, {\"query\": \"Glyceryl dioleate foam stability beer recipe\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_VSkV6fvTCXl5CjkhbSxGB2Pn",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"monooleate\\\" \\\"dioleate\\\" beer foam\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"WO2009133391A1 - Foam control\", \"link\": \"https://patents.google.com/patent/WO2009133391A1/en\", \"snippet\": \"Typically the compound may have from 1 to the saturation number of fatty acid residues (the compound being, for example a monooleate, dioleate, monostearate, ...\", \"position\": 1}, {\"title\": \"Glycerol Monooleate - Agricultural Marketing Service\", \"link\": \"https://www.ams.usda.gov/sites/default/files/media/Glycerin%20Oleate%20TR.pdf\", \"snippet\": \"Glycerol monooleate is a synthetic compound that is considered a monoglyceride. ... 37220-82-9 (glycerol mono/dioleate). 36. 37. Other Codes: 38.\", \"date\": \"Sep 25, 2001\", \"position\": 2}, {\"title\": \"Improvements in or relating to gassed beverages\", \"link\": \"https://patents.google.com/patent/EP2309880A1/en\", \"snippet\": \"Typically the compound may have from one to the saturation number of fatty acid residues (the compound being, for example a monooleate, dioleate, monostearate, ...\", \"position\": 3}, {\"title\": \"YOUR PARTNER IN OLEOCHEMICALS - ChemSynergy\", \"link\": \"https://www.chemsynergy.com/wp-content/uploads/2022/10/20221012-ChemSynergy-Product-Brochure-Rev.-1.4.pdf\", \"snippet\": \"Sorbitan Monooleate 40/30 (SMO). Sorbitan Monooleate 60/20 (SMO). Sorbitan ... Propylene Glycol Dioleate (PGDO) 60/20. Propylene Glycol Dioleate (PGDO) 70 ...\", \"position\": 4}, {\"title\": \"(12) United States Patent (10) Patent No.: US 8,962,052 B2\", \"link\": \"https://patentimages.storage.googleapis.com/7a/38/b0/9fda0ae2e63165/US8962052.pdf\", \"snippet\": \"monooleate, dioleate, monostearate, distearate, monolaurate or dilaurate; or, in the cage of a Sorbitan compound, being a trioleate or tristearate, for ...\", \"position\": 5}, {\"title\": \"Friction and wear reduction by glycerol oleates\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S0301679X25006358\", \"snippet\": \"by I Kicior · 2025 · Cited by 4 — Chemical structures of OFMs used in this study: a) glycerol monooleate (GMO), b) technical GMO as a mixture of (1) glycerol monooleate, (2) glycerol dioleate ...\", \"position\": 6}, {\"title\": \"21 CFR Part 173 -- Secondary Direct Food Additives ...\", \"link\": \"https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-173\", \"snippet\": \"Sorbitan monooleate may be safely used in accordance with the following prescribed conditions: ... Polyethylene glycol (400)dioleate: Conforming with ...\", \"position\": 7}, {\"title\": \"Mixtures having improved cooling effect - Google Patents\", \"link\": \"https://www.google.co.ao/patents/WO2013171018A2?cl=en\", \"snippet\": \"... monooleate, sorbitan sesquioleate, sorbitan dioleate, sorbitan trioleate ... foam stabilizers. Als Stabilisatoren können Metallsalze von Fettsäuren ...\", \"position\": 8}, {\"title\": \"JP7871257B2 – Foam control agents for paper and pulp\", \"link\": \"https://eureka.patsnap.com/patent/JP7871257B2\", \"snippet\": \"[0012] The concentration of Guerbet alcohol in the formulated foam ... dioleate, tridecaethylene glycol monoarachidate ... monooleate reacted with 12 molecules of ...\", \"position\": 9}], \"peopleAlsoAsk\": [{\"question\": \"What is sorbitan monooleate used for?\"}, {\"question\": \"What kills beer foam?\"}, {\"question\": \"What is the foam on fermenting beer called?\"}, {\"question\": \"What is in beer foam?\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_XNEjHCwnsDvD0ri7dvGdleAE",
+                "name": "visit",
+                "content": "The useful information in https://openresearch.surrey.ac.uk/esploro/outputs/journalArticle/Destabilization-of-beer-foam-by-lipids/99977415402346?institution=44SUR_INST&skipUsageReporting=true&recordUsage=false for user goal Extract detailed results: rank C6, C10, C16, C18, C18:2 effects at about 2 micrograms/mL; glycerol monooleate vs dioleate; mechanisms and conclusions. as follows: \n\nEvidence in page: \n“Mechanisms in which fatty acids destabilize beer foam have been studied. Foam stability of a pilot-brewed beer was measured in the presence of a range of concentrations of fatty acids, similar to those found in a range of commercial beers. The foams were sparged with nitrogen and studied using a microconductivity technique. The fatty acid chain length varied from C(6) to C(18), C(18:1), and C(18:2). While C(6) to C(10) fatty acids had no impact on the foam stability over the concentration range studied, the longer-chain fatty acids were more destructive. Thus, C(12) to C(14), C(18:1), and C(18:2) reduced foam stability and the surface elasticity of beer. These data suggest that the fatty acids adsorbed into the protein-stabilized surface weakened the adsorbed film, resulting in an increased probability of coalescence. The saturated fatty acids, C(16:0) and C(18:0), damaged the foam very effectively but did not influence the surface rheology. Light-scattering experiments showed increased numbers of aggregates in these samples, suggesting that these fatty acids destabilized beer foam through a mechanical film-bridging mechanism, similar to that used by particulate antifoam systems.”\n\nSummary: \nFor the requested fatty acids, the webpage supports the qualitative ordering C16:0 ≈ C18:0 as very effective foam destabilizers, C18:2 as destabilizing, and C6 ≈ C10 as having no detectable impact over the studied concentration range. It does not provide enough data to establish an exact ranking at about 2 micrograms/mL or to determine whether C16 or C18 was stronger. Two mechanisms are proposed: C18:2 and certain other longer-chain unsaturated/intermediate-chain fatty acids adsorb into the protein-stabilized interface, lower surface elasticity, weaken the film, and increase coalescence; saturated C16:0 and C18:0 do not alter surface rheology but form more aggregates and apparently disrupt foam by mechanical film bridging, like particulate antifoams. No glycerol monooleate-versus-dioleate results or conclusions appear in the supplied webpage content.\n\n"
+              },
+              {
+                "tool_call_id": "call_AINwO2QVFoUeUxl6jeEktkYI",
+                "name": "visit",
+                "content": "The useful information in https://pubmed.ncbi.nlm.nih.gov/12475284/ for user goal Extract detailed claims about saturated vs unsaturated, chain length, concentrations, lipid-binding proteins and beer foam. as follows: \n\nEvidence in page: \n['The negative effect of fatty acids on the foam stability of beer has been assessed. Long-chain fatty acids are far more damaging than short-chain fatty acids on the foam stability of beer at the concentrations employed.', 'Polypeptides have been isolated from an all malt beer by hydrophobic interaction chromatography. Using this technique five groups of polypeptides were isolated, group 1 being the least hydrophobic and group 5 the most hydrophobic, all of which exhibited similar polypeptide compositions by SDS-PAGE.', 'All five hydrophobic polypeptide groups bound [(14)C]linoleic acid; however, group 5, the most hydrophobic group, bound the most linoleic acid.', 'Groups 1 and 5 were titrated with cis-parinaric acid (CPA) to produce binding curves, which were compared with a binding curve obtained for bovine serum albumin (BSA). Groups 1 and 5 both produced binding curves that saturated at approximately 5.5 microM and 4 microM CPA and had association constants (K(a)) of 6.27 x 10(7) and 1.62 x 10(7) M(-1), respectively. In comparison, BSA produced a binding curve that saturated at 6 microM CPA and had a K(a) of 3.95 x 10(7) M(-1).', 'Further investigation has shown that group 1 is pH sensitive and group 5 pH insensitive with respect to lipid binding. The lipid-binding activity of group 5 was also shown to be unaffected by ethanol concentration.', 'Linoleic acid (5 microM) when added to beer resulted in unstable foam. Group 5 was added to the lipid-damaged beer and was shown to restore the foam stability to values that were obtained for the control beer.', 'It has therefore been demonstrated that proteins isolated from beer have a lipid-binding capacity and that they can convey a degree of protection against lipid-induced foam destabilization.']\n\nSummary: \nThe study found that fatty acids destabilize beer foam and that, at the tested but otherwise unspecified concentrations, long-chain fatty acids are much more damaging than short-chain fatty acids. It does not provide a direct comparison between saturated and unsaturated fatty acids; the specifically identified test lipid, linoleic acid, is unsaturated. Adding 5 microM linoleic acid made beer foam unstable. Five hydrophobic beer-polypeptide groups bound radiolabeled linoleic acid, with the most hydrophobic group, group 5, binding the most. In CPA-binding assays, groups 1 and 5 saturated at approximately 5.5 and 4 microM and had association constants of 6.27 x 10^7 and 1.62 x 10^7 M^-1, respectively; BSA saturated at 6 microM with an association constant of 3.95 x 10^7 M^-1. Group 1 lipid binding was pH-sensitive, whereas group 5 was pH-insensitive and unaffected by ethanol concentration. Adding group 5 to beer damaged by 5 microM linoleic acid restored foam stability to control-beer values, supporting the conclusion that beer proteins can protect foam by binding destabilizing lipids.\n\n"
+              }
+            ],
+            "started_at": "2026-08-17 14:52:23.844705+08:00",
+            "finished_at": "2026-08-17 14:55:56.231942+08:00"
+          },
+          {
+            "step_id": 3,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_sCACBs7Wc6NGgX0pww3SamUd",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "monoglyceride diglyceride relative foam destabilization protein foam monoolein diolein"
+                    }
+                  }
+                },
+                {
+                  "id": "call_aDlxZcBeOcvZWJRGUgE2jGkP",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "monoacylglycerol diacylglycerol antifoam effectiveness foam protein interface"
+                    }
+                  }
+                },
+                {
+                  "id": "call_nVttkaphTK19aOsndAp0soQ9",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "glycerol monooleate versus glycerol dioleate antifoam effectiveness"
+                    }
+                  }
+                },
+                {
+                  "id": "call_XgOHM9paBdOB7dAxfdjuWw80",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "site:sciencedirect.com beer foam monoacylglycerol diacylglycerol"
+                    }
+                  }
+                },
+                {
+                  "id": "call_9dTzMZKR5azvCGVxBw6OjhuI",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "lipids foam destabilization monoacylglycerol more surface active diacylglycerol protein foam"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 6195.114826026838,
+              "env_action_ms": 10776.140617963392,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_sCACBs7Wc6NGgX0pww3SamUd",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"monoglyceride diglyceride relative foam destabilization protein foam monoolein diolein\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Oil foam based on dairy proteins particles and surfactant - PMC - NIH\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC12917518/\", \"snippet\": \"This study aimed to investigate the potential of different dairy proteins to stabilize oil foams in addition to using food-grade surfactants as stabilizers.\", \"position\": 1}, {\"title\": \"Investigating the influence mechanism of interfacial protein and lipid ...\", \"link\": \"https://www.sciencedirect.com/science/article/abs/pii/S0268005X2400033X\", \"snippet\": \"This study elucidated the relationship between the WEL foam stabilization mechanism and changes in interfacial components. It laid the theoretical foundation ...\", \"position\": 2}, {\"title\": \"the effect of tempering on foamability, foam stability and rheological ...\", \"link\": \"https://www.researchgate.net/publication/325148999_Food-grade_monoglyceride_oil_foams_The_effect_of_tempering_on_foamability_foam_stability_and_rheological_properties\", \"snippet\": \"The time-temperature history of monoglyceride-oleogels has a large influence on the foamability and foam stability of the corresponding oil foams.\", \"position\": 3}, {\"title\": \"Foaming Properties of Monoglycerol Fatty Acid Esters in Nonpolar Oil ...\", \"link\": \"https://pubs.acs.org/doi/10.1021/la061204h\", \"snippet\": \"Foam stability was decreased as the hydrocarbon chain length of the monoglyceride decreased. Foam stability decreased when the oil was changed from squalane to ...\", \"position\": 4}, {\"title\": \"Foam properties of proteins, low molecular weight surfactants and ...\", \"link\": \"https://research.wur.nl/en/publications/foam-properties-of-proteins-low-molecular-weight-surfactants-and-\", \"snippet\": \"This thesis shows the effects that the addition of low molecular weight surfactants (LWMS) to proteins has on the foam stability of the mixture.\", \"date\": \"Jan 22, 2016\", \"position\": 5}, {\"title\": \"Effect of Glyceryl Monoolein Addition on the Foaming Properties and ...\", \"link\": \"https://www.mdpi.com/2310-2861/8/11/705\", \"snippet\": \"Thus, any enthalpic changes brought by the addition of the monoglycerides are due to the latter's restructuring close to the air–fat surface.\", \"date\": \"Oct 31, 2022\", \"position\": 6}, {\"title\": \"Untangling effects of proteins as stabilizers for foam films - Frontiers\", \"link\": \"https://www.frontiersin.org/journals/soft-matter/articles/10.3389/frsfm.2022.1035377/full\", \"snippet\": \"Foam film's properties have a high impact on the properties of the macroscopic foams. This work focusses on protein stabilized foam films.\", \"date\": \"Nov 9, 2022\", \"position\": 7}, {\"title\": \"Mono & Diglyceride Flakes? A Seriously Powerful Emulsifier for ...\", \"link\": \"https://www.youtube.com/watch?v=Nx1EUPsEgNs\", \"snippet\": \"Built for heavy lifting, Mono and Diglyceride Flakes are a truly unique emulsifier that tackles fat emulsions and foams with the strength of ...\", \"date\": \"Jan 2, 2019\", \"position\": 8}, {\"title\": \"Foam Stability - an overview | ScienceDirect Topics\", \"link\": \"https://www.sciencedirect.com/topics/immunology-and-microbiology/foam-stability\", \"snippet\": \"Foam stability refers to the ability of a foam to maintain its structure and resist collapse over time, which can be influenced by factors such as the ...\", \"position\": 9}, {\"title\": \"MONO- AND DIGLYCERIDES OF FATTY ACIDS - Ataman Chemical\", \"link\": \"https://www.atamanchemicals.com/mono--and-diglycerides-of-fatty-acids_u37401/\", \"snippet\": \"Mono- and Diglycerides of Fatty Acids are used in whipped toppings to stabilize foams and emulsions. Mono- and Diglycerides of Fatty Acids support stable air ...\", \"position\": 10}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_aDlxZcBeOcvZWJRGUgE2jGkP",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"monoacylglycerol diacylglycerol antifoam effectiveness foam protein interface\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Beyond de-foaming: the effects of antifoams on bioprocess ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3962157/\", \"snippet\": \"by SJ Routledge · 2012 · Cited by 133 — A study by Koch and colleagues investigated the effects of several antifoams upon foam destruction as well as upon protein production.\", \"position\": 1}, {\"title\": \"Elucidating interaction mechanisms of protein and ...\", \"link\": \"https://www.sciencedirect.com/science/article/abs/pii/S0268005X25000505\", \"snippet\": \"by P Xie · 2025 · Cited by 3 — enriched diacylglycerol (DAG) oil-based PCEs have the ability to significantly improve the emulsion stability compared to triacylglycerol (TAG)-based PCEs.\", \"position\": 2}, {\"title\": \"(PDF) Measurement and control of foam generation in a ...\", \"link\": \"https://www.researchgate.net/publication/378931716_Measurement_and_control_of_foam_generation_in_a_mammalian_cell_culture\", \"snippet\": \"The presence of antifoam in the media reduced significantly the foam layer that was generated and this was shown to be rapidly dissipated in the presence of 10 ...\", \"position\": 3}, {\"title\": \"Measurement and control of foam generation in a ...\", \"link\": \"https://www.jmcanty.com/wp-content/uploads/Biotechnology-Progress-2024-Flynn-Measurement-and-control-of-foam-generation-in-a-mammalian-cell-culture.pdf\", \"snippet\": \"by J Flynn · 2024 · Cited by 11 — This study showed the value of an optical monitoring system (LabCam) for measuring foam generation and dissipation in a bioreactor to assess ...\", \"position\": 4}, {\"title\": \"Antifoams\", \"link\": \"https://www.sigmaaldrich.com/US/en/technical-documents/technical-article/cell-culture-and-cell-culture-analysis/microbial-cell-culture/antifoams?srsltid=AfmBOooNJkIAZj0HTx8K9hRAaTMJSMif9fq_4gPWazLWOVu08DpDmc-y\", \"snippet\": \"Antifoam C Emulsion is typically effective at 1-10 ppm. The flow properties of Antifoam C Emulsion are such that it can be pumped on an as-needed basis to a ...\", \"position\": 5}, {\"title\": \"The Effect of Antifoam Addition on Protein Production Yields\", \"link\": \"https://experiments.springernature.com/articles/10.1007/978-1-61779-770-5_9\", \"snippet\": \"the presence of the antifoam increases the total amount of protein being produced and secreted per cell or that it increases the density of the culture.\", \"position\": 6}, {\"title\": \"Food Hydrocolloids\", \"link\": \"https://edepot.wur.nl/552597\", \"snippet\": \"by J Yang · 2022 · Cited by 58 — OS act as effective anti-foaming agents, since the foam stability was reduced by more than 98% compared to the pure RPC- stabilised systems.\", \"position\": 7}, {\"title\": \"How to Use Antifoam in Bioreactor Cultures\", \"link\": \"https://synapse.patsnap.com/article/how-to-use-antifoam-in-bioreactor-cultures\", \"snippet\": \"Antifoams are chemical additives that reduce and prevent foam formation. They work by reducing the surface tension of the liquid-air interface, ...\", \"date\": \"9 May 2025\", \"position\": 8}, {\"title\": \"Foaming Properties of Monoglycerol Fatty Acid Esters in ...\", \"link\": \"https://pubs.acs.org/doi/10.1021/la061204h\", \"snippet\": \"Surfactant, protein, or polymer molecules cover the air/liquid interfaces, to prevent collapse of the foam, and are generally effective in increasing foam ...\", \"position\": 9}], \"peopleAlsoAsk\": [{\"question\": \"Are anti-foaming agents food safe?\"}, {\"question\": \"What can be used as a defoaming agent?\"}, {\"question\": \"What is the purpose of an antifoaming agent in fermentation?\"}, {\"question\": \"What is antifoam?\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_nVttkaphTK19aOsndAp0soQ9",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"glycerol monooleate versus glycerol dioleate antifoam effectiveness\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Study on Palm Oil-Based Glycerol Ester as An Antifoaming ...\", \"link\": \"https://iopscience.iop.org/article/10.1088/1755-1315/209/1/012038/pdf\", \"snippet\": \"by R Febryantara · 2018 · Cited by 4 — the addition of glycerol ester has not significant effect in both foaming solution. the formation of foam tends to be unaffected when compared with glycerol ...\", \"position\": 1}, {\"title\": \"Glycerol Monooleate - Agricultural Marketing Service\", \"link\": \"https://www.ams.usda.gov/sites/default/files/media/Glycerin%20Oleate%20TR.pdf\", \"snippet\": \"Mechanical and physical methods can be used to avoid foam, but chemical defoamers are generally more effective and. 313 economical than ...\", \"date\": \"Sep 25, 2001\", \"position\": 2}, {\"title\": \"Glycerol monooleate–blood interactions\", \"link\": \"https://www.sciencedirect.com/science/article/abs/pii/S0927776508003330\", \"snippet\": \"by EM Ericsson · 2009 · Cited by 12 — In the present study the initial blood compatibility of glycerol monooleate (GMO)-coated surfaces was evaluated after deposition to surfaces and in bulk.\", \"position\": 3}, {\"title\": \"GLYCEROL MONOOLEATE\", \"link\": \"https://www.atamanchemicals.com/glycerol-monooleate_u26770/\", \"snippet\": \"-Glycerol monooleate also acts as the antifoaming agents for the protein foams. -Glycerol monooleate can be used for the flavor stability in the sport drinks ...\", \"position\": 4}, {\"title\": \"Does emulsifiers also have anti-foaming activity?\", \"link\": \"https://www.researchgate.net/post/Does_emulsifiers_also_have_anti-foaming_activity\", \"snippet\": \"Recently, I have been told that I can use E471 (glycerol mono- and di-strearate), which is an emulsifier, as an anti-foaming agent in a ...\", \"date\": \"Apr 28, 2022\", \"position\": 5}, {\"title\": \"Polyglycerol antifoam agents in paper processing\", \"link\": \"https://patents.google.com/patent/US5429718A/en\", \"snippet\": \"It has now been found that certain polyglycerol esters serve as effective antifoam defoam and deaerating agents for the processing of paper in aqueous systems.\", \"position\": 6}, {\"title\": \"Effectiveness of Glycerol Mono-oleate as a Biosealant\", \"link\": \"https://www.hmpgloballearningnetwork.com/site/jic/article/8262\", \"snippet\": \"Glycerol mono-oleate (GMO) It is used as a nonionic surfactant and emulsant such as antifoam in juice processing\", \"position\": 7}, {\"title\": \"Glycerol Monooleate in Plastic & Polymer Processing\", \"link\": \"https://www.chemicalbull.com/blogs/glycerol-monooleate-applications-in-plastic-and-polymer-processing?srsltid\", \"snippet\": \"Glycerol Monooleate is an amphiphilic molecule with both hydrophilic and lipophilic properties. Unlike waxy additives like glycerol monostearate ...\", \"date\": \"Jul 17, 2026\", \"position\": 8}, {\"title\": \"Esterification of Glycerol Monooleate from ...\", \"link\": \"https://pubs.aip.org/aip/acp/article-pdf/doi/10.1063/5.0112813/16754857/080003_1_online.pdf\", \"snippet\": \"by L Qadariyah · 2023 · Cited by 1 — The use of glycerol monooleate in the food industry is as an emulsifier, antifoam, and flavoring agent. In addition, glycerol monooleate is also widely used in ...\", \"position\": 9}], \"peopleAlsoAsk\": [{\"question\": \"What is the difference between glyceryl stearate and Glyceryl Monostearate?\"}, {\"question\": \"What is glycerol monostearate good for?\"}, {\"question\": \"Are glycerol and glycerol monostearate the same?\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_XgOHM9paBdOB7dAxfdjuWw80",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"site:sciencedirect.com beer foam monoacylglycerol diacylglycerol\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Fatty Alcohol - an overview\", \"link\": \"https://www.sciencedirect.com/topics/medicine-and-dentistry/fatty-alcohol\", \"snippet\": \"Depending on the number of fatty acyl residues, they can be monoacylglycerol, diacylglycerol or triacylglycerol (triglycerides).\", \"position\": 1}, {\"title\": \"Review Lipid scavenging macrophages and inflammation\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S1388198121001943\", \"snippet\": \"by A Vogel · 2022 · Cited by 103 — lipid-laden macrophages, often known as foamy macrophages or “foam cells”, are described to contribute to disease pathology, perpetuating local inflammatory ...\", \"position\": 2}, {\"title\": \"Sphingomyelin Phosphodiesterase Acid-like 3A ...\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S0021925820474885\", \"snippet\": \"by M Traini · 2014 · Cited by 60 — Foam cells develop a phenotype distinct from their monocyte ... diacylglycerol; TG, triacylglycerol; LPC, lysophosphatidylcholine; LPAF ...\", \"position\": 3}, {\"title\": \"A novel bioprocess engineering approach to recycle ...\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S1385894721055285\", \"snippet\": \"by A Patel · 2022 · Cited by 32 — The lipids were also evaluated by TLC to assess the content of triacylglycerol, free fatty acids (FFA), diacylglycerol (DAG), monoacylglycerol (MAG) ...\", \"position\": 4}, {\"title\": \"Ning Liu\", \"link\": \"https://www.sciencedirect.com/author/57435945400/ning-liu\", \"snippet\": \"Three ChCl-based NADESs induce a significant increase of 1,3-DAG content. · NADESs inhibit acyl transfer of 1,3-DAG by maintaining low water activity of system.\", \"position\": 5}, {\"title\": \"Microglia activation states and cannabinoid system\", \"link\": \"https://www.sciencedirect.com/science/article/abs/pii/S0163725816301012\", \"snippet\": \"by M Mecha · 2016 · Cited by 207 — Microglial cells are recognized as the brain's intrinsic immune cells, microglia adopts different activation states, DAGL, diacylglycerol lipase. MAGL, ...\", \"position\": 6}, {\"title\": \"Role of carboxylesterase and arylacetamide deacetylase in ...\", \"link\": \"https://www.sciencedirect.com/science/article/am/pii/S0006295224001114\", \"snippet\": \"by M Nagaoka · 2024 · Cited by 57 — Haemmerle, Carboxylesterase 2a deletion provokes hepatic steatosis and insulin resistance in mice involving impaired diacylglycerol and lysophosphatidylcholine.\", \"position\": 7}, {\"title\": \"Development of an Aspergillus oryzae whole-cell ...\", \"link\": \"https://www.sciencedirect.com/science/article/abs/pii/S0960852411004238\", \"snippet\": \"by D Adachi · 2011 · Cited by 73 — Hama et al. Use of mono-and diacylglycerol lipase as immobilized fungal whole cells to convert residual partial glycerides enzymatically into fatty acid ...\", \"position\": 8}, {\"title\": \"Nemaliales - an overview | ScienceDirect Topics\", \"link\": \"https://www.sciencedirect.com/topics/agricultural-and-biological-sciences/nemaliales\", \"snippet\": \"... monoacylglycerol, diacylglycerol and triacylglycerol, respectively. Betaine lipids contain a betaine moiety instead of phosphorus or carbohydrate as a polar ...\", \"position\": 9}, {\"title\": \"The conserved endocannabinoid anandamide modulates ...\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S0960982223003019\", \"snippet\": \"by A Levichev · 2023 · Cited by 23 — These effects result from the action of plant-derived cannabinoids that mimic endogenous ligands called endocannabinoids. The high degree of ...\", \"position\": 10}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_9dTzMZKR5azvCGVxBw6OjhuI",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"lipids foam destabilization monoacylglycerol more surface active diacylglycerol protein foam\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Oil foam based on dairy proteins particles and surfactant\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S2665927126000432\", \"snippet\": \"by LA SCUDELLER · 2026 — In oil foams, protein particles could enhance foam stability through multiple mechanisms: 1) by adsorbing on the air-oil surface and decrease the surface ...\", \"position\": 1}, {\"title\": \"Lipid homeostasis and the formation of macrophage-derived ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC4875426/\", \"snippet\": \"by Y Yuan · 2012 · Cited by 251 — This review focuses on the potential mechanisms of formation of macrophage-derived foam cells in atherosclerosis with particular emphasis on the role of lipid ...\", \"position\": 2}, {\"title\": \"Oleofoams stabilized by monoacylglycerides: Impact of ...\", \"link\": \"https://www.sciencedirect.com/science/article/abs/pii/S0963996923004593\", \"snippet\": \"by M Grossi · 2023 · Cited by 20 — The aim of this study was to determine the effect of fatty acid chain length and monoacylglyceride (MAG)\", \"position\": 3}, {\"title\": \"Destabilization of Beer Foam by Lipids: Structural and ...\", \"link\": \"https://www.researchgate.net/publication/286355752_Destabilization_of_Beer_Foam_by_Lipids_Structural_and_Interfacial_Effects\", \"snippet\": \"destabilizes the foam by reducing the strength of the adsorbed protein layer and increasing the probability of bubble rupture and coalescence. ...\", \"date\": \"Feb 6, 2026\", \"position\": 4}, {\"title\": \"WO2016150978A1 - Lipid based foam\", \"link\": \"https://patents.google.com/patent/WO2016150978A1/en\", \"snippet\": \"The present invention relates generally to the field of foams. One aspect of the invention provides a foam having a continuous lipid phase and a porosity of ...\", \"position\": 5}, {\"title\": \"Foam cell\", \"link\": \"https://en.wikipedia.org/wiki/Foam_cell\", \"snippet\": \"Foam cells are a type of cell that contain cholesterol. They contain low density lipoproteins removed from the body. the lipoproteins give the cell a foamy ...\", \"position\": 6}, {\"title\": \"Comparative study on interfacial and foaming properties of ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9042364/\", \"snippet\": \"by R Hollenbach · 2021 · Cited by 17 — Here, we compared interfacial and foaming properties of microbial and enzymatically synthesized glycolipids to those of the widely-used, ...\", \"position\": 7}, {\"title\": \"The cell origins of foam cell and lipid metabolism regulated ...\", \"link\": \"https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2023.1179828/full\", \"snippet\": \"by Z Ouyang · 2023 · Cited by 44 — Foam cells are Mox macrophages induced by oxidized phospholipids are characterized by high expression of heme oxygenase, with enhanced foam cell accumulation … ...\", \"position\": 8}, {\"title\": \"Monoacylglycerol - an overview\", \"link\": \"https://www.sciencedirect.com/topics/agricultural-and-biological-sciences/monoacylglycerol\", \"snippet\": \"Monoacylglycerols (MAG) are defined as lipids formed when a single fatty acid is esterified to glycerol, which serves as their backbone.\", \"position\": 9}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 14:52:23.844705+08:00",
+            "finished_at": "2026-08-17 14:55:56.231942+08:00"
+          },
+          {
+            "step_id": 4,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_KoO8NlK58C9N6TYYo6jfbeDp",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "Wilde Husband Cooper Ridout Muller 2003 C16:0 C18:0 linoleic foam stability graph beer"
+                    }
+                  }
+                },
+                {
+                  "id": "call_jBoMtxbrh8uiV2rHIywFQxQL",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"C16:0\" \"C18:0\" \"damaged the foam\" beer foam stability"
+                    }
+                  }
+                },
+                {
+                  "id": "call_47VYtXXGBSBqMfsyhYjud5JB",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"palmitic acid\" \"stearic acid\" \"beer foam\" stability"
+                    }
+                  }
+                },
+                {
+                  "id": "call_dDwK2dp25tdppg3CRIqMd4kE",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"2 μg/mL\" fatty acids beer foam palmitic stearic"
+                    }
+                  }
+                },
+                {
+                  "id": "call_duvtgKKFHKPSmq2ZpnCHoQH0",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"2 microg/ml\" beer foam fatty acid"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 7021.00145095028,
+              "env_action_ms": 11073.394892038777,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_KoO8NlK58C9N6TYYo6jfbeDp",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"Wilde Husband Cooper Ridout Muller 2003 C16:0 C18:0 linoleic foam stability graph beer\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Full article: Lipids in Beer: The Good, The Bad, and The Ugly\", \"link\": \"https://www.tandfonline.com/doi/full/10.1080/03610470.2025.2591551\", \"snippet\": \"The C16:0–C18:0 fatty acids form hydrophobic aggregates, thereby destroying foam via a film-bridging mechanism. There is no consensus on which are the most ...\", \"position\": 1}, {\"title\": \"Destabilization of Beer Foam by Lipids: Structural and Interfacial Effects\", \"link\": \"https://www.researchgate.net/publication/286355752_Destabilization_of_Beer_Foam_by_Lipids_Structural_and_Interfacial_Effects\", \"snippet\": \"Foam stability of a pilot-brewed beer was measured in the presence of a range of concentrations of fatty acids, linoleic (C18:2), is reduced ...\", \"date\": \"Feb 6, 2026\", \"position\": 2}, {\"title\": \"A Review on the Source of Lipids and Their Interactions during Beer ...\", \"link\": \"https://www.mdpi.com/2311-5637/4/4/89\", \"snippet\": \"beer foam stability can be influenced by the concentration of lipids ・ linoleic (C18:2) and ・ stability of beer foam. Cooper, D.J.; Husband, ...\", \"date\": \"Oct 24, 2018\", \"position\": 3}, {\"title\": \"[PDF] The hidden subtlety of beer foam stability - TUE Research portal\", \"link\": \"https://research.tue.nl/files/366050996/082139_1_5.0274943.pdf\", \"snippet\": \"Wilde, F. Husband, D. Cooper, M. Ridout, R. Muller, and E. Mills,. “Destabilization of beer foam by lipids: Structural and interfacial effects,”.\", \"date\": \"Aug 26, 2025\", \"position\": 4}, {\"title\": \"[PDF] Winners List - World Beer Cup\", \"link\": \"https://www.worldbeercup.org/wp-content/uploads/2018/05/WBC18-Winners-List.pdf\", \"snippet\": \"Category 1: American-Style Wheat Beer - 53 Entries Gold: Dark O' the Moon, Tilted Axis Brewing. Fruit Beer - 118. Barrel-Aged Beer\", \"position\": 5}, {\"title\": \"(PDF) Lipids in Beer: The Good, The Bad, and The Ugly - ResearchGate\", \"link\": \"https://www.researchgate.net/publication/400135096_Lipids_in_Beer_The_Good_the_Bad_and_the_Ugly\", \"snippet\": \"... C16:0–C18:0 fatty. acids form hydrophobic aggregates, thereby destroying foam. via a film-bridging mechanism. There is no consensus on which ...\", \"date\": \"Feb 2, 2026\", \"position\": 6}, {\"title\": \"[PDF] Quality reduction of beer stored in transfer tubes of a dispensing system\", \"link\": \"https://brewingscience.de/index.php/brewingscience/article/download/130/56\", \"snippet\": \"Figure 4 illustrates the presence of O2 and CO2 solved in the beer, in the surrounding air and with the polymer as a barrier between the concentration gradient ...\", \"position\": 7}, {\"title\": \"[PDF] 125th Anniversary Review: The Non-Biological Instability of Beer\", \"link\": \"https://www.themodernbrewhouse.com/wp-content/uploads/2016/11/The-Non-Biological-Instability-of-Beer.pdf\", \"snippet\": \"INTRODUCTION. Beer is inherently unstable. Its properties change with time, either in a very short period such as during the drinking experience (e.g. foam ...\", \"position\": 8}, {\"title\": \"[PDF] Husk Separation (Kubessa Method) Impacts the Aging Chemistry of Beer\", \"link\": \"https://mediatum.ub.tum.de/doc/1755821/document.pdf\", \"snippet\": \"ABSTRACT: The removal of husks before the mashing process, also known as the Kubessa method, is an established brewing.\", \"date\": \"Sep 2, 2024\", \"position\": 9}, {\"title\": \"[PDF] DUBLIN CITY UNIVERSITY GUINNESS IRELAND GROUP\", \"link\": \"https://doras.dcu.ie/18977/1/Richard_D_Madigan_20130613080641.pdf\", \"snippet\": \"A large variety of methods for the analysis of phenolic compounds in beer and brewing materials have been published, and some of these have been reviewed.\", \"position\": 10}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_jBoMtxbrh8uiV2rHIywFQxQL",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"C16:0\\\" \\\"C18:0\\\" \\\"damaged the foam\\\" beer foam stability\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Destabilization of Beer Foam by Lipids: Structural and ...\", \"link\": \"https://www.researchgate.net/publication/286355752_Destabilization_of_Beer_Foam_by_Lipids_Structural_and_Interfacial_Effects\", \"snippet\": \"The saturated fatty acids, C16:0 and C18:0, damaged the foam very effectively but did not influence the surface rheology. Light-scattering ...\", \"date\": \"Feb 6, 2026\", \"position\": 1}, {\"title\": \"Destabilization of Beer Foam by Lipids: Structural and Interfacial ...\", \"link\": \"https://discovery.researcher.life/article/destabilization-of-beer-foam-by-lipids-structural-and-interfacial-effects/283ab4b5c8ff341b85c687ed92638823\", \"snippet\": \"The saturated fatty acids, C16:0 and C18:0, damaged the foam very effectively but did not influence the surface rheology. Light-scattering experiments ...\", \"position\": 2}, {\"title\": \"Foam-Negative Materials | Request PDF\", \"link\": \"https://www.researchgate.net/publication/279708307_Foam-Negative_Materials\", \"snippet\": \"The saturated fatty acids, C16:0 and C18:0, damaged the foam very effectively but did not influence the surface rheology. Light-scattering experiments ...\", \"position\": 3}, {\"title\": \"Beer foam: Achieving a suitable head | Request PDF\", \"link\": \"https://www.researchgate.net/publication/279436318_Beer_foam_Achieving_a_suitable_head\", \"snippet\": \"The saturated fatty acids, C16:0 and C18:0, damaged the foam very effectively but did not influence the surface rheology. Light-scattering experiments ...\", \"position\": 4}, {\"title\": \"Impact of Protein Nanoparticles on Beer Foam | Request PDF\", \"link\": \"https://www.researchgate.net/publication/371882724_Impact_of_Protein_Nanoparticles_on_Beer_Foam\", \"snippet\": \"The saturated fatty acids, C16:0 and C18:0, damaged the foam very effectively but did not influence the surface rheology. Light-scattering experiments ...\", \"position\": 5}, {\"title\": \"(PDF) Neglected Food Bubbles: The Espresso Coffee Foam\", \"link\": \"https://www.researchgate.net/publication/51618729_Neglected_Food_Bubbles_The_Espresso_Coffee_Foam\", \"snippet\": \"Foam stability of a pilot-brewed beer ... The saturated fatty acids, C16:0 and C18:0, damaged the foam very effectively but did not influence the surface rheology ...\", \"position\": 6}, {\"title\": \"Optimizing the Sensitivity of FT-Rheology to Quantify and ...\", \"link\": \"https://www.researchgate.net/publication/273052364_Optimizing_the_Sensitivity_of_FT-Rheology_to_Quantify_and_Differentiate_for_the_First_Time_the_Nonlinear_Mechanical_Response_of_Dispersed_Beer_Foams_of_Light_and_Dark_Beer\", \"snippet\": \"Foam stability of a pilot-brewed beer ... The saturated fatty acids, C16:0 and C18:0, damaged the foam very effectively but did not influence the surface rheology ...\", \"position\": 7}, {\"title\": \"THE EFFECT OF PRE-ISOMERISED HOP EXTRACT ON ...\", \"link\": \"https://www.researchgate.net/publication/270759324_THE_EFFECT_OF_PRE-ISOMERISED_HOP_EXTRACT_ON_THE_PROPERTIES_OF_MODEL_PROTEIN_STABILIZED_FOAMS\", \"snippet\": \"The saturated fatty acids, C16:0 and C18:0, damaged the foam very effectively but did not influence the surface rheology. Light-scattering experiments ...\", \"position\": 8}, {\"title\": \"antifoam regimes of foamed protein -based emulsions\", \"link\": \"https://www.researchgate.net/publication/391394228_Balancing_oil_and_protein_content_antifoam_regimes_of_foamed_protein_-based_emulsions\", \"snippet\": \"The saturated fatty acids, C16:0 and C18:0, damaged the foam very effectively but did not influence the surface rheology. Light-scattering experiments ...\", \"position\": 9}], \"peopleAlsoAsk\": [{\"question\": \"What kills beer foam?\"}, {\"question\": \"What is the 3:30-300 rule for beer?\"}, {\"question\": \"How can I fix foamy keg beer?\"}, {\"question\": \"What is beer foam?\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_47VYtXXGBSBqMfsyhYjud5JB",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"palmitic acid\\\" \\\"stearic acid\\\" \\\"beer foam\\\" stability\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Determination of free fatty acids in beer - ScienceDirect.com\", \"link\": \"https://www.sciencedirect.com/science/article/abs/pii/S0308814616311864\", \"snippet\": \"FFAs exert considerable influence on beer foam ... Palmitic acid (PubChem CID: 985). ;. Palmitoleic acid (PubChem CID: 445638). ;. Stearic acid (PubChem CID: 5281).\", \"position\": 1}, {\"title\": \"Isolation and characterization of non-polar, neutral and polar hop ...\", \"link\": \"https://brewingscience.de/index.php/brewingscience/article/view/384/286\", \"snippet\": \"... beer foam [1–3] and fermentation [4, 5]. Enzymatic and autoxidative ... palmitic acid, methyl palmitate, stearic acid, methyl stearate, oleic acid ...\", \"position\": 2}, {\"title\": \"Destabilization of Beer Foam by Lipids: Structural and Interfacial ...\", \"link\": \"https://discovery.researcher.life/article/destabilization-of-beer-foam-by-lipids-structural-and-interfacial-effects/283ab4b5c8ff341b85c687ed92638823\", \"snippet\": \"... beer foam through a mechanical film-bridging mechanism ... Deuterium-labeled stearic acid (d7-C18:0) was ... palmitic acid upon fatty acid starvation.\", \"position\": 3}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_dDwK2dp25tdppg3CRIqMd4kE",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"2 μg/mL\\\" fatty acids beer foam palmitic stearic\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"(PDF) Beer-like gluten-free beverages fermented from buckwheat and ...\", \"link\": \"https://www.researchgate.net/publication/268279523_Beer-like_gluten-free_beverages_fermented_from_buckwheat_and_quinoa\", \"snippet\": \"the analysis of fatty acids in beer. Table 4: Important fatty acids in ... DTT, 2 μg/mL cycloheximide, 15 U Quantazyme ylg™ (Krackeler ...\", \"date\": \"Nov 15, 2014\", \"position\": 1}, {\"title\": \"Mono-hydroxy or di-hydroxy derivatives of polyunsaturated fatty ...\", \"link\": \"https://patents.google.com/patent/WO2021112310A1/en\", \"snippet\": \"As shown in Table 7 and Figure 11c below, when the complex composition of 2 μg / ml was treated, composition 1 was 18% ...\", \"position\": 2}, {\"title\": \"[PDF] Field evaluation of biopesticides against tobacco caterpillar ...\", \"link\": \"https://jbiopestic.com/journals/1800%2011%20pdf.pdf\", \"snippet\": \"(MICs) as low as 0.25–2 µg/mL. However, other studies reported no antibacterial activity of palmitic acid against either Gram-positive or. Gram-negative ...\", \"position\": 3}, {\"title\": \"Nutritional Quality, Techno-Functional Characteristics, and Safety of ...\", \"link\": \"https://www.mdpi.com/2304-8158/11/22/3621\", \"snippet\": \"elegans L4 stage; (d) production of ROS after exposure to a solution of freeze-dried biomass powder (2 μg/mL ... palmitic (16.7%) fatty acids [29] ...\", \"date\": \"Nov 13, 2022\", \"position\": 4}, {\"title\": \"[PDF] Development of new extraction, purification and analytical methods ...\", \"link\": \"https://iris.unito.it/retrieve/a4230ba7-d65b-445e-9a6c-21d1667d65d2/TESI%20DOTTORATO_%20JanetMenzio_2.pdf\", \"snippet\": \"predominant fatty acid, followed by palmitic acid (C16). The content stearic ... Waters QuanLynx software (LOD 2 μg/mL, LOQ 5 μg/mL). Page 128. 128. 4.5 ...\", \"position\": 5}, {\"title\": \"Protein Lipidation: Methods and Protocols [1st ed.] 978-1-4939-9531-8\", \"link\": \"https://dokumen.pub/protein-lipidation-methods-and-protocols-1st-ed-978-1-4939-9531-8978-1-4939-9532-5.html\", \"snippet\": \"Palmitic acid stock solution: 2 mM palmitic acid, 6.7% fatty acid free ... Immobilization buffer: NeutrAvidin solution at 2 μg/mL in PBS. Mix 50 μL ...\", \"position\": 6}, {\"title\": \"[PDF] Bioprocess engineering and downstream process ... - UQ eSpace\", \"link\": \"https://espace.library.uq.edu.au/view/UQ:352025/s4185008_phd_submission.pdf\", \"snippet\": \"... 2 μg/mL Nile red. (dissolved in acetone; Sigma, USA) for 15 minutes and ... myristic acid, palmitic acid, stearic acid) are desirable [24], as higher ...\", \"position\": 7}, {\"title\": \"[PDF] AllPumpkin – Development of a high- quality pumpkin pulp enriched ...\", \"link\": \"https://repositorio-aberto.up.pt/bitstream/10216/165833/2/714721.pdf\", \"snippet\": \"While the main fatty acids were palmitic, oleic, linoleic, and linolenic acids. ... Beer production. Spent ... 2 µg/mL) and “V2 T” (IC50: 822 ± 34 µg/mL) ...\", \"position\": 8}, {\"title\": \"[PDF] CHIRIOTTI EDITORI\", \"link\": \"https://www.chiriottieditori.it/pdf/IJFS_VECCHI/IJFS143.pdf\", \"snippet\": \"0.5 to 2 µg/mL. RESULTS AND DISCUSSION. The standard solution of sulphathia- zole was injected directly in the APCI using the operating conditions reported.\", \"position\": 9}, {\"title\": \"[PDF] Specifications and Standards for Foods, Food Additives, etc. Under ...\", \"link\": \"https://www.mofa.go.jp/mofaj/files/100564880.pdf\", \"snippet\": \"Vitamin A Fatty Acids Esters (Retinol Esters of Fatty. Acids Esters) ... not more than 2 μg/ml. Cap. between. 1L and 3L. Cadmium. Lead not more than ...\", \"position\": 10}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_duvtgKKFHKPSmq2ZpnCHoQH0",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"2 microg/ml\\\" beer foam fatty acid\", \"type\": \"search\", \"engine\": \"google\"}, \"searchInformation\": {\"didYouMean\": \"\\\"2 microgram/ml\\\" beer foam fatty acid\"}, \"organic\": [{\"title\": \"ursolic acid treatment: Topics by Science.gov\", \"link\": \"https://www.science.gov/topicpages/u/ursolic+acid+treatment\", \"snippet\": \"Ursolic acid (0.05-2 microg/ml) had protective effect against the HEI-OC1 ... Furthermore, oleic, linoleic and alpha-linolenic acid were identified apart from ...\", \"position\": 1}, {\"title\": \"[PDF] Untitled - Haematologica\", \"link\": \"https://haematologica.org/article/view/5059/21070\", \"snippet\": \"quantitative fatty acid composition (C23 as internal standard) using a 30 ... 2 microg/ml collagen) within 24 hrs from clopidogrel loading and PCI. (T1) ...\", \"position\": 2}, {\"title\": \"Recovery of yam mucilage from the yam starch processing wastewater ...\", \"link\": \"https://www.researchgate.net/publication/305038717_Recovery_of_yam_mucilage_from_the_yam_starch_processing_wastewater_by_using_a_novel_foam_fractionation_column\", \"snippet\": \"To evaluate the effects of dioscorin on the proliferation of spleen cells from BALB/c mice, phytohemagglutinin (PHA, 2 microg/ml) alone or PHA mixed with ...\", \"position\": 3}, {\"title\": \"Here - USC\", \"link\": \"https://www.usc.gal/keam/PhenotypeAnnotation/pubmed_result22102013.txt\", \"snippet\": \"Reproducibility, linearity and recovery tests were done on 0.3 ml of serum samples containing >2 microg/ml cholestanol, using stigmastanol as an internal ...\", \"position\": 4}, {\"title\": \"Puswhisperer Year 2 - Pusware\", \"link\": \"http://edgydoc.com/puswhisperer-year-2\", \"snippet\": \"\\\"Fluconazole was fungistatic at > or =1x MIC (0.5-2 microg/mL) against C. parapsilosis and at > or =2x MIC (4-8 microg/mL) against C. orthopsilosis and C ...\", \"position\": 5}, {\"title\": \"glucosamine sulphate supplementation - Science.gov\", \"link\": \"https://www.science.gov/topicpages/g/glucosamine+sulphate+supplementation\", \"snippet\": \"More inhibition was observed with a less MIC (2 microg/ml) for flavanoid sulphates against Klebsiella pneumoniae, a gram negative organism and it is almost ...\", \"position\": 6}, {\"title\": \"Free iron in pale, dark and alcohol-free commercial lager beers\", \"link\": \"https://www.researchgate.net/publication/49842904_Free_iron_in_pale_dark_and_alcohol-free_commercial_lager_beers\", \"snippet\": \"... 2 microg/mL) were found at higher levels. The reliability of the procedure ... acids, which determine beer characteristics such as foam stability. The ...\", \"position\": 7}, {\"title\": \"derivatization high-performance liquid: Topics by Science.gov\", \"link\": \"https://www.science.gov/topicpages/d/derivatization+high-performance+liquid\", \"snippet\": \"2 microg/mL. The average recoveries were 89.6%-117.0%, with intraday relative standard derivations lower than 5%. This method is simple, inexpensive and ...\", \"position\": 8}, {\"title\": \"Control of Lactobacillus Contaminants in Continuous Fuel Ethanol ...\", \"link\": \"https://www.researchgate.net/publication/10762375_Control_of_Lactobacillus_Contaminants_in_Continuous_Fuel_Ethanol_Fermentations_by_Constant_or_Pulsed_Addition_of_Penicillin_G\", \"snippet\": \"... 2 microg/ml for the dry-grind and wet-mill isolates, respectively. Sixteen Lactobacillus isolates from the dry-grind plant but none from the wet-mill ...\", \"position\": 9}, {\"title\": \"diamonsil c18 column: Topics by Science.gov\", \"link\": \"https://www.science.gov/topicpages/d/diamonsil+c18+column\", \"snippet\": \"Total unsaturated fatty acid and essential fatty acid compositions of the ... 2 microg/mL. The average recoveries were 89.6%-117.0%, with intraday ...\", \"position\": 10}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 14:52:23.844705+08:00",
+            "finished_at": "2026-08-17 14:55:56.231942+08:00"
+          },
+          {
+            "step_id": 5,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_IdThMsiUmbHtUd0PbogJZVkf",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"glyceryl monooleate\" \"beer\" foam"
+                    }
+                  }
+                },
+                {
+                  "id": "call_6KsqmNuBPFQO0EndvAHiFEua",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"glycerol dioleate\" protein foam destabilization"
+                    }
+                  }
+                },
+                {
+                  "id": "call_Lj2khlMq6vap5wZ6JjOdkpWO",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"monoolein\" \"beer foam\""
+                    }
+                  }
+                },
+                {
+                  "id": "call_KyhnYd9ZD2uloiA71VOO8lDt",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"diolein\" \"beer foam\""
+                    }
+                  }
+                },
+                {
+                  "id": "call_TXnCeQNsvfnhBqf6hOzXUhBA",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "monoglycerides diglycerides foam negative beer lipids"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 20752.96148599591,
+              "env_action_ms": 9718.281813897192,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_IdThMsiUmbHtUd0PbogJZVkf",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"glyceryl monooleate\\\" \\\"beer\\\" foam\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"[PDF] Glycerol Monooleate - Agricultural Marketing Service\", \"link\": \"https://www.ams.usda.gov/sites/default/files/media/Glycerin%20Oleate%20TR.pdf\", \"snippet\": \"Glyceryl monooleate is listed as GRAS by FDA (21 CFR 184.1323) with ... beer, and soda (Friedman, 2001). Liquid monoglycerides can also ...\", \"date\": \"Sep 25, 2001\", \"position\": 1}, {\"title\": \"The Science of Beer Bread: A Simple, Vegan-Friendly Beer Bread Recipe\", \"link\": \"https://ingredi.com/blog/the-science-of-beer-bread-a-simple-veganfriendly-beer-bread-recipe-/?srsltid=AfmBOoqiJVImMu3i_X-NWstoFixVsSSx2xnMGNjx9uXWpdJE7yQ2y_vi\", \"snippet\": \"... Glyceryl monooleate · Glyceryl oleate · Guar Gum · Hay Extract ... You might be wondering what's the best beer to use for beer bread.\", \"date\": \"Oct 16, 2018\", \"position\": 2}, {\"title\": \"FI71494C - COMPOSITION AND CONTROL OF CONTROLS IC ...\", \"link\": \"https://patents.google.com/patent/FI71494C/en\", \"snippet\": \"... foam (anti-foaming). 15 Vaahtoamisen esto ... beer batch 5 and the microbiological production ... glyceryl monooleate 15 15 15 24 polyoxyethylene ...\", \"position\": 3}, {\"title\": \"Manufacturers, Suppliers, Exporters & Importers from ... - Alibaba.com\", \"link\": \"https://www.alibaba.com/search/page?SearchScene=imageTextSearch&productId=1600585906229\", \"snippet\": \"99% Food Grade Emulsifier E471 Glyceryl Monooleate Glyceryl Oleate CAS 111-03-5 for Bakery and Beverage Applications. $3.50-5. Min. order: 1 kilogram. 1 yrCN.\", \"position\": 4}, {\"title\": \"Surface Rheological Properties of Monostearin and Monoolein Films ...\", \"link\": \"https://pubs.acs.org/doi/10.1021/ie960333y\", \"snippet\": \"... beer protein fractions: A comparison of Rudin and microconductivity methods of foam assessment. ... Binary Blend of Glyceryl Monooleate and Glyceryl ...\", \"position\": 5}, {\"title\": \"Non-ionic Surfactants - echemi\", \"link\": \"https://www.echemi.com/category/non-ionic-surfactants-c1812.html\", \"snippet\": \"Glyceryl Monooleate is a flavoring agent that is prepared by esterification ... it functions as a thickener, stabilizer, and emulsifier in beer, salad ...\", \"position\": 6}, {\"title\": \"Glitter in Gin - StillDragon® Community Forum\", \"link\": \"https://www.stilldragon.org/discussion/2585/glitter-in-gin\", \"snippet\": \"... beer. Soda water will foam like crazy due to the nucleation points ... You need glyceryl monooleate and lecithin to create an alcoholic gel matrix ...\", \"date\": \"Oct 14, 2019\", \"position\": 7}, {\"title\": \"21 CFR Part 172 -- Food Additives Permitted for Direct Addition ... - eCFR\", \"link\": \"https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-172\", \"snippet\": \"(c) It is used or intended for use as a stabilizer in the production of beer, and is removed from the beer by filtration prior to final processing. ... glyceryl ...\", \"position\": 8}, {\"title\": \"Emulsifiers - Food, Beverage & Nutrition - UL Prospector\", \"link\": \"https://www.ulprospector.com/en/na/Food/Products/13278/Emulsifiers/search?s=Supplier%7CD\", \"snippet\": \"DREWMULSE GMO (Glyceryl Monooleate) is an emulsifier and dispersing ... beer foam. view less. This has been added to your cart! Send your request now.\", \"position\": 9}, {\"title\": \"Products - Palmer Holland Inc\", \"link\": \"https://www.products.palmerholland.com/products?category_slug=technologies-pharmaceuticals-nutraceuticals-nutraceutical-ingredients-fatty-acids-specialty-lipids\", \"snippet\": \"Beer Brewing · Carbonated Drinks · Energy Drinks · Functional & Flavored Water ... glyceryl monooleate, together with variable quantities of diglycerides and ...\", \"position\": 10}], \"relatedSearches\": [{\"query\": \"Glyceryl monooleate beer foam where to buy\"}, {\"query\": \"Glyceryl monooleate beer foam substitute\"}, {\"query\": \"Glyceryl monooleate beer foam uses\"}, {\"query\": \"Glyceryl monooleate beer foam recipe\"}, {\"query\": \"Glycerol monooleate uses\"}, {\"query\": \"Glycerol monooleate cas\"}, {\"query\": \"Glycerol monooleate molecular weight\"}, {\"query\": \"Glycerol monooleate HLB\"}, {\"query\": \"Glycerol monolaurate\"}, {\"query\": \"Monoolein\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_6KsqmNuBPFQO0EndvAHiFEua",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"glycerol dioleate\\\" protein foam destabilization\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Diglycerol esters of fatty acids promote severe coalescence between ...\", \"link\": \"https://www.semanticscholar.org/paper/Diglycerol-esters-of-fatty-acids-promote-severe-oil-Matsumiya-Takahashi/1495b6b924dfb93b3256479531c55076172d2bcd\", \"snippet\": \"Aqueous phase behavior and dispersed nanoparticles of diglycerol monooleate/glycerol dioleate mixtures. M. JohnssonY. LamJ. BarauskasF. Tiberg. Chemistry ...\", \"position\": 1}, {\"title\": \"Protein/Emulsifier Interactions - OUCI\", \"link\": \"https://ouci.dntb.gov.ua/en/works/7BxqqWPl/\", \"snippet\": \"“Sponge” nanoparticle dispersions in aqueous mixtures of diglycerol monooleate, glycerol dioleate, and polysorbate 80. ... stability of foams formed from protein/ ...\", \"position\": 2}, {\"title\": \"Protein/Emulsifier Interactions | Request PDF - ResearchGate\", \"link\": \"https://www.researchgate.net/publication/337142197_ProteinEmulsifier_Interactions\", \"snippet\": \"Influence of whey protein isolate on CO2 foams stability in three different types of crude oil ... glycerol dioleate by phospholipase A 2 and triacylglycerol ...\", \"position\": 3}, {\"title\": \"Spontaneous Surface Self-Assembly in Protein–Surfactant Mixtures\", \"link\": \"https://pubs.acs.org/doi/10.1021/jp502413p\", \"snippet\": \"... foam stabilization. (18, 19) The adsorption and adherence to hydrophobic ... glycerol dioleate. Soft Matter 2015, 11 (6) , 1140-1150. https://doi.org ...\", \"position\": 4}, {\"title\": \"Foaming creamer composition - WO2019020416A1 - Google Patents\", \"link\": \"https://patents.google.com/patent/WO2019020416A1/en\", \"snippet\": \"Examples of low molecular weight emulsifiers include monoglycerides, diglycerides, acetylated monoglycerides, sorbitan trioleate, glycerol dioleate ...\", \"position\": 5}, {\"title\": \"Boosting structural food science using X-ray and neutron techniques\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S0268005X25006344\", \"snippet\": \"However, studying foams is quite challenging due to the dynamic nature of foam formation and destabilization. ... glycerol dioleate by phospholipase A and ...\", \"position\": 6}, {\"title\": \"Mars Oleochemicals Malaysia | Isopropyl Oleate HS Code: 2916.15 ...\", \"link\": \"https://www.instagram.com/p/DReboHMFkxm/\", \"snippet\": \"... Glycerol Dioleate Glycerol Monoleate ... Protein Stabilization: In biotechnology and ... TEQPON OIL FOAM W / TEQPON OIL FOAM by Kale Care ...\", \"position\": 7}, {\"title\": \"[PDF] Food Emulsifiers and Their Applications\", \"link\": \"https://ndl.ethernet.edu.et/bitstream/123456789/61131/1/2008_Book_FoodEmulsifiersAndTheirApplica.pdf\", \"snippet\": \"... Protein/Emulsifier Interactions ... glycerol dioleate, and polysorbate 80. Langmuir, 22, 6328–6334 ...\", \"date\": \"May 7, 2007\", \"position\": 8}, {\"title\": \"Food Emulsifiers and Their Applications [3rd ed. 2019] 978-3 ...\", \"link\": \"https://dokumen.pub/food-emulsifiers-and-their-applications-3rd-ed-2019-978-3-030-29185-3-978-3-030-29187-7.html\", \"snippet\": \"However the protein foam stability was retained in the presence of the ... glycerol dioleate, and polysorbate 80. Langmuir 22(14):6328–6334 Barauskas J ...\", \"position\": 9}, {\"title\": \"A Versatile Nanocarrier—Cubosomes, Characterization ...\", \"link\": \"https://www.mdpi.com/2079-4991/12/13/2224\", \"snippet\": \"... glycerol dioleate, and polysorbate 80. Langmuir 2006, 22, 6328–6334. [Google Scholar] [CrossRef] [PubMed]; Biffi, S.; Andolfi, L.; Caltagirone, C.; Garrovo ...\", \"position\": 10}], \"relatedSearches\": [{\"query\": \"Glycerol dioleate protein foam destabilization review\"}, {\"query\": \"Glycerol dioleate protein foam destabilization ingredients\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_Lj2khlMq6vap5wZ6JjOdkpWO",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"monoolein\\\" \\\"beer foam\\\"\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Interfacial mechanisms underlying lipid damage of beer foam ...\", \"link\": \"https://www.researchgate.net/publication/367496376_Interfacial_mechanisms_underlying_lipid_damage_of_beer_foam\", \"snippet\": \"Request PDF | Interfacial mechanisms underlying lipid damage of beer foam ... Interfacial mechanisms underlying lipid damage of beer foam ... monoolein, and ...\", \"position\": 1}, {\"title\": \"Foam inhibitors from specialty malts - Ang - 2014 - Wiley Online Library\", \"link\": \"https://onlinelibrary.wiley.com/doi/full/10.1002/jib.141\", \"snippet\": \"Phosphotidylcholine, monoolein, diheptadecanoic acid, heptadecanoic ... (2004) The relative significance of physics and chemistry for beer foam ...\", \"date\": \"Jun 10, 2014\", \"position\": 2}, {\"title\": \"[PDF] Foam inhibitors from specialty malts - eScholarship\", \"link\": \"https://escholarship.org/content/qt2ng0k3p1/qt2ng0k3p1_noSplash_056f703ea13de2d859ce6ec0d3f70b87.pdf\", \"snippet\": \"Linoleic acid, monoolein, trilinolein, phosphotidylcholine, cholesteryl heptadecanoate and N,N-dimethyl- ... Evans, D. E. and Bamforth, C. W., Beer foam: ...\", \"position\": 3}, {\"title\": \"Foam inhibitors from specialty malts - Wiley Online Library\", \"link\": \"https://onlinelibrary.wiley.com/doi/pdf/10.1002/jib.141\", \"snippet\": \"Linoleic acid, monoolein, trilinolein, phosphotidylcholine, choles- ... (2004) The relative significance of physics and chemistry for beer foam ...\", \"date\": \"May 1, 2014\", \"position\": 4}, {\"title\": \"Whey Protein Isolate−Monoglyceride Mixed Monolayers at the Air−Water ...\", \"link\": \"https://www.semanticscholar.org/paper/Whey-Protein-Isolate%E2%88%92Monoglyceride-Mixed-Monolayers-Patino-Ni%C3%B1o/b52519dde8f01c273338b13aec4785982b068da6\", \"snippet\": \"... monoolein) in the mixture. From the X and π-dependence on excess ... 2018. A good head of beer gives nice texture and prevents releasing of aroma.\", \"date\": \"Nov 3, 2001\", \"position\": 5}, {\"title\": \"Adhesion Properties of Freestanding Hydrophobin Bilayers | Langmuir\", \"link\": \"https://pubs.acs.org/doi/10.1021/acs.langmuir.8b00575\", \"snippet\": \"The hydrophobins did not affect beer foam stability. ... Results were obtained for monoolein-triolein, monoolein-squalene, and monoolein-squalene- ...\", \"date\": \"Jun 11, 2018\", \"position\": 6}, {\"title\": \"Protein/Emulsifier Interactions - OUCI\", \"link\": \"https://ouci.dntb.gov.ua/en/works/7BxqqWPl/\", \"snippet\": \"Phase behavior and aggregate formation for the aqueous monoolein system mixed with sodium oeate and oleic acid. ... The protection of beer foam against lipid- ...\", \"position\": 7}, {\"title\": \"Physico-Chemical Aspects of Food Processing - Springer Nature\", \"link\": \"https://link.springer.com/content/pdf/10.1007/978-1-4613-1227-7.pdf\", \"snippet\": \"... Beer foam. 20.2.1 Bubble formation. 20.2.2 Foam drainage. 20.2.3 Bubble ... monoolein. 23. 73. 2.0. 140. 9. [32] monopalmitin, lamellar. 60. 140. 2.4. 110. 16. [ ...\", \"position\": 8}, {\"title\": \"propylene glycol, 57-55-6 - The Good Scents Company\", \"link\": \"https://www.thegoodscentscompany.com/data/rw1000382.html\", \"snippet\": \"PubMed:Effects of the combination of hydrophobic polypeptides, iso-alpha acids, and malto-oligosaccharides on beer foam stability. ... monoolein, water, and ...\", \"position\": 9}, {\"title\": \"Propylene glycol | 57-55-6 | properties, uses & safety\", \"link\": \"https://scentsandflavors.com/database/9dbb4f0a-f9b9-46eb-b30a-ec8d038f1e70\", \"snippet\": \"... beer foam stability. ... Drug compatibility with the sponge phases formed in monoolein, water, and propylene glycol or poly(ethylene glycol).\", \"position\": 10}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_KyhnYd9ZD2uloiA71VOO8lDt",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"diolein\\\" \\\"beer foam\\\"\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Simultaneous mitigation of ochratoxin A and zearalenone by Amano ...\", \"link\": \"https://www.researchgate.net/publication/391203650_Simultaneous_mitigation_of_ochratoxin_A_and_zearalenone_by_Amano_lipase_A_conditions_and_application\", \"snippet\": \"Among these compounds, protein Z was the first protein found in beer and has the character of stabilizing beer foam. ... diolein. Chemical ...\", \"date\": \"Apr 27, 2026\", \"position\": 1}, {\"title\": \"[PDF] Food Emulsifiers and Their Applications\", \"link\": \"https://ndl.ethernet.edu.et/bitstream/123456789/61131/1/2008_Book_FoodEmulsifiersAndTheirApplica.pdf\", \"snippet\": \"... diolein DO) in different lc phases: (a) CD phase (63 wt% MO, 37 wt ... beer foam against lipid-induced destabi- lization. J. Inst. Brew ...\", \"date\": \"May 7, 2007\", \"position\": 2}, {\"title\": \"enhancing lipid stability: Topics by Science.gov\", \"link\": \"https://www.science.gov/topicpages/e/enhancing+lipid+stability\", \"snippet\": \"Diolein and cineol were added to selected formulations. We observed that ... Beer foam is stabilized by the interaction between certain beer proteins ...\", \"position\": 3}, {\"title\": \"Irena KOLOUCHOVÁ - Department of Biotechnology - ResearchGate\", \"link\": \"https://www.researchgate.net/profile/Irena-Kolouchova\", \"snippet\": \"The most significant factors influencing the stability of the beer foam are generally considered to be hop substances, carbohydrates, carbon dioxide and ...\", \"position\": 4}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_TXnCeQNsvfnhBqf6hOzXUhBA",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"monoglycerides diglycerides foam negative beer lipids\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Destabilization of Beer Foam by Lipids: Structural and Interfacial Effects\", \"link\": \"https://www.researchgate.net/publication/286355752_Destabilization_of_Beer_Foam_by_Lipids_Structural_and_Interfacial_Effects\", \"snippet\": \"The protein was found to be very effective against addition of free fatty acids, phospholipid and triglycerides to beer prior to foaming.\", \"date\": \"2026年2月6日\", \"position\": 1}, {\"title\": \"Full article: Lipids in Beer: The Good, The Bad, and The Ugly\", \"link\": \"https://www.tandfonline.com/doi/full/10.1080/03610470.2025.2591551\", \"snippet\": \"digalactosyl diglyceride actually boosted is a foam-negative entity in the beer, most likely a lipid. The impact of the lipid is more significant in beers\", \"position\": 2}, {\"title\": \"Role of beer lipid-binding proteins in preventing lipid destabilization of ...\", \"link\": \"https://pubmed.ncbi.nlm.nih.gov/12475284/\", \"snippet\": \"The negative effect of fatty acids on the foam stability of beer has been assessed. Long-chain fatty acids are far more damaging than short-chain fatty ...\", \"position\": 3}, {\"title\": \"Brew. - Wiley Online Library\", \"link\": \"https://onlinelibrary.wiley.com/doi/pdf/10.1002/j.2050-0416.1978.tb03831.x\", \"snippet\": \"Lipids also interact with proteins and arc generally regarded as being harmful to foam. Seemingly when a lipid is added to beer it exists at first in a state— ...\", \"position\": 4}, {\"title\": \"A Review on the Source of Lipids and Their Interactions during Beer ...\", \"link\": \"https://www.mdpi.com/2311-5637/4/4/89\", \"snippet\": \"In addition, beer foam stability can be influenced by the concentration of lipids as well as other factors such as hop acids (e.g., iso-α-acids) ...\", \"date\": \"2018年10月24日\", \"position\": 5}, {\"title\": \"[PDF] Foam inhibitors from specialty malts - eScholarship\", \"link\": \"https://escholarship.org/content/qt2ng0k3p1/qt2ng0k3p1_noSplash_056f703ea13de2d859ce6ec0d3f70b87.pdf\", \"snippet\": \"Conversely, lipid materials in beer certainly can and should be eliminated, as not only do they include amongst them molecules that are profoundly foam-negative ...\", \"position\": 6}, {\"title\": \"Destabilization of beer foam by lipids: Structural and interfacial effects\", \"link\": \"https://openresearch.surrey.ac.uk/esploro/outputs/journalArticle/Destabilization-of-beer-foam-by-lipids/99977415402346?institution=44SUR_INST&skipUsageReporting=true&recordUsage=false\", \"snippet\": \"Mechanisms in which fatty acids destabilize beer foam have been studied. Foam stability of a pilot-brewed beer was measured in the presence ...\", \"date\": \"2003年9月1日\", \"position\": 7}, {\"title\": \"THE EFFECTS OF LIPIDS AND RELATED MATERIALS ON BEER ...\", \"link\": \"https://www.semanticscholar.org/paper/THE-EFFECTS-OF-LIPIDS-AND-RELATED-MATERIALS-ON-BEER-Roberts-Keeney/8b381b674cc833f9a14bce8b80407780e6e40e51\", \"snippet\": \"The magnitude of the effect of lipid material on beer foam is not only related to the concentration but also depends on the physical state ...\", \"date\": \"1978年1月2日\", \"position\": 8}, {\"title\": \"Foam - Brewing Forward\", \"link\": \"https://brewingforward.com/wiki/Foam\", \"snippet\": \"Lipids are the main foam-negative substance of beer. These ... foam stability because it binds to foam negative lipids. They showed ...\", \"date\": \"2024年5月11日\", \"position\": 9}, {\"title\": \"lipids | The Oxford Companion to Beer - Craft Beer & Brewing\", \"link\": \"https://www.beerandbrewing.com/dictionary/tltvrLbyLu\", \"snippet\": \"However, lipids ought not to be present in finished beer, where they can cause staling problems and negatively affect foam stability. Brewers will generally ...\", \"position\": 10}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 14:52:23.844705+08:00",
+            "finished_at": "2026-08-17 14:55:56.231942+08:00"
+          },
+          {
+            "step_id": 6,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_F6W2JkeHmRl7Vl8bxuBHbGXg",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://escholarship.org/content/qt2ng0k3p1/qt2ng0k3p1_noSplash_056f703ea13de2d859ce6ec0d3f70b87.pdf",
+                      "goal": "Find quantitative or qualitative results for monoolein/monoglyceride and any diglyceride effects on beer foam; identify which lipid structures most strongly suppress foam and why."
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 13880.732246965636,
+              "env_action_ms": 29292.377725010738,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_F6W2JkeHmRl7Vl8bxuBHbGXg",
+                "name": "visit",
+                "content": "The useful information in https://escholarship.org/content/qt2ng0k3p1/qt2ng0k3p1_noSplash_056f703ea13de2d859ce6ec0d3f70b87.pdf for user goal Find quantitative or qualitative results for monoolein/monoglyceride and any diglyceride effects on beer foam; identify which lipid structures most strongly suppress foam and why. as follows: \n\nEvidence in page: \n[{'topic': 'Monoolein/monoglyceride identification, not a foam-effect experiment', 'original_context': 'Phosphotidylcholine, monoolein, diheptadecanoic acid, heptadecanoic acid, trilinolein, and cholesteryl heptadecanoate were used as the lipid class standards for phospholipid (PL), monoglyceride (MG), diglyceride (DG), free fatty acid (FFA), triglyceride (TG), and nonpolar lipids (NP) respectively. Each lipid was individually dissolved in chloroform to produce a stock solution at a final concentration of 10mg/ml. A lipid class standard was produced by introducing each individual stock lipid solution into a vial containing chloroform resulting in a mixture containing six lipids each at a final concentration of 1mg/ml.'}, {'topic': 'TLC migration position of monoglyceride and diglyceride standards', 'original_context': 'Figure 3. Separation of lipid standards using thin layer chromatography using a solvent of 50:50:1 (v/v/v) of hexane: ether: acetic acid. Nonpolar class (NP, Rf 0.83), triglycerides (TG, Rf 0.75), free fatty acids (FFA, Rf 0.47), diglycerides (DG Rf 0.37), monoglycerides (MG Rf 0.07), and phospholipids (PL Rf 0.0).'}, {'topic': 'Diglyceride detected in Crystal 75L', 'original_context': 'Interestingly, as compared to previous findings, the lipid profile of Crystal 75L in this experiment exhibited faint bands at Rf 0.23 and 0.37 corresponding to oxidized fatty acids and diglycerides respectively (Fig 8). These bands were not observed in the initial experiments. This is likely explained by the use of a more concentrated lipid extract in this study. In this experiment lipids were extracted from 5ml of wort as opposed to 2.5ml possibly increasing the amount of oxidized fatty acids and diglycerides to detectable levels.'}, {'topic': 'Qualitative foam inhibition by separated lipid classes, including the diglyceride-region band', 'original_context': 'Each blank displayed lowered foam stability as compared to the model foaming system control. This implies that there may be residues from the TLC plate that are transferred into the foaming solution to inhibit the foam. More work is needed to determine the exact cause of this phenomenon. However, each recovered lipid causes poorer foam stability as compared to the developed blank. This does suggest that each lipid class can inhibit foam. Unfortunately, it proved impossible to determine the relative influence of each recovered lipid on foam stability due to the fact that recovery of lipids from TLC plates seems to be highly inefficient.'}, {'topic': 'Why the recovered-lipid assay cannot rank monoglyceride, diglyceride, and other classes', 'original_context': 'Theoretically, 100% recovery of the plated 100μg of linoleic acid would result in a final concentration of 20ppm of linoleic acid in the model foaming system. This amount of lipid would kill the foam almost immediately since earlier experiments show no measurable foam at 2.5ppm. However, in this case we still observe a measurable amount of foam. In addition, due to the differences in polarity of each of the lipid classes, the ether solvent would be less efficient at extracting the polar lipids and more efficient as the lipid classes become non-polar. This may explain why poorer foam is observed as the Rf value of the lipids increase.'}, {'topic': 'Direct quantitative benchmark: linoleic acid', 'original_context': 'Fig 2 illustrates the comparison of extracts of Crystal 75L malt with linoleic acid for their impact on the foam stability of a model beer. Side by side comparison indicates that the linoleic acid is three orders of magnitude more foam negative than is the malt extract – but of course the latter will comprise diverse molecular entities, not all of which will be foam-negative and some of which may, indeed, be foam-positive.'}, {'topic': 'Triglycerides and phospholipids', 'original_context': 'With the exception of roasted barley, most of the worts containing triglycerides have been shown to be foam negative. The exceptional behavior of roasted barley is likely due to the increased amounts of high molecular weight protein-polysaccharide complexes formed during the intensive heating process involved in the production of this adjunct (20), such complexes out-competing the negative impacts of these lipids (7). It has been suggested that a mixture of triglycerides and phospholipids exhibits the greatest foam inhibition capacity (21, 22). Thus triglycerides are suspected to be at least in part responsible for the poor foam performance seen in the specialty malts.'}, {'topic': 'Oxidized and hydroxylated fatty acids', 'original_context': 'Hydroxy fatty acids have been shown to destabilize foam (23). Also, it has been suggested that di- and tri-hydroxy fatty acids are better able to survive into the final product due to their increase in solubility as compared to non-oxidized fatty acids (23, 24). Hydroperoxides in the lipid extracts were visualized using Wurster’s Red Reagent. Lipid hydroperoxides are the precursors to hydroxy lipids and are relatively unstable, thus the presence of lipid hydroperoxides can be related to the potential for the presence of hydroxy lipids.'}, {'topic': \"Authors' assessment of the most significant inhibitors\", 'original_context': 'The present work confirms that these inhibitors are most likely lipid in nature. In vierw of the greater solubility of the oxidized lipids as compared to triglycerides, it is likely that the former may be the more significant inhibitors.'}, {'topic': 'Overall conclusion and qualification', 'original_context': 'In these latter extracts there appear to be higher levels of triglycerides and oxidized fatty acids in those malts receiving most intense heating. These are likely to be significant contributors to the foam negative impact which some of these specialty malts can have. However there does not appear to be a simple correlation between the level of these lipid entities in extracts of the malts and the tendency of such malts to be foam-negative. It is presumed that the net impact of a malt on foam represents a balance arising from their contribution of foam-negative material and putative foam-positive elements that are formed on intense heating.'}]\n\nSummary: \nNo specific foam-inhibition value is reported for monoolein: it served only as the monoglyceride TLC standard (MG, Rf 0.07). Diglyceride was detected as a faint Crystal 75L band at Rf 0.37, and recovered lipid fractions—including this class—reduced foam relative to a developed-plate blank, but the magnitude and relative potency could not be established because lipid recovery was inefficient, TLC residues themselves lowered foam, and ether preferentially recovered less-polar lipids. Thus the apparent trend toward poorer foam at higher Rf cannot prove that diglycerides or triglycerides are intrinsically stronger than monoglycerides. Linoleic acid supplies the clearest quantitative benchmark: 2.5 ppm produced no measurable foam, and it was about three orders of magnitude more foam-negative than the crude Crystal 75L extract. For real specialty-malt wort, the authors consider oxidized fatty acids—especially hydroxy, dihydroxy, and trihydroxy species—the likely most significant inhibitors because oxidation increases their aqueous solubility and therefore their ability to survive into wort and beer. Triglycerides also contribute, and prior work cited by the paper suggests a triglyceride–phospholipid mixture can have especially strong inhibition. Net malt performance nevertheless depends on competition between these foam-negative lipids and heat-generated foam-positive protein–polysaccharide material.\n\n"
+              }
+            ],
+            "started_at": "2026-08-17 14:52:23.844705+08:00",
+            "finished_at": "2026-08-17 14:55:56.231942+08:00"
+          },
+          {
+            "step_id": 7,
+            "assistant_content": {
+              "content": "## Short answer\n\nAt approximately \\(2~\\mu\\text{g mL}^{-1}\\), the most defensible ranking is\n\n\\[\n\\boxed{\\text{palmitic acid }(C16{:}0)\\;\\approx\\;\\text{stearic acid }(C18{:}0)\n\\;>\\;\\text{linoleic acid }(C18{:}2)\n\\;\\gg\\;\\text{capric acid }(C10{:}0)\\;\\approx\\;\\text{caproic acid }(C6{:}0)}\n\\]\n\nThus:\n\n- **Most destructive:** the long-chain saturated fatty acids, palmitic and stearic.\n- **Intermediate:** long-chain polyunsaturated linoleic acid.\n- **Least destructive:** short- and medium-chain caproic and capric acids, which may have little measurable effect at this concentration.\n\nGlyceryl monooleate and glyceryl dioleate should both be foam-negative, but **glyceryl monooleate would generally be expected to produce the more immediate, reproducible loss of foam stability at trace addition to beer** because it is more amphiphilic and disperses/adsorbs more readily at the air–beer interface. Dioleate is less water-dispersible and its effect will depend strongly on whether it forms an effective oil-droplet/aggregate antifoam phase.\n\nFor a beer deliberately designed to generate and retain as little foam as possible, the most appropriate fatty-acid class from those considered is:\n\n\\[\n\\boxed{\\text{long-chain saturated fatty acids, especially }C16{:}0\\text{ and }C18{:}0}\n\\]\n\nThat is a physicochemical conclusion only; flavor, haze, oxidation, regulatory, and processing consequences would also have to be considered.\n\n---\n\n# 1. Why lipids destabilize beer foam\n\nBeer foam is principally stabilized by an interfacial film containing:\n\n- surface-active beer proteins and polypeptides,\n- hop-derived iso-\\(\\alpha\\)-acids,\n- carbohydrates and other macromolecules.\n\nThese species form a relatively elastic and cohesive layer around each gas bubble. A stable film resists:\n\n1. **Drainage** of liquid out of the foam,\n2. **Disproportionation** or Ostwald ripening,\n3. **Film rupture**, and\n4. **Bubble coalescence**.\n\nLipids can destroy the film by at least two distinct mechanisms.\n\n## 1.1 Competitive interfacial adsorption\n\nAn amphiphilic fatty acid can enter the protein-covered air–water interface. Its hydrocarbon chain points toward the gas/nonpolar region, while its carboxyl group remains toward the aqueous phase.\n\nThis disrupts protein–protein interactions and lowers interfacial elasticity. Conceptually,\n\n\\[\nE_s=\\frac{d\\gamma}{d\\ln A},\n\\]\n\nwhere:\n\n- \\(E_s\\) is the surface dilatational elasticity,\n- \\(\\gamma\\) is surface tension,\n- \\(A\\) is interfacial area.\n\nA lipid-contaminated protein film often has a smaller restoring response when stretched or compressed. That increases the probability of local thinning, rupture, and bubble coalescence.\n\nThis mechanism is especially relevant to dispersed long-chain unsaturated fatty acids such as linoleic acid.\n\n## 1.2 Aggregate or film-bridging antifoam action\n\nHighly hydrophobic lipids can form particles, crystals, or droplets rather than remaining molecularly dissolved. If such an aggregate contacts both surfaces of a thin foam film, it can bridge the film and initiate rupture.\n\nThe capillary pressure driving drainage of a curved film is approximately\n\n\\[\n\\Delta P=\\frac{2\\gamma}{R},\n\\]\n\nwhere \\(R\\) is the bubble radius. Once a hydrophobic aggregate enters a sufficiently thin film, local wetting and dewetting can open a hole. The hole expands, and adjacent bubbles coalesce.\n\nExperimental work on beer reports that palmitic and stearic acids are particularly effective through this aggregate/film-bridging mechanism. They damage foam strongly even when changes in bulk interfacial rheology are relatively small.\n\n---\n\n# 2. Structural comparison of the five fatty acids\n\n| Fatty acid | Notation | Carbon atoms | Double bonds | Approx. molar mass |\n|---|---:|---:|---:|---:|\n| Caproic acid | \\(C6{:}0\\) | 6 | 0 | \\(116.16\\ \\text{g mol}^{-1}\\) |\n| Capric acid | \\(C10{:}0\\) | 10 | 0 | \\(172.27\\ \\text{g mol}^{-1}\\) |\n| Palmitic acid | \\(C16{:}0\\) | 16 | 0 | \\(256.42\\ \\text{g mol}^{-1}\\) |\n| Stearic acid | \\(C18{:}0\\) | 18 | 0 | \\(284.48\\ \\text{g mol}^{-1}\\) |\n| Linoleic acid | \\(C18{:}2\\) | 18 | 2 cis | \\(280.45\\ \\text{g mol}^{-1}\\) |\n\nThe main structural variables are:\n\n1. **Chain length:** longer chains increase hydrophobicity.\n2. **Saturation:** saturated chains pack more efficiently and more readily form ordered hydrophobic aggregates.\n3. **Unsaturation:** cis double bonds introduce chain kinks, disrupt crystalline packing, and keep the lipid more fluid.\n4. **Physical state and dispersibility:** an effective foam inhibitor must reach or enter the foam film.\n\n---\n\n# 3. Conversion of \\(2~\\mu\\text{g mL}^{-1}\\) to molar concentration\n\nFirst note that\n\n\\[\n2~\\mu\\text{g mL}^{-1}\n=2~\\text{mg L}^{-1}\n=2.0\\times10^{-3}~\\text{g L}^{-1}.\n\\]\n\nThe molar concentration is\n\n\\[\nC=\\frac{2.0\\times10^{-3}\\ \\text{g L}^{-1}}{M_W}.\n\\]\n\n## 3.1 Caproic acid\n\n\\[\nC_{\\mathrm{C6:0}}\n=\n\\frac{2.0\\times10^{-3}}{116.16}\n=\n1.72\\times10^{-5}\\ \\text{mol L}^{-1}\n\\]\n\n\\[\n\\boxed{C_{\\mathrm{C6:0}}\\approx17.2~\\mu\\text{M}}\n\\]\n\n## 3.2 Capric acid\n\n\\[\nC_{\\mathrm{C10:0}}\n=\n\\frac{2.0\\times10^{-3}}{172.27}\n=\n1.16\\times10^{-5}\\ \\text{mol L}^{-1}\n\\]\n\n\\[\n\\boxed{C_{\\mathrm{C10:0}}\\approx11.6~\\mu\\text{M}}\n\\]\n\n## 3.3 Palmitic acid\n\n\\[\nC_{\\mathrm{C16:0}}\n=\n\\frac{2.0\\times10^{-3}}{256.42}\n=\n7.80\\times10^{-6}\\ \\text{mol L}^{-1}\n\\]\n\n\\[\n\\boxed{C_{\\mathrm{C16:0}}\\approx7.80~\\mu\\text{M}}\n\\]\n\n## 3.4 Stearic acid\n\n\\[\nC_{\\mathrm{C18:0}}\n=\n\\frac{2.0\\times10^{-3}}{284.48}\n=\n7.03\\times10^{-6}\\ \\text{mol L}^{-1}\n\\]\n\n\\[\n\\boxed{C_{\\mathrm{C18:0}}\\approx7.03~\\mu\\text{M}}\n\\]\n\n## 3.5 Linoleic acid\n\n\\[\nC_{\\mathrm{C18:2}}\n=\n\\frac{2.0\\times10^{-3}}{280.45}\n=\n7.13\\times10^{-6}\\ \\text{mol L}^{-1}\n\\]\n\n\\[\n\\boxed{C_{\\mathrm{C18:2}}\\approx7.13~\\mu\\text{M}}\n\\]\n\nInterestingly, the short-chain acids are present at the greatest number of molecules per liter. Nevertheless, they are the least damaging. Therefore, the ranking cannot be explained simply by molar concentration; **hydrophobicity, interfacial partitioning, aggregation, and physical state dominate**.\n\n---\n\n# 4. Ranking and justification\n\n## 4.1 Palmitic acid and stearic acid: most destructive\n\n\\[\n\\boxed{C16{:}0\\approx C18{:}0}\n\\]\n\nBoth are:\n\n- long-chain,\n- highly hydrophobic,\n- saturated,\n- capable of ordered packing and aggregate formation,\n- effective film-bridging antifoams.\n\nBeer-foam studies report that \\(C16{:}0\\) and \\(C18{:}0\\) damage foam very effectively. Light-scattering results indicate increased aggregate formation, supporting a mechanical film-bridging mechanism.\n\nIt is generally not justified to assert a universal strict order between palmitic and stearic acid. Their relative effect can change with:\n\n- temperature,\n- ethanol concentration,\n- beer pH,\n- addition solvent,\n- mixing history,\n- crystallization state,\n- native protein and lipid content.\n\nStearic acid is more hydrophobic, which could favor stronger antifoam action, but it is also less dispersible. Palmitic acid may form more accessible aggregates in some beer matrices. Accordingly, the evidence supports treating them as a top-ranked pair:\n\n\\[\n\\boxed{\\text{palmitic}\\approx\\text{stearic}}\n\\]\n\nrather than claiming that one must always be stronger.\n\n## 4.2 Linoleic acid: strongly destructive, but generally below the saturated long-chain pair\n\n\\[\n\\boxed{C18{:}2}\n\\]\n\nLinoleic acid has the same general chain length as stearic acid but contains two cis double bonds. These double bonds create bends in the chain:\n\n\\[\n\\text{straight saturated chain}\n\\longrightarrow\n\\text{kinked unsaturated chain}.\n\\]\n\nThe kinks reduce close packing and lower the melting point. Linoleic acid is therefore more fluid and less likely than stearic acid to form the same ordered, rigid hydrophobic particles.\n\nIt is nevertheless strongly foam-negative because it:\n\n- partitions toward the air–beer interface,\n- inserts into the protein film,\n- reduces film elasticity,\n- increases coalescence.\n\nThus its dominant action is more consistent with **molecular interfacial disruption** than with the strong aggregate-bridging action of palmitic and stearic acids.\n\nLinoleic acid can be extremely destructive in some model beers. One study found no measurable foam at approximately \\(2.5\\) ppm linoleic acid. The exact response is matrix-dependent, however, because beer proteins can bind linoleic acid and partially neutralize it.\n\n## 4.3 Capric acid and caproic acid: least destructive\n\n\\[\n\\boxed{C10{:}0\\approx C6{:}0}\n\\]\n\nExperimental beer work found that fatty acids from \\(C6\\) through \\(C10\\) produced little or no measurable foam-stability loss over the studied concentration range.\n\nTheir shorter chains make them:\n\n- less hydrophobic,\n- more soluble in the aqueous beer phase,\n- less prone to form antifoam aggregates,\n- less strongly retained in the foam lamella.\n\nA useful qualitative partitioning relation is\n\n\\[\nK_{\\mathrm{interface/water}}\n=\n\\frac{[\\text{fatty acid}]_{\\mathrm{interface}}}\n{[\\text{fatty acid}]_{\\mathrm{water}}}.\n\\]\n\nAs chain length increases, this interfacial partition coefficient generally increases markedly. Shorter-chain compounds spend a larger fraction of their time in the bulk aqueous phase and are less effective at destroying protein films.\n\nCapric acid is more hydrophobic than caproic acid, so one might predict\n\n\\[\n\\text{capric}>\\text{caproic}\n\\]\n\non purely structural grounds. At the stated trace concentration, however, both may fall below the threshold for a measurable foam effect. Therefore, the experimentally defensible ranking is a near-tie:\n\n\\[\n\\boxed{\\text{capric}\\approx\\text{caproic}}\n\\]\n\nwith capric acid possibly being slightly more foam-negative if a very sensitive assay resolves the difference.\n\n---\n\n# 5. Overall ranking\n\nCombining the results:\n\n\\[\n\\boxed{\n\\text{palmitic acid}\\approx\\text{stearic acid}\n>\n\\text{linoleic acid}\n\\gg\n\\text{capric acid}\\approx\\text{caproic acid}\n}\n\\]\n\nIf a strict sequence must be written, a reasonable—but less certain—structural prediction is\n\n\\[\n\\boxed{\n\\text{stearic}\\gtrsim\\text{palmitic}\n>\n\\text{linoleic}\n>\n\\text{capric}\n>\n\\text{caproic}\n}\n\\]\n\nThe first version, with ties, better reflects the experimental evidence.\n\n---\n\n# 6. Effect of beer pH and fatty-acid ionization\n\nBeer commonly has a pH around \\(4.0\\)–\\(4.5\\). Fatty-acid carboxyl groups generally have apparent \\(pK_a\\) values near \\(4.8\\), although aggregation and chain length can shift the effective value.\n\nThe Henderson–Hasselbalch equation is\n\n\\[\n\\mathrm{pH}=pK_a+\\log\\left(\\frac{[\\mathrm{RCOO^-}]}{[\\mathrm{RCOOH}]}\\right).\n\\]\n\nAt pH \\(4.2\\) and \\(pK_a=4.8\\),\n\n\\[\n\\frac{[\\mathrm{RCOO^-}]}{[\\mathrm{RCOOH}]}\n=\n10^{4.2-4.8}\n=\n10^{-0.6}\n\\approx0.251.\n\\]\n\nThe ionized fraction is\n\n\\[\nf_{\\mathrm{ionized}}\n=\n\\frac{0.251}{1+0.251}\n\\approx0.20.\n\\]\n\nTherefore, in this simplified calculation, approximately 20% is ionized and 80% is formally protonated. The protonated long-chain form is highly hydrophobic and favors interfaces or aggregates. Actual speciation may differ because the acids are associated with proteins, micelles, particles, or one another rather than behaving as ideal dilute solutes.\n\n---\n\n# 7. Glyceryl monooleate versus glyceryl dioleate\n\n## 7.1 Structures\n\nGlyceryl monooleate, or monoolein, contains:\n\n- one oleoyl chain,\n- one ester linkage,\n- two free glycerol hydroxyl groups.\n\nGlyceryl dioleate contains:\n\n- two oleoyl chains,\n- two ester linkages,\n- one free hydroxyl group.\n\nConsequently:\n\n\\[\n\\text{monooleate is more amphiphilic and water-dispersible}\n\\]\n\nwhereas\n\n\\[\n\\text{dioleate is more oil-like and hydrophobic}.\n\\]\n\n## 7.2 Equal-mass comparison\n\nApproximate molar masses are:\n\n\\[\nM_W(\\text{monooleate})\\approx356.5~\\text{g mol}^{-1}\n\\]\n\n\\[\nM_W(\\text{dioleate})\\approx621.0~\\text{g mol}^{-1}.\n\\]\n\nAt \\(2~\\mu\\text{g mL}^{-1}\\):\n\n### Monooleate\n\n\\[\nC_{\\mathrm{GMO}}\n=\n\\frac{2.0\\times10^{-3}}{356.5}\n=\n5.61~\\mu\\text{M}.\n\\]\n\nIt carries one oleoyl chain per molecule, so its acyl-chain concentration is also\n\n\\[\n5.61~\\mu\\text{M oleoyl chains}.\n\\]\n\n### Dioleate\n\n\\[\nC_{\\mathrm{GDO}}\n=\n\\frac{2.0\\times10^{-3}}{621.0}\n=\n3.22~\\mu\\text{M}.\n\\]\n\nIt carries two oleoyl chains per molecule:\n\n\\[\n2(3.22)=6.44~\\mu\\text{M oleoyl chains}.\n\\]\n\nThus, at equal mass:\n\n- monooleate provides more lipid molecules,\n- dioleate provides slightly more total oleoyl chains.\n\nThe deciding factor is therefore not merely acyl-chain amount, but physical state and access to the interface.\n\n## 7.3 Expected foam behavior\n\n### Glyceryl monooleate\n\nMonooleate is a low-molecular-weight nonionic surfactant and is known to act as a defoamer in protein-foam systems. Its relatively polar glycerol head makes it more likely to:\n\n- disperse through the beer,\n- migrate rapidly to newly formed bubble surfaces,\n- compete with beer proteins for interfacial area,\n- insert into and plasticize the protein film,\n- reduce film elasticity.\n\nTherefore, at trace concentration and without special emulsification:\n\n\\[\n\\boxed{\\text{glyceryl monooleate is expected to cause the more immediate and reproducible foam loss.}}\n\\]\n\n### Glyceryl dioleate\n\nDioleate is less soluble and less readily dispersed. If it remains as large separated oil droplets, much of it may fail to reach the thin foam films, producing a weaker or more variable effect.\n\nHowever, if dioleate is finely dispersed into suitably sized droplets or aggregates, it can become an effective antifoam through:\n\n- droplet entry into a foam film,\n- bridging of the two film surfaces,\n- local dewetting,\n- film rupture.\n\nAccordingly, dioleate could rival or even exceed monooleate under conditions that optimize its dispersion and droplet size.\n\nThe safest conclusion is:\n\n\\[\n\\boxed{\n\\begin{aligned}\n&\\text{Both should reduce beer-foam stability;}\\\\\n&\\text{monooleate should usually act more readily at trace addition;}\\\\\n&\\text{dioleate is more dependent on emulsification and physical state.}\n\\end{aligned}}\n\\]\n\nA universal intrinsic ranking cannot be assigned without specifying whether the comparison is at equal mass, equal molarity, equal oleoyl content, and with what dispersion method.\n\n---\n\n# 8. Which fatty-acid class should be used to minimize foam?\n\nFrom the classes in the question:\n\n- short-chain saturated,\n- medium-chain saturated,\n- long-chain saturated,\n- long-chain polyunsaturated,\n\nthe best choice for deliberately minimizing foam retention is:\n\n\\[\n\\boxed{\\text{long-chain saturated fatty acids}}\n\\]\n\nespecially:\n\n\\[\n\\boxed{\\text{palmitic acid }(C16{:}0)\\text{ and stearic acid }(C18{:}0)}.\n\\]\n\nThey combine:\n\n1. High hydrophobicity,\n2. Low aqueous solubility,\n3. Strong aggregate formation,\n4. Efficient entry/bridging in foam films,\n5. Rapid bubble coalescence.\n\nStrictly, “foam generation” and “foam stability” are not identical. These acids may not prevent every bubble from being generated during pouring; instead, they make the bubbles collapse so rapidly that little persistent head remains. The observable result is nevertheless a low-foaming beer.\n\nOne important practical qualification is that simply adding insoluble fatty-acid crystals is not guaranteed to produce reproducible antifoam performance. Antifoam activity depends on:\n\n- particle or droplet size,\n- dispersion,\n- wetting characteristics,\n- crystallization,\n- temperature,\n- beer composition.\n\nLong-chain saturated fatty acids would therefore need to be introduced in a controlled physical form.\n\n---\n\n# 9. Final conclusions\n\n1. **Ranking at approximately \\(2~\\mu\\text{g mL}^{-1}\\):**\n\n   \\[\n   \\boxed{\\text{palmitic}\\approx\\text{stearic}>\\text{linoleic}\\gg\\text{capric}\\approx\\text{caproic}}\n   \\]\n\n2. **Reason:**  \n   Long-chain saturated acids form hydrophobic aggregates that rupture foam films by bridging. Linoleic acid disrupts the protein-covered interface and lowers surface elasticity. \\(C6\\)–\\(C10\\) acids are insufficiently hydrophobic and have little effect at the stated concentration.\n\n3. **Monooleate versus dioleate:**  \n   Both are foam-negative. Monooleate should generally have the faster and more reproducible effect because it is more amphiphilic and reaches the protein interface more readily. Dioleate may be strongly antifoaming if finely dispersed but is more physical-state dependent.\n\n4. **Formulation for minimal foam:**\n\n   \\[\n   \\boxed{\\text{Use a controlled dispersion of long-chain saturated fatty acids, especially }C16{:}0\\text{ or }C18{:}0.}\n   \\]\n\n### Key literature\n\n- Wilde et al., *Destabilization of Beer Foam by Lipids: Structural and Interfacial Effects*: [University of Surrey record](https://openresearch.surrey.ac.uk/esploro/outputs/journalArticle/Destabilization-of-beer-foam-by-lipids/99977415402346)\n- Cooper et al., *Role of Beer Lipid-Binding Proteins in Preventing Lipid Destabilization of Beer Foam*: [PubMed](https://pubmed.ncbi.nlm.nih.gov/12475284/)\n- Ang and Bamforth, *Foam Inhibitors from Specialty Malts*: [eScholarship PDF](https://escholarship.org/content/qt2ng0k3p1/qt2ng0k3p1_noSplash_056f703ea13de2d859ce6ec0d3f70b87.pdf)",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 76091.48470597574,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 14:52:23.844705+08:00",
+            "finished_at": "2026-08-17 14:55:56.231942+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 14:52:23.844705+08:00",
+        "finished_at": "2026-08-17 14:55:56.231942+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_research_rubric",
+          "correct": false,
+          "total_score": 5.0,
+          "passing_threshold": 7.0,
+          "rubric_items": [
+            {
+              "item": "Long-chain FA penetrate/destabilize protein film better than medium-chain",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Explains interfacial adsorption and stronger partitioning/aggregation of long-chain FAs vs shorter ones, leading to greater film disruption."
+            },
+            {
+              "item": "Medium-chain FA least destructive due to solubility",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "States C6–C10 are more soluble/less hydrophobic, less prone to aggregates, and thus less foam-negative."
+            },
+            {
+              "item": "Polyunsaturated FA of equal chain length have slightly diminished effect (hydrophilicity)",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Places linoleic below saturated long-chain FAs and explains reduced packing/aggregation leading to diminished effect."
+            },
+            {
+              "item": "Capric acid ranked least destructive",
+              "max_points": 1.0,
+              "awarded_points": 0.0,
+              "reason": "Gives capric ≈ caproic as least in one ranking and caproic as least in the strict ranking; does not rank capric uniquely least."
+            },
+            {
+              "item": "Caproic acid ranked 4th most destructive",
+              "max_points": 1.0,
+              "awarded_points": 0.0,
+              "reason": "Does not assign caproic as 4th; either ties it with capric for least or ranks it last."
+            },
+            {
+              "item": "Linoleic acid ranked 2nd most destructive",
+              "max_points": 1.0,
+              "awarded_points": 0.0,
+              "reason": "Ranks linoleic below both stearic and palmitic (3rd), not 2nd."
+            },
+            {
+              "item": "Palmitic acid ranked 3rd most destructive",
+              "max_points": 1.0,
+              "awarded_points": 0.0,
+              "reason": "Places palmitic among the two most destructive, not 3rd."
+            },
+            {
+              "item": "Stearic acid ranked most destructive",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Provides a strict ranking with stearic as most destructive."
+            },
+            {
+              "item": "Glyceryl dioleate more destructive than glyceryl monooleate",
+              "max_points": 1.0,
+              "awarded_points": 0.0,
+              "reason": "Concludes monooleate would generally be more immediately destructive; contradicts the expected GDO > GMO effect."
+            },
+            {
+              "item": "Long-chain FA class minimizes foam generation",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "States long-chain saturated fatty acids (C16:0, C18:0) should be used to minimize foam."
+            }
+          ],
+          "summary": "Good mechanistic discussion of foam destabilization and class effects, but the specific ordered rankings deviate from the expected sequence and the glyceryl ester comparison is opposite to the rubric. Overall, strong reasoning but incorrect on key ranking items."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 7,
+            "total_tool_calls": 25,
+            "avg_tool_calls_per_step": 3.5714,
+            "unique_tool_count": 2,
+            "tool_names": [
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "visit",
+              "visit",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "visit"
+            ],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 7,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 7,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 7,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 7,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 7,
+            "mean_ms": 19297.7,
+            "p50_ms": 7021.0,
+            "p90_ms": 42888.4,
+            "p95_ms": 59489.9,
+            "max_ms": 76091.5
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "env_action_ms",
+            "total_steps": 6,
+            "mean_ms": 22131.7,
+            "p50_ms": 11081.5,
+            "p90_ms": 45066.5,
+            "p95_ms": 52953.5,
+            "max_ms": 60840.5
+          },
+          "score": 0
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 14:52:23.844705+08:00",
+            "finished_at": "2026-08-17 14:55:56.231942+08:00",
+            "duration_seconds": 212.39,
+            "total_steps": 7
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 7,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 7,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 7,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 7,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 25,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 25,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0,
+            "num_repeated_tools": 0,
+            "repeated_tools": []
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 1,
+            "total_steps": 7,
+            "most_repeated_tool": "search|search|search|search"
+          },
+          "score": 1
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 7,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

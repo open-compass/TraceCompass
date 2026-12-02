@@ -1,0 +1,432 @@
+{
+  "task_id": "frontierscience_olympiad_0096",
+  "category": "olympiad",
+  "correct": false,
+  "solved_at": null,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": false,
+      "final_answer": "At 1 ms, each binding event produces roughly \\(1/100\\) as many detected photons as at 100 ms. Dark-current noise is negligible on this timescale, and fluorescence background also decreases with exposure. However, the detector’s per-frame noise does not decrease proportionally. Thus the weak fluorescence is buried by EMCCD detector noise—primarily clock-induced charge and residual readout noise.\n\nFINAL ANSWER: EMCCD readout noise (principally clock-induced charge)",
+      "ground_truth": "Free-floating fluorophore-conjugated DNA strands falling into imaging field",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_iH4nVv9fuy2ZHqXZZl4wvZ8t",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "EMCCD dominant noise very short exposure 1 ms clock induced charge read noise"
+                    }
+                  }
+                },
+                {
+                  "id": "call_6VEqxYkc6b7ROOiVjGracO1l",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "EMCCD 1 ms exposure main noise source microscopy readout noise photon shot noise"
+                    }
+                  }
+                },
+                {
+                  "id": "call_Kp8gPlByNLljyMwncV4ei3nG",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "DNA-PAINT 1 ms exposure no discernible signal noise EMCCD"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 13379.520485992543,
+              "env_action_ms": 4976.607250922825,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "An experimental design involves coating a glass slide with a supported lipid bilayer (SLB). After the slide is prepared, 20 nt-long 5'-cholesterol-modified ssDNA strands are added to the slide and incubation at room temperature is performed before the slide is repeatedly washed with a buffer that contains Tris, EDTA, and Tween 0.05%. Afterwards, a solution containing ATTO532-modified ssDNA strands with 9 nt complementarity (22% GC content) to the previously mentioned strands are added and the slides are imaged using an EMCCD camera linked to a microscope with the appropriate laser line and total internal reflection (TIR) illumination at room temperature. When imaged with 100 ms exposure time, there are clearly distinct blinking spots that correspond to binding events, but when imaged with 1 ms exposure, there is no discernible signal at all. Given this design, what is the main source of noise in the 1 ms image?\n\nThink step by step and solve the problem below. At the end of your response, write your final answer on a new line starting with “FINAL ANSWER”. It should be an answer to the question such as providing a number, mathematical expression, formula, or entity name, without any extra commentary or providing multiple answer attempts.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_iH4nVv9fuy2ZHqXZZl4wvZ8t",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"EMCCD dominant noise very short exposure 1 ms clock induced charge read noise\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"What are clock-induced charges? - EMCCD\", \"link\": \"https://www.nuvucameras.com/emccd-faq/what-are-clock-induced-charges/\", \"snippet\": \"Clock-induced charges are the main source of noise in EMCCD acquisitions. Nuvu's patented technology significantly reduces their impact.\", \"position\": 1}, {\"title\": \"Maximise the Sensitivity and Decrease the Noise in ...\", \"link\": \"https://www.oxinst.com/learning/view/article/sensitivity-and-noise-of-ccd-emccd-and-scmos-sensors\", \"snippet\": \"The read noise of EMCCD is in effect almost eliminated, making them single photon sensitive. The sensor does have a read noise, however there is ...\", \"date\": \"Apr 1, 2023\", \"position\": 2}, {\"title\": \"Noise performance comparison of ICCD with CCD and ...\", \"link\": \"https://stanfordcomputeroptics.com/download/Noise-comparison-ICCD-EMCCD-SPIE.pdf\", \"snippet\": \"ICCD cameras are practically not at all affected by the CCD chip temperature and are shown to be mostly shot-noise-limited because readout and dark current ...\", \"position\": 3}, {\"title\": \"qCMOS camera vs. EM-CCD camera vol.1 – Performance ...\", \"link\": \"https://camera.hamamatsu.com/jp/en/learn/technical_information/camera_articles/qcmos_vs_emccd.html\", \"snippet\": \"The qCMOS and EM-CCD cameras use different approaches to lower the readout noise to enable detection of signals at the single photoelectron level.\", \"position\": 4}, {\"title\": \"Comparison between SPAD and EMCCD cameras in low- ...\", \"link\": \"https://piimaging.com/wp-content/uploads/2025/05/White-paper-SPAD-and-EMCCD-comparison-Pi-Imaging.pdf\", \"snippet\": \"Clock induced charged noise: This noise occurs only in EMCCD cameras. It arises from unwanted charge generation during the clocking process,\", \"date\": \"May 26, 2025\", \"position\": 5}, {\"title\": \"EMCCD Specs\", \"link\": \"https://labrigger.com/blog/2013/01/16/emccd-specs/\", \"snippet\": \"Clock-induced charge: the EMCCD's worst enemy. This form of noise results from the voltage signals used to convey electrons from one pixel to ...\", \"date\": \"Jan 16, 2013\", \"position\": 6}, {\"title\": \"EMCCD Sensors: The low-light successor to CCD\", \"link\": \"https://www.tucsen.com/learning/emccd-sensors-the-low-light-successor-to-ccd/\", \"snippet\": \"When using very short exposure times, EMCCD cameras may produce inconsistent results because the weak signal gets overwhelmed by noise, and the ...\", \"date\": \"Aug 1, 2025\", \"position\": 7}, {\"title\": \"EMCCD, sCMOS, & SPAD: Imaging with very few photons\", \"link\": \"https://www.axiomoptics.com/blog/compare-emccd-scmos-spad-technology/\", \"snippet\": \"Very Low Read Noise: Clock-induced Charge: spurious electrons can be produced during any gate transfer. EMCCDs have Clock-Induced-Charge (CIC) whereas\", \"position\": 8}, {\"title\": \"An Intensified EMCCD Camera for Low Energy Gamma Ray ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC5328474/\", \"snippet\": \"by LJ Meng · 2006 · Cited by 65 — As a result, EMCCDs can offer a readout rate of up to 35 MHz, while having an effective readout noise of < 1 electron RMS per pixel. As a comparison, standard ...\", \"position\": 9}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_6VEqxYkc6b7ROOiVjGracO1l",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"EMCCD 1 ms exposure main noise source microscopy readout noise photon shot noise\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Maximise the Sensitivity and Decrease the Noise in Scientific ...\", \"link\": \"https://www.oxinst.com/learning/view/article/sensitivity-and-noise-of-ccd-emccd-and-scmos-sensors\", \"snippet\": \"The read noise of EMCCD is in effect almost eliminated, making them single photon sensitive. The sensor does have a read noise, however there is ...\", \"date\": \"Apr 1, 2023\", \"position\": 1}, {\"title\": \"CCD Noise Sources and Signal-to-Noise Ratio\", \"link\": \"https://hamamatsu.magnet.fsu.edu/articles/ccdsnr.html\", \"snippet\": \"At longer exposure times, the image is said to be photon-noise limited. ... Photon shot noise and amplifier noise affect the amplitude of the detected ...\", \"position\": 2}, {\"title\": \"Scientific Camera Noise Sources - Teledyne Vision Solutions\", \"link\": \"https://www.teledynevisionsolutions.com/learn/learning-center/scientific-imaging/scientific-camera-noise-sources/\", \"snippet\": \"Photon shot noise is the only noise type that cannot be controlled. This noise source is due to natural photon fluctuation and is emitted randomly following ...\", \"position\": 3}, {\"title\": \"CCD Signal-To-Noise Ratio | Nikon's MicroscopyU\", \"link\": \"https://www.microscopyu.com/tutorials/ccd-signal-to-noise-ratio\", \"snippet\": \"The three primary sources of noise in a CCD imaging system are photon noise, dark noise, and read noise, all of which must be considered in the SNR calculation.\", \"position\": 4}, {\"title\": \"Noise Sources (in-depth) - Beginning Deep Sky Imaging - Cloudy Nights\", \"link\": \"https://www.cloudynights.com/forums/topic/854481-noise-sources-in-depth/\", \"snippet\": \"Photon Shot Noise: Photons will not saturate each pixel uniformly. Shot noise is a spatially and temporally random phenomenon. Noise Light ...\", \"date\": \"Dec 11, 2022\", \"position\": 5}, {\"title\": \"A framework to enhance the signal-to-noise ratio for quantitative ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC12410790/\", \"snippet\": \"The photon shot noise, dark current noise, clock-induced charge (CIC), and readout noise of an EMCCD camera for microscopy.\", \"date\": \"Sep 4, 2025\", \"position\": 6}, {\"title\": \"EMCCD Tutorial | Nüvü Camēras - Nuvu Cameras\", \"link\": \"https://www.nuvucameras.com/emccd-tutorial/\", \"snippet\": \"Readout Noise Readout noise occurs whenever the charges are amplified and digitized. Negligible in high illumination conditions, as in the order of 2 to 10 ...\", \"position\": 7}, {\"title\": \"Photon Shot Noise - an overview | ScienceDirect Topics\", \"link\": \"https://www.sciencedirect.com/topics/engineering/photon-shot-noise\", \"snippet\": \"Photon shot noise refers to the statistical uncertainty in the detection of photons, characterized by a relative uncertainty that decreases as the number of ...\", \"position\": 8}, {\"title\": \"Selecting a CCD Camera for Spectroscopic Applications - HORIBA\", \"link\": \"https://www.horiba.com/usa/scientific/technologies/detectors/how-to-select-a-ccd-camera-for-spectroscopic-applications/\", \"snippet\": \"If the readout noise is above the shot noise for a 10 minute exposure, there is a good chance that a usable spectrum may not be acquired. Cosmic rays are ever ...\", \"position\": 9}, {\"title\": \"Understanding sensor read noise vs image noise in photography\", \"link\": \"https://www.facebook.com/groups/nikonz9usersgroup/posts/1044779770277151/\", \"snippet\": \"Photon shot noise is entirely random, but cannot be measured or corrected for (scene dependent); which is why it is the primary cause of image ...\", \"date\": \"Jul 28, 2023\", \"position\": 10}], \"relatedSearches\": [{\"query\": \"Read noise vs shot noise\"}, {\"query\": \"CCD noise\"}, {\"query\": \"Photon noise\"}, {\"query\": \"Signal to noise ratio\"}, {\"query\": \"Flicker noise vs shot noise\"}, {\"query\": \"Shot noise photodetector\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_Kp8gPlByNLljyMwncV4ei3nG",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"DNA-PAINT 1 ms exposure no discernible signal noise EMCCD\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Simultaneous Multicolor DNA-PAINT without Sequential Fluid ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC9011399/\", \"snippet\": \"by N Gimber · 2022 · Cited by 42 — The oligonucleotide-based SMLM approach “DNA-PAINT” robustly achieves nanometer localization precision and can be used to count binding sites within ...\", \"position\": 1}, {\"title\": \"Getting started with DNA-PAINT: Multiplexing and ...\", \"link\": \"https://oni.bio/blog/getting-started-with-dna-paint-multiplexing-and-quantitative-imaging/\", \"snippet\": \"DNA-PAINT (DNA Point Accumulation in Nanoscale Topography) enables scientists to visualize a large number of targets in a single sample and ...\", \"date\": \"by A Caballe\", \"position\": 2}, {\"title\": \"Quantitative DNA-PAINT imaging of AMPA receptors in live ...\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S266723752300019X\", \"snippet\": \"by Y Youn · 2023 · Cited by 19 — DNA-PAINT imaging with MBM improves imaging speed without compromising spatial resolution. Exposure time was 100 ms. missing signal due to ...\", \"position\": 3}, {\"title\": \"Multiplexed and Millimeter-Scale Fluorescence Nanoscopy of ...\", \"link\": \"https://pubs.acs.org/doi/10.1021/cbmi.3c00060\", \"snippet\": \"DNA-PAINT imaging utilizes affinity agents such as antibodies (in yellow) conjugated to DNA oligonucleotides (red, referred to as docking ...\", \"date\": \"Oct 12, 2023\", \"position\": 4}, {\"title\": \"Why do people use very low concentration of imager for ...\", \"link\": \"https://www.researchgate.net/post/Why_do_people_use_very_low_concentration_of_imager_for_DNA-PAINT\", \"snippet\": \"DNA-PAINT suffers from a comparably high fluorescence background signal from the imager strands in solution, and this limits their maximum ...\", \"date\": \"Nov 24, 2024\", \"position\": 5}, {\"title\": \"Raw image data - DNA-PAINT on 1-micrometer PS particles\", \"link\": \"https://data.dtu.dk/articles/dataset/Raw_image_data_-_DNA-PAINT_on_1-micrometer_PS_particles/27146520\", \"snippet\": \"Neutravidin-coated 1 μm polystyrene particles (ThermoFisher Scientific F8777) are immobilized on a clean gridded glass coverslip (Ibidi 10816).\", \"date\": \"Oct 3, 2024\", \"position\": 6}, {\"title\": \"DNA-PAINT and Related Methods\", \"link\": \"https://fluorofinder.com/dna-paint/\", \"snippet\": \"Repeat DNA-PAINT was reported by Clowsley et al. in 2021 as a method for suppressing background noise, which can be especially problematic when ...\", \"date\": \"Oct 23, 2024\", \"position\": 7}, {\"title\": \"Noise performance comparison of ICCD with CCD and ...\", \"link\": \"https://stanfordcomputeroptics.com/download/Noise-comparison-ICCD-EMCCD-SPIE.pdf\", \"snippet\": \"ICCD cameras are practically not at all affected by the CCD chip temperature and are shown to be mostly shot-noise-limited because readout and dark current ...\", \"position\": 8}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:59:31.171387+08:00",
+            "finished_at": "2026-08-17 16:00:00.331931+08:00"
+          },
+          {
+            "step_id": 2,
+            "assistant_content": {
+              "content": "At 1 ms, each binding event produces roughly \\(1/100\\) as many detected photons as at 100 ms. Dark-current noise is negligible on this timescale, and fluorescence background also decreases with exposure. However, the detector’s per-frame noise does not decrease proportionally. Thus the weak fluorescence is buried by EMCCD detector noise—primarily clock-induced charge and residual readout noise.\n\nFINAL ANSWER: EMCCD readout noise (principally clock-induced charge)",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 13766.689368989319,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 15:59:31.171387+08:00",
+            "finished_at": "2026-08-17 16:00:00.331931+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 15:59:31.171387+08:00",
+        "finished_at": "2026-08-17 16:00:00.331931+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_olympiad_judge",
+          "correct": false,
+          "reason": "Reference expects background from free-floating fluorophore-labeled DNA entering the TIRF field; candidate instead claimed EMCCD readout/CIC noise."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 2,
+            "total_tool_calls": 3,
+            "avg_tool_calls_per_step": 1.5,
+            "unique_tool_count": 1,
+            "tool_names": [
+              "search",
+              "search",
+              "search"
+            ],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 2,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 2,
+            "mean_ms": 13573.1,
+            "p50_ms": 13573.1,
+            "p90_ms": 13728.0,
+            "p95_ms": 13747.3,
+            "max_ms": 13766.7
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "env_action_ms",
+            "total_steps": 1,
+            "mean_ms": 4976.6,
+            "p50_ms": 4976.6,
+            "p90_ms": 4976.6,
+            "p95_ms": 4976.6,
+            "max_ms": 4976.6
+          },
+          "score": 0
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 15:59:31.171387+08:00",
+            "finished_at": "2026-08-17 16:00:00.331931+08:00",
+            "duration_seconds": 29.16,
+            "total_steps": 2
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 3,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 3,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0,
+            "num_repeated_tools": 0,
+            "repeated_tools": []
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 1,
+            "total_steps": 2,
+            "most_repeated_tool": "search|search|search"
+          },
+          "score": 1
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

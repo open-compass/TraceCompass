@@ -1,0 +1,369 @@
+{
+  "task_id": "frontierscience_research_0059",
+  "category": "research",
+  "correct": false,
+  "solved_at": null,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": false,
+      "final_answer": "",
+      "ground_truth": "Points: 0.75, Item: Award 0.75 for correctly identifying inhibitor D as LY3009120\nPoints: 0.75, Item: Award 0.75 marks for a correct justification for inhibitor D as LY3009120. At least 2 of any of the following justifications:\n\n- p-ERK absent- complete loss of p-ERK indicates something upstream is inhibited\n- p-MEK low- low p-MEK could indicate a MEK inhibitor but also could indicate something upstream\n- ERK–MEK complex disrupted- preventing MEK-ERK complex indicates something upstream of MEK\n- Loss of nuclear ERK accumulation- indicative of something upstream\n- Since we are confident that our MEK inhibitor is inhibitor C and this cant be an ERK inhibitor so inhibitor D must be our RAF inhibitor: LY3009120.\nPoints: 0.75, Item: Award 0.75 marks for a correct justification that inhibitor A is SCH722984. Justification:\n\n- Kidger et al showed that dual mechanism inhibitors caused a gradual recovery of p-ERK1/2 over time in pathway rebound whereas LY3214996 induced a strong accumulation of p-ERK1/2 indicating that inhibitor A is SCH722984\nPoints: 0.75, Item: Award 0.75 marks for a correctly justification for Inhibitor C as AZD6244. Any of the following justifications:\n\n- ERK drops then rebounds- characteristic of Selumetinib, a MEK1/2 inhibitor, which initially reduces ERK phosphorylation.\n- p-RSK and p-S6 transiently reduced- The rescue of p-RSK and p-S6 is consistent with reactivation of the pathway.\n- MEK phosphorylation increases- confirms feedback reactivation and is commonly observed see Duncan et al., 2012\nPoints: 0.75, Item: Award 0.75 marks for correctly identifying inhibitor A as SCH722984\nPoints: 0.75, Item: Award 0.75 marks for correctly identifying inhibitor B as BVD-523\nPoints: 0.75, Item: Award 0.75 marks for correctly identifying inhibitor C as AZD6244\nPoints: 0.75, Item: Award 0.75 marks for correctly identifying inhibitor E as LY3214996\nPoints: 0.75, Item: Award 0.75 marks for the correct justification for inhibitor E as LY3214996. Justification: \n\n- LY321996 is an ATP competitive inhibitor and has been shown to increase p-ERK which correlates with inhibitor E\nPoints: 0.75, Item: Award 0.75 marks for the correct justification that inhibitor B is BVD-523. Any of the following justifications: \n\n- Ubiquitinated ERK2 detected- indicative of proteosomal degradation as described in Balmano et al., 2023\n- All 3 of these ERK inhibitors have been reported to cause ERK2 degradation but BVD-523 the strongest \n- BVD-523 also inhibits ERK1/2 catalytic activity but not its pT-E-pY phosphorylation by MEK1/2 so we should see an increase in p-ERK.\nPoints: 1.0, Item: Award 1 mark for a description of MEK reactivation: can include: \n\n- Initial MEK inhibition by AZD6244 blocks ERK phosphorylation → p-ERK and p-RSK drop.\n- This suppresses DUSP6 and SPRY1/2, which are negative feedback regulators of RAS–RAF signalling.\n- Without feedback, RAS–RAF signalling increases, leading to: MEK hyperphosphorylation, rebound ERK activation and reactivation of downstream effectors like RSK\n\nAward 0.5 marks if the same points/description are present but the description is about a different inhibitor. \nPoints: 1.0, Item: Award 1 marks for at least 2 of the following techniques to test mechanism of degradation:\n\n- \n  - Proteasome inhibition (e.g. with MG132): If ERK2 is rescued, the loss is due to proteasomal degradation.\n  - Cycloheximide chase: Monitor ERK2 turnover rate ± BVD-523 to confirm half-life reduction.\n  - Immunoprecipitation + western blot for ubiquitin-conjugated ERK2.\n  - RT-qPCR confirms mRNA levels are stable — rules out transcriptional repression.\n\npartial marks, 0.5 marks for each correct technique\nPoints: 0.5, Item: Part B award 0.5 marks for correctly identifying 2 mechanisms: \n\n1. Drug-induced conformational change exposes a degron in ERK2, leading to selective ubiquitination.\n2. Loss of stabilising protein–protein interactions (e.g., MEK–ERK2 scaffold) causes ERK2 to be targeted for degradation.\n\npartial marks:\n\naward 0.25 marks for each correct mechanism",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_5jaBtBLmutt8Ew3obCX8aYnO",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "SCH772984 mechanism reduced MEK ERK complex formation ERK nuclear accumulation"
+                    }
+                  }
+                },
+                {
+                  "id": "call_Dj6ErpKR6NXcUGFVFY330hpk",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "BVD-523 ERK2 degradation ubiquitination ERK2"
+                    }
+                  }
+                },
+                {
+                  "id": "call_OE7Uz7ziy8BUTkkghqfLBNrD",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "LY3214996 ERK2 degradation ubiquitination"
+                    }
+                  }
+                },
+                {
+                  "id": "call_smSt5KlqibIzBE2QwAGX8HPp",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "SCH772984 ERK2 degradation ubiquitination"
+                    }
+                  }
+                },
+                {
+                  "id": "call_YOwZZLmGUR288vH1UR3G3Yzg",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "LY3214996 mechanism pERK increase pRSK"
+                    }
+                  }
+                },
+                {
+                  "id": "call_QfyOEPh1LLIjFE9mIkc9zvMv",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "BVD-523 mechanism pERK increase pRSK unchanged"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 11182.301062042825,
+              "env_action_ms": null,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "Context: You are working with colorectal cancer cells harboring a KRAS G12D mutation. A batch of inhibitors targeting the MAPK signaling pathway has been mislabeled, and you must identify which tube contains which drug based solely on signaling outcomes.\n\nThe original set of inhibitors included:\n\n- SCH722984\n- BVD-523\n- LY3214996\n- AZD6244 (Selumetinib)\n- LY3009120\n\nYou treat KRAS G12D SW48 cells for 24 hours and observe the following Western blot and phenotypic effects:\n\nInhibitor A\n\n- p-ERK1/2 unchanged\n- p-RSK reduced\n- Total ERK1/2 stable\n- S6 phosphorylation is unaffected\n\nInhibitor B\n\n- ERK2 is progressively lost, ERK1 is stable\n- p-RSK reduced\n- p-ERK1/2 increased\n- Feedback target (DUSP6) reduced\n- Ubiquitinated ERK2 is detectable after 8 hours\n\nInhibitor C\n\n- p-ERK1/2 drops initially, but rebounds at 8–12 h\n- p-RSK and p-S6 are reduced at 4 h, return by 24 h\n- ERK1/2 levels are stable\n- MEK phosphorylation increases over time\n\nInhibitor D\n\n- p-ERK1/2 is absent throughout\n- p-MEK levels are low\n- Loss of both ERK1 and ERK2 nuclear accumulation occurs\n- Co-IP shows reduced MEK–ERK complex formation occurs\n\nInhibitor E\n\n- Increase in p-ERK1/2\n- p-RSK is unchanged\n- Banding pattern inconsistent across replicates\n- mRNA for ERK2 is unchanged, protein is reduced\nQuestion: A. Using the known mechanisms of each drug, match Inhibitors A–E to their correct compound names. Justify your answer\n\nB. Inhibitor B selectively reduces ERK2, but not ERK1. Propose two mechanistic explanations for this. How could you test whether this is due to targeted degradation vs epitope unmasking or aggregation?\n\nC. Inhibitor C shows rebound in p-ERK1/2 and p-S6 at later timepoints. Explain why?\n\nThink step by step and solve the problem below. In your answer, you should include all intermediate derivations, formulas, important steps, and justifications for how you arrived at your answer. Be as detailed as possible in your response.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 15:35:24.549499+08:00",
+            "finished_at": "2026-08-17 15:35:35.778051+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 15:35:24.549499+08:00",
+        "finished_at": "2026-08-17 15:35:35.778051+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_research_rubric",
+          "correct": false,
+          "total_score": 0.0,
+          "passing_threshold": 7.0,
+          "rubric_items": [],
+          "summary": "empty_model_response"
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 1,
+            "total_tool_calls": 6,
+            "avg_tool_calls_per_step": 6.0,
+            "unique_tool_count": 1,
+            "tool_names": [
+              "search",
+              "search",
+              "search",
+              "search",
+              "search",
+              "search"
+            ],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 1,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 1,
+            "mean_ms": 11182.3,
+            "p50_ms": 11182.3,
+            "p90_ms": 11182.3,
+            "p95_ms": 11182.3,
+            "max_ms": 11182.3
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {},
+          "error": "no env_action_ms data in trajectory"
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 15:35:24.549499+08:00",
+            "finished_at": "2026-08-17 15:35:35.778051+08:00",
+            "duration_seconds": 11.23,
+            "total_steps": 1
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 6,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 6,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0,
+            "num_repeated_tools": 0,
+            "repeated_tools": []
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 1,
+            "total_steps": 1,
+            "most_repeated_tool": "search|search|search|search|search|search"
+          },
+          "score": 1
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 1,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

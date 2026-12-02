@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trajectory-analyzer"
+version = "0.1.0"
+description = "Evidence-based error analysis for agent execution trajectories"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "openai>=1.68,<3",
+    "python-dotenv>=1,<2",
+    "tqdm>=4.66,<5",
+]
+
+[project.optional-dependencies]
+web = [
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.30,<1",
+    "python-multipart>=0.0.20,<1",
+]
+pdf = [
+    "playwright",
+    "pypdf",
+]
+
+[project.scripts]
+trajectory-analyzer = "main:cli"
+trajectory-web = "webapp.__main__:main"
+trajectory-report = "webapp.reporting.html:main"
+trajectory-convert-atif = "converter.atif:main"
+trajectory-convert-agentdiagnose = "converter.agentdiagnose:main"
+trajectory-mine = "taxonomy_mining.__main__:main"
+
+[tool.setuptools]
+py-modules = ["main", "pipeline", "router", "llm_client"]
+packages = [
+    "analyzers",
+    "analyzers.phase1",
+    "analyzers.phase2",
+    "analyzers.phase3",
+    "analyzers.phase4",
+    "analyzers.phase5",
+    "converter",
+    "taxonomy_mining",
+    "webapp",
+    "webapp.reporting",
+]
+include-package-data = false
+
+[tool.setuptools.package-dir]
+"" = "src"
+taxonomy_mining = "taxonomy_mining"
+webapp = "webapp"
+
+[tool.setuptools.package-data]
+analyzers = ["README.md"]
+webapp = ["default_analyzers.txt", "scenario_catalog.json"]

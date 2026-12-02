@@ -1,0 +1,1148 @@
+{
+  "task_id": "frontierscience_research_0014",
+  "category": "research",
+  "correct": true,
+  "solved_at": 1,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": true,
+      "final_answer": "## 1. Recommendation\n\nUse a **Feldman–Cousins/Neyman construction calibrated with signal-plus-background pseudo-experiments**, not a Wilks contour, for the confidence interval on \\(dt\\).\n\nThe principal reasons are:\n\n1. **The best fit is on the imposed boundary**\n   \\[\n   \\widehat{dt}=dt_{\\max}=1960~\\mathrm{days}.\n   \\]\n   An interior-point assumption required by the ordinary Wilks theorem is therefore violated.\n\n2. **The likelihood is multimodal**, with a short-duration local optimum and a long-duration global optimum. A quadratic approximation around one optimum is unlikely to describe the full likelihood surface.\n\n3. **Several parameters can be weakly identified or nonidentified.** In particular, as \\(n_s\\rightarrow0\\), the flare parameters \\(t_0\\), \\(dt\\), and \\(\\gamma\\) cease to be meaningfully identifiable.\n\n4. There is another physical boundary,\n   \\[\n   n_s\\geq 0.\n   \\]\n\n5. The data set is likely in a low-signal, background-dominated regime in which asymptotic approximations can be inaccurate.\n\nThe expected result will probably be a **one-sided lower limit**\n\\[\ndt\\in[dt_{\\rm low},1960~\\mathrm{days}]\n\\]\nat 90% confidence, rather than a two-sided interval. If the Feldman–Cousins set is disconnected because the short-\\(dt\\) mode also survives, report the entire disconnected set rather than forcing it into one interval.\n\n---\n\n# 2. A clarification about Wilks degrees of freedom\n\nThe number of degrees of freedom for a discovery TS is not automatically the number that should be used for a parameter confidence region.\n\nFor a two-dimensional profile-likelihood region in\n\\[\n\\boldsymbol{\\theta}=(n_s,dt),\n\\]\nordinary Wilks theory would, under its regularity conditions, predict\n\\[\nq(\\boldsymbol{\\theta})\\sim\\chi^2_2,\n\\]\nbecause two parameters of interest are being tested. Then\n\\[\n\\chi^2_{2;0.90}=4.605.\n\\]\n\nFor a one-dimensional profile interval on \\(dt\\), profiling over \\(n_s,\\gamma,t_0\\), the nominal Wilks threshold would instead be\n\\[\n\\chi^2_{1;0.90}=2.706.\n\\]\n\nA background discovery TS involving four fitted signal parameters may empirically resemble a \\(\\chi^2_4\\) distribution in some analysis, but that does **not** imply that \\(\\chi^2_4\\) is the correct distribution for a two-dimensional \\((n_s,dt)\\) confidence contour.\n\nIn this problem none of these simple Wilks prescriptions is reliable because the MLE is at \\(dt_{\\max}\\), \\(n_s\\) is bounded, and nuisance parameters are nonidentified under background-only conditions.\n\n---\n\n# 3. Likelihood and ordering statistic\n\nA typical time-dependent IceCube likelihood is\n\n\\[\n\\mathcal L(n_s,\\gamma,t_0,dt)\n=\n\\prod_{i=1}^{N}\n\\left[\n\\frac{n_s}{N}S_i(\\gamma,t_0,dt)\n+\n\\left(1-\\frac{n_s}{N}\\right)B_i\n\\right],\n\\]\n\nwith\n\n\\[\nS_i=S_{i,\\mathrm{space}}\\,\nS_{i,\\mathrm{energy}}(\\gamma)\\,\nS_{i,\\mathrm{time}}(t_0,dt),\n\\]\n\nand, for a Gaussian flare,\n\n\\[\nS_{i,\\mathrm{time}}\n=\n\\frac{1}{\\sqrt{2\\pi}\\,dt}\n\\exp\\left[-\\frac{(t_i-t_0)^2}{2dt^2}\\right].\n\\]\n\nDefine the parameters of interest as\n\n\\[\n\\boldsymbol{\\theta}=(n_s,dt)\n\\]\n\nand nuisance parameters as\n\n\\[\n\\boldsymbol{\\eta}=(\\gamma,t_0).\n\\]\n\nThe Feldman–Cousins likelihood-ratio ordering statistic should be written unambiguously as\n\n\\[\nq(\\boldsymbol{\\theta})\n=\n-2\\ln\n\\frac{\n\\mathcal L\\!\\left(\\boldsymbol{\\theta},\n\\widehat{\\widehat{\\boldsymbol{\\eta}}}(\\boldsymbol{\\theta})\\right)\n}{\n\\mathcal L\\!\\left(\\widehat{\\boldsymbol{\\theta}},\n\\widehat{\\boldsymbol{\\eta}}\\right)\n},\n\\tag{1}\n\\]\n\nwhere:\n\n- \\((\\widehat{\\boldsymbol{\\theta}},\\widehat{\\boldsymbol{\\eta}})\\) is the global best fit;\n- \\(\\widehat{\\widehat{\\boldsymbol{\\eta}}}(\\boldsymbol{\\theta})\\) is the conditional best fit of \\((\\gamma,t_0)\\) while \\(n_s\\) and \\(dt\\) are fixed.\n\nIf your IceCube TS is defined so that larger TS means a better fit, then Equation (1) is equivalent to\n\n\\[\nq(n_s,dt)\n=\nTS_{\\rm best}-TS_{\\rm truth}(n_s,dt).\n\\tag{2}\n\\]\n\nThis is your \\(\\Delta TS\\).\n\nFor exact, internally consistent optimization,\n\n\\[\nq(n_s,dt)\\geq0\n\\]\n\nbecause the unrestricted fit contains every constrained point as a special case.\n\nIt is preferable to call this quantity \\(q\\), rather than simply TS, because the analysis may already have a discovery TS with a different definition.\n\n---\n\n# 4. Why the duration boundary invalidates an ordinary Wilks contour\n\nWilks requires, among other conditions:\n\n1. the true point to be in the interior of the allowed parameter space;\n2. parameters to be identifiable;\n3. a locally smooth, approximately quadratic log likelihood;\n4. a sufficiently large effective sample;\n5. a reliable global maximum.\n\nHere,\n\n\\[\n\\widehat{dt}=1960~\\mathrm{days}\n\\]\n\nlies on the boundary. Upward statistical fluctuations that would otherwise produce\n\\[\n\\widehat{dt}>1960\n\\]\nare clipped at 1960. Downward fluctuations remain possible. Consequently the sampling distribution is asymmetric and generally contains extra probability at the boundary. It is not the ordinary \\(\\chi^2\\) distribution.\n\nThe problem becomes even less regular around \\(n_s=0\\), where the likelihood no longer depends meaningfully on the signal’s \\(\\gamma,t_0,\\) or \\(dt\\). The short-\\(dt\\) local optimum is additional evidence that the likelihood is not well represented by one quadratic bowl.\n\nFeldman–Cousins handles these effects by measuring the distribution of the ordering statistic at every tested parameter point rather than assuming one universal \\(\\chi^2\\) threshold.\n\n---\n\n# 5. Parameter grid for the construction\n\n## 5.1 Recommended initial grid\n\nA practical initial construction is:\n\n### Duration grid\n\nUse 41 logarithmically spaced points from the minimum permitted duration \\(dt_{\\min}\\) to 1960 days:\n\n\\[\ndt_j\n=\ndt_{\\min}\n\\left(\n\\frac{1960}{dt_{\\min}}\n\\right)^{j/40},\n\\qquad j=0,\\ldots,40.\n\\tag{3}\n\\]\n\nThis includes both boundaries exactly. Add extra points around:\n\n- the short-\\(dt\\) local optimum;\n- the transition to the long-duration mode;\n- the expected lower confidence boundary;\n- the upper boundary, for example \\(1500,1700,1800,1900,1950,1960\\) days if these are not already well represented.\n\n### Signal-strength grid\n\nAs a concrete starting point, use\n\n\\[\nn_s=0,1,2,\\ldots,30,\n\\]\n\ngiving 31 values. Extend the grid if \\(n_s=30\\) is not clearly outside the confidence region. A nonuniform grid can be used at larger \\(n_s\\), but the region near the observed best fit should have spacing no larger than about one event.\n\nThe initial rectangular grid therefore has\n\n\\[\n41\\times31=1271\n\\]\n\n\\((n_s,dt)\\) combinations.\n\nAfter obtaining a preliminary contour, refine every cell crossed by the contour. The final result should be stable under approximately a factor-of-two reduction in the grid spacing.\n\nThe exact number 1271 is not a statistical requirement; it is a reasonable concrete starting design. The required range must ultimately be determined by the observed contour.\n\n---\n\n## 5.2 Which trials are needed?\n\nAt every grid point with\n\n\\[\nn_s>0,\n\\]\n\ngenerate **signal-plus-background trials** using that grid point as the true parameter combination.\n\nAt\n\n\\[\nn_s=0,\n\\]\n\ngenerate background-only trials. At this point, \\(dt,\\gamma,\\) and \\(t_0\\) are not identifiable, so the repeated \\(dt\\) entries along the \\(n_s=0\\) row are statistically the same null model, apart from possible implementation details.\n\nThus:\n\n- background trials alone are not sufficient;\n- signal trials alone are not sufficient because the \\(n_s=0\\) boundary must also be calibrated;\n- use background trials at \\(n_s=0\\);\n- use signal-plus-background trials at every \\(n_s>0\\) point.\n\nSeparate additional background trials may be useful for validating the discovery TS and the minimizer, but they do not replace the point-by-point Feldman–Cousins construction.\n\n---\n\n## 5.3 How many trials per point?\n\nUse at least\n\n\\[\nN_{\\rm trial}=10^4\n\\]\n\npseudo-experiments per grid point near the final contour.\n\nAt the 90th percentile, 10,000 trials place approximately 1,000 trials in the upper 10% tail. The binomial uncertainty in the empirical CDF at the quantile is approximately\n\n\\[\n\\sqrt{\\frac{0.9(0.1)}{10^4}}\n\\simeq 0.003.\n\\]\n\nA computationally efficient strategy is:\n\n1. Run \\(1000\\)-\\(2000\\) trials per point on the entire coarse grid.\n2. Locate the preliminary 90% boundary.\n3. Increase to at least \\(10^4\\) trials for points near that boundary.\n4. Use \\(5\\times10^4\\) or more trials if the contour location changes materially under resampling or if very accurate coverage is required.\n\nWith 1271 points, 10,000 trials everywhere would require approximately \\(1.27\\times10^7\\) full trial fits, so adaptive allocation is often necessary.\n\n---\n\n# 6. Signal injection details\n\nFor a tested point\n\n\\[\n(n_s^{(0)},dt^{(0)}),\n\\]\n\nthe number of injected signal events should generally be sampled as\n\n\\[\nN_{\\rm inj}\\sim\\operatorname{Poisson}(n_s^{(0)}),\n\\tag{4}\n\\]\n\nif \\(n_s\\) is the expected signal count in the likelihood. Injecting exactly \\(n_s^{(0)}\\) events would condition on the observed signal count and would construct a different statistical problem.\n\nSignal event times should follow\n\n\\[\nt_i\\sim\n\\mathcal N(t_0^{(0)},[dt^{(0)}]^2),\n\\]\n\nwith the same treatment of observation boundaries, detector downtime, and event-rate variations used in the real likelihood. Energies are generated according to \\(\\gamma^{(0)}\\), and reconstructed directions and energies must be drawn using the normal signal simulation.\n\nThe background portion should be generated with the same scrambling procedure used in the analysis. All choices made in real data—bounds, cuts, season treatment, marginalization penalties, and minimizer procedure—must be repeated identically in every trial.\n\n---\n\n# 7. Treatment of \\(\\gamma\\) and \\(t_0\\)\n\nThis is the most important subtlety in a two-dimensional construction.\n\nA trial distribution at fixed \\((n_s,dt)\\) is not fully defined until the injected nuisance parameters \\((\\gamma,t_0)\\) are specified.\n\n## 7.1 Practical plug-in construction\n\nAt each real-data grid point \\((n_s,dt)\\), perform the constrained fit\n\n\\[\n(\\widetilde\\gamma,\\widetilde t_0)(n_s,dt)\n=\n\\arg\\max_{\\gamma,t_0}\n\\mathcal L_{\\rm data}(n_s,dt,\\gamma,t_0).\n\\tag{5}\n\\]\n\nThen inject trials at\n\n\\[\n(n_s^{(0)},dt^{(0)},\n\\gamma^{(0)},t_0^{(0)})\n=\n(n_s,dt,\\widetilde\\gamma,\\widetilde t_0).\n\\tag{6}\n\\]\n\nThis uses exactly **one nuisance combination per \\((n_s,dt)\\) point** and is often called a plug-in or profile construction. It is practical, but its nominal coverage is guaranteed only approximately because the nuisance parameters are not known.\n\n## 7.2 More conservative construction\n\nFor stronger nuisance-parameter protection, repeat the trial calibration over a nuisance grid. For example:\n\n\\[\n\\gamma\\in\\{2.0,2.5,3.0,3.5,4.0\\}.\n\\]\n\nFor \\(t_0\\), use at least:\n\n- the data-constrained value;\n- several positions spread across the detector livetime;\n- values near the beginning and end of the livetime;\n- positions representing different detector seasons if the event rate varies seasonally.\n\nA concrete starting choice is nine \\(t_0\\) values distributed through the livetime, including near-boundary and central times. This gives\n\n\\[\n5\\times9=45\n\\]\n\nnuisance combinations per \\((n_s,dt)\\) point.\n\nFor each tested \\((n_s,dt)\\), take the conservative critical value\n\n\\[\nc_{0.90}^{\\rm cons}(n_s,dt)\n=\n\\sup_{\\gamma,t_0}\nc_{0.90}(n_s,dt,\\gamma,t_0).\n\\tag{7}\n\\]\n\nThis is much more computationally expensive. With 1271 points, it would initially involve 57,195 full parameter combinations before multiplying by the number of pseudo-experiments.\n\nNo finite arbitrary nuisance grid gives a mathematical proof of uniform coverage over a continuum. Coverage should be checked at nuisance values between grid points. If strict exact coverage is required, the formally clean construction is four-dimensional in \\((n_s,dt,\\gamma,t_0)\\), followed by projection onto \\((n_s,dt)\\).\n\nFor most practical analyses, I would use the plug-in construction first, then validate it with injections at several alternative \\(\\gamma\\) and \\(t_0\\) values. If undercoverage appears, use the conservative-envelope construction.\n\n---\n\n# 8. Construction for each pseudo-experiment\n\nFor every pseudo-experiment \\(k\\) generated at truth point\n\n\\[\n\\boldsymbol{\\theta}_0=(n_{s,0},dt_0),\n\\]\n\nperform two distinct calculations.\n\n## 8.1 Pseudo-trial \\(TS_{\\rm best-fit}\\)\n\nRun the same unrestricted four-parameter fit used on real data:\n\n\\[\n(\\widehat n_s^{(k)},\\widehat{dt}^{(k)},\n\\widehat\\gamma^{(k)},\\widehat t_0^{(k)})\n=\n\\arg\\max_{n_s,dt,\\gamma,t_0}\n\\mathcal L_k(n_s,dt,\\gamma,t_0).\n\\tag{8}\n\\]\n\nThen calculate\n\n\\[\nTS_{\\rm best}^{(k)}\n=\nTS_k(\\widehat n_s^{(k)},\\widehat{dt}^{(k)},\n\\widehat\\gamma^{(k)},\\widehat t_0^{(k)}).\n\\tag{9}\n\\]\n\n### Minimizer or scan?\n\nThe nominal answer is the global unrestricted minimizer/maximizer. In this application, however, a single local minimizer call is not reliable enough. Use:\n\n- a multi-start minimizer;\n- seeds representing both the short-\\(dt\\) and long-\\(dt\\) modes;\n- an explicit evaluation at \\(dt=dt_{\\max}\\);\n- an explicit coarse scan in \\(t_0\\) and \\(\\log dt\\);\n- refinement of the best scan points.\n\nFor each trial, define the global result as the best value found among all starts and scan candidates. A robust hybrid scan-plus-minimizer is preferable to blindly trusting one minimizer output.\n\n---\n\n## 8.2 Pseudo-trial \\(TS_{\\rm truth}\\)\n\nFix\n\n\\[\nn_s=n_{s,0},\\qquad dt=dt_0.\n\\]\n\nThen profile over the nuisance parameters:\n\n\\[\n(\\widehat{\\widehat\\gamma}^{(k)},\n\\widehat{\\widehat t_0}^{(k)})\n=\n\\arg\\max_{\\gamma,t_0}\n\\mathcal L_k(n_{s,0},dt_0,\\gamma,t_0).\n\\tag{10}\n\\]\n\nDefine\n\n\\[\nTS_{\\rm truth}^{(k)}\n=\nTS_k(n_{s,0},dt_0,\n\\widehat{\\widehat\\gamma}^{(k)},\n\\widehat{\\widehat t_0}^{(k)}).\n\\tag{11}\n\\]\n\nThis is a **constrained likelihood scan or constrained fit at the tested truth point**. It is not another unrestricted four-parameter fit.\n\nIf you already have a likelihood scan that fixes \\((n_s,dt)\\) and profiles \\((\\gamma,t_0)\\), use the corresponding scan value. The scan must evaluate the precise tested grid point, or interpolate only after demonstrating that interpolation error is negligible.\n\nThe injected nuisance parameters \\((\\gamma_0,t_{0,0})\\) should not necessarily be held fixed when calculating \\(TS_{\\rm truth}\\). For a profile likelihood ordering in \\((n_s,dt)\\), they should be re-fitted conditionally as in Equation (10). The injection values define how the pseudo-data are generated; the conditional fit defines the statistic used to order those pseudo-data.\n\n---\n\n## 8.3 Pseudo-trial \\(\\Delta TS\\)\n\nFor trial \\(k\\),\n\n\\[\n\\Delta TS_k(n_{s,0},dt_0)\n=\nTS_{\\rm best}^{(k)}\n-\nTS_{\\rm truth}^{(k)}.\n\\tag{12}\n\\]\n\nEquivalently,\n\n\\[\n\\Delta TS_k\n=\n-2\\ln\n\\frac{\n\\mathcal L_k(n_{s,0},dt_0,\n\\widehat{\\widehat\\gamma}^{(k)},\n\\widehat{\\widehat t_0}^{(k)})\n}{\n\\mathcal L_k(\\widehat n_s^{(k)},\\widehat{dt}^{(k)},\n\\widehat\\gamma^{(k)},\\widehat t_0^{(k)})\n}.\n\\tag{13}\n\\]\n\nStore the complete distribution of \\(\\Delta TS_k\\) separately for every tested \\((n_s,dt)\\) point.\n\nDo not combine all trial \\(\\Delta TS\\) values into one universal histogram. The distribution—and therefore its 90% threshold—can vary substantially across the parameter plane, especially near \\(n_s=0\\) and \\(dt=1960\\).\n\n---\n\n# 9. Construction for the true data\n\nThe true-data calculation resembles the trial calculation but is performed only once.\n\n## 9.1 Global best fit\n\nFind\n\n\\[\n(\\widehat n_s,\\widehat{dt},\\widehat\\gamma,\\widehat t_0)\n=\n\\arg\\max\\mathcal L_{\\rm data}.\n\\]\n\nBecause the observed result is at \\(dt_{\\max}\\), explicitly compare:\n\n- the long-duration boundary solution;\n- the short-\\(dt\\) local solution;\n- any intermediate solutions;\n- the result from a dense scan or multi-start minimization.\n\nSet\n\n\\[\nTS_{\\rm best,data}\n=\nTS_{\\rm data}(\\widehat n_s,\\widehat{dt},\n\\widehat\\gamma,\\widehat t_0).\n\\tag{14}\n\\]\n\n## 9.2 Truth-point scan\n\nAt every \\((n_s,dt)\\) grid point, fix those two parameters and profile over \\((\\gamma,t_0)\\):\n\n\\[\nTS_{\\rm truth,data}(n_s,dt)\n=\n\\max_{\\gamma,t_0}\nTS_{\\rm data}(n_s,dt,\\gamma,t_0).\n\\tag{15}\n\\]\n\nThen form the observed surface\n\n\\[\n\\Delta TS_{\\rm data}(n_s,dt)\n=\nTS_{\\rm best,data}\n-\nTS_{\\rm truth,data}(n_s,dt).\n\\tag{16}\n\\]\n\nThis is the color value that should appear on the two-dimensional \\(dt\\)-versus-\\(n_s\\) plot.\n\nThe true-data surface is one surface. In contrast, the pseudo-trial calculation gives a separate sampling distribution at every point on that surface.\n\n---\n\n# 10. Obtaining the 90% Feldman–Cousins contour\n\nAt every grid point \\((n_s,dt)\\), sort the pseudo-trial values:\n\n\\[\n\\Delta TS_{(1)}\\leq\\Delta TS_{(2)}\n\\leq\\cdots\\leq\\Delta TS_{(N_{\\rm trial})}.\n\\]\n\nDefine the point-dependent 90th-percentile critical value\n\n\\[\nc_{0.90}(n_s,dt)\n=\nQ_{0.90}\\left[\n\\Delta TS_{\\rm trials}(n_s,dt)\n\\right].\n\\tag{17}\n\\]\n\nFor \\(10^4\\) trials, this is approximately the 9000th ordered value, with a defined quantile convention.\n\nInclude the point in the 90% confidence region if\n\n\\[\n\\Delta TS_{\\rm data}(n_s,dt)\n\\leq\nc_{0.90}(n_s,dt).\n\\tag{18}\n\\]\n\nExclude it if\n\n\\[\n\\Delta TS_{\\rm data}(n_s,dt)\n>\nc_{0.90}(n_s,dt).\n\\tag{19}\n\\]\n\nA useful plotting variable is\n\n\\[\nD(n_s,dt)\n=\n\\Delta TS_{\\rm data}(n_s,dt)\n-\nc_{0.90}(n_s,dt).\n\\tag{20}\n\\]\n\nThen:\n\n- \\(D\\leq0\\): included;\n- \\(D>0\\): excluded;\n- \\(D=0\\): the 90% Feldman–Cousins contour.\n\nThis is important: the FC contour is **not** found by taking the lowest 90% of the bins in the observed two-dimensional histogram. It is obtained by comparing each observed bin to that point’s own trial-calibrated critical value.\n\n---\n\n# 11. Converting the two-dimensional region into a \\(dt\\) interval\n\nLet the accepted two-dimensional set be\n\n\\[\nC_{0.90}\n=\n\\left\\{\n(n_s,dt):\n\\Delta TS_{\\rm data}(n_s,dt)\n\\leq c_{0.90}(n_s,dt)\n\\right\\}.\n\\]\n\nProject it onto the \\(dt\\) axis:\n\n\\[\nC_{dt}\n=\n\\left\\{\ndt:\\exists\\, n_s\\text{ such that }(n_s,dt)\\in C_{0.90}\n\\right\\}.\n\\tag{21}\n\\]\n\nIf the accepted set reaches the upper boundary, the likely answer is\n\n\\[\ndt\\geq dt_{\\rm low},\n\\qquad dt\\leq1960~\\mathrm{days},\n\\]\n\nor simply\n\n\\[\ndt\\in[dt_{\\rm low},1960~\\mathrm{days}]\n\\quad\\text{at 90\\% confidence}.\n\\]\n\nBecause 1960 days is an analysis boundary, this should be described as a lower confidence limit with no data-determined finite upper endpoint within the model. One should not interpret 1960 days as a measured physical upper limit on the flare duration.\n\nIf \\(dt=1960\\) is effectively the steady-emission limit, it may be clearer scientifically to add a discrete or nested “steady” model rather than treating the arbitrary duration cap as a physical endpoint.\n\n---\n\n# 12. When should pseudo-trial \\(\\Delta TS\\) be positive or negative?\n\n## 12.1 Exact mathematical expectation\n\nWith consistent TS definitions and exact global optimization,\n\n\\[\nTS_{\\rm best}^{(k)}\n\\geq TS_{\\rm truth}^{(k)}\n\\]\n\nand therefore\n\n\\[\n\\Delta TS_k\\geq0.\n\\]\n\nNegative values are not a normal statistical feature of the likelihood-ratio ordering. They indicate an implementation or optimization inconsistency.\n\n## 12.2 Conditions producing larger positive values\n\nLarge positive values are more likely when the pseudo-data favor parameters substantially different from their injected truth. This commonly happens for:\n\n- small injected \\(n_s\\);\n- background-only trials;\n- weak or soft signals;\n- short flares containing only a few events;\n- trial data with a stronger accidental cluster elsewhere in time;\n- points near \\(n_s=0\\), where \\(dt,\\gamma,t_0\\) are weakly identified;\n- truth points far from a likelihood mode favored by a particular fluctuation;\n- broad-duration injections for which a short accidental cluster can achieve a larger unconstrained TS;\n- short-duration injections where a broad background excess becomes the trial’s global best fit.\n\nAt \\(n_s=0\\), the unrestricted fit has the freedom to find the most signal-like fluctuation anywhere in \\((\\gamma,t_0,dt)\\), so positive \\(\\Delta TS\\) values can be common.\n\n## 12.3 Conditions producing values near zero\n\nValues close to zero are more common when:\n\n- the signal is strong;\n- the fitted parameters reconstruct the injected parameters accurately;\n- the true point is itself at a boundary and the MLE is often pinned to the same boundary;\n- the likelihood is broad and the tested truth lies near the fitted optimum;\n- the injected event configuration happens to align well with the generating model.\n\nFor truth at \\(dt=1960\\), many trials may also fit at 1960, potentially producing extra probability near zero relative to an interior-point distribution.\n\n## 12.4 Why negative values appear in practice\n\nNegative values can occur if:\n\n1. the “global” minimizer converges to a local optimum;\n2. the constrained scan finds a better likelihood than the unrestricted fit;\n3. the best fit and scan use different TS definitions;\n4. one calculation includes a duration marginalization/penalty and the other does not;\n5. different parameter bounds are used;\n6. the scan profiles \\((\\gamma,t_0)\\) more thoroughly than the global fit;\n7. interpolation or grid discretization causes the nominal truth point to be evaluated inaccurately;\n8. optimizer tolerances are too loose;\n9. a stochastic minimizer gives non-reproducible results;\n10. one TS is calculated using fixed nuisance parameters while the other profiles them.\n\nA robust diagnostic is:\n\n\\[\nTS_{\\rm best}\\leftarrow\n\\max\\left(\nTS_{\\rm nominal\\ best},\n\\max_{\\rm all\\ scan\\ points}TS_{\\rm scan}\n\\right).\n\\tag{22}\n\\]\n\nIf a constrained point has a higher TS than the reported unrestricted best fit, restart the unrestricted minimizer from that constrained point. After repair, any remaining negative values should be no larger than numerical precision.\n\n---\n\n# 13. Why the observed best-fit bin may not have \\(\\Delta TS=0\\)\n\nAt the exact MLE,\n\n\\[\n\\Delta TS(\\widehat n_s,\\widehat{dt})=0\n\\]\n\nmust hold if:\n\n- the scan contains the exact MLE;\n- it profiles nuisance parameters in the same way;\n- all TS conventions are identical;\n- the optimizer has found the global maximum.\n\nA nonzero value can arise because:\n\n- the scan grid does not include the exact \\(\\widehat n_s\\);\n- \\(\\widehat{dt}=1960\\) is represented internally as something slightly different;\n- the scan fixes \\(\\gamma\\) or \\(t_0\\) rather than profiling them;\n- the global fit and scan use different minimizer tolerances;\n- a duration penalty is evaluated differently;\n- the scan’s \\(t_0\\) range differs from the unrestricted fit;\n- the unrestricted minimizer found the long-duration mode but not the best point inside that mode, or vice versa;\n- the displayed histogram uses bin centers rather than the exact fitted coordinates.\n\nThe zero point should be checked directly by evaluating the likelihood at the stored best-fit parameter vector, not by reading the nearest two-dimensional histogram bin.\n\n---\n\n# 14. IceCube-style minimizer seeding and the S/B threshold\n\nThe exact implementation depends on the IceCube analysis framework, but untriggered time-dependent searches commonly avoid starting a four-dimensional optimizer from only one arbitrary point.\n\nAn event-level time-independent signal-to-background ratio is constructed as\n\n\\[\n\\left(\\frac{S}{B}\\right)_i\n=\n\\frac{\nS_{i,\\mathrm{space}}\\,\nS_{i,\\mathrm{energy}}(\\gamma_{\\rm seed})\n}{\nB_{i,\\mathrm{space}}\\,\nB_{i,\\mathrm{energy}}\n}.\n\\tag{23}\n\\]\n\nThe time term is normally omitted from this seeding weight because the purpose is to identify events that are promising before a flare time is known.\n\nEvents satisfying\n\n\\[\n(S/B)_i>(S/B)_{\\rm threshold}\n\\tag{24}\n\\]\n\nare used as candidate flare seeds. Previous IceCube track analyses have used large thresholds such as \\(S/B>1000\\), whereas cascade analyses with fewer events have used thresholds as low as \\(S/B>1\\). The exact value must be tuned to the event sample.\n\nA common event-pair seed construction for candidate events at times \\(t_i\\) and \\(t_j\\) is\n\n\\[\nt_0^{(0)}=\\frac{t_i+t_j}{2},\n\\qquad\ndt^{(0)}\\sim\\frac{|t_i-t_j|}{2},\n\\tag{25}\n\\]\n\npossibly subject to minimum and maximum duration bounds. Single-event seeds and seeds made from larger candidate clusters can also be used.\n\nAnother possible cluster-based initialization is\n\n\\[\nt_0^{(0)}\n=\n\\frac{\\sum_{i\\in C}w_i t_i}{\\sum_{i\\in C}w_i},\n\\]\n\n\\[\n[dt^{(0)}]^2\n=\n\\frac{\n\\sum_{i\\in C}w_i(t_i-t_0^{(0)})^2\n}{\n\\sum_{i\\in C}w_i\n},\n\\tag{26}\n\\]\n\nwhere \\(w_i\\) may be a function of \\(S_i/B_i\\). The initial \\(n_s\\) can be related to the number or summed weights of events in the candidate cluster, and several initial spectral indices should be tried, for example\n\n\\[\n\\gamma^{(0)}\\in\\{2.0,2.5,3.0,3.5\\}.\n\\]\n\nEquations (25)–(26) illustrate standard sensible seed constructions; the precise production implementation should be verified from the analysis code because IceCube analyses do not all use the same minimizer or seed formula.\n\nThe S/B threshold reduces computation by avoiding minimizer starts around every background-like event. However, it can also cause the fit to miss:\n\n- a soft flare;\n- a broad flare composed of individually modest-S/B events;\n- a flare whose important event lies just below the threshold;\n- the long-duration boundary mode;\n- a mode favored collectively but not by any single high-S/B event.\n\nThat is particularly relevant here because the global optimum is at the largest allowed duration: a broad excess may not possess the compact high-S/B cluster that a flare-seeding method was designed to locate.\n\n---\n\n# 15. How to improve the global minimization\n\nA particularly effective improvement is to supplement event seeds with a deterministic scan in\n\n\\[\n(t_0,\\log dt).\n\\]\n\nFor example:\n\n1. Evaluate a coarse grid in \\(t_0\\).\n2. Evaluate 30–50 logarithmically spaced \\(dt\\) values, including \\(dt_{\\max}=1960\\).\n3. At each grid point, approximately optimize \\(n_s\\) and several seed values of \\(\\gamma\\).\n4. Keep the best 10–20 grid points.\n5. Start the full four-parameter minimizer from every retained point.\n6. Also start explicitly at the short-\\(dt\\) local mode and at \\(dt=1960\\).\n7. Select the best final likelihood.\n\nThis makes the result less dependent on the S/B threshold and substantially reduces the probability that a local short-duration solution is mistaken for the global solution—or that the broad boundary solution is found while an even better short solution is missed.\n\nFor the Feldman–Cousins study, use exactly the same enhanced fitting algorithm in real data and every pseudo-experiment. Improving only the real-data fit but not the pseudo-trial fits would change the calibrated statistic.\n\n---\n\n# 16. Final reporting\n\nThe final result should include:\n\n1. The best fit:\n   \\[\n   \\widehat{dt}=1960~\\mathrm{days}.\n   \\]\n\n2. A statement that the MLE is at the analysis boundary and therefore does not determine a finite physical upper endpoint.\n\n3. The FC 90% projected interval, likely in the form\n   \\[\n   dt\\in[dt_{\\rm low},1960]~\\mathrm{days}.\n   \\]\n\n4. Any disconnected short-duration accepted component.\n\n5. The number of pseudo-experiments and grid points used.\n\n6. The nuisance-parameter prescription: plug-in, conservative envelope, or full multidimensional construction.\n\n7. Coverage validation at representative interior, boundary, short-duration, long-duration, weak-signal, and background-only points.\n\n8. A numerical-optimization validation showing that constrained scan points do not exceed the reported global optimum.\n\nIn short: **use a point-by-point Feldman–Cousins calibration with background trials at \\(n_s=0\\) and signal-plus-background trials at every \\(n_s>0\\) grid point. Construct trial and data \\(\\Delta TS\\) using an unrestricted global fit for \\(TS_{\\rm best}\\) and a constrained \\((n_s,dt)\\) scan that profiles \\((\\gamma,t_0)\\) for \\(TS_{\\rm truth}\\). Include a point when its observed \\(\\Delta TS\\) is below the point-specific 90th-percentile trial threshold.**",
+      "ground_truth": "Points: 1.0, Item: Correctly explains that the S/B threshold is defined as the event signal over the event background and is used to reduce computational time by not considering events under a specified S/B threshold. No points if solution does not correctly define the S/B threshold. No points if solution mentions that events under the S/B threshold are still used.\nPoints: 1.0, Item: Correctly states that the true `\\( \\Delta \\)TS must be compared to the trial \\( \\Delta \\)TS distribution. If student tries to compare other `parameters to the distribution then no points are awarded.\nPoints: 1.0, Item: Correctly states that we should be using signal trials. No points if attempts to use background trials.\nPoints: 0.5, Item: Correctly states that we should use the Feldman Cousins method instead of the Wilks' Contour method.\nPoints: 1.0, Item: Explanation of why we should use Feldman-Cousins includes the fact that the best-fit reaches the max allowed dt which means that Wilks' Theorem may not apply here.\nPoints: 1.0, Item: Must consider computational time when explaining the minimizer or in the explanation of improvement of the minimizer.\nPoints: 1.0, Item: Specifically describes TS`\\( _{best-fit}\\) `and TS`\\( _{truth}\\)` for pseudo-experiments and for true data and mentions that this needs to be done over all four parameters for both TS`\\( _{best-fit}\\) `and TS`\\( _{truth}\\)`.\nPoints: 1.5, Item: Specifies that signal trials must be injected with various combinations of **all** four parameter space values. No points if does not mention that signal needs to be injected over all four parameters (`\\( \\gamma \\), \\( T_0 \\), dt, ns).`\nPoints: 2.0, Item: When explaining why positive `\\( \\Delta \\mathrm{TS} \\) occurs, the student must say that the best-fit \\( \\mathrm{TS} \\) in this case likes to choose very long flares.`",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_zXM5wssy8K79jG9KLVxbY7T3",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "IceCube time dependent point source likelihood minimizer S/B threshold initial values t0 sigma_t flare"
+                    }
+                  }
+                },
+                {
+                  "id": "call_VurxL1zreIcZrBbKxYgTZswn",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "IceCube time-dependent likelihood S/B threshold minimizer seed time pdf Gaussian flare initial parameters"
+                    }
+                  }
+                },
+                {
+                  "id": "call_Xw3iyTy1lyfD4Qx4aJ3EkBCk",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "IceCube csky minimizer time dependent S/B threshold seed scan"
+                    }
+                  }
+                },
+                {
+                  "id": "call_7eBpRN68KFnKrC6C44w9NZGm",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "IceCube skylab time dependent analysis S/B threshold minimizer"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 3964.476275956258,
+              "env_action_ms": 7887.787109008059,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "Context: IceCube neutrino scientists usually calculate confidence intervals on their results by constructing contours based on Wilks' Theorem. For time-integrated neutrino searches, the TS of the neutrino background generally follows Wilks' Theorem with two degrees of freedom. For time-dependent neutrino searches, the TS of the neutrino background generally follows Wilks' Theorem with four degrees of freedom. In order to calculate contours, we construct the variable \\( \\Delta \\)TS by scanning the likelihood space in two dimensions and then subtracting the scanned TS from the best-fit TS (\\( \\Delta \\)TS = TS\\( _{best-fit} \\) - TS\\( _{truth} \\)) and creating a 2D histogram of these values with the colorbar being \\( \\Delta \\)TS, the x-axis being dt, and the y-axis being ns. We would then determine the Wilks' contours from the \\( \\Delta \\)TS\n\nIf scientific data is filled with background or is bounded by physical conditions, it may be difficult to calculate limits or confidence intervals on such data. In this case, one can utilize the Feldman-Cousins method to ensure that the resulting intervals always cover the true value at the stated confidence level and avoid unphysical or empty intervals.\n\nSay I am running an experiment where I am investigating the AGN NGC 1068 to see if its neutrino flux seems to be flaring or if it seems to be coming from steady emission. This experiment utilizes the maximum likelihood method to find where, given the free parameters gamma (energy spectrum), ns (number of signal events), t0 (the mean time of a Gaussian flare in MJD), and dt (the 1-sigma Gaussian flare duration in days), the most likely combination of the four free parameters in parameter space is. The resulting 2D likelihood space of this data in just ns and dt seems to have a local minimum at small dt and a global minimum at the maximum allowable dt.\n\nI also have the ability to run \"trials\" or pseudo-experiments with my data by scrambling my dataset. I can run these trials as background trials by just scrambling my dataset, or I can run these trials as signal trials by scrambling my dataset and then injecting a specified number of signal events at a specified gamma, t0, and dt.\n\nI can also scan over my true dataset's likelihood space by seeing what the likelihood (expressed in terms of test statistic) is for a specific combination of parameters.\nQuestion: How would I set confidence intervals on the best-fit dt of the flare if the best-fit dt reaches the max allowed dt of 1960 days?\n\nSpecify which method (Wilks' or Feldman Cousins) should be used to calculate confidence intervals in this case and explain in detail why this was chosen over the other option.\n\nIf constructing trials, be specific in what parameter combinations should be used and how many combinations should be used. Also be specific in whether we should use background trials only, signal trials only, or both background and signal trials.\n\nFor the Feldman-Cousins method, outline exactly how you would construct a 2-D contour on the plot described by the context. Describe how you would construct the TS_best-fit values (minimizer or scan?) and the TS_truth values (for the truth, specify whether you should run a new fit or use the likelihood scan). Explain the construction of pseudo-trial `\\( \\Delta \\)TS` and the true data `\\( \\Delta \\)`TS separately. \n\nOnce you have the best-fit values and the truth values, describe how you would use them to find the 90% included contour of the 2D histogram.\n\nIf using `\\( \\Delta \\)`TS as your variable for the Feldman-Cousins method, explain in what circumstances (or parameter combinations) it is more likely to get positive `\\( \\Delta \\)`TS values in the pseudo-trials `\\( \\Delta \\)TS histogram` and in what circumstances it is more likely to get negative `\\( \\Delta \\)`TS values.\n\nSimilarly, why might our likelihood minimizer be contributing to `\\( \\Delta \\)TS that are not equal to 0? In your explanation, describe how IceCube's minimizer goes about trying to find the global minimum, using at least one math equation to explain how initial values are chosen, for a time-dependent analysis and explain what is and how the S/B threshold is used in this process. Give one idea on how to make it better at finding the minimum.`\n\nThink step by step and solve the problem below. In your answer, you should include all intermediate derivations, formulas, important steps, and justifications for how you arrived at your answer. Be as detailed as possible in your response.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_zXM5wssy8K79jG9KLVxbY7T3",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"IceCube time dependent point source likelihood minimizer S/B threshold initial values t0 sigma_t flare\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"[PDF] PoS(ICRC2023)1051\", \"link\": \"https://pos.sissa.it/444/1051/pdf\", \"snippet\": \"This time-dependent analysis focuses on the GC as a point source to search for potential bursts of neutrino events in this dense region.\", \"position\": 1}, {\"title\": \"[PDF] IceCube Time-Dependent Point Source Analysis Using ...\", \"link\": \"https://icecube.wisc.edu/~mfbaker/publications/icrc09/ICRC_MWL_draftv2.pdf\", \"snippet\": \"The analysis is based on a maximum likelihood method. In this paper we describe the introduction of a time dependent term in the standard analysis for steady ...\", \"position\": 2}, {\"title\": \"SEARCHES FOR TIME-DEPENDENT NEUTRINO SOURCES WITH ...\", \"link\": \"https://iopscience.iop.org/0004-637X/807/1/46/pdf/0004-637X_807_1_46.pdf\", \"snippet\": \"TRINO SOURCES WITH ICECUBE DATA FROM. These two parameters are fitted to maximize the likelihood. the minimizer tends to prefer shorter flares ...\", \"date\": \"Jun 30, 2015\", \"position\": 3}, {\"title\": \"[PDF] PoS(ICRC2023)1051 - NSF PAR\", \"link\": \"https://par.nsf.gov/servlets/purl/10514380\", \"snippet\": \"This time-dependent analysis focuses on the GC as a point source to search for potential bursts of neutrino events in this dense region.\", \"date\": \"Jul 26, 2023\", \"position\": 4}, {\"title\": \"[PDF] A search for neutrino flares with 10 years of IceCube's cascade events\", \"link\": \"https://researchdiscovery.drexel.edu/esploro/fulltext/doctoral/A-search-for-neutrino-flares-with/991021819015004721?repId=12524091320004721&mId=13524091310004721&institution=01DRXU_INST\", \"snippet\": \"This work uses an unbinned maximum likelihood to conduct a clustering search that can identify time-dependent neutrino emission from point-like ...\", \"date\": \"May 6, 2026\", \"position\": 5}, {\"title\": \"[PDF] A search for time-dependent astrophysical neutrino emission ...\", \"link\": \"https://ecommons.luc.edu/cgi/viewcontent.cgi?article=1097&context=physics_facpubs\", \"snippet\": \"In this paper, we illustrate a dedicated search for time- dependent signals performed on IceCube data from 2012 to 2017.\", \"date\": \"Apr 16, 2021\", \"position\": 6}, {\"title\": \"[PDF] Time-dependent search for neutrino multiflare sources with the IceCube ...\", \"link\": \"https://galprop.stanford.edu/elibrary/icrc/2011/papers/OG2.5/icrc0289.pdf\", \"snippet\": \"A time-dependent search for neutrino flares. The analysis uses a time-clustering algorithm combined with an unbinned maximum likelihood method. the sig- ...\", \"position\": 7}, {\"title\": \"Time-Dependent Searches for Neutrino Point Sources with the ...\", \"link\": \"https://ui.adsabs.harvard.edu/abs/2011PhDT.......291B/abstract\", \"snippet\": \"Here we present four searches for flaring point-sources sources of neutrinos using IceCube data using maximum-likelihood techniques.\", \"position\": 8}, {\"title\": \"[PDF] Time-dependent point source search methods in high energy neutrino ...\", \"link\": \"https://indico.kit.edu/event/801/contributions/7001/attachments/3348/4986/1-s2.0-S0927650510000241-main.pdf\", \"snippet\": \"We present maximum-likelihood search methods for time-dependent fluxes from point sources, such as flares or periodic emissions.\", \"position\": 9}, {\"title\": \"Time-Dependent Point Source Search Methods in High Energy Neutrino ...\", \"link\": \"https://inspirehep.net/literature/839266\", \"snippet\": \"We present maximum-likelihood search methods for time-dependent fluxes from point sources, such as flares or periodic emissions.\", \"position\": 10}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_VurxL1zreIcZrBbKxYgTZswn",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"IceCube time-dependent likelihood S/B threshold minimizer seed time pdf Gaussian flare initial parameters\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"IceCube Time-Dependent Point Source Analysis Using ...\", \"link\": \"https://icecube.wisc.edu/~mfbaker/publications/icrc09/ICRC_MWL_draftv2.pdf\", \"snippet\": \"In this paper we describe the introduction of a time dependent term in the standard analysis for steady emissions of neutrinos presented in Ref. a free ...\", \"date\": \"by J Aguilar\", \"position\": 1}, {\"title\": \"SEARCHES FOR TIME-DEPENDENT NEUTRINO SOURCES ...\", \"link\": \"https://iopscience.iop.org/0004-637X/807/1/46/pdf/0004-637X_807_1_46.pdf\", \"snippet\": \"This paper updates and expands the IceCube time-dependent searches and results for flaring sources. Once the threshold changes, the time pdf is ...\", \"date\": \"Jun 30, 2015\", \"position\": 2}, {\"title\": \"PoS(ICRC2019)950\", \"link\": \"https://pos.sissa.it/358/950/pdf\", \"snippet\": \"Unlike the standard method, we do not minimize our likelihood with respect to the flare parameters ∆Tj, tend j or tstart j\", \"date\": \"Aug 1, 2019\", \"position\": 3}, {\"title\": \"A search for neutrino flares with 10 years of IceCube's ...\", \"link\": \"https://researchdiscovery.drexel.edu/esploro/fulltext/doctoral/A-search-for-neutrino-flares-with/991021819015004721?repId=12524091320004721&mId=13524091310004721&institution=01DRXU_INST\", \"snippet\": \"by M Kovacevich · 2023 — The S/B threshold is used to seed potential flares with events that have a high probability of being a signal, based off their reconstructed ...\", \"position\": 4}, {\"title\": \"Time-dependent search for neutrino multiflare sources with ...\", \"link\": \"https://galprop.stanford.edu/elibrary/icrc/2011/papers/OG2.5/icrc0289.pdf\", \"snippet\": \"A time-dependent search for neutrino flares from pre-defined directions in the whole sky is presented. The analysis uses a time-clustering algorithm combined ...\", \"position\": 5}, {\"title\": \"A search for time-dependent astrophysical neutrino emission ...\", \"link\": \"https://ecommons.luc.edu/cgi/viewcontent.cgi?article=1097&context=physics_facpubs\", \"snippet\": \"by R Abbasi · 2021 · Cited by 33 — The best-fit parameters of the Gaussian time PDF are = T 56167.27 0 ˆ MJD and s = 40.01 T ˆ days. The time PDF is constructed from the light ...\", \"position\": 6}, {\"title\": \"Search for Multi-flare Neutrino Emissions in 10 yr of ...\", \"link\": \"https://dspace.mit.edu/bitstream/handle/1721.1/142019/Abbasi_2021_ApJL_920_L45.pdf?sequence=2&isAllowed=y\", \"snippet\": \"Compared to previous time-dependent searches, these analyses enable a feature to possibly find multiple flares from a single direction with an ...\", \"date\": \"by O Conrad · 2021\", \"position\": 7}, {\"title\": \"PoS(ICRC2023)1051\", \"link\": \"https://par.nsf.gov/servlets/purl/10514380\", \"snippet\": \"The signal hypothesis is a time-dependent single-flare Gaussian time profile at all times within the livetime with a flare width up to half of ...\", \"date\": \"by R Abbasi · 2023\", \"position\": 8}, {\"title\": \"searches-for-time-dependent-neutrino-sources-with- ...\", \"link\": \"https://scispace.com/pdf/searches-for-time-dependent-neutrino-sources-with-icecube-34126owtvv.pdf\", \"snippet\": \"The best-fit Gaussian time PDF is shown in black. (arbitrary scaling) ... Once the threshold changes, the time PDF is redefined, setting it equal ...\", \"date\": \"Jun 30, 2015\", \"position\": 9}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_Xw3iyTy1lyfD4Qx4aJ3EkBCk",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"IceCube csky minimizer time dependent S/B threshold seed scan\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Searches for time-dependent neutrino sources with IceCube\", \"link\": \"https://icecube.wisc.edu/news/research/2015/03/searches-for-time-dependent-neutrino-sources-with-icecube/\", \"snippet\": \"The all-sky time scan is performed separately with three different sets of data corresponding to different configurations of IceCube data-taking ...\", \"date\": \"Mar 3, 2015\", \"position\": 1}, {\"title\": \"SEARCHES FOR TIME-DEPENDENT NEUTRINO SOURCES ...\", \"link\": \"https://iopscience.iop.org/0004-637X/807/1/46/pdf/0004-637X_807_1_46.pdf\", \"snippet\": \"The “All- Sky Time Scan” search is better for flares with sT shorter than 100 days in terms of discovery potential and for flares with sT ...\", \"date\": \"Jun 30, 2015\", \"position\": 2}, {\"title\": \"A Search for Time-dependent Astrophysical Neutrino ...\", \"link\": \"https://inspirehep.net/literature/1834483\", \"snippet\": \"This paper presents analyses focusing on time-dependent neutrino point-source searches. A scan of the whole sky, IceCube Neutrino Observatory\", \"date\": \"Apr 16, 2021\", \"position\": 3}, {\"title\": \"A Search for Time-dependent Astrophysical Neutrino ...\", \"link\": \"https://par.nsf.gov/servlets/purl/10284062\", \"snippet\": \"by R Abbasi · 2021 · Cited by 34 — In this paper, we reported a time-dependent all-sky scan on IceCube data from 2012 to 2017. The analysis searches each direction in the sky for an excess of ...\", \"position\": 4}, {\"title\": \"A search for time-dependent astrophysical neutrino ...\", \"link\": \"https://arxiv.org/abs/2012.01079\", \"snippet\": \"by R Abbasi · 2020 · Cited by 33 — This paper presents analyses focusing on time-dependent neutrino point-source searches. A scan of the whole sky, making no prior assumption ...\", \"position\": 5}, {\"title\": \"\\\"A search for time-dependent astrophysical neutrino emission ...\", \"link\": \"https://ecommons.luc.edu/physics_facpubs/95/\", \"snippet\": \"by R Abbasi · 2021 · Cited by 33 — This paper presents analyses focusing on time-dependent neutrino point-source searches. A scan of the whole sky, collected by the IceCube ...\", \"position\": 6}, {\"title\": \"PoS(ICRC2023)1051\", \"link\": \"https://pos.sissa.it/444/1051/pdf\", \"snippet\": \"This time-dependent analysis focuses on the GC as a point source to search for potential bursts of neutrino events in this dense region. This analysis sets a ...\", \"date\": \"2023\", \"position\": 7}, {\"title\": \"A search for neutrino flares with 10 years of IceCube's ...\", \"link\": \"https://researchdiscovery.drexel.edu/esploro/fulltext/doctoral/A-search-for-neutrino-flares-with/991021819015004721?repId=12524091320004721&mId=13524091310004721&institution=01DRXU_INST\", \"snippet\": \"by M Kovacevich · 2023 — The S/B threshold is used to seed potential flares with events that have a high probability of being a signal, based off their reconstructed ...\", \"position\": 8}, {\"title\": \"searches-for-time-dependent-neutrino-sources-with- ...\", \"link\": \"https://scispace.com/pdf/searches-for-time-dependent-neutrino-sources-with-icecube-34126owtvv.pdf\", \"snippet\": \"The “All-Sky Time Scan” is an untriggered search since it is performed only using the neutrino data itself. For this search the whole sky5 ...\", \"date\": \"Jun 30, 2015\", \"position\": 9}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_7eBpRN68KFnKrC6C44w9NZGm",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"IceCube skylab time dependent analysis S/B threshold minimizer\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"New IceCube analysis sets upper limits on time-dependent ...\", \"link\": \"https://icecube.wisc.edu/news/research/2020/12/new-icecube-analysis-sets-upper-limits-on-time-dependent-neutrino-sources/\", \"snippet\": \"Time-dependent searches have a better discovery potential than time-integrated searches for a potential continuous emission of neutrino signal ...\", \"date\": \"Dec 3, 2020\", \"position\": 1}, {\"title\": \"Mod-minimizers and other minimizers\", \"link\": \"https://curiouscoding.nl/posts/mod-minimizers/\", \"snippet\": \"This post introduces some background for minimizers and some experiments for a new minimizer variant. That new variant is now called the mod- ...\", \"date\": \"Jan 18, 2024\", \"position\": 2}, {\"title\": \"Time-dependent search for neutrino multiflare sources with ...\", \"link\": \"https://galprop.stanford.edu/elibrary/icrc/2011/papers/OG2.5/icrc0289.pdf\", \"snippet\": \"A time-dependent search for neutrino flares. The analysis uses a time-clustering algorithm combined with an unbinned maximum likelihood method.\", \"position\": 3}, {\"title\": \"icecube/PSLab_PS_analysis: Code for search of point-like ...\", \"link\": \"https://github.com/icecube/PSLab_PS_analysis\", \"snippet\": \"This project contains the PSLab code used by the IceCube collaboration for some point-source (PS) analyses, and a script example of how to run a PS analysis.\", \"position\": 4}, {\"title\": \"A time variability test for neutrino sources identified by ...\", \"link\": \"https://research.chalmers.se/publication/546548/file/546548_Fulltext.pdf\", \"snippet\": \"A minimum value of S/B=1 has been used for this plot, which is why the green data (background from scramblings) is very dense. of TXS 0506+056 ...\", \"date\": \"by R Abbasi · 2024\", \"position\": 5}, {\"title\": \"Time-dependent neutrino emission searches in IceCube ...\", \"link\": \"https://ui.adsabs.harvard.edu/abs/2024APS..APRE00034C/abstract\", \"snippet\": \"by J Carpio Dumler · 2024 — In this work, we perform a time-dependent analysis combining cascades, Northern Sky tracks and starting track event samples to search for neutrino sources\", \"position\": 6}, {\"title\": \"Neutrino Point Source Analysis at the TXS 0506+056 ...\", \"link\": \"https://www.ph.nat.tum.de/fileadmin/w00bya/cosmic-particles/Thesis/MA_krammer.pdf\", \"snippet\": \"In the case of the TXS, the steady analysis could not find as much of an excess as the time-dependent, prior to the IceCube-170922A arrival.\", \"date\": \"Jul 23, 2018\", \"position\": 7}, {\"title\": \"Correa Camiroaga\", \"link\": \"https://researchportal.vub.be/files/87455666/Abbasi_2021_ApJ_911_67.pdf\", \"snippet\": \"by PC Camiroaga · 2021 · Cited by 33 — In this paper, we illustrate a dedicated search for time- dependent signals performed on IceCube data. Therefore a higher energy threshold is applied to reduce ...\", \"position\": 8}, {\"title\": \"Physics potential of the IceCube Upgrade for atmospheric ...\", \"link\": \"https://link.aps.org/doi/10.1103/nnjw-jp1n\", \"snippet\": \"by R Abbasi · 2026 · Cited by 14 — This paper discusses the IceCube Upgrade detector and simulation (Sec. II ), new tools developed for handling IceCube Upgrade events (Secs. III and. IV ), and ...\", \"position\": 9}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 14:40:10.915526+08:00",
+            "finished_at": "2026-08-17 14:47:04.006663+08:00"
+          },
+          {
+            "step_id": 2,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_z2Jhorea4HeJj7LhkbuNJ1tB",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://researchdiscovery.drexel.edu/esploro/fulltext/doctoral/A-search-for-neutrino-flares-with/991021819015004721?repId=12524091320004721&mId=13524091310004721&institution=01RHU_INST",
+                      "goal": "Find exact description and equations for IceCube time-dependent likelihood minimizer initial values, S/B threshold, flare seeds, gamma/ns/t0/dt."
+                    }
+                  }
+                },
+                {
+                  "id": "call_8r9xAZYHFHmSXPZ0G8sQDDHi",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://arxiv.org/abs/2012.01079",
+                      "goal": "Find likelihood, Gaussian time profile, TS, marginalization/penalty, minimizer or seeding details in IceCube time-dependent point source search."
+                    }
+                  }
+                },
+                {
+                  "id": "call_K7thsczUVHSf2id1AcTEQLD5",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://iopscience.iop.org/0004-637X/807/1/46/pdf/0004-637X_807_1_46.pdf",
+                      "goal": "Find minimizer initial seed method, event S/B threshold, equations, Gaussian flare time analysis details."
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 28866.463086975273,
+              "env_action_ms": 79402.86658599507,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_z2Jhorea4HeJj7LhkbuNJ1tB",
+                "name": "visit",
+                "content": "The useful information in https://researchdiscovery.drexel.edu/esploro/fulltext/doctoral/A-search-for-neutrino-flares-with/991021819015004721?repId=12524091320004721&mId=13524091310004721&institution=01RHU_INST for user goal Find exact description and equations for IceCube time-dependent likelihood minimizer initial values, S/B threshold, flare seeds, gamma/ns/t0/dt. as follows: \n\nEvidence in page: \nThe provided webpage content could not be accessed. Please check the URL or file format.\n\nSummary: \nThe webpage content could not be processed, and therefore, no information is available.\n\n"
+              },
+              {
+                "tool_call_id": "call_8r9xAZYHFHmSXPZ0G8sQDDHi",
+                "name": "visit",
+                "content": "The useful information in https://arxiv.org/abs/2012.01079 for user goal Find likelihood, Gaussian time profile, TS, marginalization/penalty, minimizer or seeding details in IceCube time-dependent point source search. as follows: \n\nEvidence in page: \n['A search for time-dependent astrophysical neutrino emission with IceCube data from 2012 to 2017', 'High-energy neutrinos are unique messengers of the high-energy universe, tracing the processes of cosmic-ray acceleration. This paper presents analyses focusing on time-dependent neutrino point-source searches. A scan of the whole sky, making no prior assumption about source candidates, is performed, looking for a space and time clustering of high-energy neutrinos in data collected by the IceCube Neutrino Observatory between 2012 and 2017.', 'No statistically significant evidence for a time-dependent neutrino signal is found with this search during this period since all results are consistent with the background expectation.', 'Within this study period, the blazar 3C 279, showed strong variability, inducing a very prominent gamma-ray flare observed in 2015 June. This event motivated a dedicated study of the blazar, which consists of searching for a time-dependent neutrino signal correlated with the gamma-ray emission. No evidence for a time-dependent signal is found. Hence, an upper limit on the neutrino fluence is derived, allowing us to constrain a hadronic emission model.', 'Access Paper: View PDF; HTML (experimental); TeX Source']\n\nSummary: \nThe available page establishes the relevant analysis scope—an untriggered all-sky search for spatial and temporal neutrino clustering and a dedicated time-dependent search correlated with the 2015 gamma-ray flare of 3C 279—but contributes no methodological specifics about the likelihood, Gaussian time profile, TS, marginalization or penalties, or numerical minimization and parameter seeding. Consult the full paper (arXiv:2012.01079, especially its methods sections and equations) via the PDF, HTML, or TeX source to obtain those details.\n\n"
+              },
+              {
+                "tool_call_id": "call_K7thsczUVHSf2id1AcTEQLD5",
+                "name": "visit",
+                "content": "The useful information in https://iopscience.iop.org/0004-637X/807/1/46/pdf/0004-637X_807_1_46.pdf for user goal Find minimizer initial seed method, event S/B threshold, equations, Gaussian flare time analysis details. as follows: \n\nEvidence in page: \n[{'topic': 'General likelihood and fitted parameters', 'content': 'Section 4 defines the likelihood as\\n\\nL(n_s, γ, …) = ∏_j ∏_{i∈j} [(n_s^j/N_j) S_ij + (1 − n_s^j/N_j) B_ij].\\n\\nHere i∈j means that event i belongs to sample j (IC-40, IC-59, IC-79, or IC-86I), N_j is the number of events in sample j, S_ij and B_ij are the signal and background probability density functions, and γ is the spectral index in dN/dE ∝ E^(−γ). The total fitted signal count is n_s = Σ_j n_s^j. The fractional contribution of each sample is fixed by its relative simulated neutrino effective area and depends on declination and spectral index. The paper states: “The likelihood function in Equation (1) is a function of the global common parameters γ and n_s and the parameters specific for each time-dependent search.”'}, {'topic': 'Signal and background PDFs', 'content': 'The signal PDF is\\n\\nS_ij = P_signal,j(x_i − x_s, σ_i) · E_signal,j(E_i, δ_i, γ) · T_signal,j(t_i),\\n\\nwhere x_s is the source direction, x_i is the reconstructed event direction, σ_i is the angular-error estimate, E_i is reconstructed energy, and δ_i is declination. P_signal is the spatial point-spread function, E_signal is the energy PDF, and T_signal is the search-specific time PDF.\\n\\nThe background PDF is\\n\\nB_ij = P_bkg,j(δ_i) · E_bkg,j(E_i, δ_i) · T_bkg,j(t_i).\\n\\nThe background is estimated from the background-dominated data. For sufficiently long times, its spatial PDF is uniform in right ascension and follows the observed declination distribution. For timescales shorter than a day, geometrical detector effects can make it nonuniform in right ascension. The background time PDF is taken as flat because seasonal atmospheric-muon and atmospheric-neutrino modulations were shown to be negligible relative to measurable signals.'}, {'topic': 'Likelihood-ratio statistic and parameter estimation', 'content': 'The general test statistic is\\n\\nTS = −2 log[L(n_s = 0) / L(n̂_s, γ̂, …)].\\n\\nL(n_s = 0) is the background-only likelihood, while the denominator is evaluated using the best-fit signal-plus-background parameters. The paper states: “Estimates for the values of these parameters can be derived from the maximization of the likelihood function defined in Equation (1).” It also notes that n_s and γ are present in all searches, while additional fitted parameters depend on the specific time-dependent analysis.'}, {'topic': 'Event signal-to-background quantity and absence of a stated threshold', 'content': 'For displaying and interpreting events, the paper defines a time-integrated event weight as the signal-to-background PDF ratio with the time term omitted:\\n\\nw_i = [P_signal,j(x_i − x_s, σ_i) · E_signal,j(E_i, δ_i, γ)] / [P_bkg,j(δ_i) · E_bkg,j(E_i, δ_i)].\\n\\nThe authors say this weight is used “to visualize the result in a way helpful for understanding whether the significance comes from the spatial or the time clustering.” No numerical event-level S/B or w_i threshold is specified in the supplied paper text. The events enter the unbinned likelihood rather than being selected through a reported w_i cut.'}, {'topic': 'All-sky Gaussian flare model', 'content': 'Section 5 describes the All-Sky Time Scan as an untriggered search for point-like neutrino emission of limited duration. The IC-59, IC-79, and IC-86I samples are analyzed separately because a one-time flare does not benefit from combining multiple data-taking periods. The sky is divided into a 0.1° × 0.1° grid, finer than the detector angular resolution, and the likelihood is maximized at every grid point. Declinations above +85° and below −85° are excluded because their off-source regions provide insufficient statistics for data scrambling.\\n\\nThe Gaussian signal-time PDF is\\n\\nT_signal(t_i) = [1/(√(2π) σ_T)] exp[−(t_i − T_0)^2/(2σ_T^2)],\\n\\nwhere t_i is the event arrival time, T_0 is the mean flare time, and σ_T is the flare-width parameter. The text states: “The Gaussian function was used as a smooth, general parametrization of a limited duration increase in the emission of a source.” T_0 and σ_T are obtained by maximizing the likelihood, together with n_s and γ.'}, {'topic': 'Short-flare bias correction', 'content': 'The paper explains that more short flares than long flares can fit within a finite data-taking period, creating a bias—or hidden trial factor—in favor of short durations. It therefore introduces a marginalization factor associated with √(2π)σ_T/T, where T is the sample livetime. Equivalently, the modified statistic can be written as\\n\\nTS = −2 log{[T/(√(2π) σ̂_T)] · [L(n_s = 0)/L(n̂_s, γ̂, T̂_0, σ̂_T)]}.\\n\\nThis penalizes very short fitted flares relative to longer ones. The fitted quantities are n̂_s, γ̂, T̂_0, and σ̂_T.'}, {'topic': 'Minimizer initialization or seed method', 'content': 'The supplied content says only: “For details on the numerical maximization procedure see Abbasi et al. (2012a).” It does not specify initial parameter seeds, event-based seed construction, scan seeds for T_0 or σ_T, bounds, or the numerical minimizer used. Consequently, an initial-seed method cannot be extracted from this webpage without consulting the cited earlier paper.'}, {'topic': 'Trial correction and time scrambling', 'content': 'Post-trial probabilities are obtained from time-scrambled IceCube data. Each event receives a random time within the analyzed period while its energy, reconstructed local coordinates, and other properties remain unchanged. About 1000 background sets are generated and analyzed. Their p-value distribution is compared with the real-data result to determine the probability that a random fluctuation is at least as significant. This procedure accounts for the all-sky trial factor and is robust against deviations of the background TS distribution from the assumed χ² form.'}, {'topic': 'Sensitivity behavior of the Gaussian scan', 'content': 'For IC-86I at a representative declination of +16° and an E^(−2) spectrum, the Gaussian time-dependent search improves on the time-integrated search for flare widths shorter than about 100 days in discovery potential and shorter than about 6 hours in sensitivity. At very short durations, the sensitivity approaches roughly three events. The discovery potential approaches 1.68 expected events because requiring at least two events gives a 50% probability of two or more events when the Poisson mean is 1.68.'}, {'topic': 'Potentially confusing threshold in the triggered analysis', 'content': 'Section 6 fits a flux threshold f_th, but this is not an event S/B threshold. It is applied to the denoised Fermi-LAT photon light curve: values below f_th are set to zero, and the remaining time PDF is normalized to unity. That analysis maximizes over n_s, γ, a photon/neutrino time lag Δt of up to ±0.5 day, and f_th:\\n\\nTS = −2 log[L(n_s = 0)/L(n̂_s, γ̂, Δt̂, f̂_th)].\\n\\nThe Bayesian-block light-curve denoising parameter is set to F_B = 5 after simulations balancing the false-flare rate against recovery of injected flares. This photon-flux threshold should not be interpreted as a cut on the IceCube event weight w_i.'}, {'topic': 'Observed Gaussian all-sky best fits', 'content': 'The strongest IC-59 fluctuation was at (R.A., decl.) = (21.35°, −0.25°), with T̂_0 = MJD 55259, σ̂_T = 5.5 days, n̂_s = 14.5, γ̂ = 3.9, pre-trial p = 2.04×10^−7, and post-trial p = 1.4%. IC-79 gave T̂_0 = MJD 55466, σ̂_T = 1.8 days, n̂_s = 7.2, γ̂ = 3.95, and post-trial p = 66%. IC-86I gave T̂_0 = MJD 55882, σ̂_T = 7.57 days, n̂_s = 13.1, γ̂ = 2.0, and post-trial p = 63%. None constituted significant evidence for a time-dependent neutrino source.'}]\n\nSummary: \nThe Gaussian flare analysis uses an unbinned likelihood combining each event’s spatial, energy, and time probabilities, with a normalized Gaussian time PDF parameterized by fitted mean T_0 and width σ_T. At every 0.1° sky-grid point, the fit maximizes over n_s, γ, T_0, and σ_T, and a √(2π)σ_T/T marginalization correction penalizes the otherwise favored very short flares. Event signal-to-background information is represented by w_i, the spatial-plus-energy signal PDF divided by the corresponding background PDF, but the supplied text specifies no numerical event S/B threshold; w_i is described as a visualization and interpretation quantity. Likewise, no minimizer initial-seed procedure is provided—the paper explicitly sends readers to Abbasi et al. (2012a) for numerical maximization details. The separately fitted f_th in the triggered analysis is a Fermi-LAT photon-light-curve threshold, not an IceCube event S/B cut.\n\n"
+              }
+            ],
+            "started_at": "2026-08-17 14:40:10.915526+08:00",
+            "finished_at": "2026-08-17 14:47:04.006663+08:00"
+          },
+          {
+            "step_id": 3,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_2gFftEkbVNnfrdsSZcM8KXdI",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"S/B threshold\" \"seed potential flares\" IceCube minimizer t0 sigma"
+                    }
+                  }
+                },
+                {
+                  "id": "call_fuNo2kh1pkDb6uDSQnAhpUFQ",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "site:researchdiscovery.drexel.edu \"S/B threshold\" neutrino flares minimizer initial values"
+                    }
+                  }
+                },
+                {
+                  "id": "call_ZktWXYkAfoMab9c6M4ryqnQR",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "IceCube flare minimizer seed \"S/B\" events t0 sigma_t"
+                    }
+                  }
+                },
+                {
+                  "id": "call_fL43SCFfy1rNiuDSQ73IzbsS",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "Abbasi 2012 time dependent IceCube numerical maximization procedure initial values Gaussian flare"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 27300.416872953065,
+              "env_action_ms": 8413.083648949396,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_2gFftEkbVNnfrdsSZcM8KXdI",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"S/B threshold\\\" \\\"seed potential flares\\\" IceCube minimizer t0 sigma\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"[PDF] A search for neutrino flares with 10 years of IceCube's cascade events\", \"link\": \"https://researchdiscovery.drexel.edu/esploro/fulltext/doctoral/A-search-for-neutrino-flares-with/991021819015004721?repId=12524091320004721&mId=13524091310004721&institution=01DRXU_INST\", \"snippet\": \"The S/B threshold is used to seed potential flares with events that have a high probability of being a signal, based off their reconstructed ...\", \"date\": \"May 6, 2026\", \"position\": 1}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_fuNo2kh1pkDb6uDSQnAhpUFQ",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"site:researchdiscovery.drexel.edu \\\"S/B threshold\\\" neutrino flares minimizer initial values\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"A search for neutrino flares with 10 years of IceCube's ...\", \"link\": \"https://researchdiscovery.drexel.edu/esploro/fulltext/doctoral/A-search-for-neutrino-flares-with/991021819015004721?repId=12524091320004721&mId=13524091310004721&institution=01DRXU_INST\", \"snippet\": \"by M Kovacevich · 2023 — ... (S/B) threshold; this in-part reduces the computational complexity of the analysis. The S/B threshold is used to seed potential flares with ...\", \"position\": 1}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_ZktWXYkAfoMab9c6M4ryqnQR",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"IceCube flare minimizer seed \\\"S/B\\\" events t0 sigma_t\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"taking this out of the rotation of newton17 thread probably ...\", \"link\": \"https://www.facebook.com/groups/497105067092502/posts/1365827880220212/\", \"snippet\": \"New IceCube results to be published in Science! For the first ... s, b) Drift geometry → Exponential spacing (log scale perfect) N ...\", \"date\": \"7 years ago\", \"position\": 1}, {\"title\": \"(PDF) PROCEEDINGS BLED 2024 iun print11-12.\", \"link\": \"https://www.academia.edu/126366721/PROCEEDINGS_BLED_2024_iun_print11_12\", \"snippet\": \"... s , b Clifford even I A1† 1s 01 = [+i]s , II 01 A1† 1s =[−i]s . (11.18) The two nilpotent“basis vectors” are Hermitian conjugated to each other. Making 01 ...\", \"position\": 2}, {\"title\": \"Pradeep Gopal Chaphalkar as the keeper of controlled ...\", \"link\": \"https://www.facebook.com/benkanter94110/posts/within-mcft-as-a-symbolicmythological-assignment-my-strongest-fit-for-pradeep-go/10162492734966710/\", \"snippet\": \"This is the ninth volume of the spiral galaxy of type SAB (s) b in the constellation Leo. ... In the end I captured 63 usable Luminance images, to ...\", \"position\": 3}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_fL43SCFfy1rNiuDSQ73IzbsS",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"Abbasi 2012 time dependent IceCube numerical maximization procedure initial values Gaussian flare\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"SEARCHES FOR TIME-DEPENDENT NEUTRINO SOURCES ...\", \"link\": \"https://iopscience.iop.org/0004-637X/807/1/46/pdf/0004-637X_807_1_46.pdf\", \"snippet\": \"This paper updates and expands the IceCube time-dependent searches and results for flaring sources (Abbasi et al. 2012a,. 2012b; Aartsen et al.\", \"date\": \"Jun 30, 2015\", \"position\": 1}, {\"title\": \"A search for time-dependent astrophysical neutrino emission ...\", \"link\": \"https://ecommons.luc.edu/cgi/viewcontent.cgi?article=1097&context=physics_facpubs\", \"snippet\": \"by R Abbasi · 2021 · Cited by 33 — In this paper, we illustrate a dedicated search for time- dependent signals performed on IceCube data from 2012 to 2017. for flares below about ...\", \"position\": 2}, {\"title\": \"New IceCube analysis sets upper limits on time-dependent ...\", \"link\": \"https://icecube.wisc.edu/news/research/2020/12/new-icecube-analysis-sets-upper-limits-on-time-dependent-neutrino-sources/\", \"snippet\": \"IceCube researchers took the time-dependent approach for the all-sky scan of five years of IceCube data. “We developed this likelihood method ...\", \"date\": \"Dec 3, 2020\", \"position\": 3}, {\"title\": \"Search for Multi-flare Neutrino Emissions in 10 yr of ...\", \"link\": \"https://dspace.mit.edu/bitstream/handle/1721.1/142019/Abbasi_2021_ApJL_920_L45.pdf?sequence=2&isAllowed=y\", \"snippet\": \"Gaussian- modeled time-dependent searches. the TS is maximized only across the 3 yr between 2012–2015 (containing the most significant flare) ...\", \"date\": \"by O Conrad · 2021\", \"position\": 4}, {\"title\": \"A search for time-dependent astrophysical neutrino emission ...\", \"link\": \"https://publications.rwth-aachen.de/record/818940/files/818940.pdf\", \"snippet\": \"by R Abbasi · Cited by 33 — In this paper, we reported a time-dependent all-sky scan on IceCube data from 2012 to 2017. The analysis searches each direction in the sky for an excess of ...\", \"position\": 5}, {\"title\": \"searches-for-time-dependent-neutrino-sources-with- ...\", \"link\": \"https://scispace.com/pdf/searches-for-time-dependent-neutrino-sources-with-icecube-34126owtvv.pdf\", \"snippet\": \"Gaussian shaped flares with random mean in time were injected. properties of the Gaussian flares were varied, i.e. strength of the flare, the ...\", \"date\": \"Jun 30, 2015\", \"position\": 6}, {\"title\": \"Search for Continuous and Transient Neutrino Emission ...\", \"link\": \"https://research.chalmers.se/publication/540602/file/540602_Fulltext.pdf\", \"snippet\": \"by R Abbasi · 2024 · Cited by 14 — This is the first time we apply expectation maximization to IceCube data and use it to fit the best time of transient neutrino emission. The procedure is as ...\", \"position\": 7}, {\"title\": \"UCLA Previously Published Works\", \"link\": \"https://escholarship.org/content/qt84m29886/qt84m29886.pdf\", \"snippet\": \"by R Abbasi · 2021 · Cited by 33 — In this paper, we reported a time-dependent all-sky scan on IceCube data from 2012 to 2017. The analysis searches each direction in the sky ...\", \"position\": 8}, {\"title\": \"Time-dependent search for neutrino multiflare sources with ...\", \"link\": \"https://galprop.stanford.edu/elibrary/icrc/2011/papers/OG2.5/icrc0289.pdf\", \"snippet\": \"Abstract: A time-dependent search for neutrino flares from pre-defined directions in the whole sky is presented. The analysis uses a time-clustering ...\", \"position\": 9}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 14:40:10.915526+08:00",
+            "finished_at": "2026-08-17 14:47:04.006663+08:00"
+          },
+          {
+            "step_id": 4,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_6M85hG9LcY3xpNBFZZR878lf",
+                  "type": "function",
+                  "function": {
+                    "name": "visit",
+                    "arguments": {
+                      "url": "https://researchdiscovery.drexel.edu/esploro/fulltext/doctoral/A-search-for-neutrino-flares-with/991021819015004721?repId=12524091320004721&mId=13524091310004721&institution=01DRXU_INST",
+                      "goal": "Extract pages/paragraphs about minimizer, initial values/seeds, S/B threshold, equations for t0 and dt seeds, number of minimizer calls."
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 24431.62415002007,
+              "env_action_ms": 41324.18296596734,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_6M85hG9LcY3xpNBFZZR878lf",
+                "name": "visit",
+                "content": "The useful information in https://researchdiscovery.drexel.edu/esploro/fulltext/doctoral/A-search-for-neutrino-flares-with/991021819015004721?repId=12524091320004721&mId=13524091310004721&institution=01DRXU_INST for user goal Extract pages/paragraphs about minimizer, initial values/seeds, S/B threshold, equations for t0 and dt seeds, number of minimizer calls. as follows: \n\nEvidence in page: \n[{'location': 'Section 5.3, Analysis Methods, approximately pages 47–50', 'relevance': 'Defines the likelihood and the parameters fitted at every sky pixel.', 'original_context': 'This work uses an unbinned maximum likelihood to conduct a clustering search that can identify time-dependent neutrino emission from point-like astrophysical sources, similar to IceCube’s previous analyses [95, 96, 97]. The likelihood,\\n\\nL = ∏ᵢᴺ (nₛ/N Sᵢ + (1 − nₛ/N)Bᵢ), (5.3)\\n\\nas defined in Equation 5.3, is comprised of spatial, energy, and temporal probability density functions (PDFs) which identify how signal-like (Sᵢ) or background-like (Bᵢ) a given cascade event is. N is the total number of events in DNNCascade and nₛ is the number of signal events. To search for neutrino emission, the sky is partitioned into 12,288 pixels of equal solid angle using HEALPix [98]. The observable parameters used to obtain each PDF are shown in Equation 5.4 and Equation 5.5.\\n\\nSᵢ = Sᵢ,space(αᵢ, δᵢ, σᵢ) · Sᵢ,energy(Eᵢ|δᵢ, γ) · Sᵢ,time(tᵢ|T₀, σₜ) (5.4)\\n\\nBᵢ = Bᵢ,space(δᵢ) · Bᵢ,energy(Eᵢ, δᵢ) · Bᵢ,time(Tlivetime). (5.5)'}, {'location': 'Section 5.3, Analysis Methods, approximately pages 48–49', 'relevance': 'Provides the equations involving T0 and σt. These define the temporal PDFs, not equations for generating minimizer seeds.', 'original_context': 'We also assume a Gaussian PDF to test for temporal clustering between given cascade events, as shown in Equation 5.6, and treat IceCube’s background event rate as approximately uniform in time. The Gaussian PDF depends on the time, tᵢ, when a cascade was detected and is parameterized by the half-width flare duration, σₜ, and mean time of the flare, T₀. The background PDF depends on the livetime of DNNCascade, Tlivetime, as shown in Equation 5.7. Tlivetime is the duration of time for which the detector was operational and taking data. The signal PDF is assembled by measuring the event rate in each of IceCube’s 8-hour runs. This ensures that variations in IceCube’s event rate are included in the likelihood as the local event rate in time is used to search for temporal clusterings of events that are above background expectations. Note that IceCube’s previous untriggered flare searches have been performed with both a Gaussian and a “box-shaped” temporal PDF which follows a Heaviside step function. Here we use the Gaussian PDF since it is less computationally intensive.\\n\\nIn addition, the maximum possible flare duration is limited by the livetime of the data set.\\n\\nSᵢ,time = 1/(√(2π)σₜ) e^{−(tᵢ−T₀)²/(2σₜ²)} (5.6)\\n\\nBᵢ,time = 1/Tlivetime. (5.7)'}, {'location': 'Section 5.3, Analysis Methods, approximately page 50', 'relevance': 'States the null and alternative hypotheses and the four fitted parameters.', 'original_context': 'In this analysis, we define the null hypothesis such that there is no spatial or time-dependent neutrino clustering for a given area of the sky (i.e. the cascade events in the data set are due to an isotropic background). The alternative hypothesis fits for the following four parameters at every pixel: number of signal events (nₛ), signal spectral index (γ), mean time of the flare (T₀ [Modified Julian Date (MJD)]), and half-width flare duration (σₜ [days]) in order to search for neutrinos that are spatially and temporally clustered. The alternative hypothesis indicates an excess of signal-like events that surpass the expected background. To test the null and alternate hypothesis we use the likelihood ratio test, as described in [106], to construct a test statistic (TS),\\n\\nTS = −2 log [(Tmax − Tmin)/σₜ × L(nₛ = 0)/L(nₛ, γ, T₀, σₜ)]. (5.9)\\n\\nIn Equation 5.9, Tmax and Tmin are the livetime bounds of DNNCascade. The TS includes a marginalization term, (Tmax − Tmin)/σₜ, in addition to the likelihood ratio; this prevents a bias that arises from over-fitting for σₜ with shorter durations.'}, {'location': 'Section 5.3, Analysis Methods, approximately page 50', 'relevance': 'The only explicit discussion of seeds and S/B thresholds in the supplied content.', 'original_context': 'IceCube’s previous untriggered flare searches have searched for flares by imposing a signal-over-background (S/B) threshold; this in-part reduces the computational complexity of the analysis. The S/B threshold is used to seed potential flares with events that have a high probability of being a signal, based off their reconstructed direction and energy. Thus, S/B only accounts for the spatial and energy PDFs of a given event. Previous all-sky track analyses have used thresholds of S/B > 1000 [96]. Since this cascade data set has an order of magnitude less events than IceCube’s track data set and is sensitive to softer spectra, we relax this threshold to S/B > 1.'}, {'location': 'Section 5.4, Sensitivity and Discovery Potential, approximately pages 52–54', 'relevance': 'Clarifies that T0, σt, and γ are assigned specified values for simulated signal injections, but does not describe minimizer initialization.', 'original_context': 'To account for the energy distribution of the events, the simulated events are weighted to an energy spectrum [107, 108]. This weighting is also dependent on signal acceptance which accounts for the neutrino effective area at a specified location. Since we are injecting at a point source on the sky, the simulated events are picked from a range of declinations that are within a few degrees of source. The true direction of the simulated events are then rotated to the source location. The simulated events are injected according to a Poisson distribution that has a mean equal to nᵢₙⱼ. Since we are fitting for nₛ that corresponds to the sensitivity and discovery potential, a range of nᵢₙⱼ are tested. Additionally, we specify the other best-fit parameters such as γ, T₀, and σₜ in order to simulate transient neutrino emission; these parameters are only given one specified value.'}, {'location': 'Not present in supplied webpage content', 'relevance': 'Requested implementation details that cannot be extracted from this text.', 'original_context': 'No minimizer package or algorithm is named. No explicit initial-value formulas for T₀ or Δt/σₜ seeds are provided. The text says only that events passing the S/B threshold seed potential flares. No number of minimizer calls, retries, or starting points is stated.'}]\n\nSummary: \nThe analysis fits nₛ, γ, T₀, and σₜ at each of 12,288 sky pixels using an unbinned maximum likelihood. T₀ is the Gaussian flare’s mean time and σₜ is its half-width duration; Equations 5.6–5.7 define the temporal signal and background PDFs, while Equation 5.9 defines the likelihood-ratio test statistic and its duration-dependent marginalization term. Potential flares are seeded by events passing a time-independent S/B cut based only on spatial and energy PDFs. Earlier track analyses used S/B > 1000, whereas this cascade analysis relaxes the cut to S/B > 1 because it has fewer events and sensitivity to softer spectra. The provided thesis text does not supply T₀ or Δt/σₜ seed-construction equations, identify the numerical minimizer, or report the number of minimizer calls.\n\n"
+              }
+            ],
+            "started_at": "2026-08-17 14:40:10.915526+08:00",
+            "finished_at": "2026-08-17 14:47:04.006663+08:00"
+          },
+          {
+            "step_id": 5,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_yBfe4hNLIZP87st6bdbwPymY",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"seed potential flares\" events \"T0\" \"sigma\" IceCube"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 24244.18275000062,
+              "env_action_ms": 3402.823091018945,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_yBfe4hNLIZP87st6bdbwPymY",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"seed potential flares\\\" events \\\"T0\\\" \\\"sigma\\\" IceCube\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 14:40:10.915526+08:00",
+            "finished_at": "2026-08-17 14:47:04.006663+08:00"
+          },
+          {
+            "step_id": 6,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_1yq5aOCvPHtHSV7fUgxdeLAl",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "IceCube time dependent likelihood \"initial values\" \"S/B\" threshold flare minimizer"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 34356.096635980066,
+              "env_action_ms": 1376.112080004532,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_1yq5aOCvPHtHSV7fUgxdeLAl",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"IceCube time dependent likelihood \\\"initial values\\\" \\\"S/B\\\" threshold flare minimizer\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Untitled - Instituto de Astronomía - UNAM\", \"link\": \"https://www.astroscu.unam.mx/rmaa/RMxAA..57-2/PDF/RMxAA..57-2.pdf\", \"snippet\": \"... possibility to explain the observed IceCube signal during the flaring states. ... S. -B., Zhang, J., He, J. -J., et al. 2018, ApJS ... initial values for the korel ...\", \"position\": 1}, {\"title\": \"Topological Track Reconstruction in Liquid Scintillator and ... - PUBDB\", \"link\": \"https://bib-pubdb1.desy.de/record/316167/files/dissertation__sebastian_lorenz__publication.pdf?subformat=pdfa\", \"snippet\": \"... time-dependent. The quotient Pth/hEf i in ... good initial values for the subsequent line fit.5 ... [41] S.-B. Kim, New results from RENO and ...\", \"position\": 2}, {\"title\": \"Artificial Intelligence-Based Class Assessment and Rare ...\", \"link\": \"https://research.unipd.it/retrieve/f019d526-f421-4301-a5d7-3b0f151c7146/Thesis_Jingtian_Zhu.pdf\", \"snippet\": \"Set initial values of w and b, usually to 0. 2. Select Misclassified Point ... where S B is the between-class scatter matrix and SW is the within-class ...\", \"position\": 3}, {\"title\": \"Astrophysics in 2005\", \"link\": \"https://scispace.com/pdf/astrophysics-in-2005-1els3ehnyr.pdf\", \"snippet\": \"of an average temperature in time-dependent chromospheric ... classic questions about neutron stars include the initial values ... S.-B., et al. 2005, AJ, 130, 1206.\", \"position\": 4}, {\"title\": \"Astrophysics in 2005\", \"link\": \"https://escholarship.org/uc/item/2807g1h2\", \"snippet\": \"by V Trimble · 2006 · Cited by 11 — ... initial values of temperature, magnetic field, rotation rate, and space ... S.-B., et al. 2005, AJ, 130, 1206. Qu, M., et al. 2005, Sol. Phys., 228, 119\", \"position\": 5}, {\"title\": \"Deep Learning based Image Analysis and Anomaly Detection ...\", \"link\": \"https://repository.ubn.ru.nl/bitstream/handle/2066/289688/289688.pdf?sequence=1&isAllowed=y\", \"snippet\": \"sembles of stars when appropriate “initial” values for at least a few of the six parameters can be achieved, such that the computation of refined grids can ...\", \"position\": 6}, {\"title\": \"Physics for Scientists &amp; Engineers by Serway 8th Edition\", \"link\": \"https://www.yumpu.com/en/document/view/64702211/physics-for-scientists-amp-engineers-by-serway-8th-edition\", \"snippet\": \"the time interval t 5 0 to t 5 6.00 s. (b) Estimate the time. at ... initial values of a quantity. In Equation 7.15, the work represents.\", \"date\": \"Oct 28, 2020\", \"position\": 7}, {\"title\": \"From Quantum to Cosmos: Fundamental Physics Research ...\", \"link\": \"https://www.academia.edu/130424919/From_Quantum_to_Cosmos_Fundamental_Physics_Research_in_Space\", \"snippet\": \"The initial conditions we must specify are the initial values of φ and φ , denoted as φi and φ i . ... s (B.1) The gravitational potential of the spectator ...\", \"position\": 8}, {\"title\": \"Physics (Holt McDougal Physics) [1 ed.] 9780547586694, ...\", \"link\": \"https://dokumen.pub/physics-holt-mcdougal-physics-1nbsped-9780547586694-0547586698.html\", \"snippet\": \"The final and initial values of internal energy are the same, and the ... s? b. What constant current would transport the same total charge during the ...\", \"position\": 9}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 14:40:10.915526+08:00",
+            "finished_at": "2026-08-17 14:47:04.006663+08:00"
+          },
+          {
+            "step_id": 7,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_L2BexteLrnA4JT5jJYjaBaLm",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "github IceCube time dependent likelihood sigsub threshold t0 sigma minimizer seed flare"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 24833.030806970783,
+              "env_action_ms": 1461.3961919676512,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_L2BexteLrnA4JT5jJYjaBaLm",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"github IceCube time dependent likelihood sigsub threshold t0 sigma minimizer seed flare\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"icecube/PSLab_PS_analysis: Code for search of point-like ...\", \"link\": \"https://github.com/icecube/PSLab_PS_analysis\", \"snippet\": \"This project contains the PSLab code used by the IceCube collaboration for some point-source (PS) analyses, and a script example of how to run a PS analysis. ...\", \"position\": 1}, {\"title\": \"IceCube Neutrino Observatory\", \"link\": \"https://github.com/icecube\", \"snippet\": \"A distributed system that performs a likelihood scan of event directions for IceCube real-time alerts using CPU cluster(s) and queue-based message passing.\", \"position\": 2}, {\"title\": \"icecube/HESE-7-year-data-release\", \"link\": \"https://github.com/icecube/HESE-7-year-data-release\", \"snippet\": \"likelihood.py - This file defines the functions that take in the final weights and data events, and returns the negative log likelihood.\", \"position\": 3}, {\"title\": \"IceCube Time-Dependent Point Source Analysis Using ...\", \"link\": \"https://icecube.wisc.edu/~mfbaker/publications/icrc09/ICRC_MWL_draftv2.pdf\", \"snippet\": \"In this work we report on the results for 22 strings of a search for a periodical emission of neutrinos from binary systems and on a flare search from blazars.\", \"date\": \"by J Aguilar\", \"position\": 4}, {\"title\": \"icecube repositories\", \"link\": \"https://github.com/orgs/icecube/repositories\", \"snippet\": \"A distributed system that performs a likelihood scan of event directions for IceCube real-time alerts using CPU cluster(s) and queue-based message passing.\", \"position\": 5}, {\"title\": \"Time-dependent search for neutrino multiflare sources with ...\", \"link\": \"https://galprop.stanford.edu/elibrary/icrc/2011/papers/OG2.5/icrc0289.pdf\", \"snippet\": \"A time-dependent search for neutrino flares from pre-defined directions. The analysis uses a time-clustering algorithm combined with an unbinned maximum ...\", \"position\": 6}, {\"title\": \"Search for Multi-flare Neutrino Emissions in 10 yr of ...\", \"link\": \"https://dspace.mit.edu/bitstream/handle/1721.1/142019/Abbasi_2021_ApJL_920_L45.pdf?sequence=2&isAllowed=y\", \"snippet\": \"these analyses enable a feature to possibly find multiple flares from a single direction with an unbinned maximum-likelihood method.\", \"date\": \"by O Conrad · 2021\", \"position\": 7}, {\"title\": \"A search for neutrino flares with 10 years of IceCube's ...\", \"link\": \"https://researchdiscovery.drexel.edu/esploro/fulltext/doctoral/A-search-for-neutrino-flares-with/991021819015004721?repId=12524091320004721&mId=13524091310004721&institution=01DRXU_INST\", \"snippet\": \"by M Kovacevich · 2023 — The S/B threshold is used to seed potential flares with events that have a high probability of being a signal, based off their reconstructed ...\", \"position\": 8}, {\"title\": \"Time-dependent neutrino emission searches in IceCube ...\", \"link\": \"https://ui.adsabs.harvard.edu/abs/2024APS..APRE00034C/abstract\", \"snippet\": \"by J Carpio Dumler · 2024 — In this work, we perform a time-dependent analysis combining cascades, Northern Sky tracks and starting track event samples to search for neutrino sources and ...\", \"position\": 9}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 14:40:10.915526+08:00",
+            "finished_at": "2026-08-17 14:47:04.006663+08:00"
+          },
+          {
+            "step_id": 8,
+            "assistant_content": {
+              "content": "## 1. Recommendation\n\nUse a **Feldman–Cousins/Neyman construction calibrated with signal-plus-background pseudo-experiments**, not a Wilks contour, for the confidence interval on \\(dt\\).\n\nThe principal reasons are:\n\n1. **The best fit is on the imposed boundary**\n   \\[\n   \\widehat{dt}=dt_{\\max}=1960~\\mathrm{days}.\n   \\]\n   An interior-point assumption required by the ordinary Wilks theorem is therefore violated.\n\n2. **The likelihood is multimodal**, with a short-duration local optimum and a long-duration global optimum. A quadratic approximation around one optimum is unlikely to describe the full likelihood surface.\n\n3. **Several parameters can be weakly identified or nonidentified.** In particular, as \\(n_s\\rightarrow0\\), the flare parameters \\(t_0\\), \\(dt\\), and \\(\\gamma\\) cease to be meaningfully identifiable.\n\n4. There is another physical boundary,\n   \\[\n   n_s\\geq 0.\n   \\]\n\n5. The data set is likely in a low-signal, background-dominated regime in which asymptotic approximations can be inaccurate.\n\nThe expected result will probably be a **one-sided lower limit**\n\\[\ndt\\in[dt_{\\rm low},1960~\\mathrm{days}]\n\\]\nat 90% confidence, rather than a two-sided interval. If the Feldman–Cousins set is disconnected because the short-\\(dt\\) mode also survives, report the entire disconnected set rather than forcing it into one interval.\n\n---\n\n# 2. A clarification about Wilks degrees of freedom\n\nThe number of degrees of freedom for a discovery TS is not automatically the number that should be used for a parameter confidence region.\n\nFor a two-dimensional profile-likelihood region in\n\\[\n\\boldsymbol{\\theta}=(n_s,dt),\n\\]\nordinary Wilks theory would, under its regularity conditions, predict\n\\[\nq(\\boldsymbol{\\theta})\\sim\\chi^2_2,\n\\]\nbecause two parameters of interest are being tested. Then\n\\[\n\\chi^2_{2;0.90}=4.605.\n\\]\n\nFor a one-dimensional profile interval on \\(dt\\), profiling over \\(n_s,\\gamma,t_0\\), the nominal Wilks threshold would instead be\n\\[\n\\chi^2_{1;0.90}=2.706.\n\\]\n\nA background discovery TS involving four fitted signal parameters may empirically resemble a \\(\\chi^2_4\\) distribution in some analysis, but that does **not** imply that \\(\\chi^2_4\\) is the correct distribution for a two-dimensional \\((n_s,dt)\\) confidence contour.\n\nIn this problem none of these simple Wilks prescriptions is reliable because the MLE is at \\(dt_{\\max}\\), \\(n_s\\) is bounded, and nuisance parameters are nonidentified under background-only conditions.\n\n---\n\n# 3. Likelihood and ordering statistic\n\nA typical time-dependent IceCube likelihood is\n\n\\[\n\\mathcal L(n_s,\\gamma,t_0,dt)\n=\n\\prod_{i=1}^{N}\n\\left[\n\\frac{n_s}{N}S_i(\\gamma,t_0,dt)\n+\n\\left(1-\\frac{n_s}{N}\\right)B_i\n\\right],\n\\]\n\nwith\n\n\\[\nS_i=S_{i,\\mathrm{space}}\\,\nS_{i,\\mathrm{energy}}(\\gamma)\\,\nS_{i,\\mathrm{time}}(t_0,dt),\n\\]\n\nand, for a Gaussian flare,\n\n\\[\nS_{i,\\mathrm{time}}\n=\n\\frac{1}{\\sqrt{2\\pi}\\,dt}\n\\exp\\left[-\\frac{(t_i-t_0)^2}{2dt^2}\\right].\n\\]\n\nDefine the parameters of interest as\n\n\\[\n\\boldsymbol{\\theta}=(n_s,dt)\n\\]\n\nand nuisance parameters as\n\n\\[\n\\boldsymbol{\\eta}=(\\gamma,t_0).\n\\]\n\nThe Feldman–Cousins likelihood-ratio ordering statistic should be written unambiguously as\n\n\\[\nq(\\boldsymbol{\\theta})\n=\n-2\\ln\n\\frac{\n\\mathcal L\\!\\left(\\boldsymbol{\\theta},\n\\widehat{\\widehat{\\boldsymbol{\\eta}}}(\\boldsymbol{\\theta})\\right)\n}{\n\\mathcal L\\!\\left(\\widehat{\\boldsymbol{\\theta}},\n\\widehat{\\boldsymbol{\\eta}}\\right)\n},\n\\tag{1}\n\\]\n\nwhere:\n\n- \\((\\widehat{\\boldsymbol{\\theta}},\\widehat{\\boldsymbol{\\eta}})\\) is the global best fit;\n- \\(\\widehat{\\widehat{\\boldsymbol{\\eta}}}(\\boldsymbol{\\theta})\\) is the conditional best fit of \\((\\gamma,t_0)\\) while \\(n_s\\) and \\(dt\\) are fixed.\n\nIf your IceCube TS is defined so that larger TS means a better fit, then Equation (1) is equivalent to\n\n\\[\nq(n_s,dt)\n=\nTS_{\\rm best}-TS_{\\rm truth}(n_s,dt).\n\\tag{2}\n\\]\n\nThis is your \\(\\Delta TS\\).\n\nFor exact, internally consistent optimization,\n\n\\[\nq(n_s,dt)\\geq0\n\\]\n\nbecause the unrestricted fit contains every constrained point as a special case.\n\nIt is preferable to call this quantity \\(q\\), rather than simply TS, because the analysis may already have a discovery TS with a different definition.\n\n---\n\n# 4. Why the duration boundary invalidates an ordinary Wilks contour\n\nWilks requires, among other conditions:\n\n1. the true point to be in the interior of the allowed parameter space;\n2. parameters to be identifiable;\n3. a locally smooth, approximately quadratic log likelihood;\n4. a sufficiently large effective sample;\n5. a reliable global maximum.\n\nHere,\n\n\\[\n\\widehat{dt}=1960~\\mathrm{days}\n\\]\n\nlies on the boundary. Upward statistical fluctuations that would otherwise produce\n\\[\n\\widehat{dt}>1960\n\\]\nare clipped at 1960. Downward fluctuations remain possible. Consequently the sampling distribution is asymmetric and generally contains extra probability at the boundary. It is not the ordinary \\(\\chi^2\\) distribution.\n\nThe problem becomes even less regular around \\(n_s=0\\), where the likelihood no longer depends meaningfully on the signal’s \\(\\gamma,t_0,\\) or \\(dt\\). The short-\\(dt\\) local optimum is additional evidence that the likelihood is not well represented by one quadratic bowl.\n\nFeldman–Cousins handles these effects by measuring the distribution of the ordering statistic at every tested parameter point rather than assuming one universal \\(\\chi^2\\) threshold.\n\n---\n\n# 5. Parameter grid for the construction\n\n## 5.1 Recommended initial grid\n\nA practical initial construction is:\n\n### Duration grid\n\nUse 41 logarithmically spaced points from the minimum permitted duration \\(dt_{\\min}\\) to 1960 days:\n\n\\[\ndt_j\n=\ndt_{\\min}\n\\left(\n\\frac{1960}{dt_{\\min}}\n\\right)^{j/40},\n\\qquad j=0,\\ldots,40.\n\\tag{3}\n\\]\n\nThis includes both boundaries exactly. Add extra points around:\n\n- the short-\\(dt\\) local optimum;\n- the transition to the long-duration mode;\n- the expected lower confidence boundary;\n- the upper boundary, for example \\(1500,1700,1800,1900,1950,1960\\) days if these are not already well represented.\n\n### Signal-strength grid\n\nAs a concrete starting point, use\n\n\\[\nn_s=0,1,2,\\ldots,30,\n\\]\n\ngiving 31 values. Extend the grid if \\(n_s=30\\) is not clearly outside the confidence region. A nonuniform grid can be used at larger \\(n_s\\), but the region near the observed best fit should have spacing no larger than about one event.\n\nThe initial rectangular grid therefore has\n\n\\[\n41\\times31=1271\n\\]\n\n\\((n_s,dt)\\) combinations.\n\nAfter obtaining a preliminary contour, refine every cell crossed by the contour. The final result should be stable under approximately a factor-of-two reduction in the grid spacing.\n\nThe exact number 1271 is not a statistical requirement; it is a reasonable concrete starting design. The required range must ultimately be determined by the observed contour.\n\n---\n\n## 5.2 Which trials are needed?\n\nAt every grid point with\n\n\\[\nn_s>0,\n\\]\n\ngenerate **signal-plus-background trials** using that grid point as the true parameter combination.\n\nAt\n\n\\[\nn_s=0,\n\\]\n\ngenerate background-only trials. At this point, \\(dt,\\gamma,\\) and \\(t_0\\) are not identifiable, so the repeated \\(dt\\) entries along the \\(n_s=0\\) row are statistically the same null model, apart from possible implementation details.\n\nThus:\n\n- background trials alone are not sufficient;\n- signal trials alone are not sufficient because the \\(n_s=0\\) boundary must also be calibrated;\n- use background trials at \\(n_s=0\\);\n- use signal-plus-background trials at every \\(n_s>0\\) point.\n\nSeparate additional background trials may be useful for validating the discovery TS and the minimizer, but they do not replace the point-by-point Feldman–Cousins construction.\n\n---\n\n## 5.3 How many trials per point?\n\nUse at least\n\n\\[\nN_{\\rm trial}=10^4\n\\]\n\npseudo-experiments per grid point near the final contour.\n\nAt the 90th percentile, 10,000 trials place approximately 1,000 trials in the upper 10% tail. The binomial uncertainty in the empirical CDF at the quantile is approximately\n\n\\[\n\\sqrt{\\frac{0.9(0.1)}{10^4}}\n\\simeq 0.003.\n\\]\n\nA computationally efficient strategy is:\n\n1. Run \\(1000\\)-\\(2000\\) trials per point on the entire coarse grid.\n2. Locate the preliminary 90% boundary.\n3. Increase to at least \\(10^4\\) trials for points near that boundary.\n4. Use \\(5\\times10^4\\) or more trials if the contour location changes materially under resampling or if very accurate coverage is required.\n\nWith 1271 points, 10,000 trials everywhere would require approximately \\(1.27\\times10^7\\) full trial fits, so adaptive allocation is often necessary.\n\n---\n\n# 6. Signal injection details\n\nFor a tested point\n\n\\[\n(n_s^{(0)},dt^{(0)}),\n\\]\n\nthe number of injected signal events should generally be sampled as\n\n\\[\nN_{\\rm inj}\\sim\\operatorname{Poisson}(n_s^{(0)}),\n\\tag{4}\n\\]\n\nif \\(n_s\\) is the expected signal count in the likelihood. Injecting exactly \\(n_s^{(0)}\\) events would condition on the observed signal count and would construct a different statistical problem.\n\nSignal event times should follow\n\n\\[\nt_i\\sim\n\\mathcal N(t_0^{(0)},[dt^{(0)}]^2),\n\\]\n\nwith the same treatment of observation boundaries, detector downtime, and event-rate variations used in the real likelihood. Energies are generated according to \\(\\gamma^{(0)}\\), and reconstructed directions and energies must be drawn using the normal signal simulation.\n\nThe background portion should be generated with the same scrambling procedure used in the analysis. All choices made in real data—bounds, cuts, season treatment, marginalization penalties, and minimizer procedure—must be repeated identically in every trial.\n\n---\n\n# 7. Treatment of \\(\\gamma\\) and \\(t_0\\)\n\nThis is the most important subtlety in a two-dimensional construction.\n\nA trial distribution at fixed \\((n_s,dt)\\) is not fully defined until the injected nuisance parameters \\((\\gamma,t_0)\\) are specified.\n\n## 7.1 Practical plug-in construction\n\nAt each real-data grid point \\((n_s,dt)\\), perform the constrained fit\n\n\\[\n(\\widetilde\\gamma,\\widetilde t_0)(n_s,dt)\n=\n\\arg\\max_{\\gamma,t_0}\n\\mathcal L_{\\rm data}(n_s,dt,\\gamma,t_0).\n\\tag{5}\n\\]\n\nThen inject trials at\n\n\\[\n(n_s^{(0)},dt^{(0)},\n\\gamma^{(0)},t_0^{(0)})\n=\n(n_s,dt,\\widetilde\\gamma,\\widetilde t_0).\n\\tag{6}\n\\]\n\nThis uses exactly **one nuisance combination per \\((n_s,dt)\\) point** and is often called a plug-in or profile construction. It is practical, but its nominal coverage is guaranteed only approximately because the nuisance parameters are not known.\n\n## 7.2 More conservative construction\n\nFor stronger nuisance-parameter protection, repeat the trial calibration over a nuisance grid. For example:\n\n\\[\n\\gamma\\in\\{2.0,2.5,3.0,3.5,4.0\\}.\n\\]\n\nFor \\(t_0\\), use at least:\n\n- the data-constrained value;\n- several positions spread across the detector livetime;\n- values near the beginning and end of the livetime;\n- positions representing different detector seasons if the event rate varies seasonally.\n\nA concrete starting choice is nine \\(t_0\\) values distributed through the livetime, including near-boundary and central times. This gives\n\n\\[\n5\\times9=45\n\\]\n\nnuisance combinations per \\((n_s,dt)\\) point.\n\nFor each tested \\((n_s,dt)\\), take the conservative critical value\n\n\\[\nc_{0.90}^{\\rm cons}(n_s,dt)\n=\n\\sup_{\\gamma,t_0}\nc_{0.90}(n_s,dt,\\gamma,t_0).\n\\tag{7}\n\\]\n\nThis is much more computationally expensive. With 1271 points, it would initially involve 57,195 full parameter combinations before multiplying by the number of pseudo-experiments.\n\nNo finite arbitrary nuisance grid gives a mathematical proof of uniform coverage over a continuum. Coverage should be checked at nuisance values between grid points. If strict exact coverage is required, the formally clean construction is four-dimensional in \\((n_s,dt,\\gamma,t_0)\\), followed by projection onto \\((n_s,dt)\\).\n\nFor most practical analyses, I would use the plug-in construction first, then validate it with injections at several alternative \\(\\gamma\\) and \\(t_0\\) values. If undercoverage appears, use the conservative-envelope construction.\n\n---\n\n# 8. Construction for each pseudo-experiment\n\nFor every pseudo-experiment \\(k\\) generated at truth point\n\n\\[\n\\boldsymbol{\\theta}_0=(n_{s,0},dt_0),\n\\]\n\nperform two distinct calculations.\n\n## 8.1 Pseudo-trial \\(TS_{\\rm best-fit}\\)\n\nRun the same unrestricted four-parameter fit used on real data:\n\n\\[\n(\\widehat n_s^{(k)},\\widehat{dt}^{(k)},\n\\widehat\\gamma^{(k)},\\widehat t_0^{(k)})\n=\n\\arg\\max_{n_s,dt,\\gamma,t_0}\n\\mathcal L_k(n_s,dt,\\gamma,t_0).\n\\tag{8}\n\\]\n\nThen calculate\n\n\\[\nTS_{\\rm best}^{(k)}\n=\nTS_k(\\widehat n_s^{(k)},\\widehat{dt}^{(k)},\n\\widehat\\gamma^{(k)},\\widehat t_0^{(k)}).\n\\tag{9}\n\\]\n\n### Minimizer or scan?\n\nThe nominal answer is the global unrestricted minimizer/maximizer. In this application, however, a single local minimizer call is not reliable enough. Use:\n\n- a multi-start minimizer;\n- seeds representing both the short-\\(dt\\) and long-\\(dt\\) modes;\n- an explicit evaluation at \\(dt=dt_{\\max}\\);\n- an explicit coarse scan in \\(t_0\\) and \\(\\log dt\\);\n- refinement of the best scan points.\n\nFor each trial, define the global result as the best value found among all starts and scan candidates. A robust hybrid scan-plus-minimizer is preferable to blindly trusting one minimizer output.\n\n---\n\n## 8.2 Pseudo-trial \\(TS_{\\rm truth}\\)\n\nFix\n\n\\[\nn_s=n_{s,0},\\qquad dt=dt_0.\n\\]\n\nThen profile over the nuisance parameters:\n\n\\[\n(\\widehat{\\widehat\\gamma}^{(k)},\n\\widehat{\\widehat t_0}^{(k)})\n=\n\\arg\\max_{\\gamma,t_0}\n\\mathcal L_k(n_{s,0},dt_0,\\gamma,t_0).\n\\tag{10}\n\\]\n\nDefine\n\n\\[\nTS_{\\rm truth}^{(k)}\n=\nTS_k(n_{s,0},dt_0,\n\\widehat{\\widehat\\gamma}^{(k)},\n\\widehat{\\widehat t_0}^{(k)}).\n\\tag{11}\n\\]\n\nThis is a **constrained likelihood scan or constrained fit at the tested truth point**. It is not another unrestricted four-parameter fit.\n\nIf you already have a likelihood scan that fixes \\((n_s,dt)\\) and profiles \\((\\gamma,t_0)\\), use the corresponding scan value. The scan must evaluate the precise tested grid point, or interpolate only after demonstrating that interpolation error is negligible.\n\nThe injected nuisance parameters \\((\\gamma_0,t_{0,0})\\) should not necessarily be held fixed when calculating \\(TS_{\\rm truth}\\). For a profile likelihood ordering in \\((n_s,dt)\\), they should be re-fitted conditionally as in Equation (10). The injection values define how the pseudo-data are generated; the conditional fit defines the statistic used to order those pseudo-data.\n\n---\n\n## 8.3 Pseudo-trial \\(\\Delta TS\\)\n\nFor trial \\(k\\),\n\n\\[\n\\Delta TS_k(n_{s,0},dt_0)\n=\nTS_{\\rm best}^{(k)}\n-\nTS_{\\rm truth}^{(k)}.\n\\tag{12}\n\\]\n\nEquivalently,\n\n\\[\n\\Delta TS_k\n=\n-2\\ln\n\\frac{\n\\mathcal L_k(n_{s,0},dt_0,\n\\widehat{\\widehat\\gamma}^{(k)},\n\\widehat{\\widehat t_0}^{(k)})\n}{\n\\mathcal L_k(\\widehat n_s^{(k)},\\widehat{dt}^{(k)},\n\\widehat\\gamma^{(k)},\\widehat t_0^{(k)})\n}.\n\\tag{13}\n\\]\n\nStore the complete distribution of \\(\\Delta TS_k\\) separately for every tested \\((n_s,dt)\\) point.\n\nDo not combine all trial \\(\\Delta TS\\) values into one universal histogram. The distribution—and therefore its 90% threshold—can vary substantially across the parameter plane, especially near \\(n_s=0\\) and \\(dt=1960\\).\n\n---\n\n# 9. Construction for the true data\n\nThe true-data calculation resembles the trial calculation but is performed only once.\n\n## 9.1 Global best fit\n\nFind\n\n\\[\n(\\widehat n_s,\\widehat{dt},\\widehat\\gamma,\\widehat t_0)\n=\n\\arg\\max\\mathcal L_{\\rm data}.\n\\]\n\nBecause the observed result is at \\(dt_{\\max}\\), explicitly compare:\n\n- the long-duration boundary solution;\n- the short-\\(dt\\) local solution;\n- any intermediate solutions;\n- the result from a dense scan or multi-start minimization.\n\nSet\n\n\\[\nTS_{\\rm best,data}\n=\nTS_{\\rm data}(\\widehat n_s,\\widehat{dt},\n\\widehat\\gamma,\\widehat t_0).\n\\tag{14}\n\\]\n\n## 9.2 Truth-point scan\n\nAt every \\((n_s,dt)\\) grid point, fix those two parameters and profile over \\((\\gamma,t_0)\\):\n\n\\[\nTS_{\\rm truth,data}(n_s,dt)\n=\n\\max_{\\gamma,t_0}\nTS_{\\rm data}(n_s,dt,\\gamma,t_0).\n\\tag{15}\n\\]\n\nThen form the observed surface\n\n\\[\n\\Delta TS_{\\rm data}(n_s,dt)\n=\nTS_{\\rm best,data}\n-\nTS_{\\rm truth,data}(n_s,dt).\n\\tag{16}\n\\]\n\nThis is the color value that should appear on the two-dimensional \\(dt\\)-versus-\\(n_s\\) plot.\n\nThe true-data surface is one surface. In contrast, the pseudo-trial calculation gives a separate sampling distribution at every point on that surface.\n\n---\n\n# 10. Obtaining the 90% Feldman–Cousins contour\n\nAt every grid point \\((n_s,dt)\\), sort the pseudo-trial values:\n\n\\[\n\\Delta TS_{(1)}\\leq\\Delta TS_{(2)}\n\\leq\\cdots\\leq\\Delta TS_{(N_{\\rm trial})}.\n\\]\n\nDefine the point-dependent 90th-percentile critical value\n\n\\[\nc_{0.90}(n_s,dt)\n=\nQ_{0.90}\\left[\n\\Delta TS_{\\rm trials}(n_s,dt)\n\\right].\n\\tag{17}\n\\]\n\nFor \\(10^4\\) trials, this is approximately the 9000th ordered value, with a defined quantile convention.\n\nInclude the point in the 90% confidence region if\n\n\\[\n\\Delta TS_{\\rm data}(n_s,dt)\n\\leq\nc_{0.90}(n_s,dt).\n\\tag{18}\n\\]\n\nExclude it if\n\n\\[\n\\Delta TS_{\\rm data}(n_s,dt)\n>\nc_{0.90}(n_s,dt).\n\\tag{19}\n\\]\n\nA useful plotting variable is\n\n\\[\nD(n_s,dt)\n=\n\\Delta TS_{\\rm data}(n_s,dt)\n-\nc_{0.90}(n_s,dt).\n\\tag{20}\n\\]\n\nThen:\n\n- \\(D\\leq0\\): included;\n- \\(D>0\\): excluded;\n- \\(D=0\\): the 90% Feldman–Cousins contour.\n\nThis is important: the FC contour is **not** found by taking the lowest 90% of the bins in the observed two-dimensional histogram. It is obtained by comparing each observed bin to that point’s own trial-calibrated critical value.\n\n---\n\n# 11. Converting the two-dimensional region into a \\(dt\\) interval\n\nLet the accepted two-dimensional set be\n\n\\[\nC_{0.90}\n=\n\\left\\{\n(n_s,dt):\n\\Delta TS_{\\rm data}(n_s,dt)\n\\leq c_{0.90}(n_s,dt)\n\\right\\}.\n\\]\n\nProject it onto the \\(dt\\) axis:\n\n\\[\nC_{dt}\n=\n\\left\\{\ndt:\\exists\\, n_s\\text{ such that }(n_s,dt)\\in C_{0.90}\n\\right\\}.\n\\tag{21}\n\\]\n\nIf the accepted set reaches the upper boundary, the likely answer is\n\n\\[\ndt\\geq dt_{\\rm low},\n\\qquad dt\\leq1960~\\mathrm{days},\n\\]\n\nor simply\n\n\\[\ndt\\in[dt_{\\rm low},1960~\\mathrm{days}]\n\\quad\\text{at 90\\% confidence}.\n\\]\n\nBecause 1960 days is an analysis boundary, this should be described as a lower confidence limit with no data-determined finite upper endpoint within the model. One should not interpret 1960 days as a measured physical upper limit on the flare duration.\n\nIf \\(dt=1960\\) is effectively the steady-emission limit, it may be clearer scientifically to add a discrete or nested “steady” model rather than treating the arbitrary duration cap as a physical endpoint.\n\n---\n\n# 12. When should pseudo-trial \\(\\Delta TS\\) be positive or negative?\n\n## 12.1 Exact mathematical expectation\n\nWith consistent TS definitions and exact global optimization,\n\n\\[\nTS_{\\rm best}^{(k)}\n\\geq TS_{\\rm truth}^{(k)}\n\\]\n\nand therefore\n\n\\[\n\\Delta TS_k\\geq0.\n\\]\n\nNegative values are not a normal statistical feature of the likelihood-ratio ordering. They indicate an implementation or optimization inconsistency.\n\n## 12.2 Conditions producing larger positive values\n\nLarge positive values are more likely when the pseudo-data favor parameters substantially different from their injected truth. This commonly happens for:\n\n- small injected \\(n_s\\);\n- background-only trials;\n- weak or soft signals;\n- short flares containing only a few events;\n- trial data with a stronger accidental cluster elsewhere in time;\n- points near \\(n_s=0\\), where \\(dt,\\gamma,t_0\\) are weakly identified;\n- truth points far from a likelihood mode favored by a particular fluctuation;\n- broad-duration injections for which a short accidental cluster can achieve a larger unconstrained TS;\n- short-duration injections where a broad background excess becomes the trial’s global best fit.\n\nAt \\(n_s=0\\), the unrestricted fit has the freedom to find the most signal-like fluctuation anywhere in \\((\\gamma,t_0,dt)\\), so positive \\(\\Delta TS\\) values can be common.\n\n## 12.3 Conditions producing values near zero\n\nValues close to zero are more common when:\n\n- the signal is strong;\n- the fitted parameters reconstruct the injected parameters accurately;\n- the true point is itself at a boundary and the MLE is often pinned to the same boundary;\n- the likelihood is broad and the tested truth lies near the fitted optimum;\n- the injected event configuration happens to align well with the generating model.\n\nFor truth at \\(dt=1960\\), many trials may also fit at 1960, potentially producing extra probability near zero relative to an interior-point distribution.\n\n## 12.4 Why negative values appear in practice\n\nNegative values can occur if:\n\n1. the “global” minimizer converges to a local optimum;\n2. the constrained scan finds a better likelihood than the unrestricted fit;\n3. the best fit and scan use different TS definitions;\n4. one calculation includes a duration marginalization/penalty and the other does not;\n5. different parameter bounds are used;\n6. the scan profiles \\((\\gamma,t_0)\\) more thoroughly than the global fit;\n7. interpolation or grid discretization causes the nominal truth point to be evaluated inaccurately;\n8. optimizer tolerances are too loose;\n9. a stochastic minimizer gives non-reproducible results;\n10. one TS is calculated using fixed nuisance parameters while the other profiles them.\n\nA robust diagnostic is:\n\n\\[\nTS_{\\rm best}\\leftarrow\n\\max\\left(\nTS_{\\rm nominal\\ best},\n\\max_{\\rm all\\ scan\\ points}TS_{\\rm scan}\n\\right).\n\\tag{22}\n\\]\n\nIf a constrained point has a higher TS than the reported unrestricted best fit, restart the unrestricted minimizer from that constrained point. After repair, any remaining negative values should be no larger than numerical precision.\n\n---\n\n# 13. Why the observed best-fit bin may not have \\(\\Delta TS=0\\)\n\nAt the exact MLE,\n\n\\[\n\\Delta TS(\\widehat n_s,\\widehat{dt})=0\n\\]\n\nmust hold if:\n\n- the scan contains the exact MLE;\n- it profiles nuisance parameters in the same way;\n- all TS conventions are identical;\n- the optimizer has found the global maximum.\n\nA nonzero value can arise because:\n\n- the scan grid does not include the exact \\(\\widehat n_s\\);\n- \\(\\widehat{dt}=1960\\) is represented internally as something slightly different;\n- the scan fixes \\(\\gamma\\) or \\(t_0\\) rather than profiling them;\n- the global fit and scan use different minimizer tolerances;\n- a duration penalty is evaluated differently;\n- the scan’s \\(t_0\\) range differs from the unrestricted fit;\n- the unrestricted minimizer found the long-duration mode but not the best point inside that mode, or vice versa;\n- the displayed histogram uses bin centers rather than the exact fitted coordinates.\n\nThe zero point should be checked directly by evaluating the likelihood at the stored best-fit parameter vector, not by reading the nearest two-dimensional histogram bin.\n\n---\n\n# 14. IceCube-style minimizer seeding and the S/B threshold\n\nThe exact implementation depends on the IceCube analysis framework, but untriggered time-dependent searches commonly avoid starting a four-dimensional optimizer from only one arbitrary point.\n\nAn event-level time-independent signal-to-background ratio is constructed as\n\n\\[\n\\left(\\frac{S}{B}\\right)_i\n=\n\\frac{\nS_{i,\\mathrm{space}}\\,\nS_{i,\\mathrm{energy}}(\\gamma_{\\rm seed})\n}{\nB_{i,\\mathrm{space}}\\,\nB_{i,\\mathrm{energy}}\n}.\n\\tag{23}\n\\]\n\nThe time term is normally omitted from this seeding weight because the purpose is to identify events that are promising before a flare time is known.\n\nEvents satisfying\n\n\\[\n(S/B)_i>(S/B)_{\\rm threshold}\n\\tag{24}\n\\]\n\nare used as candidate flare seeds. Previous IceCube track analyses have used large thresholds such as \\(S/B>1000\\), whereas cascade analyses with fewer events have used thresholds as low as \\(S/B>1\\). The exact value must be tuned to the event sample.\n\nA common event-pair seed construction for candidate events at times \\(t_i\\) and \\(t_j\\) is\n\n\\[\nt_0^{(0)}=\\frac{t_i+t_j}{2},\n\\qquad\ndt^{(0)}\\sim\\frac{|t_i-t_j|}{2},\n\\tag{25}\n\\]\n\npossibly subject to minimum and maximum duration bounds. Single-event seeds and seeds made from larger candidate clusters can also be used.\n\nAnother possible cluster-based initialization is\n\n\\[\nt_0^{(0)}\n=\n\\frac{\\sum_{i\\in C}w_i t_i}{\\sum_{i\\in C}w_i},\n\\]\n\n\\[\n[dt^{(0)}]^2\n=\n\\frac{\n\\sum_{i\\in C}w_i(t_i-t_0^{(0)})^2\n}{\n\\sum_{i\\in C}w_i\n},\n\\tag{26}\n\\]\n\nwhere \\(w_i\\) may be a function of \\(S_i/B_i\\). The initial \\(n_s\\) can be related to the number or summed weights of events in the candidate cluster, and several initial spectral indices should be tried, for example\n\n\\[\n\\gamma^{(0)}\\in\\{2.0,2.5,3.0,3.5\\}.\n\\]\n\nEquations (25)–(26) illustrate standard sensible seed constructions; the precise production implementation should be verified from the analysis code because IceCube analyses do not all use the same minimizer or seed formula.\n\nThe S/B threshold reduces computation by avoiding minimizer starts around every background-like event. However, it can also cause the fit to miss:\n\n- a soft flare;\n- a broad flare composed of individually modest-S/B events;\n- a flare whose important event lies just below the threshold;\n- the long-duration boundary mode;\n- a mode favored collectively but not by any single high-S/B event.\n\nThat is particularly relevant here because the global optimum is at the largest allowed duration: a broad excess may not possess the compact high-S/B cluster that a flare-seeding method was designed to locate.\n\n---\n\n# 15. How to improve the global minimization\n\nA particularly effective improvement is to supplement event seeds with a deterministic scan in\n\n\\[\n(t_0,\\log dt).\n\\]\n\nFor example:\n\n1. Evaluate a coarse grid in \\(t_0\\).\n2. Evaluate 30–50 logarithmically spaced \\(dt\\) values, including \\(dt_{\\max}=1960\\).\n3. At each grid point, approximately optimize \\(n_s\\) and several seed values of \\(\\gamma\\).\n4. Keep the best 10–20 grid points.\n5. Start the full four-parameter minimizer from every retained point.\n6. Also start explicitly at the short-\\(dt\\) local mode and at \\(dt=1960\\).\n7. Select the best final likelihood.\n\nThis makes the result less dependent on the S/B threshold and substantially reduces the probability that a local short-duration solution is mistaken for the global solution—or that the broad boundary solution is found while an even better short solution is missed.\n\nFor the Feldman–Cousins study, use exactly the same enhanced fitting algorithm in real data and every pseudo-experiment. Improving only the real-data fit but not the pseudo-trial fits would change the calibrated statistic.\n\n---\n\n# 16. Final reporting\n\nThe final result should include:\n\n1. The best fit:\n   \\[\n   \\widehat{dt}=1960~\\mathrm{days}.\n   \\]\n\n2. A statement that the MLE is at the analysis boundary and therefore does not determine a finite physical upper endpoint.\n\n3. The FC 90% projected interval, likely in the form\n   \\[\n   dt\\in[dt_{\\rm low},1960]~\\mathrm{days}.\n   \\]\n\n4. Any disconnected short-duration accepted component.\n\n5. The number of pseudo-experiments and grid points used.\n\n6. The nuisance-parameter prescription: plug-in, conservative envelope, or full multidimensional construction.\n\n7. Coverage validation at representative interior, boundary, short-duration, long-duration, weak-signal, and background-only points.\n\n8. A numerical-optimization validation showing that constrained scan points do not exceed the reported global optimum.\n\nIn short: **use a point-by-point Feldman–Cousins calibration with background trials at \\(n_s=0\\) and signal-plus-background trials at every \\(n_s>0\\) grid point. Construct trial and data \\(\\Delta TS\\) using an unrestricted global fit for \\(TS_{\\rm best}\\) and a constrained \\((n_s,dt)\\) scan that profiles \\((\\gamma,t_0)\\) for \\(TS_{\\rm truth}\\). Include a point when its observed \\(\\Delta TS\\) is below the point-specific 90th-percentile trial threshold.**",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 139665.1843310101,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 14:40:10.915526+08:00",
+            "finished_at": "2026-08-17 14:47:04.006663+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 14:40:10.915526+08:00",
+        "finished_at": "2026-08-17 14:47:04.006663+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_research_rubric",
+          "correct": true,
+          "total_score": 9.0,
+          "passing_threshold": 7.0,
+          "rubric_items": [
+            {
+              "item": "S/B threshold definition and use",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Defines S/B_i as signal PDF over background PDF per event and states it is used to reduce computation by only seeding on events above an S/B threshold, i.e., not considering events below the threshold for seeds."
+            },
+            {
+              "item": "Compare true ΔTS to trial ΔTS distribution",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Explicitly constructs ΔTS_data(n_s,dt) and compares it pointwise to the 90th-percentile ΔTS_trials(n_s,dt), including the acceptance rule ΔTS_data ≤ c_0.90."
+            },
+            {
+              "item": "Use signal trials (not background)",
+              "max_points": 1.0,
+              "awarded_points": 0.0,
+              "reason": "Recommends both signal-plus-background trials for n_s>0 and background-only trials at n_s=0, which includes background trials; rubric awards no points if background trials are used."
+            },
+            {
+              "item": "Choose Feldman–Cousins over Wilks",
+              "max_points": 0.5,
+              "awarded_points": 0.5,
+              "reason": "Clearly recommends Feldman–Cousins instead of Wilks contours."
+            },
+            {
+              "item": "Why FC (boundary at dt_max)",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "States the MLE lies at the boundary dt=1960 days, violating Wilks’ conditions, hence FC is required."
+            },
+            {
+              "item": "Computational time considerations",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Discusses computational costs and efficiency: adaptive number of trials, S/B seeding to reduce minimizer starts, and hybrid scan-plus-minimizer."
+            },
+            {
+              "item": "TS_best-fit and TS_truth for trials and data over four parameters",
+              "max_points": 1.0,
+              "awarded_points": 1.0,
+              "reason": "Specifies TS_best from an unrestricted four-parameter fit and TS_truth with (n_s, dt) fixed and profiling over (γ, t0), both for pseudo-experiments and for real data."
+            },
+            {
+              "item": "Signal injections over all four parameters",
+              "max_points": 1.5,
+              "awarded_points": 1.5,
+              "reason": "Describes injecting signal with combinations of (n_s, dt, γ, t0), including plug-in nuisance values and a grid over γ and multiple t0 values."
+            },
+            {
+              "item": "Why positive ΔTS (prefers long flares)",
+              "max_points": 2.0,
+              "awarded_points": 2.0,
+              "reason": "Explains that large positive ΔTS occur when the trial’s global best fit chooses parameters far from truth, including short-duration injections where a broad (very long-duration) background excess becomes the best fit; also notes the global optimum at the largest allowed duration."
+            }
+          ],
+          "summary": "The response correctly recommends Feldman–Cousins due to the boundary at dt=1960 and outlines a detailed FC construction: trial generation with signal injections over all four parameters, calculation of TS_best and TS_truth for both pseudo-experiments and data, and pointwise ΔTS comparison to obtain the 90% contour. It accurately defines and motivates the S/B threshold and discusses computational strategies. It also notes why positive ΔTS can arise when the best fit prefers very long flares. However, it loses credit for including background-only trials at n_s=0, whereas the rubric expects signal trials only."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 8,
+            "total_tool_calls": 15,
+            "avg_tool_calls_per_step": 1.875,
+            "unique_tool_count": 2,
+            "tool_names": [
+              "search",
+              "search",
+              "search",
+              "search",
+              "visit",
+              "visit",
+              "visit",
+              "search",
+              "search",
+              "search",
+              "search",
+              "visit",
+              "search",
+              "search",
+              "search"
+            ],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 8,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 8,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 8,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 8,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 8,
+            "mean_ms": 38457.7,
+            "p50_ms": 26066.7,
+            "p90_ms": 65948.8,
+            "p95_ms": 102807.0,
+            "max_ms": 139665.2
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "env_action_ms",
+            "total_steps": 7,
+            "mean_ms": 20466.9,
+            "p50_ms": 7887.8,
+            "p90_ms": 56555.7,
+            "p95_ms": 67979.3,
+            "max_ms": 79402.9
+          },
+          "score": 0
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 14:40:10.915526+08:00",
+            "finished_at": "2026-08-17 14:47:04.006663+08:00",
+            "duration_seconds": 413.09,
+            "total_steps": 8
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 8,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 8,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 8,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 8,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 15,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 15,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0,
+            "num_repeated_tools": 0,
+            "repeated_tools": []
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 1,
+            "total_steps": 8,
+            "most_repeated_tool": "search|search|search|search"
+          },
+          "score": 1
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 8,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

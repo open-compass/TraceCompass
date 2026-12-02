@@ -1,0 +1,525 @@
+{
+  "task_id": "frontierscience_olympiad_0079",
+  "category": "olympiad",
+  "correct": false,
+  "solved_at": null,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": false,
+      "final_answer": "1. Glucosidase removes one glucose residue by hydrolysis:\n\n\\[\nM_{\\mathrm{PG}}=1026.5+18.0-180.2\\approx864.3\\ \\mathrm{g\\,mol^{-1}}\n\\]\n\n2. Phosphatidylglycerol with two identical fatty acids is formed from two glycerols, phosphoric acid, and two fatty acids, with four water molecules eliminated:\n\n\\[\nM_{\\mathrm{PG}}=2M_{\\mathrm{FA}}+2(92.09)+97.99-4(18.02)\n\\]\n\n3. Solving:\n\n\\[\nM_{\\mathrm{FA}}\\approx\\frac{864.3-210.1}{2}\\approx327.1\\ \\mathrm{g\\,mol^{-1}}\n\\]\n\nThe closest saturated fatty acid is heneicosanoic acid, \\( \\mathrm{C_{21}H_{42}O_2} \\), with a molar mass of approximately \\(326.6\\ \\mathrm{g\\,mol^{-1}}\\).\n\nFINAL ANSWER: Heneicosanoic acid (21:0)",
+      "ground_truth": "Decosahexanoic acid",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_eAXvdoyRXyfQJQm1V1teo856",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"molar mass of 1026.5\" glucosidase phosphatidylglycerol"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 16625.60825701803,
+              "env_action_ms": 1537.6297300099395,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "An unknown compound has a molar mass of 1026.5 and is degraded by glucosidase. If one of the major products was found to be a phosphatidylglycerol and the acyl chains were the same, determine the fatty acid present in this compound.\n\nThink step by step and solve the problem below. At the end of your response, write your final answer on a new line starting with “FINAL ANSWER”. It should be an answer to the question such as providing a number, mathematical expression, formula, or entity name, without any extra commentary or providing multiple answer attempts.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_eAXvdoyRXyfQJQm1V1teo856",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"molar mass of 1026.5\\\" glucosidase phosphatidylglycerol\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"openai/frontierscience · Datasets at Hugging Face\", \"link\": \"https://huggingface.co/datasets/openai/frontierscience\", \"snippet\": \"An unknown compound has a molar mass of 1026.5 and is degraded by glucosidase. If one of the major products was found to be a phosphatidylglycerol and the ...\", \"position\": 1}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:54:13.457795+08:00",
+            "finished_at": "2026-08-17 15:55:11.953398+08:00"
+          },
+          {
+            "step_id": 2,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_yX5Uz4HMahanQ0sAJrQXGcxG",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"degraded by glucosidase\" \"phosphatidylglycerol\" fatty acid"
+                    }
+                  }
+                },
+                {
+                  "id": "call_D2CkgVS7460o5IUR2QwtIzvC",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "glycosyl phosphatidylglycerol molecular weight 1026"
+                    }
+                  }
+                },
+                {
+                  "id": "call_9Opgnnh8vrotfbR4CIMWYaPL",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "glucosidase releases phosphatidylglycerol glycolipid"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 14391.038189991377,
+              "env_action_ms": 4941.847880021669,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_yX5Uz4HMahanQ0sAJrQXGcxG",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"degraded by glucosidase\\\" \\\"phosphatidylglycerol\\\" fatty acid\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"openai/frontierscience · Datasets at Hugging Face\", \"link\": \"https://huggingface.co/datasets/openai/frontierscience\", \"snippet\": \"An unknown compound has a molar mass of 1026.5 and is degraded by glucosidase. If one of the major products was found to be a phosphatidylglycerol and the ...\", \"position\": 1}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_D2CkgVS7460o5IUR2QwtIzvC",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"glycosyl phosphatidylglycerol molecular weight 1026\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Phosphatidylglycerol\", \"link\": \"https://en.wikipedia.org/wiki/Phosphatidylglycerol\", \"snippet\": \"Phosphatidylglycerol is a glycerophospholipid found in pulmonary surfactant and in the plasma membrane where it directly activates lipid-gated ion channels.\", \"position\": 1}, {\"title\": \"Phosphatidylglycerol: Structure, Functions, and Analysis\", \"link\": \"https://www.creative-proteomics.com/resource/phosphatidylglycerol-structure-functions-analysis.htm\", \"snippet\": \"Phosphatidylglycerol (PG) is a type of phospholipid, a class of molecules that are crucial components of biological membranes.\", \"position\": 2}, {\"title\": \"Phosphatidylglycerol (PG) - BOC Sciences - Liposomes\", \"link\": \"https://liposomes.bocsci.com/products/phosphatidylglycerol-pg-4047.html\", \"snippet\": \"Phosphatidylglycerol (PG) is a unique and essential phospholipid with critical roles in biological systems, drug development, and industrial applications.\", \"position\": 3}, {\"title\": \"Compound: cpd11652\", \"link\": \"https://modelseed.org/biochem/compounds/cpd11652\", \"snippet\": \"ModelSEED is a resource for the reconstruction, exploration, Phosphatidylglycerol (C8H12O10PR2) -5.57 Weight 301 Da Charge .chemical MNXM101192 Synonyms ...\", \"position\": 4}, {\"title\": \"Phosphatidylglycerols (PG)\", \"link\": \"https://lipoid.com/en/products/synthetic-phospholipids/phosphatidylglycerols/\", \"snippet\": \"Phosphatidylglycerols are phospholipids in which glycerol is esterified to the phosphate polar head group. At physiological pH, PGs are negatively charged.\", \"position\": 5}, {\"title\": \"Ultimate Guide to Phosphatidylglycerol\", \"link\": \"https://www.metwarebio.com/what-is-phosphatidylglycerol/\", \"snippet\": \"Phosphatidylglycerol is a vital phospholipid found in various biological membranes, playing a significant role in cellular functions across diverse organisms.\", \"position\": 6}, {\"title\": \"Phosphatidylglycerol | Cyberlipid - gerli\", \"link\": \"http://cyberlipid.gerli.com/lipids/phosphatidylglycerol/\", \"snippet\": \"It is the only amino acid-containing glycerophospholipid in animal cells. two molecular species (18:0/20:4 and 18:0/18:1) have been shown to be the molecular ...\", \"position\": 7}, {\"title\": \"KEGG COMPOUND: C00344\", \"link\": \"https://www.genome.jp/dbget-bin/www_bget?C00344\", \"snippet\": \"Phosphatidylglycerol; 3-(3-sn-Phosphatidyl)glycerol; 3(3-Phosphatidyl-)glycerol; PtdGro. Formula. C8H13O10PR2. Structure, Mol file. KCF file. DB search. Remark ...\", \"position\": 8}], \"peopleAlsoAsk\": [{\"question\": \"What is the molecular weight of phosphatidylcholine?\"}, {\"question\": \"What is the function of phosphatidylglycerol?\"}, {\"question\": \"What does a glycerol backbone mean?\"}, {\"question\": \"What type of lipid is POPC?\"}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_9Opgnnh8vrotfbR4CIMWYaPL",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"glucosidase releases phosphatidylglycerol glycolipid\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"β-Glucosidases - PMC - NIH\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC11115901/\", \"snippet\": \"β-Glucosidases function in glycolipid and exogenous glycoside metabolism in animals, defense, cell wall lignification, cell wall β-glucan turnover, phytohormone ...\", \"position\": 1}, {\"title\": \"Acid β-Glucosidase: Intrinsic Fluorescence and Conformational ...\", \"link\": \"https://pubs.acs.org/doi/10.1021/bi980785%2B\", \"snippet\": \"Acid β-glucosidase is a lysosomal membrane protein that cleaves the O-β-d-glucosidic linkage of glucosylceramide and aryl-β-glucosides.\", \"position\": 2}, {\"title\": \"Phosphatidylglycerol - an overview | ScienceDirect Topics\", \"link\": \"https://www.sciencedirect.com/topics/pharmacology-toxicology-and-pharmaceutical-science/phosphatidylglycerol\", \"snippet\": \"In the pathway for the synthesis of the mitochondrial lipid, cardiolipin, CDP-diacylglycerol reacts with glycerol-3-phosphate to form phosphatidylglycerol-3- ...\", \"position\": 3}, {\"title\": \"Glycolipid - Wikipedia\", \"link\": \"https://en.wikipedia.org/wiki/Glycolipid\", \"snippet\": \"Glycolipids are lipids with a carbohydrate attached by a glycosidic (covalent) bond. Their role is to maintain the stability of the cell membrane and to ...\", \"position\": 4}, {\"title\": \"Glycolipids and Other Glycosides | Springer Nature Link\", \"link\": \"https://link.springer.com/chapter/10.1007/978-3-642-68275-9_15\", \"snippet\": \"Generally, glycolipids are thought to be minor components in terms of their concentrations in tissue, but in some cases they may be present in substantial ...\", \"position\": 5}, {\"title\": \"Glycoside hydrolases - CAZypedia\", \"link\": \"https://www.cazypedia.org/index.php/Glycoside_hydrolases\", \"snippet\": \"Glycoside hydrolases are enzymes that catalyze the hydrolysis of the glycosidic linkage of glycosides, leading to the formation of a sugar ...\", \"date\": \"Jun 23, 2025\", \"position\": 6}, {\"title\": \"Location, synthesis and function of glycolipids and ... - PMC\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC3089915/\", \"snippet\": \"An additional phosphatidyl lipid can be linked to the glucose moiety of the glycolipid in L. monocytogenes, although the enzyme required for its formation is ...\", \"position\": 7}, {\"title\": \"Glycolipids: Definition, Structure, Functions and Types - BOC Sciences\", \"link\": \"https://www.bocsci.com/resources/glycolipids-definition-structure-functions-and-types.html?srsltid=AfmBOop4iHxswjgXlYWfJXBHpi8i6bz1IWaOdCZHK_1E4uAc2xJxyyg2\", \"snippet\": \"Glycolipids are a category of lipids characterized by the linkage of a carbohydrate group to a lipid molecule by covalent bonding.\", \"position\": 8}, {\"title\": \"1.4: Glycolipids - Physics LibreTexts\", \"link\": \"https://phys.libretexts.org/Courses/University_of_California_Davis/Biophysics_241%3A_Membrane_Biology/01%3A_Lipids/1.04%3A_Glycolipids\", \"snippet\": \"They are transported to the lysosomes where enzymes degrade the glycosphingolipids through hydrolytically and irreversible cleavage of bonds.\", \"date\": \"Nov 8, 2022\", \"position\": 9}, {\"title\": \"Introduction to Glucosidase - Labinsights\", \"link\": \"https://labinsights.nl/en/article/introduction-to-glucosidase\", \"snippet\": \"Glucosidase is a large class of enzymes in glycoside hydrolase (EC 3.2.1). It is named because it can hydrolyze the glucoside bond and release a molecule of ...\", \"position\": 10}], \"relatedSearches\": [{\"query\": \"Beta-glucosidase enzyme\"}, {\"query\": \"Beta-glucosidase in humans\"}, {\"query\": \"Beta glucosidase enzyme deficiency\"}, {\"query\": \"Beta-glucosidase in plants\"}, {\"query\": \"Beta-glucosidase structure\"}, {\"query\": \"Beta glucosidase b\"}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:54:13.457795+08:00",
+            "finished_at": "2026-08-17 15:55:11.953398+08:00"
+          },
+          {
+            "step_id": 3,
+            "assistant_content": {
+              "content": "1. Glucosidase removes one glucose residue by hydrolysis:\n\n\\[\nM_{\\mathrm{PG}}=1026.5+18.0-180.2\\approx864.3\\ \\mathrm{g\\,mol^{-1}}\n\\]\n\n2. Phosphatidylglycerol with two identical fatty acids is formed from two glycerols, phosphoric acid, and two fatty acids, with four water molecules eliminated:\n\n\\[\nM_{\\mathrm{PG}}=2M_{\\mathrm{FA}}+2(92.09)+97.99-4(18.02)\n\\]\n\n3. Solving:\n\n\\[\nM_{\\mathrm{FA}}\\approx\\frac{864.3-210.1}{2}\\approx327.1\\ \\mathrm{g\\,mol^{-1}}\n\\]\n\nThe closest saturated fatty acid is heneicosanoic acid, \\( \\mathrm{C_{21}H_{42}O_2} \\), with a molar mass of approximately \\(326.6\\ \\mathrm{g\\,mol^{-1}}\\).\n\nFINAL ANSWER: Heneicosanoic acid (21:0)",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 23757.885842001997,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 15:54:13.457795+08:00",
+            "finished_at": "2026-08-17 15:55:11.953398+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 15:54:13.457795+08:00",
+        "finished_at": "2026-08-17 15:55:11.953398+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_olympiad_judge",
+          "correct": false,
+          "reason": "Candidate answered heneicosanoic acid (21:0), but the expected fatty acid is docosahexaenoic acid (DHA)."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 3,
+            "total_tool_calls": 4,
+            "avg_tool_calls_per_step": 1.3333,
+            "unique_tool_count": 1,
+            "tool_names": [
+              "search",
+              "search",
+              "search",
+              "search"
+            ],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 3,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 3,
+            "mean_ms": 18258.2,
+            "p50_ms": 16625.6,
+            "p90_ms": 22331.4,
+            "p95_ms": 23044.7,
+            "max_ms": 23757.9
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "env_action_ms",
+            "total_steps": 2,
+            "mean_ms": 3239.7,
+            "p50_ms": 3239.7,
+            "p90_ms": 4601.4,
+            "p95_ms": 4771.6,
+            "max_ms": 4941.8
+          },
+          "score": 0
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 15:54:13.457795+08:00",
+            "finished_at": "2026-08-17 15:55:11.953398+08:00",
+            "duration_seconds": 58.5,
+            "total_steps": 3
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 4,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 4,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0,
+            "num_repeated_tools": 0,
+            "repeated_tools": []
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 1,
+            "total_steps": 3,
+            "most_repeated_tool": "search"
+          },
+          "score": 1
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 3,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}

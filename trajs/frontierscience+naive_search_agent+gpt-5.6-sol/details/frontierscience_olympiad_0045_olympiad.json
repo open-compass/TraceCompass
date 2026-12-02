@@ -1,0 +1,432 @@
+{
+  "task_id": "frontierscience_olympiad_0045",
+  "category": "olympiad",
+  "correct": true,
+  "solved_at": 1,
+  "attempts_tried": 1,
+  "k": 1,
+  "retry_count": 0,
+  "retry_counts": {},
+  "attempts": {
+    "1": {
+      "correct": true,
+      "final_answer": "At the instant star \\(1\\) is at the extremity \\(P\\), symmetry places stars \\(2\\) and \\(3\\) on opposite sides of the axis \\(OP\\). Set\n\n\\[\nO=(0,0),\\qquad P=(R,0),\\qquad P_2=(x,y),\\qquad P_3=(x,-y).\n\\]\n\nBecause the three stars have equal mass and their centre of mass is at \\(O\\),\n\n\\[\n(R,0)+(x,y)+(x,-y)=(0,0),\n\\]\n\nso\n\n\\[\nx=-\\frac R2.\n\\]\n\nLet \\(PP_2=d=242L\\) and \\(\\alpha=\\angle OPP_2=11.6^\\circ\\). The component of \\(PP_2\\) parallel to \\(PO\\) is\n\n\\[\nd\\cos\\alpha=R-x=\\frac{3R}{2},\n\\]\n\nhence\n\n\\[\n\\frac R2=\\frac{d\\cos\\alpha}{3}.\n\\]\n\nAlso,\n\n\\[\n|y|=d\\sin\\alpha.\n\\]\n\nTherefore,\n\n\\[\nOP_2=\\sqrt{x^2+y^2}\n=d\\sqrt{\\frac{\\cos^2\\alpha}{9}+\\sin^2\\alpha}.\n\\]\n\nSubstituting the values,\n\n\\[\nOP_2\n=242\\sqrt{\\frac{\\cos^2(11.6^\\circ)}9+\\sin^2(11.6^\\circ)}\n\\approx 92.8003L.\n\\]\n\nThus,\n\n\\[\ns=\\frac{OO_2}{OP_2}\n=\\frac{145.2}{92.8003}\n\\approx 1.56465.\n\\]\n\nRounded to three significant figures:\n\n\\[\n\\boxed{1.56}\n\\]\n\nFINAL ANSWER: \\(1.56\\)",
+      "ground_truth": "\\\\(s = 1.56\\\\)",
+      "trajectory": {
+        "schema_version": "ACTF_v1.0",
+        "steps": [
+          {
+            "step_id": 1,
+            "assistant_content": {
+              "content": "",
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_sgV0qic1YIO0vYA5WpWXpkWf",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "\"OO_2\" \"145.2\" \"242\" eight-shaped orbit stars"
+                    }
+                  }
+                },
+                {
+                  "id": "call_dDZ9IcHfZcTq0zzCl0cw1F1q",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "figure eight orbit \"145.2\" \"11.6\""
+                    }
+                  }
+                },
+                {
+                  "id": "call_IyvlfOiNNIDDzsNgfPpFzxQX",
+                  "type": "function",
+                  "function": {
+                    "name": "search",
+                    "arguments": {
+                      "query": "three stars figure eight orbit geometry 242 L 11.6 degrees"
+                    }
+                  }
+                }
+              ]
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 11356.515129038598,
+              "env_action_ms": 6885.3703729691915,
+              "stop_reason": "tool_calls"
+            },
+            "system_prompt": "",
+            "user_content": "When discussing the orbits of three stars of equal mass under the influence of each other's gravity alone, intuition might suggest a co-circular orbit. Recent research has found that the motion of three stars of equal mass under the influence of each other's gravity can also present an eight-shaped orbit. It is assumed that the position and shape of the orbit does not change over time.\n\n\\\\(O\\\\) and \\\\(P\\\\) are points on the eight-shaped orbit. Let \\\\(O\\\\) be at the centre of the eight-shaped orbit (where the curve intersects itself). Let \\\\(P\\\\) be at one of the points on the orbit furthest from \\\\(O\\\\).\nWe enumerate the stars with \\\\(1\\\\), \\\\(2\\\\) and \\\\(3\\\\) in the order they pass a given point. At a given moment when star \\\\(1\\\\) passes point \\\\(O\\\\), let \\\\(O_2\\\\) and \\\\(O_3\\\\) denote the positions of stars \\\\(2\\\\) and \\\\(3\\\\) respectively at this moment. Likewise, at a given moment when star \\\\(1\\\\) passes through point \\\\(P\\\\), let \\\\(P_2\\\\) and \\\\(P_3\\\\) denote the positions of stars \\\\(2\\\\) and \\\\(3\\\\).\\\nThe distances \\\\(OO_2 = 145.2 L\\\\), and \\\\(PP_2 = 242 L\\\\) are known, as well as the angle \\\\(\\\\angle OPP_2 = 11.6^\\\\circ\\\\). Here, \\\\(L\\\\) is an arbitrary unit of length.\n\nFind a numerical value for the ratio of the distances \\\\(s = \\\\frac{OO_2}{OP_2} \\\\), rounded to 3 significant figures.\n\nThink step by step and solve the problem below. At the end of your response, write your final answer on a new line starting with “FINAL ANSWER”. It should be an answer to the question such as providing a number, mathematical expression, formula, or entity name, without any extra commentary or providing multiple answer attempts.",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [
+              {
+                "tool_call_id": "call_sgV0qic1YIO0vYA5WpWXpkWf",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"\\\"OO_2\\\" \\\"145.2\\\" \\\"242\\\" eight-shaped orbit stars\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_dDZ9IcHfZcTq0zzCl0cw1F1q",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"figure eight orbit \\\"145.2\\\" \\\"11.6\\\"\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Prevalence of Earth-size Planets Orbiting Sun-like Stars - ProQuest\", \"link\": \"https://search.proquest.com/openview/929309d20155edf2a5828f72382f8445/1?pq-origsite=gscholar&cbl=18750\", \"snippet\": \"... 145.2 4254466 2134.01 42.300 168.80 P 2.2 0.08 5718 4.4 0.97 0.29 P 2.30 ... 11.6 5771719 190.01 12.265 139.30 P 10.9 0.05 5538 4.1 1.42 0.42 P 16.86 ...\", \"position\": 1}, {\"title\": \"General Algorithm and a Pilot Study with HARPS Radial Velocities\", \"link\": \"https://iopscience.iop.org/article/10.3847/2041-8213/ae40ef\", \"snippet\": \"$61.{9}_{-11.6}^{+8.9}$, $14{4}_{-16}^{+4}$, $23{4}_{-16}^{+32}$, $0.00 ... 145.2, 158.3, 144.5, 0.000, −6.62, 2.243, 3.591. 31, −0.100, 24.04 ...\", \"date\": \"Feb 19, 2026\", \"position\": 2}, {\"title\": \"[PDF] General Disclaimer One or more of the Following Statements may affect ...\", \"link\": \"https://ntrs.nasa.gov/api/citations/19790015825/downloads/19790015825.pdf\", \"snippet\": \"145.2. 60. 35.68. 0.3. 144.3. 70. 35.68. 0.8. 143.3. 7.1. 2.2. 80. 35.68. 2.2. 142.2 ... -11.6. 91.8. 187.2. 112.7. 8 30 10. 106,235. 7'/. 55. 0. 17.8. 562,271.\", \"position\": 3}, {\"title\": \"A population of neutron star candidates in wide orbits from Gaia ...\", \"link\": \"https://arxiv.org/html/2405.00089v2\", \"snippet\": \"736.0 ± 11.6 plus-or-minus 736.0 11.6 736.0\\\\pm 11.6 736.0 ± 11.6, 13.34, 0.74 ... 1254.3 ± 145.2 plus-or-minus 1254.3 145.2 1254.3\\\\pm 145.2 1254.3 ± 145.2 ...\", \"position\": 4}, {\"title\": \"[PDF] published37.pdf - Physics & Astronomy\", \"link\": \"https://www.astro.gsu.edu/RECONS/published37.pdf\", \"snippet\": \"145.2. 0.0. −0.2. SPK. 18. 49999.2368. 526.0. 6.8. 157.5. 1.3. 12.2. SPK. 19 ... −11.6. FGS 1r. 8. 52380.4225. 599.2. 4.0. 127.5. −0.1. −0.9. FGS 1r. 9.\", \"position\": 5}, {\"title\": \"Precision Orbits of 413 Photographic Meteors - NASA ADS\", \"link\": \"http://adsabs.harvard.edu/full/1961SCoA....4...97J\", \"snippet\": \"... 11.6 341~3 4.576 52.2 225.3 1~4 277.5 3.596 75.3 225.4 0.5 300.6 1.492 168.6 ... 145.2 229.0 197.8 132.6 132~7 313~4 133~4 133.4 69~8 111~2 25~4 36~2 ...\", \"position\": 6}, {\"title\": \"[PDF] Mapping the Brightness of Ganymede's Ultraviolet Aurora ...\", \"link\": \"https://essopenarchive.org/doi/pdf/10.1002/essoar.10511416.1?onload=true\", \"snippet\": \"145.2. 5.36. 1.77. 78.90. 1.7. 1.5 ±0.4 ocbug1020. 155.5. 6.69. 79.54 ... 11.6◦. 8.8◦. Eq hemisphere. B0. B1. B2. B3 λ1 λ2 λ3. (9) north. 46.2 R.\", \"date\": \"Nov 22, 2022\", \"position\": 7}, {\"title\": \"A Strategy for Identifying the Grid Stars for the Space Interferometry Mission\", \"link\": \"https://www.jstor.org/stable/10.1086/318610\", \"snippet\": \"145.2. 2497 ....... 6. 7.1. 29.9. 50027 ....... 4. 6.7. 11.6. 85139 ....... 7. 9.0 ... of the orbit; they could be eliminated from the final grid by scheduling ...\", \"position\": 8}, {\"title\": \"Mapping the Brightness of Ganymede's Ultraviolet Aurora ...\", \"link\": \"https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2022JE007256\", \"snippet\": \"13328, 23 January 2014, 1, ocbug1010, 145.2, 5.36, 1.77, 78.90, 1.7, 1.5 ... 11.6°, 8.8°. Equations, Hemisphere, B0, B1, B2, B3, λ1, λ2, λ3. (9) ...\", \"date\": \"May 25, 2022\", \"position\": 9}, {\"title\": \"3Cat-8 Mission: A 6-Unit CubeSat for Ionospheric Multisensing ... - MDPI\", \"link\": \"https://www.mdpi.com/2072-4292/16/22/4199\", \"snippet\": \"145.2, 151.1, 160.1, 172.8. Noise [dB], −154.1, −144.7, −145.8, −145.8. Max. BER ... −11.6, 46.4. Camera (nOP), −30.0, 70.0, 4.0, 17.1, −6.0, 27.1 ...\", \"position\": 10}], \"credits\": 1}"
+              },
+              {
+                "tool_call_id": "call_IyvlfOiNNIDDzsNgfPpFzxQX",
+                "name": "search",
+                "content": "{\"searchParameters\": {\"q\": \"three stars figure eight orbit geometry 242 L 11.6 degrees\", \"type\": \"search\", \"engine\": \"google\"}, \"organic\": [{\"title\": \"Might a planet perform figure-8 orbits around two stars?\", \"link\": \"https://physics.stackexchange.com/questions/31201/might-a-planet-perform-figure-8-orbits-around-two-stars\", \"snippet\": \"It would be possible, but very unlikely, since the orbits wouldn't be stable. Try to take a look at this visualization of the gravitational ...\", \"date\": \"Jul 3, 2012\", \"position\": 1}, {\"title\": \"The Three-Body Problem and Figure-8 Orbits in Space-Time\", \"link\": \"https://www.facebook.com/groups/2600net/posts/3816910191865411/\", \"snippet\": \"SFI Prof Cris Moore, while still a postdoc, discovered that three stars of equal mass can chase each other around a #figure-8 orbit, describing ...\", \"date\": \"2 years ago\", \"position\": 2}, {\"title\": \"Question: Can a planet enter a figure-eight orbit?\", \"link\": \"https://www.reddit.com/r/astrophysics/comments/v2zgqn/question_can_a_planet_enter_a_figureeight_orbit/\", \"snippet\": \"This comes from a discussion on Discord, because we realized none of us knew what we were saying, so I want to ask some professionals.\\n\\nThe details are ...\", \"date\": \"4 years ago\", \"sitelinks\": [{\"title\": \"10 answers\", \"link\": \"https://www.reddit.com/r/astrophysics/comments/v2zgqn/question_can_a_planet_enter_a_figureeight_orbit/iavczuy/\"}, {\"title\": \"How would a figure 8 orbit work? : r/worldbuilding ...\", \"link\": \"https://www.reddit.com/r/worldbuilding/comments/sw57kl/how_would_a_figure_8_orbit_work/\", \"date\": \"15 answersFeb 19, 2022\"}, {\"title\": \"Is it possible for planets to orbit two stars, like a ...\", \"link\": \"https://www.reddit.com/r/askscience/comments/4313at/is_it_possible_for_planets_to_orbit_two_stars/\", \"date\": \"71 answersJan 28, 2016\"}], \"position\": 3}, {\"title\": \"Figure-eight orbits in three post-Newtonian formulations of ...\", \"link\": \"https://link.aps.org/doi/10.1103/PhysRevD.104.044039\", \"snippet\": \"by D Li · 2021 · Cited by 7 — There are three types of dynamical equations for a post-Newtonian Lagrangian formulation of three black holes. They are approximate post-Newtonian ...\", \"position\": 4}, {\"title\": \"Is a figure 8 orbit possible?\", \"link\": \"https://www.quora.com/Is-a-figure-8-orbit-possible\", \"snippet\": \"Is a figure 8 orbit possible?\", \"date\": \"5 years ago\", \"sitelinks\": [{\"title\": \"47 answers\", \"link\": \"https://www.quora.com/Is-a-figure-8-orbit-possible?top_ans=7682359\"}, {\"title\": \"Can a planet have an orbit shaped like a figure 8 ...\", \"link\": \"https://www.quora.com/Can-a-planet-have-an-orbit-shaped-like-a-figure-8\", \"date\": \"54 answersOct 24, 2014\"}, {\"title\": \"Can a planet have a figure-eight orbit around a binary ...\", \"link\": \"https://www.quora.com/Can-a-planet-have-a-figure-eight-orbit-around-a-binary-star-pair\", \"date\": \"60 answersFeb 4, 2022\"}], \"position\": 5}, {\"title\": \"Strange Orbits\", \"link\": \"https://www.sciencenews.org/article/strange-orbits-1\", \"snippet\": \"Like toy cars chasing each other on a looped racetrack, three stars can, in principle, trace out a figure-eight orbit in space.\", \"date\": \"Aug 12, 2005\", \"position\": 6}, {\"title\": \"The “three-body” problem and the “figure-eight” solution (with ...\", \"link\": \"https://www.youtube.com/watch?v=iuRtNK2-jO8\", \"snippet\": \"The three body system in the figure-8 configuration is rather stable. A fourth body (a planet) with a mass 1/1000 times that of each sun, ...\", \"date\": \"5 years ago\", \"position\": 7}, {\"title\": \"Three-Body Problem. Gravitation. Beautiful figure-8 solution to ...\", \"link\": \"https://www.facebook.com/Maths.new.horizons/videos/three-body-problem-gravitation-beautiful-figure-8-solution-to-the-three-body-pro/454361391039196/\", \"snippet\": \"TIME +SPACE +LIGHT =SPHERE-TIME =5TH DIMENSION. In the fifth dimension, light excites gravity (gravetons) and the latter contracts to bend space ...\", \"date\": \"1 year ago\", \"position\": 8}, {\"title\": \"Figure Eight Orbits\", \"link\": \"https://burtleburtle.net/bob/physics/eight.html\", \"snippet\": \"This is a stable figure-8 orbit formed by three bodies of equal mass discovered by Richard Montgomery and Alain Chenciner and located numerically by Carles Simo ...\", \"position\": 9}], \"peopleAlsoAsk\": [{\"question\": \"How rare is a 3 star system?\"}, {\"question\": \"What is a Figure Eight orbit?\"}, {\"question\": \"Could Earth survive in a binary star system?\"}, {\"question\": \"Is Alpha Centauri 3 stars?\"}], \"relatedSearches\": [{\"query\": \"Is a figure 8 orbit possible\"}, {\"query\": \"Figure eight solutions three body problem\"}], \"credits\": 1}"
+              }
+            ],
+            "started_at": "2026-08-17 15:46:36.457067+08:00",
+            "finished_at": "2026-08-17 15:47:25.332032+08:00"
+          },
+          {
+            "step_id": 2,
+            "assistant_content": {
+              "content": "At the instant star \\(1\\) is at the extremity \\(P\\), symmetry places stars \\(2\\) and \\(3\\) on opposite sides of the axis \\(OP\\). Set\n\n\\[\nO=(0,0),\\qquad P=(R,0),\\qquad P_2=(x,y),\\qquad P_3=(x,-y).\n\\]\n\nBecause the three stars have equal mass and their centre of mass is at \\(O\\),\n\n\\[\n(R,0)+(x,y)+(x,-y)=(0,0),\n\\]\n\nso\n\n\\[\nx=-\\frac R2.\n\\]\n\nLet \\(PP_2=d=242L\\) and \\(\\alpha=\\angle OPP_2=11.6^\\circ\\). The component of \\(PP_2\\) parallel to \\(PO\\) is\n\n\\[\nd\\cos\\alpha=R-x=\\frac{3R}{2},\n\\]\n\nhence\n\n\\[\n\\frac R2=\\frac{d\\cos\\alpha}{3}.\n\\]\n\nAlso,\n\n\\[\n|y|=d\\sin\\alpha.\n\\]\n\nTherefore,\n\n\\[\nOP_2=\\sqrt{x^2+y^2}\n=d\\sqrt{\\frac{\\cos^2\\alpha}{9}+\\sin^2\\alpha}.\n\\]\n\nSubstituting the values,\n\n\\[\nOP_2\n=242\\sqrt{\\frac{\\cos^2(11.6^\\circ)}9+\\sin^2(11.6^\\circ)}\n\\approx 92.8003L.\n\\]\n\nThus,\n\n\\[\ns=\\frac{OO_2}{OP_2}\n=\\frac{145.2}{92.8003}\n\\approx 1.56465.\n\\]\n\nRounded to three significant figures:\n\n\\[\n\\boxed{1.56}\n\\]\n\nFINAL ANSWER: \\(1.56\\)",
+              "reasoning_content": "",
+              "tool_calls": []
+            },
+            "metric": {
+              "prompt_tokens_len": null,
+              "completion_tokens_len": null,
+              "llm_infer_ms": 33993.71178500587,
+              "env_action_ms": null,
+              "stop_reason": "stop"
+            },
+            "system_prompt": "",
+            "user_content": "",
+            "tools": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "description": "Perform a Google search and return the results.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "query": {
+                        "type": "string",
+                        "description": "The search query string."
+                      }
+                    },
+                    "required": [
+                      "query"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "function",
+                "function": {
+                  "name": "visit",
+                  "description": "Visit webpage(s) and return the summary of the content.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "oneOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ],
+                        "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
+                      },
+                      "goal": {
+                        "type": "string",
+                        "description": "The goal of the visit for webpage(s)."
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "goal"
+                    ]
+                  }
+                }
+              }
+            ],
+            "observation": [],
+            "started_at": "2026-08-17 15:46:36.457067+08:00",
+            "finished_at": "2026-08-17 15:47:25.332032+08:00"
+          }
+        ],
+        "started_at": "2026-08-17 15:46:36.457067+08:00",
+        "finished_at": "2026-08-17 15:47:25.332032+08:00"
+      },
+      "status": "completed",
+      "score": null,
+      "error": "",
+      "artifacts": {},
+      "extra": {
+        "scoring": {
+          "evaluation_type": "frontierscience_olympiad_judge",
+          "correct": true,
+          "reason": "Candidate derived s = 1.56 using symmetry and given values, matching the reference to 3 significant figures."
+        }
+      },
+      "analysis_result": {
+        "BasicMetricAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "total_steps": 2,
+            "total_tool_calls": 3,
+            "avg_tool_calls_per_step": 1.5,
+            "unique_tool_count": 1,
+            "tool_names": [
+              "search",
+              "search",
+              "search"
+            ],
+            "max_completion_token_len": 0,
+            "min_completion_token_len": 0,
+            "avg_completion_token_len": 0.0
+          }
+        },
+        "CompletionLengthAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "max_tokens_threshold": 131072,
+            "exceeded_steps": 0,
+            "exceeded_ratio": 0.0,
+            "mean_completion_tokens": 0.0,
+            "max_completion_tokens": 0
+          },
+          "score": 0.0
+        },
+        "EmptyContentAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_steps": 2,
+            "bad_steps": 0,
+            "score": 0.0,
+            "bad_step_details": []
+          },
+          "score": 0.0
+        },
+        "ExceptionAnalyzer": {
+          "is_badcase": false,
+          "details": {},
+          "score": 0
+        },
+        "ContentKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "ReasoningKeywordAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "matched_steps": 0,
+            "matched_keywords": []
+          },
+          "score": 0
+        },
+        "LLMInferLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "llm_infer_ms",
+            "total_steps": 2,
+            "mean_ms": 22675.1,
+            "p50_ms": 22675.1,
+            "p90_ms": 31730.0,
+            "p95_ms": 32861.9,
+            "max_ms": 33993.7
+          },
+          "score": 0
+        },
+        "ToolExecutionLatencyAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "metric": "env_action_ms",
+            "total_steps": 1,
+            "mean_ms": 6885.4,
+            "p50_ms": 6885.4,
+            "p90_ms": 6885.4,
+            "p95_ms": 6885.4,
+            "max_ms": 6885.4
+          },
+          "score": 0
+        },
+        "TrajectoryTimeCostAnalyzer": {
+          "is_badcase": null,
+          "details": {
+            "started_at": "2026-08-17 15:46:36.457067+08:00",
+            "finished_at": "2026-08-17 15:47:25.332032+08:00",
+            "duration_seconds": 48.87,
+            "total_steps": 2
+          }
+        },
+        "ContentMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ReasoningMixedLangAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "mixed_steps": 0,
+            "mixed_lang_ratio": 0.0,
+            "mixed_lang_fields": []
+          },
+          "score": 0.0
+        },
+        "ContentRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "ReasoningRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "repeated_steps": 0,
+            "repetition_ratio": 0.0,
+            "repetition_types": []
+          },
+          "score": 0.0
+        },
+        "StepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 3,
+            "total_duplicates": 0,
+            "step_repetition_ratio": 0.0,
+            "steps_with_duplicates": 0,
+            "step_details": []
+          },
+          "score": 0.0
+        },
+        "CrossStepToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_tools": 3,
+            "total_duplicates": 0,
+            "cross_step_repetition_ratio": 0.0,
+            "num_repeated_tools": 0,
+            "repeated_tools": []
+          },
+          "score": 0.0
+        },
+        "ConsecutiveToolRepetitionAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "max_consecutive_repetition": 1,
+            "total_steps": 2,
+            "most_repeated_tool": "search|search|search"
+          },
+          "score": 1
+        },
+        "TruncationAnalyzer": {
+          "is_badcase": false,
+          "details": {
+            "total_llm_steps": 2,
+            "truncated_steps": 0,
+            "truncation_ratio": 0.0
+          },
+          "score": 0.0
+        }
+      },
+      "meta": {
+        "resolved_execution_plan": {
+          "environment": {
+            "id": "host_process",
+            "network_policy": {
+              "network_mode": "public",
+              "allowed_hosts": []
+            }
+          },
+          "evaluation_environment": null,
+          "run_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "verifier_network_policy": {
+            "network_mode": "public",
+            "allowed_hosts": []
+          },
+          "applied_recipes": []
+        }
+      }
+    }
+  }
+}
