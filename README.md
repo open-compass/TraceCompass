@@ -1,4 +1,33 @@
-# TraceCompass
+<div align="center">
+
+<!-- Logo: stored in the repo at assets/logo.png, or use an external URL -->
+<img src="docs/images/logo.png" alt="Project Logo" width="320"/>
+
+<!-- Project name -->
+<h1>TraceCompass</h1>
+
+<!-- One-line description -->
+<p><em>A tool for evidence-based diagnosis of AI agent execution traces.</em></p>
+
+<!-- Badges: arXiv / License / Python, etc. -->
+<p>
+  <!-- arXiv badge -->
+  <a href="https://arxiv.org/abs/XXXX.XXXXX">
+    <img src="https://img.shields.io/badge/arXiv-XXXX.XXXXX-b31b1b.svg" alt="arXiv"/>
+  </a>
+  <!-- License badge (MIT example) -->
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/license-Apache%20License%202.0-blue" alt="License"/>
+  </a>
+  <!-- Python version -->
+  <img src="https://img.shields.io/badge/python-3.8%2B-blue.svg" alt="Python"/>
+  <!-- GitHub Stars (optional, replace owner/repo) -->
+  <a href="https://github.com/OWNER/REPO">
+    <img src="https://img.shields.io/github/stars/OWNER/REPO?style=social" alt="Stars"/>
+  </a>
+</p>
+
+</div>
 
 Find out what went wrong in an agent run.
 
