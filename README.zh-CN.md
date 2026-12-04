@@ -1,4 +1,4 @@
-# TrajectoryAnalyzer
+# TraceCompass
 
 快速定位 Agent 执行过程中的问题。
 

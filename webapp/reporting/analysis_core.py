@@ -50,7 +50,7 @@ DIM_TOP_TYPES = 5           # 每个分组展示 TOP N 错误类型
 TOP_TYPES = 40              # 错误类型表最多行数
 MAX_FINDINGS_PER_CASE = 2     # 单条案例最多展示多少个 analyzer 结论框
 EVIDENCE_ITEM_MAXLEN = 700    # 单条 evidence 文本截断(框内逐条)
-TRAJ_DIRNAME = "trajs/"      # 轨迹原文件目录: <benchmark>+<harness>+<model>/details
+TRAJ_DIRNAME = "trajs/"      # 轨迹原文件目录: <benchmark>--<harness>--<model>/details
 TRAJ_MAX_STEPS = 40           # 最多展示多少个模型回答步骤
 TRAJ_STEP_MAXLEN = 1200       # 单个步骤回答截断
 TRAJ_PROMPT_MAXLEN = 3000     # user prompt 截断
@@ -75,18 +75,18 @@ NAME_ALIAS = {                # (正则, 替换) 依次作用, 用于合并同�
               (r"-(preview|latest|instruct)$", "")],
     "harness": [],
 }
-# 案例回溯的源名单: "<benchmark>+<harness>+<model>", 即结果目录名, 支持通配; 空 = 全部源
+# 案例回溯的源名单: "<benchmark>--<harness>--<model>", 即结果目录名, 支持通配; 空 = 全部源
 CASE_SOURCES = [
-    # "deepsearchqa+naive_search_agent+glm-5.2",
-    "frontierscience+naive_search_agent+gpt-5.6-sol",
-    # "frontierscience+openclaw+gemini-3.7-flash",
-    # "gdpval+openclaw+glm-5.2",
-    # "scicode+scicode_tool_use+gpt-5.6-sol",
-    # "sgi_deep_research+naive_search_agent+gpt-5.6-sol",
-    # "swebench_verified+codex+gpt-5.6-luna",
-    # "terminal_bench_2_1+claude_code+deepseek-v4-flash",
-    # "terminal_bench_2_1+codex+gpt-5.6-luna",
-    # "terminal_bench_2_1+terminus2+glm-5.2",
+    # "deepsearchqa--naive_search_agent--glm-5.2",
+    "frontierscience--naive_search_agent--gpt-5.6-sol",
+    # "frontierscience--openclaw--gemini-3.7-flash",
+    # "gdpval--openclaw--glm-5.2",
+    # "scicode--scicode_tool_use--gpt-5.6-sol",
+    # "sgi_deep_research--naive_search_agent--gpt-5.6-sol",
+    # "swebench_verified--codex--gpt-5.6-luna",
+    # "terminal_bench_2_1--claude_code--deepseek-v4-flash",
+    # "terminal_bench_2_1--codex--gpt-5.6-luna",
+    # "terminal_bench_2_1--terminus2--glm-5.2",
 ]
 
 CATEGORY_COLORS = {"模型": "#3b6ef0", "Harness": "#12a594", "环境": "#f0a132", "评测": "#a35ce0"}
@@ -130,7 +130,7 @@ EV_ACT_KEYS = ("summary", "action", "description", "desc", "title", "explanation
 EV_ROLE_KEYS = ("role", "source", "actor", "speaker", "side")
 FIX_KEYS = ("suggestion", "suggestions", "recommendation", "recommendations", "fix", "action_items")
 
-SRC_RE = re.compile(r"^(?P<bench>[^+]+)\+(?P<harness>[^+]+)\+(?P<model>.+)$")
+SRC_RE = re.compile(r"^(?P<bench>.+?)--(?P<harness>.+?)--(?P<model>.+)$")
 
 DEFAULT_LLM = {
     "base_url": os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1"),
@@ -216,7 +216,7 @@ def _weight(f: dict) -> int:
 # =============================================================================
 
 def _parse_source(fp: str):
-    """从 <benchmark>+<harness>+<model> 目录名/文件名解析三元组。"""
+    """从 <benchmark>--<harness>--<model> 目录名/文件名解析三元组。"""
     ap = os.path.abspath(fp)
     for cand in (os.path.basename(os.path.dirname(ap)),
                  os.path.splitext(os.path.basename(ap))[0]):
@@ -283,7 +283,7 @@ def read_records(path: Union[str, list], base: Path | None = None) -> list:
     records = []
     for fp in files:
         bench, harness, model = _parse_source(fp)
-        src_key = f"{bench}+{harness}+{model}"
+        src_key = f"{bench}--{harness}--{model}"
         with open(fp, encoding="utf-8") as f:
             raw_text = f.read().strip()
         if fp.lower().endswith(".jsonl"):
@@ -590,7 +590,7 @@ def _finding_block(f: dict) -> dict:
         "missing": [str(x) for x in (f["missing"] or [])],
     }
 def build_cases(per_rec: list) -> list:
-    """每个源(<benchmark>+<harness>+<model>)至少一条; 每个 analyzer 一个证据框; 附轨迹问答。"""
+    """每个源(<benchmark>--<harness>--<model>)至少一条; 每个 analyzer 一个证据框; 附轨迹问答。"""
     def _key(rec):
         return (rec.get("_source") or {}).get("key") or "、".join(
             [_rec_meta(rec)[k] for k in ("benchmark", "harness", "model")])

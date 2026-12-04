@@ -5,10 +5,10 @@ installed CLI rather than starting a separate agent service.
 
 ## Setup
 
-Install TrajectoryAnalyzer in the environment used by the agent host:
+Install TraceCompass in the environment used by the agent host:
 
 ```bash
-python -m pip install -e /path/to/TrajectoryAnalyzer
+python -m pip install -e /path/to/TraceCompass
 ```
 
 Copy or link the Skill file into the host's configured Skill directory.
@@ -16,7 +16,7 @@ For Claude Code, a project-level setup can use:
 
 ```bash
 mkdir -p .claude/skills/trajectory-analyzer
-cp /path/to/TrajectoryAnalyzer/skills/trajectory-analyzer/SKILL.md \
+cp /path/to/TraceCompass/skills/trajectory-analyzer/SKILL.md \
   .claude/skills/trajectory-analyzer/SKILL.md
 ```
 

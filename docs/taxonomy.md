@@ -1,8 +1,8 @@
-# TrajectoryAnalyzer Error Taxonomy
+# TraceCompass Error Taxonomy
 
 ## Purpose and Use
 
-TrajectoryAnalyzer groups error analyzers into five execution phases:
+TraceCompass groups error analyzers into five execution phases:
 
 1. Understanding & Reasoning
 2. Planning & Control

@@ -1,6 +1,6 @@
 # Documentation
 
-## Using TrajectoryAnalyzer
+## Using TraceCompass
 
 - [Quick start](quickstart.md): install, run an offline check, and analyze a trace.
 - [Input formats](input-formats.md): attempt wrappers, JSONL, ACTF, and converters.

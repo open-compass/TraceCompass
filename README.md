@@ -1,8 +1,8 @@
-# TrajectoryAnalyzer
+# TraceCompass
 
 Find out what went wrong in an agent run.
 
-TrajectoryAnalyzer turns agent execution traces into structured findings:
+TraceCompass turns agent execution traces into structured findings:
 what happened, which steps support the diagnosis, and whether the issue belongs
 to the model, harness, tools, environment, or evaluator.
 
