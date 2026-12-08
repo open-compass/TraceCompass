@@ -51,7 +51,6 @@ include-package-data = false
 
 [tool.setuptools.package-dir]
 "" = "src"
-taxonomy_mining = "taxonomy_mining"
 webapp = "webapp"
 
 [tool.setuptools.package-data]

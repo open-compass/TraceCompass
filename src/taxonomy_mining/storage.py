@@ -41,7 +41,7 @@ def atomic_json(path: Path, value: Any) -> None:
 
 def implementation_hash() -> str:
     root = Path(__file__).parent
-    files = list(root.glob("*.py")) + [root.parent / "src" / "analyzers" / "base.py"]
+    files = list(root.glob("*.py")) + [root.parent / "analyzers" / "base.py"]
     # The shared TrajectoryAnalyzer reader affects the evidence shown to the model even when
     # taxonomy definitions and this package remain unchanged.
     return digest({p.relative_to(root.parent).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()

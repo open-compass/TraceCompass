@@ -210,9 +210,9 @@ class EvidenceStore:
         if doc_id not in self.documents:
             raise ValueError(f"unknown evidence document: {doc_id}")
         if doc_id in self._reader_items:
-            # src.analyzers.__init__ imports only base/registry; it does not discover
+            # analyzers.__init__ imports only base/registry; it does not discover
             # analyzers, create clients or load environment settings.
-            from src.analyzers.base import normalize_step_events
+            from analyzers.base import normalize_step_events
             item = self._reader_items.pop(doc_id)
             steps = (item.get("trajectory") or {}).get("steps") or []
             summaries = []
@@ -235,7 +235,7 @@ class EvidenceStore:
                 # Only this small summary survives; call/observation text is
                 # neither duplicated into the document nor used as quote input.
             self.documents[doc_id] = {
-                "analysis_only": True, "reader": "src.analyzers.base.normalize_step_events",
+                "analysis_only": True, "reader": "analyzers.base.normalize_step_events",
                 "notice": "Generated reader metadata is not original evidence. inferred/unknown/batch/conflict links are not exact call-observation matches. Cross-field mirrors may be removed; actual same-array and cross-step repetitions remain.",
                 "steps": summaries,
             }

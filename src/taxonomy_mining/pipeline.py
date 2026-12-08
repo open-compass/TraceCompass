@@ -178,7 +178,7 @@ def _assert_output_separate(run_dir: Path, input_paths: list[Path]) -> None:
 def prepare_run(run_dir: Path, trajectory_paths: list[Path],
                 *, taxonomy_path: Path | None = None,
                 taxonomy_root: Path | None = None, limit: int | None = None) -> dict:
-    source_root = taxonomy_root or Path(__file__).resolve().parents[1] / "src" / "analyzers"
+    source_root = taxonomy_root or Path(__file__).resolve().parents[1] / "analyzers"
     require(not (taxonomy_path and taxonomy_root), "Choose --taxonomy OR --taxonomy-root")
     protected = trajectory_paths + [taxonomy_path or source_root]
     _assert_output_separate(run_dir, protected)
