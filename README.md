@@ -152,3 +152,17 @@ See [Skill setup](docs/skills.md) for installation and invocation examples.
 
 Configuration, result interpretation, and extension guides are available in
 [docs/](docs/README.md).
+
+## 🖊️ Citation
+
+If you find TraceCompass helpful in your research or project, feel free to cite it:
+
+```bibtex
+@inproceedings{tracecompass2026,
+  title={},
+  author={},
+  booktitle={},
+  pages={},
+  year={2026}
+}
+```
