@@ -20,7 +20,7 @@
     <img src="https://img.shields.io/badge/license-Apache%20License%202.0-blue" alt="License"/>
   </a>
   <!-- Python version -->
-  <img src="https://img.shields.io/badge/python-3.8%2B-blue.svg" alt="Python"/>
+  <img src="https://img.shields.io/badge/python-3.12%2B-blue.svg" alt="Python"/>
   <!-- GitHub Stars (optional, replace owner/repo) -->
   <a href="https://github.com/OWNER/REPO">
     <img src="https://img.shields.io/github/stars/OWNER/REPO?style=social" alt="Stars"/>
