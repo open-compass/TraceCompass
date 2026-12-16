@@ -4,3 +4,6 @@ __pycache__/
 /.venv/
 /.env
 /analysis_output/
+/README_rec.md
+/webapp
+!/webapp/reporting

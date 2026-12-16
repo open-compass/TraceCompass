@@ -126,7 +126,7 @@ Upload traces to run a new analysis, or import an existing
 ## Export a report
 
 ```bash
-trajectory-report -d results/ -o analysis_output/example/report.html
+trajectory-report -d results/
 ```
 
 Open the HTML file in your browser. To create a PDF, choose
@@ -166,3 +166,5 @@ If you find TraceCompass helpful in your research or project, feel free to cite 
   year={2026}
 }
 ```
+
+**NOTE**: The frontend for track uploads and the HTML-format report feature are currently disabled; please use the published internal network URL instead.

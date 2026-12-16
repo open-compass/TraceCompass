@@ -821,7 +821,7 @@ def build_html(stats: dict, draft: dict, meta: dict) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="生成 Agent 轨迹多维错误分析网页(并顺带导出 PDF)")
-    ap.add_argument("-o", "--out", default="report.html", help="输出 HTML 路径")
+    ap.add_argument("-o", "--out", default="analysis_output/", help="输出路径")
     ap.add_argument("-d", "--data", nargs="+", help="分析结果目录或 JSON 文件(默认脚本内 DATA_FILES)")
     ap.add_argument("--count-mode", choices=["badcase", "issue"], default=core.COUNT_MODE)
     ap.add_argument("--dump-stats", help="导出统计 JSON(便于核对数字)")
@@ -847,7 +847,7 @@ def main() -> None:
     args = ap.parse_args()
     core.COUNT_MODE = args.count_mode
 
-    out_dir = os.path.dirname(os.path.abspath(args.out)) or "."
+    out_dir = os.path.abspath(args.out) or "."
     os.makedirs(out_dir, exist_ok=True)
     cache = args.draft or os.path.join(out_dir, core.DEFAULT_DRAFT_NAME)
 
@@ -881,12 +881,12 @@ def main() -> None:
         except Exception as ex:
             print(f"[warn] PDF 生成失败, 网页按钮将退化为提示命令: {ex}")
 
-    html_text = build_html(stats, draft, meta)
-    with open(args.out, "w", encoding="utf-8") as f:
-        f.write(html_text)
-    print(f"[ok] 已生成 {args.out} ({len(html_text) / 1024:.1f} KB)  ->  file://{os.path.abspath(args.out)}")
-    if meta.get("pdf_path"):
-        print(f'[ok] 顶部右侧下载按钮已指向: {meta["pdf_path"]}')
+    # html_text = build_html(stats, draft, meta)
+    # with open(args.out, "w", encoding="utf-8") as f:
+    #     f.write(html_text)
+    # print(f"[ok] 已生成 {args.out} ({len(html_text) / 1024:.1f} KB)  ->  file://{os.path.abspath(args.out)}")
+    # if meta.get("pdf_path"):
+    #     print(f'[ok] 顶部右侧下载按钮已指向: {meta["pdf_path"]}')
 
 
 if __name__ == "__main__":
