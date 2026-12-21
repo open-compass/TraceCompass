@@ -29,6 +29,7 @@ pdf = [
 trajectory-analyzer = "main:cli"
 trajectory-web = "webapp.__main__:main"
 trajectory-report = "webapp.reporting.html:main"
+trajectory-report-cn = "webapp.reporting_cn.html:main"
 trajectory-convert-atif = "converter.atif:main"
 trajectory-convert-agentdiagnose = "converter.agentdiagnose:main"
 trajectory-mine = "taxonomy_mining.__main__:main"

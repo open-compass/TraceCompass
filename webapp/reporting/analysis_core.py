@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-analysis_core.py —— 「Agent 轨迹多维错误分析」共享内核
+analysis_core.py — shared core of "Multi-Dimensional Error Analysis of Agent Trajectories"
 
-职责(网页端与 PDF 端共用, 保证口径与结论完全一致):
-  1. 读取分析结果 JSON, 解析 模型 / Harness / benchmark / 任务场景
-  2. build_stats(): 一次性算出报告所需的全部数字(错误类型 / 归因域 / 环节 / 能力项 /
-     三维度聚合 / 质量 / KPI / 典型案例)
-  3. build_draft(): 一次性产出 LLM 叙述文字, 按 stats 指纹缓存到 draft.json,
-     网页与 PDF 复用同一份文稿, 不重复花 token
+Responsibilities (shared by the web page and the PDF so that definitions and
+conclusions match exactly):
+  1. Read analysis result JSON and resolve model / harness / benchmark / task scenario
+  2. build_stats(): compute every number the report needs in one pass (error types /
+     attribution sides / phases / abilities / three-dimension aggregation / quality /
+     KPIs / representative cases)
+  3. build_draft(): generate the LLM narrative once, cache it in draft.json keyed by a
+     stats fingerprint, and reuse the same draft for the web page and the PDF (no
+     double token spend)
 
-渲染(HTML 网页 / PDF 排版)分别在 gen_report.py 与 gen_pdf_report.py。
+Rendering (HTML page / PDF layout) lives in gen_report.py and gen_pdf_report.py.
 """
 
 from __future__ import annotations
@@ -27,7 +30,7 @@ from datetime import date
 from pathlib import Path
 from typing import Union
 from openai import OpenAI
-import fnmatch   # ← import 区新增
+import fnmatch
 
 try:
     from dotenv import load_dotenv
@@ -38,27 +41,27 @@ except Exception:
 HERE = Path(__file__).resolve().parent
 
 # =============================================================================
-# 0. 配置
+# 0. Configuration
 # =============================================================================
 
-COUNT_MODE = "badcase"      # "badcase": 每条命中记 1;  "issue": 按 issue_count 累加
-MAX_CASES = 12              # 案例回溯 / 附录案例条数
+COUNT_MODE = "badcase"      # "badcase": 1 per hit;  "issue": sum issue_count
+MAX_CASES = 12              # cases shown in traceback / appendix
 MAX_STEPS_PER_CASE = 8
 EVIDENCE_MAXLEN = 1200
 REASON_MAXLEN = 420
-DIM_TOP_TYPES = 5           # 每个分组展示 TOP N 错误类型
-TOP_TYPES = 40              # 错误类型表最多行数
-MAX_FINDINGS_PER_CASE = 2     # 单条案例最多展示多少个 analyzer 结论框
-EVIDENCE_ITEM_MAXLEN = 700    # 单条 evidence 文本截断(框内逐条)
-TRAJ_DIRNAME = "trajs/"      # 轨迹原文件目录: <benchmark>--<harness>--<model>/details
-TRAJ_MAX_STEPS = 40           # 最多展示多少个模型回答步骤
-TRAJ_STEP_MAXLEN = 1200       # 单个步骤回答截断
-TRAJ_PROMPT_MAXLEN = 3000     # user prompt 截断
-SHARE_ONLY_DIMS = {"model","harness","scenario"}   # 这些维度只比较错误构成, 不比较失败率
-SELF_SIDE = {"model": "模型", "harness": "Harness", "scenario": None}
-DIM_MATRIX_TOP = 8              # 构成矩阵列数: 全维度命中最多的 N 类, 其余并入"其他"
-# ---- 三维分析: 代表对象筛选 ----
-REPRESENTATIVE = {            # 指定名单(按此顺序展示, 支持通配); 空列表 = 自动选
+DIM_TOP_TYPES = 5           # top N error types shown per group
+TOP_TYPES = 40              # max rows in the error type table
+MAX_FINDINGS_PER_CASE = 2     # max analyzer finding boxes shown per case
+EVIDENCE_ITEM_MAXLEN = 700    # max length of a single evidence item (per box)
+TRAJ_DIRNAME = "trajs/"      # raw trajectory dir: <benchmark>--<harness>--<model>/details
+TRAJ_MAX_STEPS = 40           # max model response steps shown
+TRAJ_STEP_MAXLEN = 1200       # max length of a single step response
+TRAJ_PROMPT_MAXLEN = 3000     # max length of the user prompt
+SHARE_ONLY_DIMS = {"model", "harness", "scenario"}   # compare error composition only, not failure rate
+SELF_SIDE = {"model": "Model", "harness": "Harness", "scenario": None}
+DIM_MATRIX_TOP = 8              # composition matrix columns: top N types overall, the rest fold into "Other"
+# ---- Three-dimension analysis: representative object selection ----
+REPRESENTATIVE = {            # explicit list (shown in this order, wildcards allowed); empty = auto
     "model":    [
         # "gpt-5.6-sol", "deepseek-v4-pro", "deepseek-v4-flash", "glm-5.3", "kimi-k3", "Intern-S2-Preview-397B", "intern-s2-preview-mtp4", "intern-s2-preview-ac"
         ],
@@ -66,16 +69,17 @@ REPRESENTATIVE = {            # 指定名单(按此顺序展示, 支持通配); 
     "scenario": [],
 }
 FULL_TABLE_DIMS = {"model"}
-AUTO_TOP_N = {"model": 7, "harness": 5, "scenario": 6}   # 自动选时每维最多几个
-MIN_TRAJ = 0                                            # 自动选的最小样本量
-NAME_ALIAS = {                # (正则, 替换) 依次作用, 用于合并同一对象的不同写法
+AUTO_TOP_N = {"model": 7, "harness": 5, "scenario": 6}   # max objects per dimension when auto-selecting
+MIN_TRAJ = 0                                            # min sample size when auto-selecting
+NAME_ALIAS = {                # (regex, replacement) applied in order, to merge spellings of the same object
     "model": [(r"^[\w.-]+/", ""),                         # openai/xxx -> xxx
               (r"[-_@](20\d{6}|20\d{2}-\d{2}-\d{2}|\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])"
-               r"|(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01]))$", ""), # 日期后缀
+               r"|(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01]))$", ""), # date suffix
               (r"-(preview|latest|instruct)$", "")],
     "harness": [],
 }
-# 案例回溯的源名单: "<benchmark>--<harness>--<model>", 即结果目录名, 支持通配; 空 = 全部源
+# Case traceback source list: "<benchmark>--<harness>--<model>", i.e. the result directory name;
+# wildcards allowed; empty = all sources
 CASE_SOURCES = [
     # "deepsearchqa--naive_search_agent--glm-5.2",
     "frontierscience--naive_search_agent--gpt-5.6-sol",
@@ -89,37 +93,38 @@ CASE_SOURCES = [
     # "terminal_bench_2_1--terminus2--glm-5.2",
 ]
 
-CATEGORY_COLORS = {"模型": "#3b6ef0", "Harness": "#12a594", "环境": "#f0a132", "评测": "#a35ce0"}
+CATEGORY_COLORS = {"Model": "#3b6ef0", "Harness": "#12a594", "Environment": "#f0a132", "Evaluation": "#a35ce0"}
 OTHER_COLOR = "#8b95a7"
-STATUS_META = {"ok": ("正常", "#12a594"), "warn": ("风险", "#f0a132"), "error": ("失误", "#e5484d")}
+STATUS_META = {"ok": ("OK", "#12a594"), "warn": ("Risk", "#f0a132"), "error": ("Error", "#e5484d")}
 PHASE_PALETTE = ["#3b6ef0", "#4f86f7", "#12a594", "#3cb9a8",
                  "#f0a132", "#e2795b", "#a35ce0", "#7b8cff"]
 _PHASE_COLOR: dict[str, str] = {}
 
-FAULT_SIDE_ZH = {
-    "model": "模型", "agent": "模型", "policy": "模型",
+FAULT_SIDE_EN = {
+    "model": "Model", "agent": "Model", "policy": "Model",
     "harness": "Harness", "framework": "Harness", "scaffold": "Harness", "system": "Harness",
-    "environment": "环境", "env": "环境", "tool": "环境", "external": "环境",
-    "evaluation": "评测", "evaluator": "评测", "grader": "评测", "benchmark": "评测",
-    "user": "用户", "owner": "用户", "data": "数据",
+    "environment": "Environment", "env": "Environment", "tool": "Environment", "external": "Environment",
+    "evaluation": "Evaluation", "evaluator": "Evaluation", "grader": "Evaluation", "benchmark": "Evaluation",
+    "user": "User", "owner": "User", "data": "Data",
 }
 
-# benchmark -> 任务场景(同类 benchmark 聚合成一个场景)
+# benchmark -> task scenario (related benchmarks are grouped into one scenario)
 SCENARIO_RULES = [
-    (("frontierscience", "sgi_deep_research", "hle", "gpqa", "scibench", "science", "researchclawbench"), "科学推理"),
+    (("frontierscience", "sgi_deep_research", "hle", "gpqa", "scibench", "science", "researchclawbench"), "Scientific Reasoning"),
     (("scicode", "terminal_bench", "terminalbench", "swebench", "swe_bench",
-      "humaneval", "livecodebench", "coding", "code"), "编程工程"),
-    # (("deep_research", "deepresearch", "browsecomp", "websearch", "search", "research"), "深度检索"),
-    (("aime", "math", "omni_math"), "数学推理"),
-    # (("gdpval", "deepsearchqa", "gaia", "osworld", "tau_bench", "taubench", "webarena", "agentbench", "skillsbench", "xbench"), "通用智能体"),
-    (("gdpval", "skillsbench", "xbench"), "生产力场景"),
-    (("deepsearchqa", "gaia"), "检索与工具使用"),
+      "humaneval", "livecodebench", "coding", "code"), "Coding & Engineering"),
+    (("aime", "math", "omni_math"), "Math Reasoning"),
+    (("gdpval", "skillsbench", "xbench"), "Productivity Tasks"),
+    (("deepsearchqa", "gaia"), "Search & Tool Use"),
 ]
 
 DIM_DEF = {
-    "model":    {"title": "模型层面", "peer": ("harness", "scenario"), "peer_zh": ("Harness", "场景")},
-    "harness":  {"title": "Harness 层面", "peer": ("model", "scenario"), "peer_zh": ("模型", "场景")},
-    "scenario": {"title": "任务场景层面", "peer": ("model", "harness"), "peer_zh": ("模型", "Harness")},
+    "model":    {"title": "Model Level", "label": "Model", "plural": "Models",
+                 "peer": ("harness", "scenario"), "peer_labels": ("Harness", "Scenario")},
+    "harness":  {"title": "Harness Level", "label": "Harness", "plural": "Harnesses",
+                 "peer": ("model", "scenario"), "peer_labels": ("Model", "Scenario")},
+    "scenario": {"title": "Task Scenario Level", "label": "Scenario", "plural": "Scenarios",
+                 "peer": ("model", "harness"), "peer_labels": ("Model", "Harness")},
 }
 DIM_ORDER = ["model", "harness", "scenario"]
 
@@ -146,7 +151,7 @@ DEFAULT_DRAFT_NAME = "report_draft.json"
 
 
 # =============================================================================
-# 1. 基础工具
+# 1. Basic helpers
 # =============================================================================
 
 def _pick(d, keys, default=None):
@@ -163,7 +168,7 @@ def _as_text(v, maxlen: int = EVIDENCE_MAXLEN) -> str:
     if isinstance(v, (dict, list)):
         v = json.dumps(v, ensure_ascii=False, indent=2)
     s = str(v).strip()
-    return s if len(s) <= maxlen else s[:maxlen] + " …(截断)"
+    return s if len(s) <= maxlen else s[:maxlen] + " …(truncated)"
 
 
 def _f2(x) -> float:
@@ -184,9 +189,9 @@ def phase_color(name: str) -> str:
     return _PHASE_COLOR[name]
 
 
-def _side_zh(side) -> str:
+def _side_en(side) -> str:
     key = str(side or "").strip().lower()
-    return FAULT_SIDE_ZH.get(key, FAULT_SIDE_ZH.get(key.split("/")[0].split("-")[0], "其他"))
+    return FAULT_SIDE_EN.get(key, FAULT_SIDE_EN.get(key.split("/")[0].split("-")[0], "Other"))
 
 
 def _phase_of(raw):
@@ -194,17 +199,17 @@ def _phase_of(raw):
     s = str(raw or "").strip()
     m = re.match(r"^\s*(\d+)[\s.．、:-]*(.*)$", s)
     order, body = (int(m.group(1)), m.group(2).strip()) if m else (99, s)
-    return order, (body or "未标注环节")
+    return order, (body or "Unlabeled phase")
 
 
 def scenario_of(bench) -> str:
     s = str(bench or "").strip().lower()
     if not s or s == "-":
-        return "未标注场景"
-    for keys, zh in SCENARIO_RULES:
+        return "Unlabeled scenario"
+    for keys, name in SCENARIO_RULES:
         if any(k in s for k in keys):
-            return zh
-    return "其他场景"
+            return name
+    return "Other scenario"
 
 
 def _weight(f: dict) -> int:
@@ -212,11 +217,11 @@ def _weight(f: dict) -> int:
 
 
 # =============================================================================
-# 2. 读取与归一化
+# 2. Reading and normalization
 # =============================================================================
 
 def _parse_source(fp: str):
-    """从 <benchmark>--<harness>--<model> 目录名/文件名解析三元组。"""
+    """Parse the triple from the <benchmark>--<harness>--<model> directory / file name."""
     ap = os.path.abspath(fp)
     for cand in (os.path.basename(os.path.dirname(ap)),
                  os.path.splitext(os.path.basename(ap))[0]):
@@ -227,32 +232,31 @@ def _parse_source(fp: str):
 
 
 def read_records(path: Union[str, list], base: Path | None = None) -> list:
-    """读取分析结果文件或目录，递归发现 analysis_results.json。
-    目录中存在标准文件名 analysis_results.json 时，只读取这些结果文件，
-    避免把 details/ 下的原始轨迹 JSON 当作分析结果。若目录内没有标准
-    结果文件，则回退到原有的“读取目录中的 JSON/JSONL 文件”行为，并递归搜索。
+    """Read analysis result files or directories, discovering analysis_results.json recursively.
+    When a directory contains the standard file name analysis_results.json, only those result
+    files are read, so that raw trajectory JSON under details/ is not mistaken for analysis
+    results. If a directory has no standard result file, it falls back to the original behavior
+    of reading JSON/JSONL files in the directory, searching recursively.
     """
     raw = [path] if isinstance(path, str) else list(path)
-    # root = base or HERE
-    # paths = [
-    #     p if os.path.isabs(p) else str((root / p).resolve())
-    #     for p in raw
-    # ]
     paths = raw
-    # 保持传入多个路径时去重，并稳定文件顺序。
+    # Deduplicate multiple paths and keep a stable file order.
     files: list[str] = []
     seen: set[str] = set()
+
     def add_file(filename: str) -> None:
         key = os.path.abspath(filename)
         if key not in seen:
             seen.add(key)
             files.append(filename)
+
     for supplied in paths:
         if os.path.isdir(supplied):
             standard_results: list[str] = []
             fallback_results: list[str] = []
             for current, dirs, names in os.walk(supplied):
-                # 跳过常见生成目录，避免递归扫描虚拟环境、前端依赖和缓存。
+                # Skip common generated directories to avoid scanning virtualenvs,
+                # frontend dependencies and caches.
                 dirs[:] = sorted(
                     name for name in dirs
                     if name not in {
@@ -262,7 +266,7 @@ def read_records(path: Union[str, list], base: Path | None = None) -> list:
                 )
                 for name in sorted(names):
                     lower = name.lower()
-                    # 转换器的原始数据 sidecar 不是分析结果。
+                    # The converter's raw-data sidecar is not an analysis result.
                     if lower.endswith(".source.json"):
                         continue
                     filename = os.path.join(current, name)
@@ -270,16 +274,17 @@ def read_records(path: Union[str, list], base: Path | None = None) -> list:
                         standard_results.append(filename)
                     elif lower.endswith((".json", ".jsonl")):
                         fallback_results.append(filename)
-            # 结果目录中优先只读标准分析结果文件，不把 details/ 中的轨迹混入。
+            # In a result directory, read only the standard analysis result files;
+            # do not mix in trajectories from details/.
             candidates = standard_results or fallback_results
             for filename in sorted(candidates):
                 add_file(filename)
         elif os.path.isfile(supplied):
             add_file(supplied)
         else:
-            raise SystemExit(f"[err] 路径不存在: {supplied}")
+            raise SystemExit(f"[err] path not found: {supplied}")
     if not files:
-        raise SystemExit(f"[err] 没有找到 .json/.jsonl 文件: {paths}")
+        raise SystemExit(f"[err] no .json/.jsonl files found: {paths}")
     records = []
     for fp in files:
         bench, harness, model = _parse_source(fp)
@@ -305,15 +310,15 @@ def read_records(path: Union[str, list], base: Path | None = None) -> list:
                     "key": src_key,
                 },
             )
-            # 某些历史结果可能没有 analysis_result，避免报告加载时直接报错。
+            # Some legacy results may have no analysis_result; avoid crashing the report.
             analysis_result = record.get("analysis_result")
             if isinstance(analysis_result, dict):
                 analysis_result.pop("ToolCallBurstAnalyzer", None)
             records.append(record)
         print(f"     · {bench} + {harness} + {model}  <- {fp}")
     if not records:
-        raise SystemExit(f"[err] 文件中没有可用的分析结果记录: {files}")
-    print(f"[ok] 读入 {len(records)} 条记录, 来自 {len(files)} 个文件")
+        raise SystemExit(f"[err] no usable analysis result records in: {files}")
+    print(f"[ok] read {len(records)} records from {len(files)} files")
     return records
 
 
@@ -335,14 +340,14 @@ def _rec_meta(rec: dict) -> dict:
         v = {"model": model, "harness": harness}.get(k)
         if v:
             prev = None
-            while prev != v:                       # 反复应用直到不再变化
+            while prev != v:                       # apply repeatedly until stable
                 prev = v
                 for pat, rep in rules:
                     v = re.sub(pat, rep, str(v), flags=re.I)
-            # for pat, rep in rules:
-            #     v = re.sub(pat, rep, str(v), flags=re.I)
-            if k == "model": model = v
-            else: harness = v
+            if k == "model":
+                model = v
+            else:
+                harness = v
     return {"model": str(model or "-"), "harness": str(harness or "-"),
             "benchmark": str(bench or "-"), "scenario": str(scenario or "-")}
 
@@ -353,14 +358,14 @@ def _findings(rec: dict) -> list:
         if not isinstance(node, dict):
             continue
         det = node.get("details") or {}
-        if "analyzer_error" in det:       # 分析器异常不计入统计
+        if "analyzer_error" in det:       # analyzer errors are excluded from statistics
             continue
         order, phase = _phase_of(det.get("phase"))
         detected = bool(det.get("detected"))
         out.append({
             "label": label,
-            "name": det.get("name_zh") or det.get("name_en") or label,
-            "side": _side_zh(det.get("fault_side")),
+            "name": det.get("name_en") or det.get("name_zh") or label,
+            "side": _side_en(det.get("fault_side")),
             "phase": phase, "phase_order": order,
             "is_bad": bool(node.get("is_badcase", detected)),
             "detected": detected,
@@ -393,7 +398,7 @@ def _seed_phase_colors(per_rec) -> None:
 
 
 # =============================================================================
-# 3. 统计聚合 —— 报告里每一个数字都产自这里(只算一次)
+# 3. Aggregation — every number in the report comes from here (computed once)
 # =============================================================================
 
 def _counter_rows(cnt: Counter, total: int | None = None, extra=None) -> list:
@@ -406,6 +411,7 @@ def _counter_rows(cnt: Counter, total: int | None = None, extra=None) -> list:
         rows.append(row)
     return rows
 
+
 def select_representatives(key: str, cnt: Counter) -> list:
     pats = REPRESENTATIVE.get(key) or []
     if pats:
@@ -413,14 +419,16 @@ def select_representatives(key: str, cnt: Counter) -> list:
         for p in pats:
             hit = [n for n, _ in cnt.most_common() if n not in keep and (n == p or fnmatch.fnmatch(n, p))]
             if not hit:
-                print(f"[warn] 代表名单 {key}='{p}' 未匹配到任何数据")
+                print(f"[warn] representative pattern {key}='{p}' matched no data")
             keep += hit
         return keep
     ranked = [n for n, c in cnt.most_common() if n != "-"]
     auto = [n for n in ranked if cnt[n] >= MIN_TRAJ][:AUTO_TOP_N[key]]
     return auto or ranked[:AUTO_TOP_N[key]]
+
+
 def build_dimension(per_rec: list, key: str) -> dict:
-    """按 模型 / Harness / 任务场景 聚合(输出可 JSON 序列化, 供网页+PDF+LLM 共用)。"""
+    """Aggregate by model / harness / task scenario (JSON-serializable, shared by web + PDF + LLM)."""
     d = DIM_DEF[key]
     cnt = Counter((_rec_meta(rec).get(key) or "-") for rec, _, _ in per_rec)
     keep = select_representatives(key, cnt)
@@ -454,7 +462,6 @@ def build_dimension(per_rec: list, key: str) -> dict:
                 n["abilities"][f["ability"]] += w
 
     groups = []
-    # for n in sorted(g.values(), key=lambda x: (-x["traj"], x["name"])):
     for n in sorted(g.values(), key=lambda x: (x["name"] not in keep_set,
                                                keep.index(x["name"]) if x["name"] in keep_set else -x["traj"],
                                                x["name"])):
@@ -467,7 +474,7 @@ def build_dimension(per_rec: list, key: str) -> dict:
             "per_traj": _f2(hits / n["traj"]) if n["traj"] else 0.0,
             "avg_conf": _f2(n["conf_sum"] / hits) if hits else 0.0,
             "types": _counter_rows(n["types"], hits or 1,
-                                   extra=lambda t, ts=n["type_side"]: {"side": ts.get(t, "其他")}),
+                                   extra=lambda t, ts=n["type_side"]: {"side": ts.get(t, "Other")}),
             "sides": _counter_rows(n["sides"], hits or 1),
             "phases": _counter_rows(n["phases"], hits or 1),
             "abilities": _counter_rows(n["abilities"], hits or 1),
@@ -479,21 +486,21 @@ def build_dimension(per_rec: list, key: str) -> dict:
             "peer1": sorted(x for x in n["peer1"] if x and x != "-"),
         })
     for x in groups:
-        x["bench_txt"] = "、".join(x["benches"]) or "-"
-        x["peer0_txt"] = "、".join(x["peer0"]) or "-"
-        x["peer1_txt"] = "、".join(x["peer1"]) or "-"
+        x["bench_txt"] = ", ".join(x["benches"]) or "-"
+        x["peer0_txt"] = ", ".join(x["peer0"]) or "-"
+        x["peer1_txt"] = ", ".join(x["peer1"]) or "-"
     other = next((x for x in groups if x["name"] == OTHER), None)
-    all_groups = [x for x in groups if x["name"] != OTHER]          # 全部对象(表格)
+    all_groups = [x for x in groups if x["name"] != OTHER]          # all objects (table)
     for x in all_groups:
         x["is_rep"] = x["name"] in keep_set
-    groups = [x for x in all_groups if x["is_rep"]]                  # 代表对象(分析)
+    groups = [x for x in all_groups if x["is_rep"]]                  # representative objects (analysis)
     rest = [x for x in all_groups if not x["is_rep"]] or ([other] if other else [])
     selection = {"mode": "whitelist" if REPRESENTATIVE.get(key) else "auto",
                  "total": len(cnt), "shown": len(groups), "full_table": key in FULL_TABLE_DIMS,
                  "others": ({"objects": len(cnt) - len(groups),
                              "traj": sum(x["traj"] for x in rest),
                              "hits": sum(x["hits"] for x in rest)} if rest else None)}
-    # ---- 错误构成矩阵: 各对象内 错误类型 占本对象全部识别错误 的比例 ----
+    # ---- Error composition matrix: share of each error type in each object's identified errors ----
     tot = Counter()
     for n in g.values():
         tot.update(n["types"])
@@ -502,12 +509,12 @@ def build_dimension(per_rec: list, key: str) -> dict:
     overall = {t: _pct(tot[t], all_hits) for t in cols}
     mrows = []
     for x in all_groups:
-        cnt = {t["name"]: t["count"] for t in x["types"]}
+        type_cnt = {t["name"]: t["count"] for t in x["types"]}
         h = x["hits"]
         cells = []
         for t in cols:
-            s = _pct(cnt.get(t, 0), h)
-            cells.append({"count": cnt.get(t, 0), "share": s,
+            s = _pct(type_cnt.get(t, 0), h)
+            cells.append({"count": type_cnt.get(t, 0), "share": s,
                           "lift": _f2(s / overall[t]) if overall[t] else 0.0})
         other = h - sum(c["count"] for c in cells)
         full = {t["name"]: t["count"] for t in x["types"]}
@@ -522,11 +529,13 @@ def build_dimension(per_rec: list, key: str) -> dict:
                       "tvd": tvd, "over": {"name": over[0], "pp": round(over[1], 1)}})
     matrix = {"cols": cols, "overall": [overall[t] for t in cols],
               "rows": mrows, "total_hits": all_hits}
-    return {"key": key, "title": d["title"], "peer_zh": list(d["peer_zh"]), "groups": groups,
-            "mode": "share" if key in SHARE_ONLY_DIMS else "rate", "matrix": matrix, "selection": selection, "all_groups": all_groups}
+    return {"key": key, "title": d["title"], "label": d["label"], "plural": d["plural"],
+            "peer_labels": list(d["peer_labels"]), "groups": groups,
+            "mode": "share" if key in SHARE_ONLY_DIMS else "rate", "matrix": matrix,
+            "selection": selection, "all_groups": all_groups}
 
 
-# ---------------- 轨迹原文件(details/) 读取: 问题 + 模型逐步作答 ----------------
+# ---------------- Raw trajectory files (details/): task prompt + model step responses ----------------
 
 def _traj_file(rec: dict) -> str | None:
     base = os.path.join(TRAJ_DIRNAME, rec.get("_source").get("key"), "details")
@@ -537,7 +546,7 @@ def _traj_file(rec: dict) -> str | None:
 
 
 def load_trajectory(rec: dict):
-    """返回 {"file":..., "prompt": step1 的 user 问题, "answers":[{"i":步号,"text":回答}]}"""
+    """Return {"file":..., "prompt": step 1 user prompt, "answers":[{"i": step id, "text": response}]}"""
     fp = _traj_file(rec)
     if not fp:
         return {"file": None, "prompt": "", "answers": []}
@@ -547,7 +556,7 @@ def load_trajectory(rec: dict):
         obj = ([json.loads(l) for l in raw.splitlines() if l.strip()]
                if fp.lower().endswith(".jsonl") else json.loads(raw))
     except Exception as ex:
-        print(f"[warn] 轨迹读取失败 {fp}: {ex}")
+        print(f"[warn] failed to read trajectory {fp}: {ex}")
         return {"file": os.path.basename(fp), "prompt": "", "answers": []}
 
     attempts = obj.get("attempts")
@@ -558,13 +567,14 @@ def load_trajectory(rec: dict):
         for idx, step in enumerate(steps):
             if not prompt:
                 prompt = step["user_content"]
-            answers.append({"i":step["step_id"], "text":_as_text(str(step["assistant_content"]),TRAJ_STEP_MAXLEN)})
+            answers.append({"i": step["step_id"],
+                            "text": _as_text(str(step["assistant_content"]), TRAJ_STEP_MAXLEN)})
         return {"file": os.path.basename(fp), "prompt": _as_text(prompt, TRAJ_PROMPT_MAXLEN),
-            "answers": answers[:TRAJ_MAX_STEPS]}
+                "answers": answers[:TRAJ_MAX_STEPS]}
 
 
 def _finding_block(f: dict) -> dict:
-    """一个 analyzer 的全部证据 → 一个框(不再逐条分框)。"""
+    """All evidence of one analyzer -> one box (no per-item boxes)."""
     items = f["evidence"] if isinstance(f["evidence"], list) else ([f["evidence"]] if f["evidence"] else [])
     lines, nums = [], []
     for it in items:
@@ -578,21 +588,24 @@ def _finding_block(f: dict) -> dict:
         lines.append((f"[step {idx}] " if idx is not None else "· ") + txt)
     steps = [str(x) for x in (f["evidence_steps"] or [])] or nums
     if not lines:
-        lines = ["证据缺失: " + "; ".join(map(str, f["missing"]))] if f["missing"] else \
-                [f["reason"] or "(未附原始片段)"]
+        lines = ["Missing evidence: " + "; ".join(map(str, f["missing"]))] if f["missing"] else \
+                [f["reason"] or "(no raw excerpt attached)"]
     return {
         "name": f["name"], "label": f["label"], "side": f["side"], "phase": f["phase"],
         "conf": _f2(f["conf"]), "ability": f["ability"], "issues": f["issues"],
         "status": "error" if f["is_bad"] else "warn",
-        "steps": steps, "step_txt": ("步骤 " + "、".join(dict.fromkeys(steps))) if steps else "无步骤标注",
+        "steps": steps, "step_txt": ("Steps " + ", ".join(dict.fromkeys(steps))) if steps else "No step labels",
         "evidence": "\n".join(lines),
         "reason": f["reason"] or "-",
         "missing": [str(x) for x in (f["missing"] or [])],
     }
+
+
 def build_cases(per_rec: list) -> list:
-    """每个源(<benchmark>--<harness>--<model>)至少一条; 每个 analyzer 一个证据框; 附轨迹问答。"""
+    """At least one case per source (<benchmark>--<harness>--<model>); one evidence box per
+    analyzer; the trajectory Q&A is attached."""
     def _key(rec):
-        return (rec.get("_source") or {}).get("key") or "、".join(
+        return (rec.get("_source") or {}).get("key") or ", ".join(
             [_rec_meta(rec)[k] for k in ("benchmark", "harness", "model")])
 
     ranked = sorted([(rec, fs, sorted(bad, key=lambda x: (-x["conf"], x["phase_order"])))
@@ -605,22 +618,22 @@ def build_cases(per_rec: list) -> list:
         for p in CASE_SOURCES:
             hit = [k for k in all_keys if (k == p or fnmatch.fnmatch(k, p)) and k not in targets]
             if not hit:
-                print(f"[warn] 案例源 '{p}' 未匹配到任何数据")
+                print(f"[warn] case source '{p}' matched no data")
             targets += hit
     else:
         targets = all_keys
     by_src = {k: [] for k in targets}
-    for item in ranked:                                   # ranked 已按 命中类数/置信度 排好
+    for item in ranked:                                   # ranked by types hit / confidence
         k = _key(item[0])
         if k in by_src:
             by_src[k].append(item)
-    for k in targets:                                     # 该源无 badcase: 取一条通过样本示例
+    for k in targets:                                     # no badcase for this source: show a passing sample
         if not by_src[k]:
             pool = sorted([t for t in per_rec if _key(t[0]) == k], key=lambda t: -len(t[1]))
             by_src[k] = pool[:1]
-    chosen = [by_src[k][0] for k in targets if by_src[k]]          # ① 每源保底 1 条
+    chosen = [by_src[k][0] for k in targets if by_src[k]]          # ① one per source
     max_len = max([len(v) for v in by_src.values()] or [0])
-    for depth in range(1, max_len):                                # ② 轮转补齐到 MAX_CASES
+    for depth in range(1, max_len):                                # ② round-robin up to MAX_CASES
         for k in targets:
             if len(chosen) >= MAX_CASES:
                 break
@@ -629,7 +642,7 @@ def build_cases(per_rec: list) -> list:
         if len(chosen) >= MAX_CASES:
             break
     order = {k: i for i, k in enumerate(targets)}
-    chosen.sort(key=lambda t: (order[_key(t[0])], -len(t[2])))     # 按名单顺序展示
+    chosen.sort(key=lambda t: (order[_key(t[0])], -len(t[2])))     # display in list order
 
     cases = []
     for rec, fs, bad in chosen:
@@ -639,9 +652,11 @@ def build_cases(per_rec: list) -> list:
         traj = load_trajectory(rec)
         top = bad[0] if bad else None
 
-        cause = (top["reason"] if top else "本条轨迹未命中任何错误类型, 作为该源样本示例列出。")
+        cause = (top["reason"] if top else
+                 "No error type was triggered for this trajectory; it is listed as a passing example for this source.")
         if top and len(bad) > 1:
-            cause += "　并发命中: " + "、".join(f'{f["name"]}({f["side"]}/{f["phase"]})' for f in bad[1:])
+            cause += " Concurrent hits: " + ", ".join(f'{f["name"]} ({f["side"]} / {f["phase"]})'
+                                                      for f in bad[1:])
 
         actions = []
         for f in bad:
@@ -651,24 +666,24 @@ def build_cases(per_rec: list) -> list:
             elif isinstance(fx, list):
                 actions += [str(x) for x in fx]
             else:
-                actions.append(f'{f["side"]}侧 · {f["phase"]}: 复核「{f["name"]}」'
-                               + (f'(能力项 {f["ability"]})' if f["ability"] else ""))
+                actions.append(f'{f["side"]} side · {f["phase"]}: review "{f["name"]}"'
+                               + (f' (ability: {f["ability"]})' if f["ability"] else ""))
 
         ev_steps = sorted({s for b in blocks for s in b["steps"]})
-        review = (_pick(rec, ("human_review", "reviewed", "review_status")) or "自动归因(待人工复核)")
-        review = (f'{review} · 命中 {len(bad)}/{len(fs)} 类'
-                  + (f'(已折叠 {dropped} 类)' if dropped else "")
-                  + f' · 证据步骤 {len(ev_steps)} 个'
-                  + (f' · 轨迹原文 {traj["file"]}' if traj["file"] else " · 未找到轨迹原文件"))
+        review = (_pick(rec, ("human_review", "reviewed", "review_status")) or "Auto-attribution (pending human review)")
+        review = (f'{review} · {len(bad)}/{len(fs)} types hit'
+                  + (f' ({dropped} folded)' if dropped else "")
+                  + f' · {len(ev_steps)} evidence steps'
+                  + (f' · trajectory file {traj["file"]}' if traj["file"] else " · trajectory file not found"))
 
         cases.append({
             "id": f'{rec.get("task_id", "TASK")}#{rec.get("attempt_id", "1")}',
             "source": src,
-            "title": (top["name"] + (f" 等 {len(bad)} 类失误" if len(bad) > 1 else "")) if top else "无命中样本",
+            "title": (top["name"] + (f" (+{len(bad) - 1} more)" if len(bad) > 1 else "")) if top else "No-hit sample",
             "model": meta["model"], "harness": meta["harness"],
             "benchmark": meta["benchmark"], "scenario": meta["scenario"],
             "scenario_txt": f'{meta["scenario"]} / {meta["benchmark"]}',
-            "verdict": "失败(badcase)" if bad else "通过(无命中)",
+            "verdict": "Fail (badcase)" if bad else "Pass (no hits)",
             "primary": top["side"] if top else "-", "error_type": top["name"] if top else "-",
             "phase": top["phase"] if top else "-", "conf": _f2(top["conf"]) if top else 0.0,
             "hit_types": [f["name"] for f in bad],
@@ -694,7 +709,7 @@ def build_stats(records: list) -> dict:
     tasks = {r.get("task_id") for r in records}
     aerr = sum(_analyzer_errors(r) for r in records)
 
-    # ---- 错误类型 ----
+    # ---- Error types ----
     types = {}
     for rec, fs, bad in per_rec:
         for f in fs:
@@ -724,7 +739,7 @@ def build_stats(records: list) -> dict:
     def group(key):
         g = {}
         for r in type_rows:
-            k = r[key] or "未标注"
+            k = r[key] or "Unlabeled"
             n = g.setdefault(k, {"name": k, "hit": 0, "types": 0, "order": r.get("phase_order", 99)})
             n["hit"] += r["hit"]
             n["types"] += 1
@@ -738,10 +753,10 @@ def build_stats(records: list) -> dict:
     phases = sorted(group("phase"), key=lambda x: x["order"])
     abilities = sorted(group("ability"), key=lambda x: -x["hit"])[:12]
 
-    # ---- 三维度 ----
+    # ---- Three dimensions ----
     dimensions = {k: build_dimension(per_rec, k) for k in DIM_ORDER}
 
-    # ---- 质量 ----
+    # ---- Quality ----
     all_f = [f for _, fs, _ in per_rec for f in fs]
     bad_f = [f for f in all_f if f["is_bad"]]
     quality = {
@@ -769,28 +784,30 @@ def build_stats(records: list) -> dict:
         "analyzer_errors": aerr,
     }
 
-    unit = "次问题" if COUNT_MODE == "issue" else "条命中"
-    note = (f"统计口径: 命中(is_badcase=true)的错误类型逐条计数, 计数单位 = {unit}; "
-            f"本次样本 {n_rec} 条轨迹 / {total_hit} 条命中记录。")
+    unit = "issues" if COUNT_MODE == "issue" else "hits"
+    note = (f"Counting rule: each triggered (is_badcase=true) error type counts once; unit = {unit}. "
+            f"This run: {n_rec} trajectories / {total_hit} hit records.")
     if aerr:
-        note += f" 另有 {aerr} 条分析器异常记录(analyzer_error)未纳入统计。"
+        note += f" Another {aerr} analyzer error records (analyzer_error) were excluded."
 
-    # ---- 网页 KPI 卡 ----
+    # ---- Web KPI cards ----
     metrics = [
-        {"label": "已分析轨迹", "value": n_rec, "unit": "条",
-         "delta": f'{len(overview["benchmarks"])} 个 benchmark'},
-        {"label": "命中失误轨迹", "value": n_bad, "unit": "条", "delta": f'badcase 率 {overview["bad_rate"]}%'},
-        {"label": "失误命中记录", "value": total_hit, "unit": "条",
-         "delta": f'均值 {overview["hits_per_rec"]} 条/轨迹'},
-        {"label": "覆盖模型", "value": len(overview["models"]), "unit": "个",
-         "delta": "、".join(g["name"] for g in dimensions["model"]["groups"])},
-        {"label": "覆盖 Harness", "value": len(overview["harnesses"]), "unit": "类",
-         "delta": "、".join(g["name"] for g in dimensions["harness"]["groups"])},
-        {"label": "任务场景", "value": len(overview["scenarios"]), "unit": "类",
-         "delta": "、".join(overview["scenarios"])},
-        {"label": "错误类型字典", "value": len(types), "unit": "类", "delta": f"本批命中 {len(type_rows)} 类"},
-        {"label": "平均置信度", "value": quality["avg_conf"], "unit": "",
-         "delta": f'证据完备率 {quality["evidence_rate"]}%'},
+        {"label": "Trajectories Analyzed", "value": n_rec, "unit": "",
+         "delta": f'{len(overview["benchmarks"])} benchmarks'},
+        {"label": "Failed Trajectories", "value": n_bad, "unit": "",
+         "delta": f'badcase rate {overview["bad_rate"]}%'},
+        {"label": "Error Hit Records", "value": total_hit, "unit": "",
+         "delta": f'avg. {overview["hits_per_rec"]} per trajectory'},
+        {"label": "Models Covered", "value": len(overview["models"]), "unit": "",
+         "delta": ", ".join(g["name"] for g in dimensions["model"]["groups"])},
+        {"label": "Harnesses Covered", "value": len(overview["harnesses"]), "unit": "",
+         "delta": ", ".join(g["name"] for g in dimensions["harness"]["groups"])},
+        {"label": "Task Scenarios", "value": len(overview["scenarios"]), "unit": "",
+         "delta": ", ".join(overview["scenarios"])},
+        {"label": "Error Type Dictionary", "value": len(types), "unit": "",
+         "delta": f"{len(type_rows)} triggered in this run"},
+        {"label": "Avg. Confidence", "value": quality["avg_conf"], "unit": "",
+         "delta": f'evidence coverage {quality["evidence_rate"]}%'},
     ]
 
     return {
@@ -804,7 +821,7 @@ def build_stats(records: list) -> dict:
 
 
 # =============================================================================
-# 4. LLM 文稿 —— 只生成一次(按 stats 指纹缓存), 网页与 PDF 共用
+# 4. LLM narrative — generated once (cached by stats fingerprint), shared by web and PDF
 # =============================================================================
 
 def stats_for_llm(s: dict) -> dict:
@@ -823,7 +840,8 @@ def stats_for_llm(s: dict) -> dict:
         if share:
             m = d["matrix"]
             out["composition"] = {**m, "rows": [r for r in m["rows"] if r.get("is_rep")]}
-            out["note"] = "各对象采样的 benchmark 与轨迹数不同, 失败率不可比; 仅比较错误构成 share 与 lift"
+            out["note"] = ("The sampled benchmarks and trajectory counts differ across objects, so failure "
+                           "rates are not comparable; only error composition (share and lift) is compared")
         return out
 
     return {
@@ -842,52 +860,52 @@ def stats_for_llm(s: dict) -> dict:
 
 SCHEMA_HINT = """{
   "overall": {
-    "summary": "总体结论段落, 260-380字: 覆盖范围、整体失败画像、主要判断",
-    "highlights": [{"title": "特征小标题(12字内)", "text": "80-160字论证, 引用给定统计数值"}]
+    "summary": "Overall conclusion, 130-180 words: coverage, overall failure profile, main judgments",
+    "highlights": [{"title": "Short feature title (max 8 words)", "text": "60-90 words of evidence, citing the given statistics"}]
   },
-  "scope_note": "数据口径与方法说明 140-220字: 统计单位、命中判定、归因域含义、局限",
+  "scope_note": "Data definitions and methodology, 90-140 words: counting unit, hit criteria, meaning of attribution sides, limitations",
   "dimension_analysis": {
-    "model":    {"overview": "该维度整体判断 160-260字",
-                 "groups": [{"name": "必须取自 dimensions.model.groups[].name",
-                             "text": "该对象 120-200字分析", "suggestion": "60-110字可执行建议"}],
-                 "insight": "跨对象关键差异 80-150字"},
+    "model":    {"overview": "Overall judgment for this dimension, 110-170 words",
+                 "groups": [{"name": "must be taken from dimensions.model.groups[].name",
+                             "text": "75-110 words of analysis for this object", "suggestion": "40-70 words of actionable recommendations"}],
+                 "insight": "Key cross-object differences, 55-95 words"},
     "harness":  {"overview": "...", "groups": [{"name": "...", "text": "...", "suggestion": "..."}], "insight": "..."},
     "scenario": {"overview": "...", "groups": [{"name": "...", "text": "...", "suggestion": "..."}], "insight": "..."}
   },
-  "comparison": [{"title": "对比小标题", "text": "120-220字, 跨模型/Harness/场景的横向差异"}],
+  "comparison": [{"title": "Short comparison title", "text": "90-150 words on cross-model / harness / scenario differences"}],
   "conclusion": {
-    "text": "综合结论 220-340字",
-    "actions": [{"item": "建议事项(16字内)", "focus": "重点内容(50字内)",
-                 "priority": "高/中/低", "owner": "模型侧/Harness侧/环境侧/评测侧/数据侧"}]
+    "text": "Overall conclusion, 130-180 words",
+    "actions": [{"item": "Action item (max 10 words)", "focus": "Key content (max 35 words)",
+                 "priority": "High/Medium/Low", "owner": "Model side/Harness side/Environment side/Evaluation side/Data side"}]
   },
-  "limitations": ["方法或数据局限, 每条 30-60字"]
+  "limitations": ["Methodology or data limitation, 20-40 words each"]
 }"""
 
-SYSTEM_PROMPT = """你是一名负责大模型与智能体评测的资深分析师, 正在撰写提交给技术决策层的中文评测报告文字部分。
+SYSTEM_PROMPT = """You are a senior analyst for LLM and agent evaluation, writing the narrative sections of an evaluation report for technical decision-makers.
 
-硬性要求:
-1. 只能使用【统计数据】中给出的数值; 严禁计算、推断或编造任何未给出的数字、模型名、Harness 名、benchmark 名。
-2. 不确定的内容宁可不写, 或明确写成"当前样本不足以判断"。
-3. 语气客观克制, 书面技术语言, 不使用营销词汇与第一人称。
-4. 引用数值保留原精度, 百分比写作"xx.x%", 命中数写作"xx 条"。
-5. 严格输出 JSON, 不要 markdown 代码块, 不要额外解释。
-6. dimension_analysis 必须包含 model / harness / scenario 三个键, 且每个键的 groups 覆盖该维度全部给定对象, name 精确一致。
-7. 区分责任方: 模型层面看能力短板, Harness 层面看框架与工具链缺陷, 任务场景层面看任务特性带来的共性失误。
-8. 各维度 groups 仅为代表对象; selection.others 是未单列对象的合计, 不得当作单一对象评价, 也不得点名未列出的对象。"""
+Hard requirements:
+1. Use only the numbers given in [Statistics]; never compute, infer, or invent any number, model name, harness name, or benchmark name that is not provided.
+2. If uncertain, leave it out or state explicitly that "the current sample is insufficient to judge".
+3. Objective, restrained tone; written technical English; no marketing language; no first person.
+4. Keep the given precision for numbers; write percentages as "xx.x%" and hit counts as "xx hits".
+5. Output strict JSON only: no markdown code fences, no extra explanation.
+6. dimension_analysis must contain the keys model / harness / scenario, and each key's groups must cover every given object in that dimension with exactly matching names.
+7. Separate responsibilities: the model dimension covers capability gaps, the harness dimension covers framework and tool-chain defects, the scenario dimension covers failure patterns driven by task characteristics.
+8. The groups of each dimension are representative objects only; selection.others is the aggregate of objects that are not listed individually. Never evaluate it as a single object and never name objects that are not listed."""
 
-USER_TMPL = """请基于以下智能体轨迹错误分析统计结果, 撰写评测报告的文字部分。
+USER_TMPL = """Write the narrative sections of the evaluation report based on the following agent trajectory error analysis statistics.
 
-该报告(网页与 PDF 同构)包含: 总体结论 / 数据口径与错误体系 / 模型层面分析 / Harness 层面分析 / 任务场景层面分析 / 横向对比 / 综合结论与建议。
-所有表格与图表由程序生成, 你只需产出叙述文字。任务场景已按同类 benchmark 聚合(如 frontierscience 与 hle 归入科学推理, scicode 与 terminal_bench 归入编程工程)。
+The report (the same structure on the web page and in the PDF) contains: overall conclusion / data definitions and error taxonomy / analysis by model / analysis by harness / analysis by task scenario / cross-dimensional comparison / conclusion and recommendations.
+All tables and charts are generated by the program; you only produce the narrative text. Task scenarios are aggregated from related benchmarks (for example, frontierscience and hle map to Scientific Reasoning; scicode and terminal_bench map to Coding & Engineering).
 
-【统计数据】
+[Statistics]
 {stats}
 
-【输出 JSON Schema】
+[Output JSON Schema]
 {schema}
 
-注意: highlights 给 3 条; comparison 给 2-3 条; actions 给 3-5 条; limitations 给 2-3 条。直接输出 JSON。
-行文中 share 写作"占比"，lift 写作"相对全体的倍数"，不要出现英文术语。"""
+Note: give 3 highlights; 2-3 comparison items; 3-5 actions; 2-3 limitations. Output JSON only.
+Use the terms "share" (share of the object's identified errors) and "lift" (ratio to the overall share) consistently."""
 
 
 def build_messages(stats: dict) -> list:
@@ -899,14 +917,12 @@ def build_messages(stats: dict) -> list:
 
 def call_llm(messages: list, cfg: dict) -> str:
     if not cfg.get("api_key"):
-        raise RuntimeError("缺少 API Key: 设置环境变量 OPENAI_API_KEY")
+        raise RuntimeError("Missing API key: set the OPENAI_API_KEY environment variable")
     url = cfg["base_url"].rstrip("/") + "/chat/completions"
     payload = {"model": cfg["model"], "messages": messages}
-    # if cfg.get("temperature") is not None:
-    #     payload["temperature"] = cfg["temperature"]
     if cfg.get("json_mode"):
         payload["response_format"] = {"type": "json_object"}
-        
+
     client = OpenAI(api_key=cfg["api_key"], base_url=cfg.get("base_url"), timeout=cfg.get("timeout", 240))
 
     last = None
@@ -914,44 +930,18 @@ def call_llm(messages: list, cfg: dict) -> str:
         try:
             obj = client.chat.completions.create(**payload)
             usage = obj.usage
-            print(f'[ok] LLM 返回 (model={obj.model}, tokens={usage.total_tokens if usage else "?"})')
+            print(f'[ok] LLM responded (model={obj.model}, tokens={usage.total_tokens if usage else "?"})')
             return obj.choices[0].message.content or ""
         except Exception as ex:
             last = repr(ex)
-            # 端点不支持 json_object 时关闭 JSON 模式重试
+            # Endpoint does not support json_object: disable JSON mode and retry
             if "response_format" in str(ex) and payload.pop("response_format", None):
-                print("[warn] 端点不支持 json_object, 已关闭 JSON 模式重试")
+                print("[warn] endpoint does not support json_object; JSON mode disabled, retrying")
                 continue
-            print(f'[warn] LLM 第 {i + 1}/{cfg.get("retries", 3)} 次失败: {last}')
+            print(f'[warn] LLM attempt {i + 1}/{cfg.get("retries", 3)} failed: {last}')
             time.sleep(1.5 * (i + 1))
 
-    raise RuntimeError(f"LLM 调用失败: {last}")
-
-    last = None
-    for i in range(cfg.get("retries", 3)):
-        try:
-            req = urllib.request.Request(
-                url, method="POST",
-                data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
-                headers={"Content-Type": "application/json",
-                         "Authorization": f'Bearer {cfg["api_key"]}'})
-            with urllib.request.urlopen(req, timeout=cfg.get("timeout", 240)) as r:
-                obj = json.loads(r.read().decode("utf-8"))
-            usage = obj.get("usage") or {}
-            print(f'[ok] LLM 返回 (model={obj.get("model", cfg["model"])}, '
-                  f'tokens={usage.get("total_tokens", "?")})')
-            return obj["choices"][0]["message"].get("content") or ""
-        except urllib.error.HTTPError as ex:
-            body = ex.read().decode("utf-8", "ignore")[:400]
-            last = f"HTTP {ex.code}: {body}"
-            if ex.code == 400 and "response_format" in body and payload.pop("response_format", None):
-                print("[warn] 端点不支持 json_object, 已关闭 JSON 模式重试")
-                continue
-        except Exception as ex:
-            last = repr(ex)
-        print(f'[warn] LLM 第 {i + 1}/{cfg.get("retries", 3)} 次失败: {last}')
-        time.sleep(1.5 * (i + 1))
-    raise RuntimeError(f"LLM 调用失败: {last}")
+    raise RuntimeError(f"LLM call failed: {last}")
 
 
 def parse_json_loose(text: str) -> dict:
@@ -980,30 +970,35 @@ def parse_json_loose(text: str) -> dict:
             depth -= 1
             if depth == 0:
                 return json.loads(t[start:i + 1])
-    raise ValueError("无法从模型输出中解析 JSON")
+    raise ValueError("Could not parse JSON from the model output")
 
 
 def _group_text(g: dict, key: str) -> str:
     if not g["hits"]:
-        return (f'{g["name"]} 共 {g["traj"]} 条轨迹, 本批未命中任何错误类型, '
-                f'当前样本不足以判断其薄弱环节。')
-    tops = "；".join(f'{t["name"]}（{t["count"]} 条, 占本组 {t["share"]}%, 归因{t["side"]}）'
+        return (f'{g["name"]}: {g["traj"]} trajectories, no error type triggered in this run; '
+                f'the current sample is insufficient to judge its weak spots.')
+    tops = "; ".join(f'{t["name"]} ({t["count"]} hits, {t["share"]}% of this group, attributed to {t["side"]})'
                     for t in g["types"][:3])
-    return (f'{g["name"]} 共分析 {g["traj"]} 条轨迹, 其中 {g["bad_traj"]} 条命中失误, '
-            f'badcase 率 {g["rate"]}%; 累计命中 {g["hits"]} 条记录, 平均每条轨迹 {g["per_traj"]} 条, '
-            f'平均置信度 {g["avg_conf"]}。主要错误类型为 {tops}。'
-            f'失误集中于 {g["top_phase"]} 环节, 主要责任方为{g["top_side"]}侧。')
+    return (f'{g["name"]}: {g["traj"]} trajectories analyzed, {g["bad_traj"]} with at least one error, '
+            f'badcase rate {g["rate"]}%; {g["hits"]} hit records in total, {g["per_traj"]} per trajectory '
+            f'on average, average confidence {g["avg_conf"]}. The main error types are {tops}. '
+            f'Errors concentrate in the {g["top_phase"]} phase, and the primary responsible side is {g["top_side"]}.')
+
 
 def self_side_share(dim_key: str, g: dict):
-    """返回 (责任方名称, 占本对象全部识别错误的百分比)。"""
+    """Return (responsible side name, its share of the object's identified errors)."""
     side = SELF_SIDE.get(dim_key)
     if side:
         return side, next((s["share"] for s in g["sides"] if s["name"] == side), 0.0)
-    top = g["sides"][0] if g["sides"] else None           # sides 已按命中数降序排列
+    top = g["sides"][0] if g["sides"] else None           # sides are sorted by hit count, descending
     return (top["name"], top["share"]) if top else ("-", 0.0)
+
+
 def self_side_label(dim_key: str) -> str:
     side = SELF_SIDE.get(dim_key)
-    return f"{side}侧归因" if side else "主因归属"
+    return f"{side} side" if side else "Primary attribution"
+
+
 def _share_fallback(d: dict) -> dict:
     m, gs = d["matrix"], d["groups"]
     cells = [(r["name"], m["cols"][i], c) for r in m["rows"] if r.get("is_rep")
@@ -1013,29 +1008,34 @@ def _share_fallback(d: dict) -> dict:
 
     def text(g):
         if not g["hits"]:
-            return f'{g["name"]} 本批未识别到错误, 当前样本不足以判断其错误构成。'
+            return f'{g["name"]}: no errors identified in this run; the current sample is insufficient to judge its error composition.'
         row = next(r for r in m["rows"] if r["name"] == g["name"])
         top = sorted([(m["cols"][i], m["overall"][i], c) for i, c in enumerate(row["cells"]) if c["count"]],
                      key=lambda t: -t[2]["share"])[:3]
-        tops = "；".join(f'{n} 占 {c["share"]}%（全体 {o}%，lift {c["lift"]}）' for n, o, c in top)
-        return (f'{g["name"]} 共识别 {g["hits"]} 条错误, 错误构成以 {tops} 为主; '
-                f'Harness 侧归因占 {self_side(g)}%, 高发环节为 {g["top_phase"]}。')
+        tops = "; ".join(f'{n} {c["share"]}% (overall {o}%, lift {c["lift"]})' for n, o, c in top)
+        return (f'{g["name"]}: {g["hits"]} identified errors; the composition is dominated by {tops}; '
+                f'{self_side(g)}% are attributed to the Harness side, and the most affected phase is {g["top_phase"]}.')
 
     return {
-        "overview": (f'{d["title"]}共覆盖 {len(gs)} 个对象。各对象采样的 benchmark 与轨迹数不同, 失败率不具可比性, '
-                     f'本节仅比较各错误类型占该对象全部识别错误的比例及其相对全体构成的偏离(lift)。'),
+        "overview": (f'{d["title"]} covers {len(gs)} objects. The sampled benchmarks and trajectory counts differ '
+                     f'across objects, so failure rates are not comparable; this section only compares each error '
+                     f'type\'s share of the object\'s identified errors and its deviation from the overall '
+                     f'composition (lift).'),
         "groups": [{"name": g["name"], "text": text(g),
-                    "suggestion": (f'优先排查 {g["name"]} 中占比最高的 {g["top_type"]}, '
-                                   f'对 Harness 侧归因项逐条复现并评估修复影响面。'
-                                   if g["hits"] else f'补充 {g["name"]} 的样本后再评估其错误构成。')}
+                    "suggestion": (f'Investigate {g["top_type"]}, the largest share for {g["name"]}, first; '
+                                   f'reproduce the Harness-side attributions one by one and assess the impact of fixes.'
+                                   if g["hits"] else f'Collect more samples for {g["name"]} before assessing its error composition.')}
                    for g in gs],
-        "insight": (f'相对全体错误构成, {hi[0]} 的「{hi[1]}」偏高最明显(占 {hi[2]["share"]}%, lift {hi[2]["lift"]})。'
-                    if hi else "当前样本不足以判断各对象错误构成差异。"),
+        "insight": (f'Relative to the overall composition, "{hi[1]}" is most over-represented in {hi[0]} '
+                    f'({hi[2]["share"]}% share, lift {hi[2]["lift"]}).'
+                    if hi else "The current sample is insufficient to judge differences in error composition across objects."),
     }
+
+
 def fallback_draft(s: dict) -> dict:
     ov, q = s["overview"], s["quality"]
     top = s["types"][0] if s["types"] else {"name": "-", "hit": 0, "share": 0, "side": "-", "phase": "-"}
-    side_txt = "、".join(f'{x["name"]} {x["share"]}%' for x in s["sides"][:4]) or "-"
+    side_txt = ", ".join(f'{x["name"]} {x["share"]}%' for x in s["sides"][:4]) or "-"
 
     dim_analysis = {}
     for k in DIM_ORDER:
@@ -1046,83 +1046,95 @@ def fallback_draft(s: dict) -> dict:
         gs = d["groups"]
         worst = max(gs, key=lambda g: (g["rate"], g["hits"])) if gs else None
         dim_analysis[k] = {
-            "overview": (f'{d["title"]}共覆盖 {len(gs)} 个对象, '
-                         + "；".join(f'{g["name"]} badcase 率 {g["rate"]}%（{g["bad_traj"]}/{g["traj"]}）'
+            "overview": (f'{d["title"]} covers {len(gs)} objects: '
+                         + "; ".join(f'{g["name"]} badcase rate {g["rate"]}% ({g["bad_traj"]}/{g["traj"]})'
                                     for g in gs[:5])
-                         + (f'。其中 {worst["name"]} 的失败率最高, 高频错误类型为 {worst["top_type"]}, '
-                            f'主要发生在 {worst["top_phase"]} 环节。' if worst else "。")),
+                         + (f'. {worst["name"]} has the highest failure rate; its top error type is '
+                            f'{worst["top_type"]}, occurring mainly in the {worst["top_phase"]} phase.'
+                            if worst else ".")),
             "groups": [{"name": g["name"], "text": _group_text(g, k),
-                        "suggestion": (f'针对 {g["name"]} 的 {g["top_type"]} 等高频类型补充定向样本与回归用例, '
-                                       f'并对 {g["top_side"]}侧归因项安排人工复核后纳入优化依据。'
-                                       if g["hits"] else f'扩大 {g["name"]} 的样本量后再评估其薄弱环节。')}
+                        "suggestion": (f'For {g["name"]}, add targeted samples and regression cases for high-frequency types such as {g["top_type"]}, '
+                                       f'and have the {g["top_side"]}-side attributions reviewed by a human before using them as an optimization input.'
+                                       if g["hits"] else f'Increase the sample size for {g["name"]} before assessing its weak spots.')}
                        for g in gs],
-            "insight": (f'各对象间的差异主要体现在 badcase 率与单条轨迹命中密度上, '
-                        f'当前样本量为 {ov["records"]} 条, 横向结论仅反映本批相对差异。'),
+            "insight": (f'Differences across objects show up mainly in the badcase rate and the hit density per trajectory; '
+                        f'with {ov["records"]} trajectories in the current sample, cross-object conclusions only reflect '
+                        f'relative differences within this run.'),
         }
 
     return {
         "overall": {
-            "summary": (f'本轮共分析 {ov["records"]} 条执行轨迹（覆盖 {ov["tasks"]} 个任务、'
-                        f'{len(ov["benchmarks"])} 个 benchmark、{len(ov["scenarios"])} 类任务场景）, '
-                        f'其中 {ov["bad_records"]} 条存在至少一类可归因失误, 失败轨迹占比 {ov["bad_rate"]}%; '
-                        f'累计命中 {ov["total_hits"]} 条错误记录, 分布于 {ov["error_types"]} 类错误类型, '
-                        f'平均每条失败轨迹命中 {ov["hits_per_bad_rec"]} 类。按归因域看占比依次为 {side_txt}。'
-                        f'诊断结果平均置信度 {q["avg_conf"]}, {q["evidence_rate"]}% 的命中附带可回溯步骤级证据。'),
+            "summary": (f'This run analyzed {ov["records"]} execution trajectories ({ov["tasks"]} tasks, '
+                        f'{len(ov["benchmarks"])} benchmarks, {len(ov["scenarios"])} task scenarios); '
+                        f'{ov["bad_records"]} of them contain at least one attributable error, a failed-trajectory '
+                        f'share of {ov["bad_rate"]}%. In total {ov["total_hits"]} error records were hit across '
+                        f'{ov["error_types"]} error types, {ov["hits_per_bad_rec"]} types per failed trajectory on '
+                        f'average. By attribution side the shares are {side_txt}. The average confidence of the '
+                        f'diagnosis is {q["avg_conf"]}, and {q["evidence_rate"]}% of hits come with traceable '
+                        f'step-level evidence.'),
             "highlights": [
-                {"title": f'{top["name"]} 为首要短板',
-                 "text": f'该类错误命中 {top.get("hit", 0)} 条, 占全部命中的 {top.get("share", 0)}%, '
-                         f'归因域为{top.get("side", "-")}, 主要发生在{top.get("phase", "-")}环节。'},
-                {"title": "失误集中于少数环节",
-                 "text": "、".join(f'{p["name"]} {p["share"]}%'
+                {"title": f'{top["name"]} is the top bottleneck',
+                 "text": f'This error type was hit {top.get("hit", 0)} times, {top.get("share", 0)}% of all hits; '
+                         f'it is attributed to the {top.get("side", "-")} side and occurs mainly in the '
+                         f'{top.get("phase", "-")} phase.'},
+                {"title": "Errors concentrate in a few phases",
+                 "text": ", ".join(f'{p["name"]} {p["share"]}%'
                                   for p in sorted(s["phases"], key=lambda x: -x["hit"])[:3])
-                         + ", 其余环节分布相对分散。"},
-                {"title": "证据完备性",
-                 "text": f'命中记录中 {q["evidence_rate"]}% 具备步骤级证据, {q["missing_evidence"]} 条标注证据缺失, '
-                         f'高置信（≥0.8）占比 {q["high_conf_rate"]}%; 另有 {q["analyzer_errors"]} 条分析器异常被排除。'},
+                         + "; the remaining phases are relatively dispersed."},
+                {"title": "Evidence completeness",
+                 "text": f'{q["evidence_rate"]}% of hit records have step-level evidence, {q["missing_evidence"]} are '
+                         f'flagged as missing evidence, and {q["high_conf_rate"]}% are high confidence (>=0.8); '
+                         f'{q["analyzer_errors"]} analyzer errors were excluded.'},
             ],
         },
-        "scope_note": ("统计以单条轨迹的单类错误判定为最小单位, 同一轨迹可命中多类错误; "
-                       "命中率 = 命中数 / 该类错误的适用样本数; 归因域取自 fault_side, 区分模型、Harness、"
-                       "环境与评测四类责任方; 任务场景由同类 benchmark 聚合而成; 置信度为自动归因的判定强度, "
-                       "低置信与证据缺失项需人工复核后方可作为结论使用; 分析器异常记录不计入任何口径。"),
+        "scope_note": ("The unit of analysis is one error-type judgment on one trajectory; a single trajectory can "
+                       "hit several error types. Hit rate = hits / number of applicable samples for that error type. "
+                       "The attribution side comes from fault_side and separates four responsible parties: Model, "
+                       "Harness, Environment and Evaluation. Task scenarios are aggregated from related benchmarks. "
+                       "Confidence is the strength of the automatic attribution; low-confidence and missing-evidence "
+                       "items need human review before being used as conclusions. Analyzer error records are excluded "
+                       "from every metric."),
         "dimension_analysis": dim_analysis,
         "comparison": [
-            {"title": "模型与 Harness 差异",
-             "text": ("模型侧：" + "；".join(f'{g["name"]} 失败率 {g["rate"]}%'
-                                          for g in s["dimensions"]["model"]["groups"][:4])
-                      + "。Harness 侧(按错误构成)：" + "；".join(
-                          f'{g["name"]} 以 {g["types"][0]["name"]} 为主({g["types"][0]["share"]}%)'
-                          for g in s["dimensions"]["harness"]["groups"][:4] if g["types"]) + "。")},
-            {"title": "任务场景差异",
-             "text": "；".join(f'{g["name"]} 失败率 {g["rate"]}%（{g["bad_traj"]}/{g["traj"]}）, '
-                             f'高频类型 {g["top_type"]}' for g in s["dimensions"]["scenario"]["groups"][:5]) + "。"},
+            {"title": "Model vs. harness differences",
+             "text": ("Models: " + "; ".join(f'{g["name"]} failure rate {g["rate"]}%'
+                                            for g in s["dimensions"]["model"]["groups"][:4])
+                      + ". Harnesses (by error composition): " + "; ".join(
+                          f'{g["name"]} is dominated by {g["types"][0]["name"]} ({g["types"][0]["share"]}%)'
+                          for g in s["dimensions"]["harness"]["groups"][:4] if g["types"]) + ".")},
+            {"title": "Task scenario differences",
+             "text": "; ".join(f'{g["name"]} failure rate {g["rate"]}% ({g["bad_traj"]}/{g["traj"]}), '
+                              f'top type {g["top_type"]}' for g in s["dimensions"]["scenario"]["groups"][:5]) + "."},
         ],
         "conclusion": {
-            "text": (f'本轮诊断覆盖 {ov["records"]} 条轨迹、{ov["error_types"]} 类已命中错误类型, '
-                     f'整体失败率 {ov["bad_rate"]}%。失误主要集中于少数高频类型与关键环节, '
-                     f'需按归因域分别推进模型能力补齐、执行框架修复与评测口径校准, '
-                     f'并将高价值失败案例沉淀为回归集, 在下一轮迭代中验证收敛情况。'),
+            "text": (f'This run diagnosed {ov["records"]} trajectories and {ov["error_types"]} triggered error types, '
+                     f'with an overall failure rate of {ov["bad_rate"]}%. Errors concentrate in a small number of '
+                     f'high-frequency types and key phases. Remediation should proceed by attribution side: close '
+                     f'model capability gaps, fix execution-framework defects, and calibrate evaluation criteria. '
+                     f'High-value failure cases should be turned into a regression set to verify convergence in the '
+                     f'next iteration.'),
             "actions": [
-                {"item": "补齐高频失误短板", "focus": f'围绕 {top["name"]} 等高频类型补充训练与回归样本',
-                 "priority": "高", "owner": f'{top.get("side", "模型")}侧'},
-                {"item": "修复框架侧缺陷", "focus": "对 Harness 归因项逐条复现并给出修复与影响面评估",
-                 "priority": "高", "owner": "Harness侧"},
-                {"item": "校准评测口径", "focus": "对评测归因项复核判分规则, 避免正确结果被误判",
-                 "priority": "中", "owner": "评测侧"},
-                {"item": "提升证据完备性", "focus": f'补齐 {q["missing_evidence"]} 条证据缺失记录的步骤级证据',
-                 "priority": "中", "owner": "数据侧"},
+                {"item": "Close high-frequency gaps", "focus": f'Add training and regression samples for high-frequency types such as {top["name"]}',
+                 "priority": "High", "owner": f'{top.get("side", "Model")} side'},
+                {"item": "Fix framework defects", "focus": "Reproduce the Harness-side attributions one by one and report fixes with an impact assessment",
+                 "priority": "High", "owner": "Harness side"},
+                {"item": "Calibrate evaluation criteria", "focus": "Review grading rules for evaluation-side attributions so that correct results are not misjudged",
+                 "priority": "Medium", "owner": "Evaluation side"},
+                {"item": "Improve evidence completeness", "focus": f'Fill in step-level evidence for the {q["missing_evidence"]} records flagged as missing evidence',
+                 "priority": "Medium", "owner": "Data side"},
             ],
         },
         "limitations": [
-            "自动归因的置信度不等同于人工结论, 低置信判定需复核后使用。",
-            "同一轨迹可命中多类错误, 占比为命中记录口径而非轨迹口径, 不可直接相加为失败率。",
-            "样本在模型、Harness 与场景上的分布未必均衡, 横向对比仅反映当前样本的相对差异。",
+            "Automatic attribution confidence is not the same as a human conclusion; low-confidence judgments need review before use.",
+            "A single trajectory can hit several error types; shares are based on hit records, not trajectories, and do not add up to the failure rate.",
+            "The sample may be unevenly distributed across models, harnesses and scenarios, so cross-object comparisons only reflect relative differences in the current sample.",
         ],
     }
 
 
 def normalize_draft(draft: dict, s: dict) -> dict:
-    """补齐缺失字段, 保证两端渲染都不崩; 三维度的每个对象必须有文字。"""
+    """Fill in missing fields so that neither renderer breaks; every object of the three
+    dimensions must have narrative text."""
     fb = fallback_draft(s)
     out = dict(fb)
     for k, v in (draft or {}).items():
@@ -1157,58 +1169,59 @@ def fingerprint(stats: dict) -> str:
 def build_draft(stats: dict, *, use_llm: bool = True, from_draft: str | None = None,
                 cache_path: str | None = None, llm_cfg: dict | None = None,
                 force: bool = False) -> dict:
-    """产出叙述文字。优先级: --from-draft > 指纹命中的缓存 > LLM > 离线模板。
-    缓存使得网页端与 PDF 端(或多次运行)只真正调用一次 LLM。"""
+    """Produce the narrative text. Priority: --from-draft > cache with matching fingerprint >
+    LLM > offline template. The cache means the web page and the PDF (or repeated runs)
+    call the LLM only once."""
     fp = fingerprint(stats)
     draft, src = None, ""
 
     if from_draft:
         with open(from_draft, encoding="utf-8") as f:
-            draft, src = json.load(f), f"文稿文件 {from_draft}"
+            draft, src = json.load(f), f"draft file {from_draft}"
     elif cache_path and os.path.isfile(cache_path) and not force:
         try:
             with open(cache_path, encoding="utf-8") as f:
                 cached = json.load(f)
             if (cached.get("_meta") or {}).get("fingerprint") == fp:
-                draft, src = cached, f"缓存文稿 {os.path.basename(cache_path)}(指纹一致)"
+                draft, src = cached, f"cached draft {os.path.basename(cache_path)} (fingerprint matches)"
             else:
-                print("[info] 缓存文稿指纹不一致(统计已变化), 将重新生成")
+                print("[info] cached draft fingerprint mismatch (statistics changed); regenerating")
         except Exception as ex:
-            print(f"[warn] 缓存文稿读取失败, 忽略: {ex}")
+            print(f"[warn] failed to read cached draft, ignoring: {ex}")
 
     if draft is None:
         if not use_llm:
-            draft, src = fallback_draft(stats), "离线模板 (--no-llm)"
+            draft, src = fallback_draft(stats), "offline template (--no-llm)"
         else:
             cfg = {**DEFAULT_LLM, **(llm_cfg or {})}
             try:
                 draft, src = parse_json_loose(call_llm(build_messages(stats), cfg)), f'LLM {cfg["model"]}'
             except Exception as ex:
-                print(f"[warn] LLM 不可用, 回退模板文字: {ex}")
-                draft, src = fallback_draft(stats), "离线模板(LLM 失败回退)"
+                print(f"[warn] LLM unavailable, falling back to template text: {ex}")
+                draft, src = fallback_draft(stats), "offline template (LLM failed)"
 
     draft = normalize_draft(draft, stats)
     draft["_meta"] = {"fingerprint": fp, "source": src, "generated_at": stats["generated_at"]}
-    print(f"[ok] 报告文字来源: {src}")
+    print(f"[ok] narrative source: {src}")
 
     if cache_path:
         os.makedirs(os.path.dirname(os.path.abspath(cache_path)) or ".", exist_ok=True)
         with open(cache_path, "w", encoding="utf-8") as f:
             json.dump(draft, f, ensure_ascii=False, indent=2)
-        print(f"[ok] 文稿已落盘: {cache_path} (人工修改后用 --from-draft 重渲染, 不再花 token)")
+        print(f"[ok] draft written: {cache_path} (edit it and re-render with --from-draft, no tokens spent)")
     return draft
 
 
 def load_all(data_paths, *, use_llm=True, from_draft=None, cache_path=None,
              llm_cfg=None, force_llm=False, base: Path | None = None):
-    """一站式: records + stats + draft, 网页端与 PDF 端都走这个入口。"""
+    """All-in-one: records + stats + draft. Both the web page and the PDF go through this entry point."""
     records = read_records(data_paths, base=base)
     stats = build_stats(records)
-    print(f'[ok] 统计完成: {stats["overview"]["records"]} 条轨迹 / '
-          f'{stats["overview"]["total_hits"]} 条命中 / {stats["overview"]["error_types"]} 类错误 / '
-          f'模型 {len(stats["dimensions"]["model"]["groups"])} · '
-          f'Harness {len(stats["dimensions"]["harness"]["groups"])} · '
-          f'场景 {len(stats["dimensions"]["scenario"]["groups"])}')
+    print(f'[ok] stats done: {stats["overview"]["records"]} trajectories / '
+          f'{stats["overview"]["total_hits"]} hits / {stats["overview"]["error_types"]} error types / '
+          f'models {len(stats["dimensions"]["model"]["groups"])} · '
+          f'harnesses {len(stats["dimensions"]["harness"]["groups"])} · '
+          f'scenarios {len(stats["dimensions"]["scenario"]["groups"])}')
     draft = build_draft(stats, use_llm=use_llm, from_draft=from_draft,
                         cache_path=cache_path, llm_cfg=llm_cfg, force=force_llm)
     return records, stats, draft

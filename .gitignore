@@ -7,3 +7,4 @@ __pycache__/
 /README_rec.md
 /webapp
 !/webapp/reporting
+!/webapp/reporting_cn

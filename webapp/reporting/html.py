@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-gen_report.py —— 项目展示页 / 交互式诊断报告(HTML)
+gen_report.py — project showcase page / interactive diagnosis report (HTML)
 
-页面结构(与 PDF 报告一一对应):
-  顶部右侧  下载评测报告 PDF
-  01 项目简介 + LLM 总体结论 / 关键特征
-  02 指标卡 + 错误分布(类型 × 归因域 × 环节)
-  03 模型层面错误分析     (数据 + LLM 分析)
-  04 Harness 层面错误分析 (数据 + LLM 分析)
-  05 任务场景层面错误分析 (数据 + LLM 分析, 同类 benchmark 聚合)
-  06 案例回溯
-  07 综合结论与建议
+Page structure (one-to-one with the PDF report):
+  Top right  Download evaluation report PDF
+  01 Project overview + LLM overall conclusion / key features
+  02 Metric cards + error distribution (type × attribution side × phase)
+  03 Error analysis by model     (data + LLM analysis)
+  04 Error analysis by harness   (data + LLM analysis)
+  05 Error analysis by scenario  (data + LLM analysis, related benchmarks aggregated)
+  06 Case traceback
+  07 Overall conclusion and recommendations
 
-所有数字与文字均来自 analysis_core(只计算/生成一次), 本文件仅负责渲染与编排。
+Every number and every word comes from analysis_core (computed / generated once); this file
+only renders and lays out.
 """
 
 from __future__ import annotations
@@ -33,39 +34,47 @@ from webapp.reporting.analysis_core import DIM_ORDER, side_color, phase_color
 
 HERE = Path(__file__).resolve().parent
 
-# 目录命名约定: <benchmark>+<harness>+<model>/analysis_results.json
+# Directory naming convention: <benchmark>+<harness>+<model>/analysis_results.json
 DATA_FILES = []
 
 PAGE_META = {
-    "title": "长程任务轨迹多维错误分析",
-    "subtitle": "统一错误诊断体系 · 多模型 / 多 Harness / 多任务场景",
+    "title": "Multi-Dimensional Error Analysis of Long-Horizon Task Trajectories",
+    "subtitle": "Unified error diagnosis · Multiple models / harnesses / task scenarios",
     "version": "v1.0",
     "updated": date.today().isoformat(),
     "owner": "Agent Evaluation & Diagnosis",
 }
 
 INTRO = [
-    "本项目基于智能体任务执行轨迹，构建统一错误诊断体系，覆盖多模型、多 Harness 及多类任务场景，"
-    "形成贯穿智能体任务执行关键阶段的诊断能力。该体系通过统一错误分类与证据驱动归因，定位关键失误及其发生环节，"
-    "区分模型、Harness、环境与评测因素，并结合高价值样本标注、人工复核和一致性验证，"
-    "形成可解释、可追溯、可复核的自动化分析能力。",
-    "该体系面向模型、Harness 与任务场景提供分维度诊断报告与可视化分析，联动呈现错误分布、"
-    "各维度短板画像、典型案例及步骤回溯。页面与导出的 PDF 报告共用同一套统计口径与同一份分析文稿，"
-    "确保线上查看与正式交付的结论完全一致。",
+    "This project builds a unified error diagnosis framework on top of agent task execution trajectories. "
+    "It covers multiple models, multiple harnesses and several kinds of task scenarios, and provides diagnosis "
+    "across the key stages of agent task execution. Through a unified error taxonomy and evidence-driven "
+    "attribution, the framework locates the critical mistakes and the stages in which they occur, separates "
+    "model, harness, environment and evaluation factors, and combines high-value sample annotation, human "
+    "review and consistency checks. The result is an analysis capability that is explainable, traceable and "
+    "auditable.",
+    "The framework provides per-dimension diagnosis reports and visual analysis for models, harnesses and task "
+    "scenarios, linking the error distribution, per-dimension weakness profiles, representative cases and "
+    "step-level traceback. The page and the exported PDF report share the same statistical definitions and the "
+    "same narrative draft, so that the conclusions seen online and those delivered formally are identical.",
 ]
 
 DIM_SEC = {
-    "model": ("03 / BY MODEL", "模型层面错误分析", "同一 Harness / 场景下横向对比各模型的能力短板"),
-    "harness": ("04 / BY HARNESS", "Harness 层面错误分析", "定位执行框架与工具链侧可修问题及影响面"),
-    "scenario": ("05 / BY SCENARIO", "任务场景层面错误分析",
-                 "同类 benchmark 聚合为场景（科学推理 / 编程工程 / 深度检索 …）"),
+    "model": ("03 / BY MODEL", "Error Analysis by Model",
+              "Comparing capability gaps across models under the same harness and scenario"),
+    "harness": ("04 / BY HARNESS", "Error Analysis by Harness",
+                "Pinpointing fixable issues in the execution framework and tool chain, and their impact"),
+    "scenario": ("05 / BY SCENARIO", "Error Analysis by Task Scenario",
+                 "Related benchmarks are grouped into scenarios (scientific reasoning / coding & engineering / deep search …)"),
 }
 DIM_TOP_TYPES = core.DIM_TOP_TYPES
 ED_TOP = 12
 
+PRIORITY_CLASS = {"high": "high", "medium": "medium", "low": "low"}
+
 
 # =============================================================================
-# 小工具
+# Small helpers
 # =============================================================================
 
 def e(x) -> str:
@@ -92,7 +101,7 @@ def mix(c1: str, c2: str, t: float) -> str:
 
 
 # =============================================================================
-# 区块渲染
+# Section rendering
 # =============================================================================
 
 def render_metrics(metrics) -> str:
@@ -106,23 +115,24 @@ def render_metrics(metrics) -> str:
 
 
 def render_export_actions(meta) -> str:
-    """页面顶端右侧: 下载 PDF / 打印。"""
+    """Top right of the page: download PDF / print."""
     pdf = meta.get("pdf_path") or ""
     cmd = meta.get("pdf_cmd") or "python gen_report.py -o report.html"
-    main_btn = (f'<a class="btn btn-solid" href="{e(pdf)}" download>⬇ 下载评测报告 PDF</a>' if pdf else
-                '<button class="btn btn-solid" id="btn-gen">⬇ 下载评测报告 PDF</button>')
+    main_btn = (f'<a class="btn btn-solid" href="{e(pdf)}" download>⬇ Download evaluation report PDF</a>' if pdf else
+                '<button class="btn btn-solid" id="btn-gen">⬇ Download evaluation report PDF</button>')
     return (f'<div class="hero-actions no-print"><div class="ha-btns">{main_btn}'
-            f'<button class="btn btn-ghost" id="btn-print">🖨 打印当前页</button></div>'
+            f'<button class="btn btn-ghost" id="btn-print">🖨 Print this page</button></div>'
             f'<div class="ha-cmd" id="eb-cmd"><code>{e(cmd)}</code>'
-            f'<button class="btn btn-mini" id="btn-copy" data-cmd="{e(cmd)}">⧉ 复制命令</button>'
-            f'<span>PDF 尚未生成：执行上述命令（离线可加 <code>--no-llm</code>）后重新生成页面，'
-            f'本按钮即变为直接下载。PDF 与本页共用同一份统计与分析文稿。</span></div></div>')
+            f'<button class="btn btn-mini" id="btn-copy" data-cmd="{e(cmd)}">⧉ Copy command</button>'
+            f'<span>PDF not generated yet: run the command above (add <code>--no-llm</code> for offline use) '
+            f'and regenerate the page; this button will then download the PDF directly. '
+            f'The PDF and this page share the same statistics and narrative.</span></div></div>')
 
 
-def render_narrative(text: str, *, title="分析结论", cls="narr") -> str:
+def render_narrative(text: str, *, title="Analysis", cls="narr") -> str:
     if not text:
         return ""
-    return (f'<div class="{cls}"><span class="narr-tag">AI 分析 · {e(title)}</span>'
+    return (f'<div class="{cls}"><span class="narr-tag">AI Analysis · {e(title)}</span>'
             f'<p>{e(text)}</p></div>')
 
 
@@ -149,10 +159,10 @@ def render_donut(items, total, cx=110, cy=110, r=76, width=26) -> str:
                      f'<span class="lg-val">{fmt_num(v)} · {(v / total * 100 if total else 0):.1f}%</span></li>'
                      for n, v in items)
     return ('<div class="donut-wrap">'
-            f'<svg viewBox="0 0 {cx * 2} {cy * 2}" class="donut" role="img" aria-label="归因域占比">'
+            f'<svg viewBox="0 0 {cx * 2} {cy * 2}" class="donut" role="img" aria-label="Share by attribution side">'
             f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#eef1f6" stroke-width="{width}"/>'
             f'{"".join(segs)}<text x="{cx}" y="{cy - 4}" class="donut-num">{fmt_num(total)}</text>'
-            f'<text x="{cx}" y="{cy + 18}" class="donut-cap">失误记录</text></svg>'
+            f'<text x="{cx}" y="{cy + 18}" class="donut-cap">error records</text></svg>'
             f'<ul class="donut-legend">{legend}</ul></div>')
 
 
@@ -164,7 +174,7 @@ def render_phase_bar(phases) -> str:
     legend = "".join(f'<li><i style="background:{phase_color(p["name"])}"></i>'
                      f'<span class="lg-name">{e(p["name"])}</span>'
                      f'<span class="lg-val">{p["share"]}%</span></li>' for p in phases)
-    return (f'<div class="phase-block"><h4>关键阶段分布 —— 定位失误发生环节</h4>'
+    return (f'<div class="phase-block"><h4>Phase distribution — where errors occur</h4>'
             f'<div class="stack-bar">{seg}</div><ul class="phase-legend">{legend}</ul></div>')
 
 
@@ -174,8 +184,8 @@ def render_error_distribution(stats) -> str:
     top = types[0]["hit"] if types else 1
     ordered = [(x["name"], x["hit"]) for x in stats["sides"]]
 
-    chips = "".join(f'<button class="chip{" is-on" if c == "全部" else ""}" data-cat="{e(c)}">{e(c)}</button>'
-                    for c in ["全部"] + [n for n, _ in ordered])
+    chips = "".join(f'<button class="chip{" is-on" if c == "All" else ""}" data-cat="{e(c)}">{e(c)}</button>'
+                    for c in ["All"] + [n for n, _ in ordered])
     bars = []
     for i, t in enumerate(types):
         c = side_color(t["side"])
@@ -186,15 +196,15 @@ def render_error_distribution(stats) -> str:
             f'<span class="bar-meta"><em class="tag-sm" style="--c:{c}">{e(t["side"])}</em>'
             f'<em class="phase">{e(t["phase"])}</em><b>{fmt_num(t["hit"])}</b>'
             f'<span class="pct">{t["share"]}%</span>'
-            f'<span class="pct">命中率 {t["hit_rate"]}% · 置信 {t["avg_conf"]:.2f}</span></span></div>'
+            f'<span class="pct">Hit rate {t["hit_rate"]}% · Conf. {t["avg_conf"]:.2f}</span></span></div>'
             f'<div class="bar-track"><span class="bar-fill" style="width:{t["hit"] / top * 100:.2f}%;'
             f'background:{c}"></span></div></li>')
     if not bars:
-        bars = ['<li class="bar-row"><p class="dim-empty">本批样本未命中任何错误类型</p></li>']
+        bars = ['<li class="bar-row"><p class="dim-empty">No error types were triggered in this sample</p></li>']
 
     hidden = max(0, len(types) - ED_TOP)
     more = (f'<button class="ed-more no-print" id="ed-more" data-n="{hidden}">'
-            f'展开其余 {hidden} 类 ▾</button>') if hidden else ''
+            f'Show {hidden} more types ▾</button>') if hidden else ''
 
     return (f'<div class="ed-grid"><div class="ed-left">'
             f'<div class="chips" id="cat-chips">{chips}</div>'
@@ -205,12 +215,12 @@ def render_error_distribution(stats) -> str:
             f'{render_phase_bar(stats["phases"])}</div></div>')
 
 
-# ---------------- 三维度 section(数据 + LLM 分析) ----------------
+# ---------------- Three-dimension section (data + LLM analysis) ----------------
 
 def _mini_bars(rows, color_fn, top=DIM_TOP_TYPES) -> str:
     rows = rows[:top]
     if not rows:
-        return '<p class="dim-empty">本组未命中错误</p>'
+        return '<p class="dim-empty">No errors triggered in this group</p>'
     mx = rows[0]["count"] or 1
     lis = "".join(f'<li><span class="mb-name" title="{e(r["name"])}">{e(r["name"])}</span>'
                   f'<span class="mb-track"><i style="width:{r["count"] / mx * 100:.1f}%;'
@@ -221,7 +231,7 @@ def _mini_bars(rows, color_fn, top=DIM_TOP_TYPES) -> str:
 def _stack(rows, color_fn) -> str:
     total = sum(r["count"] for r in rows)
     if not total:
-        return '<p class="dim-empty">本组未命中错误</p>'
+        return '<p class="dim-empty">No errors triggered in this group</p>'
     segs = "".join(f'<span class="sb-seg" style="width:{r["count"] / total * 100:.3f}%;'
                    f'background:{color_fn(r)}" title="{e(r["name"])}: {fmt_num(r["count"])} '
                    f'({r["share"]}%)"></span>' for r in rows)
@@ -233,8 +243,7 @@ def _stack(rows, color_fn) -> str:
 
 def _dim_table(dim) -> str:
     groups = dim.get("all_groups") or dim["groups"]
-    full = (dim.get("selection") or {}).get("full_table")
-    p0, p1 = dim["peer_zh"]
+    p0, p1 = dim["peer_labels"]
     mx = max([g["rate"] for g in groups] or [1]) or 1
     rows = []
     for g in groups:
@@ -250,22 +259,22 @@ def _dim_table(dim) -> str:
             f'<td class="tl"><em class="tag-sm" style="--c:{side_color(g["top_side"])}">{e(g["top_side"])}</em></td>'
             f'<td class="tl"><em class="phase">{e(g["top_phase"])}</em></td>'
             f'<td class="tl small">{e(g["peer0_txt"])} / {e(g["peer1_txt"])}</td></tr>')
-    label = dim["title"].replace("层面", "")
+    label = dim["label"]
     return (f'<div class="table-scroll"><table class="dim-tbl"><thead><tr>'
-            f'<th>{e(label)}</th><th>轨迹数</th><th>命中轨迹</th><th>badcase 率</th><th>命中记录</th>'
-            f'<th>均值/轨迹</th><th>平均置信度</th><th class="tl">高频错误类型</th><th class="tl">主因归属</th>'
-            f'<th class="tl">高发环节</th><th class="tl">覆盖 {e(p0)} / {e(p1)}</th></tr></thead>'
+            f'<th>{e(label)}</th><th>Trajectories</th><th>Failed traj.</th><th>Badcase rate</th><th>Hit records</th>'
+            f'<th>Avg./traj.</th><th>Avg. confidence</th><th class="tl">Top error type</th><th class="tl">Primary attribution</th>'
+            f'<th class="tl">Top phase</th><th class="tl">Coverage: {e(p0)} / {e(p1)}</th></tr></thead>'
             f'<tbody>{"".join(rows)}</tbody></table></div>')
+
+
 def _share_matrix(dim) -> str:
     m = dim["matrix"]
     if not m["cols"]:
-        return '<p class="dim-empty">本维度暂无识别错误</p>'
+        return '<p class="dim-empty">No errors identified for this dimension</p>'
     mx = max([c["share"] for r in m["rows"] for c in r["cells"]] or [1]) or 1
-    gmap = {g["name"]: g for g in (dim.get("all_groups") or dim["groups"])}
     head = "".join(f'<th class="mx-col" title="{e(c)}">{e(c)}</th>' for c in m["cols"])
     rows = []
     for r in m["rows"]:
-        hs = next((s["share"] for s in gmap[r["name"]]["sides"] if s["name"] == "Harness"), 0.0)
         tds = ""
         for c in r["cells"]:
             if not c["count"]:
@@ -275,49 +284,40 @@ def _share_matrix(dim) -> str:
             bg, fg = mix("#eef3ff", "#2b5fe3", 0.08 + 0.85 * t), ("#fff" if t > 0.55 else "#12305e")
             mk = "▲" if c["lift"] >= 1.5 else ("▼" if c["lift"] <= 0.67 else "")
             tds += (f'<td class="heat" style="background:{bg};color:{fg}" '
-                    f'title="{c["count"]} 条 · 相对全体 lift {c["lift"]}">{c["share"]}%'
+                    f'title="{c["count"]} hits · lift vs. overall {c["lift"]}">{c["share"]}%'
                     f'<small class="lift">{mk}</small></td>')
         rows.append(f'<tr><th class="rowhead">{e(r["name"])}</th><td>{fmt_num(r["hits"])}</td>{tds}'
                     f'<td>{r["other"]["share"]}%</td>'
                     f'<td>{"—" if r.get("tvd") is None else str(r["tvd"]) + "%"}</td></tr>')
-        # rows.append(f'<tr><th class="rowhead">{e(r["name"])}</th><td>{fmt_num(r["hits"])}</td>{tds}'
-        #             f'<td>{r["other"]["share"]}%</td><td>{hs}%</td></tr>')
     overall = "".join(f'<td>{v}%</td>' for v in m["overall"])
-    label = dim["title"].replace("层面", "").strip()
+    label = dim["label"]
     return (f'<div class="table-scroll"><table class="dim-tbl mx-tbl"><thead><tr>'
-            f'<th>{e(label)}</th><th>识别错误</th>{head}<th>其他</th><th>偏离度</th></tr></thead>'
-            f'<tbody>{"".join(rows)}</tbody><tfoot><tr><th class="rowhead">全体</th>'
+            f'<th>{e(label)}</th><th>Identified errors</th>{head}<th>Other</th><th>Deviation</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody><tfoot><tr><th class="rowhead">Overall</th>'
             f'<td>{fmt_num(m["total_hits"])}</td>{overall}<td>{round(100 - sum(m["overall"]), 1)}%</td>'
             f'<td>0%</td></tr></tfoot></table></div>'
-            f'<p class="note">单元格 = 该错误类型命中数 / 该对象全部识别错误（行内合计 100%）；'
-            f'▲/▼ 表示相对“全体”行偏高 ≥1.5 倍 / 偏低 ≤0.67 倍（lift）；'
-            f'偏离度 = ½·Σ|该对象各类型占比 − 全体占比|（按全部错误类型计算，0% 表示与整体构成一致）。'
-            f'样本轨迹数不参与比较。</p>')
-    # return (f'<div class="table-scroll"><table class="dim-tbl mx-tbl"><thead><tr>'
-    #         f'<th>{e(label)}</th><th>识别错误</th>{head}<th>其他</th><th>Harness 侧归因</th></tr></thead>'
-    #         f'<tbody>{"".join(rows)}</tbody><tfoot><tr><th class="rowhead">全体</th>'
-    #         f'<td>{fmt_num(m["total_hits"])}</td>{overall}<td>{round(100 - sum(m["overall"]), 1)}%</td>'
-    #         f'<td>—</td></tr></tfoot></table></div>'
-    #         f'<p class="note">单元格 = 该错误类型命中数 / 该对象全部识别错误（行内合计 100%）；'
-    #         f'▲/▼ 表示相对“全体”行偏高 ≥1.5 倍 / 偏低 ≤0.67 倍（lift）。样本轨迹数不参与比较。</p>')
+            f'<p class="note">Cell = hits of that error type / all identified errors for the object '
+            f'(each row sums to 100%); ▲/▼ marks a share ≥1.5× / ≤0.67× the "Overall" row (lift); '
+            f'Deviation = ½·Σ|object share − overall share| across all error types '
+            f'(0% means the same composition as the overall sample). '
+            f'Sample size (trajectories) is not part of the comparison.</p>')
 
 
 def _card_kpi(dim, g) -> str:
     if dim.get("mode") == "share":
-        hs = next((s["share"] for s in g["sides"] if s["name"] == "Harness"), 0.0)
-        # return (f'<span class="dim-kpi">识别错误 <b>{fmt_num(g["hits"])}</b> 条 · Harness 侧归因 <b>{hs}%</b>'
-        return (f'<span class="dim-kpi">识别错误 <b>{fmt_num(g["hits"])}</b> 条'
-                f' · 最高占比 <b>{e(g["top_type"])}</b> · 平均置信度 <b>{g["avg_conf"]}</b>'
-                f' · <span class="muted">样本 {fmt_num(g["traj"])} 条轨迹</span></span></div>')
-    return (f'<span class="dim-kpi">轨迹 <b>{fmt_num(g["traj"])}</b> · 命中 <b>{fmt_num(g["bad_traj"])}</b>'
-            f' · badcase 率 <b>{g["rate"]}%</b> · 命中记录 <b>{fmt_num(g["hits"])}</b>'
-            f' · 平均置信度 <b>{g["avg_conf"]}</b></span></div>'
+        return (f'<span class="dim-kpi">Identified errors <b>{fmt_num(g["hits"])}</b>'
+                f' · Top type <b>{e(g["top_type"])}</b> · Avg. confidence <b>{g["avg_conf"]}</b>'
+                f' · <span class="muted">sample: {fmt_num(g["traj"])} trajectories</span></span></div>')
+    return (f'<span class="dim-kpi">Trajectories <b>{fmt_num(g["traj"])}</b> · Failed <b>{fmt_num(g["bad_traj"])}</b>'
+            f' · Badcase rate <b>{g["rate"]}%</b> · Hit records <b>{fmt_num(g["hits"])}</b>'
+            f' · Avg. confidence <b>{g["avg_conf"]}</b></span></div>'
             f'<div class="rate-track"><i style="width:{min(100, g["rate"]):.1f}%"></i></div>')
+
 
 def render_dimension(dim, narrative) -> str:
     groups = dim["groups"]
     if not groups:
-        return '<p class="dim-empty">暂无数据</p>'
+        return '<p class="dim-empty">No data</p>'
     nmap = {g.get("name"): g for g in (narrative.get("groups") or [])}
     cards = []
     for g in groups:
@@ -325,40 +325,38 @@ def render_dimension(dim, narrative) -> str:
         cards.append(
             f'<div class="dim-card">'
             f'<div class="dim-head"><h4>{e(g["name"])}</h4>'
-            # f'<span class="dim-kpi">轨迹 <b>{fmt_num(g["traj"])}</b> · 命中 <b>{fmt_num(g["bad_traj"])}</b>'
-            # f' · badcase 率 <b>{g["rate"]}%</b> · 命中记录 <b>{fmt_num(g["hits"])}</b>'
-            # f' · 平均置信度 <b>{g["avg_conf"]}</b></span></div>'
-            # f'<div class="rate-track"><i style="width:{min(100, g["rate"]):.1f}%"></i></div>'
             f'{_card_kpi(dim, g)}'
-            f'<div class="dim-sub">关联 benchmark: {e(g["bench_txt"])}　|　'
-            f'{e(dim["peer_zh"][0])}: {e(g["peer0_txt"])}　|　{e(dim["peer_zh"][1])}: {e(g["peer1_txt"])}</div>'
+            f'<div class="dim-sub">Benchmarks: {e(g["bench_txt"])}　|　'
+            f'{e(dim["peer_labels"][0])}: {e(g["peer0_txt"])}　|　{e(dim["peer_labels"][1])}: {e(g["peer1_txt"])}</div>'
             f'<div class="dim-cols">'
-            f'<div class="dim-col"><h5>TOP 错误类型</h5>'
+            f'<div class="dim-col"><h5>Top error types</h5>'
             f'{_mini_bars(g["types"], lambda r: side_color(r.get("side", "")))}</div>'
-            f'<div class="dim-col"><h5>归因域分布</h5>{_stack(g["sides"], lambda r: side_color(r["name"]))}</div>'
-            f'<div class="dim-col"><h5>失误环节分布</h5>{_stack(g["phases"], lambda r: phase_color(r["name"]))}</div>'
+            f'<div class="dim-col"><h5>Attribution sides</h5>{_stack(g["sides"], lambda r: side_color(r["name"]))}</div>'
+            f'<div class="dim-col"><h5>Phases</h5>{_stack(g["phases"], lambda r: phase_color(r["name"]))}</div>'
             f'</div>'
-            + (f'<div class="narr narr-in"><span class="narr-tag">AI 分析</span>'
+            + (f'<div class="narr narr-in"><span class="narr-tag">AI Analysis</span>'
                f'<p>{e(nd.get("text", ""))}</p></div>' if nd.get("text") else "")
-            + (f'<div class="sug"><div class="t">提升建议</div><p>{e(nd["suggestion"])}</p></div>'
+            + (f'<div class="sug"><div class="t">Recommendations</div><p>{e(nd["suggestion"])}</p></div>'
                if nd.get("suggestion") else "")
             + '</div>')
-    head = render_narrative(narrative.get("overview", ""), title="维度总体判断")
+    head = render_narrative(narrative.get("overview", ""), title="Dimension overview")
     sel, oth = dim.get("selection") or {}, (dim.get("selection") or {}).get("others")
-    label = dim["title"].replace("层面", "").strip()
-    head += (f'<p class="note">共 {sel["total"]} 个{e(label)}，'
-             f'{"按指定名单" if sel["mode"] == "whitelist" else f"按样本量（≥{core.MIN_TRAJ} 条）"}'
-             f'展示 {sel["shown"]} 个代表；其余 {oth["objects"]} 个（{fmt_num(oth["traj"])} 条轨迹 / '
-             f'{fmt_num(oth["hits"])} 条识别错误）未单列，仍计入全局统计与构成基线。</p>') if oth else ""
-    tail = render_narrative(narrative.get("insight", ""), title="跨对象关键差异", cls="narr narr-insight")
+    if oth:
+        how = ("from the specified list" if sel["mode"] == "whitelist"
+               else f"by sample size (≥{core.MIN_TRAJ} trajectories)")
+        head += (f'<p class="note">{sel["total"]} {e(dim["plural"])} in total; showing {sel["shown"]} '
+                 f'representatives {how}; the other {oth["objects"]} ({fmt_num(oth["traj"])} trajectories / '
+                 f'{fmt_num(oth["hits"])} identified errors) are not listed individually but are still counted '
+                 f'in the global statistics and the composition baseline.</p>')
+    tail = render_narrative(narrative.get("insight", ""), title="Key cross-object differences", cls="narr narr-insight")
     return f'{head}{_share_matrix(dim) if dim.get("mode") == "share" else _dim_table(dim)}<div class="dim-cards">{"".join(cards)}</div>{tail}'
 
 
-# ---------------- 案例回溯 ----------------
+# ---------------- Case traceback ----------------
 
 def render_cases(cases) -> str:
     if not cases:
-        return '<p class="dim-empty">本批样本没有可展示的轨迹</p>'
+        return '<p class="dim-empty">No trajectories to display for this sample</p>'
     tabs, panels = [], []
     for k, c in enumerate(cases):
         on = " is-on" if k == 0 else ""
@@ -370,11 +368,11 @@ def render_cases(cases) -> str:
                     f'<span class="ct-meta"><em style="--c:{color}">{e(c.get("primary", ""))}</em>'
                     f'{e(c.get("model", ""))} · {e(c.get("harness", ""))}</span></button>')
 
-        # ① 每个 analyzer 一个框
+        # ① One box per analyzer
         blocks = ""
         for b in c.get("findings", []):
-            label, scolor = core.STATUS_META.get(b["status"], ("失误", "#e5484d"))
-            miss = (f'<div class="fd-miss">证据缺失: {e("；".join(b["missing"]))}</div>'
+            label, scolor = core.STATUS_META.get(b["status"], ("Error", "#e5484d"))
+            miss = (f'<div class="fd-miss">Missing evidence: {e("; ".join(b["missing"]))}</div>'
                     if b["missing"] else "")
             blocks += (
                 f'<div class="fd fd-{e(b["status"])}"><div class="fd-head">'
@@ -382,70 +380,70 @@ def render_cases(cases) -> str:
                 f'<em class="tag-sm" style="--c:{side_color(b["side"])}">{e(b["side"])}</em>'
                 f'<em class="phase">{e(b["phase"])}</em>'
                 f'<em class="phase">{e(b["step_txt"])}</em>'
-                f'<em class="fd-conf" style="--c:{scolor}">{e(label)} · 置信 {b["conf"]:.2f}</em></div>'
+                f'<em class="fd-conf" style="--c:{scolor}">{e(label)} · Conf. {b["conf"]:.2f}</em></div>'
                 f'<pre class="fd-evi">{e(b["evidence"])}</pre>'
-                f'<div class="fd-reason"><span>归因说明</span>{e(b["reason"])}</div>{miss}</div>')
+                f'<div class="fd-reason"><span>Attribution</span>{e(b["reason"])}</div>{miss}</div>')
         if not blocks:
-            blocks = '<p class="dim-empty">该轨迹未命中任何错误类型</p>'
+            blocks = '<p class="dim-empty">No error types were triggered for this trajectory</p>'
 
-        # ② 轨迹原文: 问题 + 模型逐步作答
+        # ② Raw trajectory: task prompt + model step responses
         if c.get("prompt") or c.get("answers"):
             ans = "".join(f'<li class="tr-step"><span class="step-idx">#{e(a["i"])}</span>'
                           f'<pre class="tr-txt">{e(a["text"])}</pre></li>'
                           for a in c.get("answers", []))
-            traj = (f'<details class="traj"><summary>轨迹原文 · 任务问题与模型作答'
-                    f'（{len(c.get("answers", []))} 步{" · " + e(c["traj_file"]) if c.get("traj_file") else ""}）'
+            traj = (f'<details class="traj"><summary>Raw trajectory · task prompt and model responses'
+                    f' ({len(c.get("answers", []))} steps{" · " + e(c["traj_file"]) if c.get("traj_file") else ""})'
                     f'</summary>'
-                    + (f'<div class="tr-q"><span>任务问题（step 1 user prompt）</span>'
+                    + (f'<div class="tr-q"><span>Task prompt (step 1 user prompt)</span>'
                        f'<pre class="tr-txt">{e(c["prompt"])}</pre></div>' if c.get("prompt") else "")
                     + (f'<ol class="tr-list">{ans}</ol>' if ans else "")
                     + '</details>')
         else:
-            traj = ('<p class="dim-empty">未找到对应轨迹原文件（检查 '
-                    '<code>&lt;benchmark&gt;+&lt;harness&gt;+&lt;model&gt;/details/</code> 下是否有 '
-                    'task_id 对应的 json）</p>')
+            traj = ('<p class="dim-empty">Trajectory file not found (check whether a JSON named after task_id '
+                    'exists under <code>&lt;benchmark&gt;--&lt;harness&gt;--&lt;model&gt;/details/</code>)</p>')
 
-        facts = [("模型", c["model"]), ("Harness", c["harness"]), ("任务场景", c["scenario_txt"]),
-                 ("判定", c["verdict"]), ("主因归属", c["primary"]), ("错误类型", c["error_type"]),
-                 ("失误环节", c["phase"]), ("轨迹步数", c["steps_total"])]
+        facts = [("Model", c["model"]), ("Harness", c["harness"]), ("Scenario", c["scenario_txt"]),
+                 ("Verdict", c["verdict"]), ("Primary attribution", c["primary"]), ("Error type", c["error_type"]),
+                 ("Phase", c["phase"]), ("Trajectory steps", c["steps_total"])]
         facts_html = "".join(f'<div class="fact"><span>{e(a)}</span><b>{e(b)}</b></div>' for a, b in facts)
         actions = "".join(f"<li>{e(a)}</li>" for a in c.get("actions", []))
         panels.append(
             f'<section class="case-panel{on}" data-case="{k}">'
             f'<div class="case-facts">{facts_html}</div>'
-            f'<div class="case-cause"><h5>主因摘要（置信度最高结论）</h5><p>{e(c.get("root_cause", ""))}</p>'
+            f'<div class="case-cause"><h5>Root cause summary (highest-confidence finding)</h5><p>{e(c.get("root_cause", ""))}</p>'
             f'<div class="case-review">{e(c.get("reviewed", ""))}</div></div>'
-            f'<h5 class="steps-title">分析器结论与原始证据</h5>{blocks}'
-            f'<h5 class="steps-title">轨迹回溯</h5>{traj}'
-            + (f'<div class="case-actions"><h5>优化建议</h5><ul>{actions}</ul></div>' if actions else "")
+            f'<h5 class="steps-title">Analyzer findings and raw evidence</h5>{blocks}'
+            f'<h5 class="steps-title">Trajectory traceback</h5>{traj}'
+            + (f'<div class="case-actions"><h5>Recommended actions</h5><ul>{actions}</ul></div>' if actions else "")
             + '</section>')
     return (f'<div class="case-grid"><aside class="case-list">{"".join(tabs)}</aside>'
             f'<div class="case-view">{"".join(panels)}</div></div>')
 
 
-# ---------------- 综合结论 ----------------
+# ---------------- Overall conclusion ----------------
 
 def render_conclusion(draft) -> str:
     c = draft.get("conclusion") or {}
     acts = "".join(
         f'<tr><td>{i + 1}</td><td class="tl">{e(a.get("item", "-"))}</td>'
         f'<td class="tl">{e(a.get("focus", "-"))}</td><td>{e(a.get("owner", "-"))}</td>'
-        f'<td><span class="prio p-{e(a.get("priority", "中"))}">{e(a.get("priority", "-"))}</span></td></tr>'
+        f'<td><span class="prio p-{PRIORITY_CLASS.get(str(a.get("priority", "")).strip().lower(), "medium")}">'
+        f'{e(a.get("priority", "-"))}</span></td></tr>'
         for i, a in enumerate(c.get("actions", [])))
     comp = "".join(f'<div class="hl"><div class="hl-t">{e(x.get("title", ""))}</div>'
                    f'<p>{e(x.get("text", ""))}</p></div>' for x in draft.get("comparison", []))
     lims = "".join(f"<li>{e(x)}</li>" for x in draft.get("limitations", []))
-    return (f'<h4 class="sub-h">横向对比</h4>{comp}'
-            f'<h4 class="sub-h">综合结论</h4>{render_narrative(c.get("text", ""), title="综合结论")}'
-            f'<h4 class="sub-h">后续优化建议</h4>'
+    return (f'<h4 class="sub-h">Cross-dimensional comparison</h4>{comp}'
+            f'<h4 class="sub-h">Overall conclusion</h4>{render_narrative(c.get("text", ""), title="Overall conclusion")}'
+            f'<h4 class="sub-h">Recommended next steps</h4>'
             f'<div class="table-scroll"><table class="dim-tbl"><thead><tr><th>#</th>'
-            f'<th class="tl">建议事项</th><th class="tl">重点内容</th><th>责任方</th><th>优先级</th>'
+            f'<th class="tl">Action</th><th class="tl">Focus</th><th>Owner</th><th>Priority</th>'
             f'</tr></thead><tbody>{acts}</tbody></table></div>'
-            f'<h4 class="sub-h">方法与数据局限</h4><ul class="lim">{lims}</ul>')
+            f'<h4 class="sub-h">Methodology and data limitations</h4><ul class="lim">{lims}</ul>')
 
 
 # =============================================================================
-# 样式 / 脚本 / 模板
+# Styles / scripts / template
 # =============================================================================
 
 CSS = """
@@ -454,7 +452,7 @@ CSS = """
   --brand:#2b5fe3;--brand-d:#12305e;--radius:16px;
   --shadow:0 1px 2px rgba(18,32,58,.04),0 8px 28px rgba(18,32,58,.06)}
 body{margin:0;background:var(--bg);color:var(--ink);
-  font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 .wrap{max-width:1200px;margin:0 auto;padding:0 24px 72px}
 h1,h2,h3,h4,h5{margin:0;line-height:1.35}p{margin:0}
 
@@ -497,7 +495,7 @@ section.block{background:var(--card);border:1px solid var(--line);border-radius:
 .sub-h{font-size:14px;color:var(--brand-d);margin:18px 0 8px}
 ul.lim{margin:4px 0 0;padding-left:20px;font-size:13px;color:#3d4c66}
 
-/* LLM 叙述 */
+/* LLM narrative */
 .narr{background:#f6f9ff;border:1px solid #dbe6fb;border-left:3px solid var(--brand);
   border-radius:0 12px 12px 0;padding:12px 15px;margin:12px 0 16px}
 .narr-tag{display:inline-block;font-size:11px;font-weight:700;color:var(--brand);
@@ -525,7 +523,7 @@ ul.lim{margin:4px 0 0;padding-left:20px;font-size:13px;color:#3d4c66}
 .mc-delta{font-size:12px;color:#12a594;font-weight:600;display:block;overflow:hidden;
   text-overflow:ellipsis;white-space:nowrap}
 
-/* 错误分布 */
+/* Error distribution */
 .ed-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:28px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .chip{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:999px;padding:5px 14px;
@@ -539,9 +537,10 @@ ul.lim{margin:4px 0 0;padding-left:20px;font-size:13px;color:#3d4c66}
   border-radius:8px;padding:5px 14px;font-size:12.5px;cursor:pointer;transition:.18s}
 .ed-more:hover{border-style:solid;box-shadow:var(--shadow)}
 @media print{.bars.collapsed .bar-row.is-extra{display:block}}
-.bar-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:5px}
+.bar-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap;margin-bottom:5px}
 .bar-name{font-size:13.5px;font-weight:600}
-.bar-meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2);white-space:nowrap}
+.bar-meta{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px 8px;
+  font-size:12px;color:var(--ink2);margin-left:auto}
 .bar-meta b{font-variant-numeric:tabular-nums;color:var(--ink);font-size:13px}
 .bar-meta .pct{color:#93a0b5}
 .tag-sm{font-style:normal;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);
@@ -564,7 +563,7 @@ ul.lim{margin:4px 0 0;padding-left:20px;font-size:13px;color:#3d4c66}
 .stack-bar{display:flex;height:14px;border-radius:999px;overflow:hidden;background:#f0f3f8}
 .sb-seg{display:block;height:100%}
 
-/* 维度表/卡片 */
+/* Dimension tables / cards */
 .table-scroll{overflow-x:auto}
 table.dim-tbl{border-collapse:separate;border-spacing:0;width:100%;min-width:900px;font-size:12.5px}
 table.dim-tbl th,table.dim-tbl td{padding:9px 10px;text-align:center;border-bottom:1px solid var(--line);
@@ -577,8 +576,8 @@ table.dim-tbl tbody tr:hover td{background:#f8fbff}
 table.dim-tbl td.heat{font-weight:700;border-radius:6px}
 table.dim-tbl .small{color:var(--ink2);max-width:260px;overflow:hidden;text-overflow:ellipsis}
 .prio{padding:1px 8px;border-radius:5px;font-size:11.5px;font-weight:700}
-.prio.p-高{background:#fdeceb;color:#e5484d}.prio.p-中{background:#fff6e6;color:#c67c12}
-.prio.p-低{background:#eef3ff;color:#2b5fe3}
+.prio.p-high{background:#fdeceb;color:#e5484d}.prio.p-medium{background:#fff6e6;color:#c67c12}
+.prio.p-low{background:#eef3ff;color:#2b5fe3}
 .dim-cards{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
 .dim-card{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#fff}
 .dim-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
@@ -592,18 +591,18 @@ table.dim-tbl .small{color:var(--ink2);max-width:260px;overflow:hidden;text-over
 .dim-col h5{font-size:12.5px;color:var(--brand-d);margin-bottom:10px}
 .mini-bars{list-style:none;margin:0;padding:0}
 .mini-bars li{display:flex;align-items:center;gap:9px;font-size:12px;margin-bottom:7px}
-.mb-name{width:132px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#3d4c66}
+.mb-name{width:190px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#3d4c66}
 .mb-track{flex:1;height:8px;background:#f0f3f8;border-radius:999px;overflow:hidden}
 .mb-track i{display:block;height:100%;border-radius:999px}
 .mini-bars b{width:34px;text-align:right;font-variant-numeric:tabular-nums}
 .mx-tbl{min-width:760px}
-.mx-tbl th.mx-col{max-width:96px;white-space:normal;line-height:1.3;font-size:11.5px}
+.mx-tbl th.mx-col{max-width:120px;white-space:normal;line-height:1.3;font-size:11.5px}
 .mx-tbl td.mx-empty{color:#c2cad8}
 .mx-tbl .lift{margin-left:2px;font-size:10px}
 .mx-tbl tfoot th,.mx-tbl tfoot td{background:#f7f9fc;font-weight:700;color:var(--ink2)}
 .muted{color:#98a4b8}
 
-/* 案例 */
+/* Cases */
 .case-grid{display:grid;grid-template-columns:300px 1fr;gap:20px}
 .case-list{display:flex;flex-direction:column;gap:10px}
 .case-tab{text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;
@@ -693,12 +692,12 @@ JS = """
   chips.forEach(function(ch){ch.addEventListener('click',function(){
     chips.forEach(function(c){c.classList.remove('is-on');});ch.classList.add('is-on');
     var cat=ch.getAttribute('data-cat');
-    rows.forEach(function(r){r.classList.toggle('hide',!(cat==='全部'||r.getAttribute('data-cat')===cat));});
+    rows.forEach(function(r){r.classList.toggle('hide',!(cat==='All'||r.getAttribute('data-cat')===cat));});
   });});
   var em=document.getElementById('ed-more'),eb=document.getElementById('err-bars');
   if(em&&eb){em.addEventListener('click',function(){
     var c=eb.classList.toggle('collapsed');
-    em.textContent=c?('展开其余 '+em.getAttribute('data-n')+' 类 ▾'):'收起 ▴';
+    em.textContent=c?('Show '+em.getAttribute('data-n')+' more types ▾'):'Show less ▴';
   });}
   var tabs=document.querySelectorAll('.case-tab'),panels=document.querySelectorAll('.case-panel');
   tabs.forEach(function(t){t.addEventListener('click',function(){
@@ -714,7 +713,7 @@ JS = """
   var bc=document.getElementById('btn-copy');
   if(bc){bc.addEventListener('click',function(ev){ev.stopPropagation();
     var cmd=bc.getAttribute('data-cmd'),old=bc.textContent;
-    var done=function(){bc.textContent='✓ 已复制';setTimeout(function(){bc.textContent=old;},1600);};
+    var done=function(){bc.textContent='✓ Copied';setTimeout(function(){bc.textContent=old;},1600);};
     if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(cmd).then(done);}
     else{var ta=document.createElement('textarea');ta.value=cmd;document.body.appendChild(ta);ta.select();
       document.execCommand('copy');document.body.removeChild(ta);done();}
@@ -723,7 +722,7 @@ JS = """
 """
 
 PAGE = Template("""<!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>$title</title><meta name="description" content="$subtitle"><style>$css</style></head>
 <body>
@@ -731,15 +730,15 @@ PAGE = Template("""<!DOCTYPE html>
   <div class="hero-main">
     <span class="eyebrow">Agent Trajectory · Multi-dimensional Error Analysis</span>
     <h1>$title</h1><p class="sub">$subtitle</p>
-    <div class="hero-meta"><span>版本 <b>$version</b></span><span>更新 <b>$updated</b></span>
-      <span>负责团队 <b>$owner</b></span><span>文字来源 <b>$draft_src</b></span></div>
+    <div class="hero-meta"><span>Version <b>$version</b></span><span>Updated <b>$updated</b></span>
+      <span>Owner <b>$owner</b></span><span>Narrative source <b>$draft_src</b></span></div>
   </div>
   $export_actions
 </div></div></header>
 
 <main class="wrap">
   <section class="block intro">
-    <div class="sec-head"><h2><span class="no">01 / OVERVIEW</span>项目简介与总体结论</h2></div>
+    <div class="sec-head"><h2><span class="no">01 / OVERVIEW</span>Project overview and overall conclusion</h2></div>
     $intro
     $overall_summary
     $highlights
@@ -748,8 +747,8 @@ PAGE = Template("""<!DOCTYPE html>
   <div class="metrics" style="margin-top:22px">$metrics</div>
 
   <section class="block">
-    <div class="sec-head"><h2><span class="no">02 / DISTRIBUTION</span>错误分布</h2>
-      <p class="cap">识别高频失误与主要短板</p></div>
+    <div class="sec-head"><h2><span class="no">02 / DISTRIBUTION</span>Error distribution</h2>
+      <p class="cap">High-frequency errors and main weak spots</p></div>
     $error_distribution
     $scope_note
   </section>
@@ -770,19 +769,20 @@ PAGE = Template("""<!DOCTYPE html>
   </section>
 
   <section class="block">
-    <div class="sec-head"><h2><span class="no">06 / TRACEBACK</span>案例回溯</h2>
-      <p class="cap">联动轨迹步骤与原始证据</p></div>
+    <div class="sec-head"><h2><span class="no">06 / TRACEBACK</span>Case traceback</h2>
+      <p class="cap">Linking trajectory steps with raw evidence</p></div>
     $cases
   </section>
 
   <section class="block">
-    <div class="sec-head"><h2><span class="no">07 / CONCLUSION</span>综合结论与建议</h2>
-      <p class="cap">与 PDF 报告第四、五部分同源</p></div>
+    <div class="sec-head"><h2><span class="no">07 / CONCLUSION</span>Overall conclusion and recommendations</h2>
+      <p class="cap">Same source as Parts 4 and 5 of the PDF report</p></div>
     $conclusion
   </section>
 
-  <footer>$title · $version · 生成于 $updated · 数字由轨迹分析流水线自动统计，
-  叙述文字由大模型基于同一统计生成，网页与 PDF 共用同一份文稿</footer>
+  <footer>$title · $version · generated $updated · Figures are computed automatically by the trajectory
+  analysis pipeline; the narrative is generated by an LLM from the same statistics; the web page and the
+  PDF share one draft</footer>
 </main>
 <script>$js</script></body></html>
 """)
@@ -799,11 +799,11 @@ def build_html(stats: dict, draft: dict, meta: dict) -> str:
         draft_src=e((draft.get("_meta") or {}).get("source", "-")),
         export_actions=render_export_actions(meta),
         intro="".join(f"<p>{e(p)}</p>" for p in INTRO),
-        overall_summary=render_narrative(draft["overall"].get("summary", ""), title="总体结论"),
+        overall_summary=render_narrative(draft["overall"].get("summary", ""), title="Overall conclusion"),
         highlights=render_highlights(draft["overall"].get("highlights")),
         metrics=render_metrics(stats["metrics"]),
         error_distribution=render_error_distribution(stats),
-        scope_note=render_narrative(draft.get("scope_note", ""), title="数据口径与方法说明"),
+        scope_note=render_narrative(draft.get("scope_note", ""), title="Data definitions and methodology"),
         m_no=DIM_SEC["model"][0], m_title=DIM_SEC["model"][1], m_cap=DIM_SEC["model"][2],
         h_no=DIM_SEC["harness"][0], h_title=DIM_SEC["harness"][1], h_cap=DIM_SEC["harness"][2],
         s_no=DIM_SEC["scenario"][0], s_title=DIM_SEC["scenario"][1], s_cap=DIM_SEC["scenario"][2],
@@ -816,33 +816,33 @@ def build_html(stats: dict, draft: dict, meta: dict) -> str:
 
 
 # =============================================================================
-# CLI —— 编排: 统计一次 → 文稿一次 → 出 PDF → 出网页
+# CLI — orchestration: stats once → narrative once → PDF → web page
 # =============================================================================
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="生成 Agent 轨迹多维错误分析网页(并顺带导出 PDF)")
-    ap.add_argument("-o", "--out", default="analysis_output/", help="输出路径")
-    ap.add_argument("-d", "--data", nargs="+", help="分析结果目录或 JSON 文件(默认脚本内 DATA_FILES)")
+    ap = argparse.ArgumentParser(description="Generate the multi-dimensional agent trajectory error analysis web page (and export the PDF along the way)")
+    ap.add_argument("-o", "--out", default="analysis_output/", help="output path")
+    ap.add_argument("-d", "--data", nargs="+", help="analysis result directories or JSON files (default: DATA_FILES in this script)")
     ap.add_argument("--count-mode", choices=["badcase", "issue"], default=core.COUNT_MODE)
-    ap.add_argument("--dump-stats", help="导出统计 JSON(便于核对数字)")
+    ap.add_argument("--dump-stats", help="export the statistics JSON (for cross-checking numbers)")
 
-    g = ap.add_argument_group("文字部分(网页与 PDF 共用同一份文稿)")
-    g.add_argument("--no-llm", action="store_true", help="不调用 API, 用离线模板文字")
-    g.add_argument("--draft", help="文稿缓存路径(默认 输出目录/report_draft.json)")
-    g.add_argument("--from-draft", help="读取已有文稿渲染, 不调用 API")
-    g.add_argument("--refresh-llm", action="store_true", help="忽略缓存, 强制重新调用 LLM")
+    g = ap.add_argument_group("Narrative (the web page and the PDF share one draft)")
+    g.add_argument("--no-llm", action="store_true", help="do not call the API; use offline template text")
+    g.add_argument("--draft", help="draft cache path (default: <output dir>/report_draft.json)")
+    g.add_argument("--from-draft", help="render from an existing draft; do not call the API")
+    g.add_argument("--refresh-llm", action="store_true", help="ignore the cache and call the LLM again")
     g.add_argument("--model", default=core.DEFAULT_LLM["model"])
     g.add_argument("--base-url", default=core.DEFAULT_LLM["base_url"])
     g.add_argument("--api-key", default=core.DEFAULT_LLM["api_key"])
     g.add_argument("--no-json-mode", action="store_true")
 
-    p = ap.add_argument_group("PDF 导出")
-    p.add_argument("--pdf-out", help="PDF 输出路径(默认 HTML 同目录 report_eval.pdf)")
-    p.add_argument("--pdf-title", help="覆盖 PDF 报告标题")
-    p.add_argument("--keep-pdf-html", action="store_true", help="保留 PDF 中间 HTML")
+    p = ap.add_argument_group("PDF export")
+    p.add_argument("--pdf-out", help="PDF output path (default: report_eval.pdf next to the HTML)")
+    p.add_argument("--pdf-title", help="override the PDF report title")
+    p.add_argument("--keep-pdf-html", action="store_true", help="keep the intermediate PDF HTML")
     p.add_argument("--engine", default="auto",
                    choices=["auto", "playwright", "weasyprint", "chrome", "wkhtmltopdf", "none"])
-    p.add_argument("--no-pdf", action="store_true", help="只出网页, 不生成 PDF")
+    p.add_argument("--no-pdf", action="store_true", help="only produce the web page, no PDF")
 
     args = ap.parse_args()
     core.COUNT_MODE = args.count_mode
@@ -851,7 +851,7 @@ def main() -> None:
     os.makedirs(out_dir, exist_ok=True)
     cache = args.draft or os.path.join(out_dir, core.DEFAULT_DRAFT_NAME)
 
-    # ---- 统计 + 文稿: 各只做一次 ----
+    # ---- Stats + narrative: each done once ----
     _, stats, draft = core.load_all(
         args.data or DATA_FILES, use_llm=not args.no_llm, from_draft=args.from_draft,
         cache_path=cache, force_llm=args.refresh_llm, base=HERE,
@@ -861,11 +861,11 @@ def main() -> None:
     if args.dump_stats:
         with open(args.dump_stats, "w", encoding="utf-8") as f:
             json.dump(stats, f, ensure_ascii=False, indent=2)
-        print(f"[ok] 统计已导出: {args.dump_stats}")
+        print(f"[ok] stats exported: {args.dump_stats}")
 
     meta = dict(PAGE_META)
 
-    # ---- PDF: 复用同一份 stats + draft ----
+    # ---- PDF: reuse the same stats + draft ----
     if not args.no_pdf and args.engine != "none":
         try:
             import webapp.reporting.gen_pdf as G
@@ -879,14 +879,14 @@ def main() -> None:
                 except ValueError:
                     meta["pdf_path"] = "file:///" + pdf_abs.replace(os.sep, "/")
         except Exception as ex:
-            print(f"[warn] PDF 生成失败, 网页按钮将退化为提示命令: {ex}")
+            print(f"[warn] PDF generation failed; the web button falls back to showing the command: {ex}")
 
     # html_text = build_html(stats, draft, meta)
     # with open(args.out, "w", encoding="utf-8") as f:
     #     f.write(html_text)
-    # print(f"[ok] 已生成 {args.out} ({len(html_text) / 1024:.1f} KB)  ->  file://{os.path.abspath(args.out)}")
+    # print(f"[ok] generated {args.out} ({len(html_text) / 1024:.1f} KB)  ->  file://{os.path.abspath(args.out)}")
     # if meta.get("pdf_path"):
-    #     print(f'[ok] 顶部右侧下载按钮已指向: {meta["pdf_path"]}')
+    #     print(f'[ok] the download button at the top right now points to: {meta["pdf_path"]}')
 
 
 if __name__ == "__main__":
