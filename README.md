@@ -150,11 +150,10 @@ See [Skill setup](docs/skills.md) for installation and invocation examples.
 
 ## Know the limits
 
-- Automated findings require review; they are not ground-truth labels.
-- Missing evidence, skipped checks, and analyzer failures are not clean results.
-- Traces are sent to the model service you configure. Remove secrets and
-  sensitive data before analysis.
-- The web interface is intended for local use, not public deployment.
+- **Human review required:** Automated findings should be reviewed and not treated as ground-truth labels.
+- **Non-verdict states:** Missing evidence, skipped checks, and analyzer failures do not indicate error-free execution.
+- **Data privacy:** Traces are sent to the model service you configure. Remove secrets and sensitive data before analysis.
+- **Local web UI:** The web interface is intended for local use rather than public deployment.
 
 Configuration, result interpretation, and extension guides are available in
 [docs/](docs/README.md).
