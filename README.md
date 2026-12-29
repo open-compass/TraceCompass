@@ -35,6 +35,7 @@
 
 <p align="center">
   <a href="https://github.com/JiaQiSJTU/TraceCompass/blob/master/docs/quickstart.md">Quick start</a> ·
+  <a href="docs/input-formats.md">Input formats</a> ·
   <a href="https://github.com/JiaQiSJTU/TraceCompass/blob/master/docs/README.md">Documentation</a> ·
   <a href="https://github.com/JiaQiSJTU/TraceCompass/blob/master/README.zh-CN.md">简体中文</a>
 </p>
@@ -56,6 +57,18 @@ self-contained HTML report.
 - Export HTML reports and save them as PDF through your browser.
 - Invoke the same analyzer from an agent using a lightweight Skill.
 
+## Supported trajectory formats
+
+| Format | Supported input | How to analyze it |
+| --- | --- | --- |
+| [`ACTF`](docs/input-formats.md#actf) | [AgentCompass](https://github.com/open-compass/AgentCompass) task or attempt records with `trajectory.steps` | Pass the record directly to `trajectory-analyzer`. |
+| [`ATIF`](docs/input-formats.md#atif) | [Harbor](https://github.com/harbor-framework/harbor) trajectories from `ATIF-v1.0` through `ATIF-v1.8` | Convert with `trajectory-convert-atif`. |
+| [`AgentDiagnose`](docs/input-formats.md#agentdiagnose) | [Normalized JSON](https://github.com/oootttyyy/AgentDiagnose) with `objective` and `actions` | Convert with `trajectory-convert-agentdiagnose`. |
+| [`messages`](docs/input-formats.md#messages) | [OpenAI-style conversations](src/converter/messages.py) in `JSON` or `JSONL` | Convert with `trajectory-convert-messages`. |
+
+Each converter produces standalone `ACTF` trajectories. [Wrap each one in an attempt](docs/input-formats.md#wrap-a-standalone-trajectory)
+before running `trajectory-analyzer`. For batches, use [`JSON`, `JSONL`, or a directory](docs/input-formats.md#batch-input).
+
 ## Install
 
 Use Python 3.12+ and run the following from the repository root:
@@ -65,7 +78,7 @@ python -m venv .venv
 source .venv/bin/activate
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 
-python -m pip install -e .
+python -m pip install -e . anthropic
 ```
 
 Copy `.env.example` to `.env` and configure your analysis model:
@@ -76,12 +89,13 @@ LLM_MODEL=your-model
 LLM_API_BASE=https://api.openai.com/v1
 ```
 
-The model service should support OpenAI Chat Completions, Responses, or the Anthropic API.
+The default API is OpenAI Responses. See [Configuration](docs/configuration.md)
+for Chat Completions and Anthropic Messages.
 
 ## Analyze a trace
 
 ```bash
-trajectory-analyzer examples/minimal-attempt.json \
+trajectory-analyzer examples/frontierscience--naive_search_agent--gpt-5.6-sol/details/frontierscience_olympiad_0000_olympiad.json \
   --analyzer instruction_following_failure \
   --no-route \
   --sample 0 \
@@ -109,9 +123,6 @@ trajectory-analyzer data/traces \
 ```
 
 `--sample 0` analyzes all attempts. Routing is enabled by default.
-
-See [input formats](docs/input-formats.md) for supported data layouts and
-conversion instructions.
 
 <!-- ## Browse results
 

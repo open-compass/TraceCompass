@@ -35,6 +35,7 @@
 
 <p align="center">
   <a href="https://github.com/JiaQiSJTU/TraceCompass/blob/master/docs/quickstart.md">快速开始</a> ·
+  <a href="docs/input-formats.md">输入格式</a> ·
   <a href="https://github.com/JiaQiSJTU/TraceCompass/blob/master/docs/README.md">文档</a> ·
   <a href="https://github.com/JiaQiSJTU/TraceCompass/blob/master/README.md">English</a>
 </p>
@@ -55,6 +56,18 @@
 - 导出 HTML 报告，并可通过浏览器将其保存为 PDF。
 - 通过轻量级 Skill 在智能体中直接调用同一套分析器。
 
+## 支持的轨迹格式
+
+| 格式 | 支持的输入 | 分析方式 |
+| --- | --- | --- |
+| [`ACTF`](docs/input-formats.md#actf) | [AgentCompass](https://github.com/open-compass/AgentCompass) 中包含 `trajectory.steps` 的任务记录或单次尝试记录 | 直接用 `trajectory-analyzer` 分析。 |
+| [`ATIF`](docs/input-formats.md#atif) | [Harbor](https://github.com/harbor-framework/harbor) 的 `ATIF-v1.0` 至 `ATIF-v1.8` 轨迹 | 先用 `trajectory-convert-atif` 转换。 |
+| [`AgentDiagnose`](docs/input-formats.md#agentdiagnose) | 包含 `objective` 和 `actions` 的[标准化 JSON](https://github.com/oootttyyy/AgentDiagnose) | 先用 `trajectory-convert-agentdiagnose` 转换。 |
+| [`messages`](docs/input-formats.md#messages) | `JSON` 或 `JSONL` 中的 [OpenAI 风格对话](src/converter/messages.py) | 先用 `trajectory-convert-messages` 转换。 |
+
+三个转换器都生成独立的 `ACTF` 轨迹。请先[将每条轨迹放入单次尝试记录](docs/input-formats.md#wrap-a-standalone-trajectory)，
+再运行 `trajectory-analyzer`。批量分析支持 [`JSON`、`JSONL` 和目录](docs/input-formats.md#batch-input)。
+
 ## 安装
 
 请使用 Python 3.12+，并在仓库根目录执行以下命令：
@@ -64,7 +77,7 @@ python -m venv .venv
 source .venv/bin/activate
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 
-python -m pip install -e .
+python -m pip install -e . anthropic
 ```
 
 将 `.env.example` 复制为 `.env`，并配置用于分析的模型：
@@ -75,12 +88,12 @@ LLM_MODEL=your-model
 LLM_API_BASE=https://api.openai.com/v1
 ```
 
-所配置的模型服务应支持 OpenAI Chat Completions、Responses 或 Anthropic API。
+默认使用 OpenAI Responses。如需使用 Chat Completions 或 Anthropic Messages，请参阅[模型配置](docs/configuration.md)。
 
 ## 分析轨迹
 
 ```bash
-trajectory-analyzer examples/minimal-attempt.json \
+trajectory-analyzer examples/frontierscience--naive_search_agent--gpt-5.6-sol/details/frontierscience_olympiad_0000_olympiad.json \
   --analyzer instruction_following_failure \
   --no-route \
   --sample 0 \
@@ -108,8 +121,6 @@ trajectory-analyzer data/traces \
 ```
 
 `--sample 0` 表示分析全部尝试（attempts）。默认开启路由（routing）功能。
-
-有关支持的数据格式及转换说明，请参阅 [输入格式文档](docs/input-formats.md)。
 
 <!-- ## 浏览结果
 

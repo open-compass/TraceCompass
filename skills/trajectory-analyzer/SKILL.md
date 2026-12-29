@@ -20,9 +20,9 @@ Do not replay the actions recorded in a trace.
 
 3. If the command is unavailable, ask for the repository/virtual environment
    location. Do not guess a repository path or silently install dependencies.
-4. LLM-based analysis requires `LLM_API_KEY`, `LLM_MODEL`, and a service supporting
-   the OpenAI Responses API. Never print credentials or place them in command
-   arguments.
+4. LLM-based analysis requires `LLM_API_KEY`, `LLM_MODEL`, and a compatible
+   endpoint (OpenAI Responses, Chat Completions or Anthropic Messages).
+   Never print credentials or place them in command arguments.
 5. Confirm that sending the supplied trace to the configured model service is
    authorized. If this is unclear, ask before making paid or external calls.
 
@@ -40,14 +40,17 @@ JSON arrays, JSONL files, and directories of these records are supported.
 Use stable, unique `(task_id, attempt_id)` pairs.
 
 Bare ACTF objects must first be wrapped in an attempt's `trajectory` field.
-For ATIF or AgentDiagnose input, use the installed converter:
+For `ATIF`, `AgentDiagnose` or OpenAI-style `messages`, choose the matching converter.
 
 ```bash
 trajectory-convert-atif -i "/absolute/input.json" -o "/absolute/converted.json"
 trajectory-convert-agentdiagnose -i "/absolute/input.json" -o "/absolute/converted.json"
+trajectory-convert-messages -i "/absolute/input.json" -o "/absolute/converted.json"
 ```
 
-These commands produce bare ACTF and a `.source.json` sidecar. Preserve the
+For a `messages` JSONL batch, use `.jsonl` for both paths and wrap each output
+line separately. These commands produce bare ACTF and a private `.source.json`
+sidecar containing the original input. Preserve the
 original input and conversion warnings. Write any wrapper to a separate file;
 never overwrite the original trace or invent missing runtime evidence.
 

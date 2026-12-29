@@ -3,7 +3,7 @@
 ## Analysis path
 
 ```text
-JSON / JSONL input
+JSON or JSONL attempt records
        ↓
 input loading and attempt expansion
        ↓
@@ -14,11 +14,16 @@ registered analyzers
 analysis_results.json and summaries
 ```
 
-`src/main.py` provides the CLI. `src/pipeline.py` loads attempts, runs
-analyzers, reuses compatible prior results, and builds summaries.
-`src/router.py` selects analyzers using trajectory features and declarative
-rules. Analyzer implementations and ErrorSpec definitions live in
-`src/analyzers/`.
+[The CLI](../../src/main.py) parses options, samples attempts by category,
+and writes result files. [The pipeline](../../src/pipeline.py) loads attempts,
+runs the selected analyzers, reuses previous results on request, and builds
+summaries. [The router](../../src/router.py) selects analyzers for each attempt
+using trajectory features and routing rules. Analyzer implementations and
+`ErrorSpec` definitions live in [src/analyzers](../../src/analyzers/).
+
+[Input converters](../input-formats.md) turn `ATIF`, `AgentDiagnose` and OpenAI-style
+`messages` records into standalone `ACTF` trajectories. The analyzer reads each
+trajectory from its enclosing attempt record.
 
 ## Web and reports
 
