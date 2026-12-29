@@ -29,9 +29,15 @@
 
 </div>
 
-[Quick start](docs/quickstart.md) ·
-[Documentation](docs/README.md) ·
-[简体中文](README.zh-CN.md)
+<!-- [Quick start](docs/quickstart.md) · -->
+<!-- [Documentation](docs/README.md) · -->
+<!-- [简体中文](README.zh-CN.md) -->
+
+<p align="center">
+  <a href="https://github.com/JiaQiSJTU/TraceCompass/blob/master/docs/quickstart.md">Quick start</a> ·
+  <a href="https://github.com/JiaQiSJTU/TraceCompass/blob/master/docs/README.md">Documentation</a> ·
+  <a href="https://github.com/JiaQiSJTU/TraceCompass/blob/master/README.zh-CN.md">简体中文</a>
+</p>
 
 Large language model (LLM) agent benchmarks remain overwhelmingly outcome-centric, compressing multi-turn execution trajectories into scalar scores that obscure why failed runs break down and conceal erroneous behaviors within passing trajectories. Meanwhile, existing error categorizations largely focus on narrow scenarios with fragmented definitions. TraceCompass introduces an open-source, lifecycle-structured taxonomy of 66 behavioral error types spanning 5 execution phases and 23 operational dimensions, equipped with six-way fault attribution across model, harness, tool, environment, grader, and owner. Each error type is organized as a structured specification defining its positive evidence, exclusions, closest alternatives, and required inputs, providing a unified reference for characterizing erroneous agent behaviors across both passing and failing trajectories.
 
