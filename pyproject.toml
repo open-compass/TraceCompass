@@ -32,6 +32,7 @@ trajectory-report = "webapp.reporting.html:main"
 trajectory-report-cn = "webapp.reporting_cn.html:main"
 trajectory-convert-atif = "converter.atif:main"
 trajectory-convert-agentdiagnose = "converter.agentdiagnose:main"
+trajectory-convert-messages = "converter.messages:main"
 trajectory-mine = "taxonomy_mining.__main__:main"
 
 [tool.setuptools]
