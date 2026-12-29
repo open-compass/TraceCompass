@@ -76,7 +76,7 @@ LLM_MODEL=your-model
 LLM_API_BASE=https://api.openai.com/v1
 ```
 
-The model service must support the OpenAI Responses API.
+The model service should support OpenAI Chat Completions, Responses, or the Anthropic API.
 
 ## Analyze a trace
 
@@ -113,7 +113,7 @@ trajectory-analyzer data/traces \
 See [input formats](docs/input-formats.md) for supported data layouts and
 conversion instructions.
 
-## Browse results
+<!-- ## Browse results
 
 Install the optional web dependencies and build the frontend once:
 
@@ -127,7 +127,7 @@ trajectory-web
 Open `http://127.0.0.1:8765`.
 
 Upload traces to run a new analysis, or import an existing
-`analysis_results.json` to inspect saved findings without an API key.
+`analysis_results.json` to inspect saved findings without an API key. -->
 
 ## Export a report
 
@@ -138,7 +138,7 @@ trajectory-report -d results/
 Open the HTML file in your browser. To create a PDF, choose
 **Print → Save as PDF**.
 
-Viewing saved results and generating reports do not call a model.
+Generate a report, with an optional setting for whether to call a model; generating reports from existing drafts do not call a model.
 
 ## Use as an agent Skill
 
@@ -172,4 +172,7 @@ If you find TraceCompass helpful in your research or project, feel free to cite 
 }
 ```
 
-**NOTE**: The frontend for track uploads and the HTML-format report feature are currently disabled; please use the published internal network URL instead.
+## Future work
+The front-end for track uploads is currently under development and will be launched as soon as possible.
+
+<!-- **NOTE**: The website has been deployed on the internal network and is now available for use; for further details, please contact the repository owner. -->

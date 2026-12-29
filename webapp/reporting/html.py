@@ -881,12 +881,12 @@ def main() -> None:
         except Exception as ex:
             print(f"[warn] PDF generation failed; the web button falls back to showing the command: {ex}")
 
-    # html_text = build_html(stats, draft, meta)
-    # with open(args.out, "w", encoding="utf-8") as f:
-    #     f.write(html_text)
-    # print(f"[ok] generated {args.out} ({len(html_text) / 1024:.1f} KB)  ->  file://{os.path.abspath(args.out)}")
-    # if meta.get("pdf_path"):
-    #     print(f'[ok] the download button at the top right now points to: {meta["pdf_path"]}')
+    html_text = build_html(stats, draft, meta)
+    with open(args.out, "w", encoding="utf-8") as f:
+        f.write(html_text)
+    print(f"[ok] generated {args.out} ({len(html_text) / 1024:.1f} KB)  ->  file://{os.path.abspath(args.out)}")
+    if meta.get("pdf_path"):
+        print(f'[ok] the download button at the top right now points to: {meta["pdf_path"]}')
 
 
 if __name__ == "__main__":

@@ -5,6 +5,6 @@ __pycache__/
 /.env
 /analysis_output/
 /README_rec.md
-/webapp
+/webapp/*
 !/webapp/reporting
 !/webapp/reporting_cn
