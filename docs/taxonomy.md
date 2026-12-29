@@ -16,6 +16,8 @@ Each analyzer has an `ErrorSpec` that defines its failure mode, required evidenc
 
 A taxonomy label is not a generic description of poor task quality. Apply it only when the trace satisfies the label’s positive criteria and required evidence. If the trace does not preserve the necessary evidence, report **insufficient evidence** rather than infer hidden events.
 
+The [taxonomy mining workflow](../src/taxonomy_mining/) adapts the three-stage review from [Raj et al., *Model or Harness?* (2026)](https://arxiv.org/abs/2607.28802), as detailed in the [mining provenance note](taxonomy-mining-provenance.md).
+
 ## Analyzer Overview
 
 ### 1. Understanding & Reasoning
