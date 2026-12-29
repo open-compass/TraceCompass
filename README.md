@@ -3,8 +3,8 @@
 <!-- Logo: stored in the repo at assets/logo.png, or use an external URL -->
 <img src="docs/images/logo.png" alt="Project Logo" width="320"/>
 
-<!-- Project name -->
-<h1>TraceCompass</h1>
+<!-- <!-- Project name -->
+<h1>TraceCompass</h1> -->
 
 <!-- One-line description -->
 <p><em>A tool for evidence-based diagnosis of AI agent execution traces.</em></p>
@@ -13,7 +13,7 @@
 <p>
   <!-- arXiv badge -->
   <a href="https://arxiv.org/abs/XXXX.XXXXX">
-    <img src="https://img.shields.io/badge/arXiv-XXXX.XXXXX-b31b1b.svg" alt="arXiv"/>
+    <img src="https://img.shields.io/badge/arXiv-XXXX.XXXXX-b31b1b.svg" alt="Report"/>
   </a>
   <!-- License badge (MIT example) -->
   <a href="LICENSE">
@@ -22,21 +22,20 @@
   <!-- Python version -->
   <img src="https://img.shields.io/badge/python-3.12%2B-blue.svg" alt="Python"/>
   <!-- GitHub Stars (optional, replace owner/repo) -->
-  <a href="https://github.com/OWNER/REPO">
+  <!-- <a href="https://github.com/OWNER/REPO">
     <img src="https://img.shields.io/github/stars/OWNER/REPO?style=social" alt="Stars"/>
-  </a>
+  </a> -->
 </p>
 
 </div>
 
-Find out what went wrong in an agent run.
-
-TraceCompass turns agent execution traces into structured findings:
-what happened, which steps support the diagnosis, and whether the issue belongs
-to the model, harness, tools, environment, or evaluator.
+Large language model (LLM) agent benchmarks remain overwhelmingly outcome-centric, compressing multi-turn execution trajectories into scalar scores that obscure why failed runs break down and conceal erroneous behaviors within passing trajectories. Meanwhile, existing error categorizations largely focus on narrow scenarios with fragmented definitions. TraceCompass introduces an open-source, lifecycle-structured taxonomy of 66 behavioral error types spanning 5 execution phases and 23 operational dimensions, equipped with six-way fault attribution across model, harness, tool, environment, grader, and owner. Each error type is organized as a structured specification defining its positive evidence, exclusions, closest alternatives, and required inputs, providing a unified reference for characterizing erroneous agent behaviors across both passing and failing trajectories.
 
 Use the CLI for batch analysis, browse results locally, and export a
 self-contained HTML report.
+
+> [!NOTE]
+> **Under Construction:** This repository is continuously under construction.
 
 [Quick start](docs/quickstart.md) ·
 [Documentation](docs/README.md) ·
