@@ -1,10 +1,16 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 authors:
-  - family-names: "你的姓"
-    given-names: "你的名"
-    orcid: "https://orcid.org/0000-0000-0000-0000" # 可选，但推荐
+  - family-names: "Zhang"
+    given-names: "Yihan"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+  - family-names: "Pei"
+    given-names: "Dun"
+  - family-names: "Jia"
+    given-names: "Qi"
+  - family-names: "Shen"
+    given-names: "Ye"
 title: "TraceCompass"
 version: 1.0.0
-date-released: 2026-12-03
-url: "https://github.com/JiaQiSJTU/TraceCompass"
+date-released: 2026-12-30
+url: "https://github.com/open-compass/TraceCompass"
