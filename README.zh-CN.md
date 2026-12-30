@@ -167,12 +167,12 @@ trajectory-report -d results/
 如果 TraceCompass 对你的研究或项目有所帮助，欢迎引用：
 
 ```bibtex
-@inproceedings{tracecompass2026,
-  title={},
-  author={},
-  booktitle={},
-  pages={},
-  year={2026}
+@techreport{zhang2026tracecompass,
+  title       = {{TraceCompass}: A Taxonomy-Guided Framework for Diagnosing and Improving {LLM} Agents},
+  author      = {Yihan Zhang and Dun Pei and Qi Jia and Yuchen Sun and Ye Shen and Yijin Guo and Xiaorong Zhu and Zerun Ma and Dongsheng Zhu and Shufan Jiang and Yiheng Wang and Chi Zhang and Wenlong Zhang and Dingbo Yuan and Guangtao Zhai},
+  institution = {Shanghai Artificial Intelligence Laboratory},
+  year        = {2026},
+  url         = {https://github.com/open-compass/TraceCompass}
 }
 ```
 
