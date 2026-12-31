@@ -28,8 +28,8 @@ from datetime import date
 from pathlib import Path
 from string import Template
 
-from webapp.reporting import analysis_core as core
-from webapp.reporting.analysis_core import DIM_ORDER, side_color, phase_color
+from webapp.reporting_cn import analysis_core as core
+from webapp.reporting_cn.analysis_core import DIM_ORDER, side_color, phase_color
 
 HERE = Path(__file__).resolve().parent
 
@@ -821,7 +821,7 @@ def build_html(stats: dict, draft: dict, meta: dict) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="生成 Agent 轨迹多维错误分析网页(并顺带导出 PDF)")
-    ap.add_argument("-o", "--out", default="analysis_output/", help="输出路径")
+    ap.add_argument("-o", "--out", default="analysis_output/report.html", help="输出路径(HTML 文件或目录)")
     ap.add_argument("-d", "--data", nargs="+", help="分析结果目录或 JSON 文件(默认脚本内 DATA_FILES)")
     ap.add_argument("--count-mode", choices=["badcase", "issue"], default=core.COUNT_MODE)
     ap.add_argument("--dump-stats", help="导出统计 JSON(便于核对数字)")
@@ -847,7 +847,11 @@ def main() -> None:
     args = ap.parse_args()
     core.COUNT_MODE = args.count_mode
 
-    out_dir = os.path.abspath(args.out) or "."
+    out_path = args.out
+    if out_path.endswith(("/", os.sep)) or os.path.isdir(out_path):
+        out_path = os.path.join(out_path, "report.html")
+    out_abs = os.path.abspath(out_path)
+    out_dir = os.path.dirname(out_abs) or "."
     os.makedirs(out_dir, exist_ok=True)
     cache = args.draft or os.path.join(out_dir, core.DEFAULT_DRAFT_NAME)
 
@@ -868,7 +872,7 @@ def main() -> None:
     # ---- PDF: 复用同一份 stats + draft ----
     if not args.no_pdf and args.engine != "none":
         try:
-            import webapp.reporting.gen_pdf as G
+            import webapp.reporting_cn.gen_pdf as G
             pdf_out = args.pdf_out or os.path.join(out_dir, "report_eval.pdf")
             pdf_abs = G.export(stats, draft, pdf_out, engine=args.engine,
                                title=args.pdf_title, org=PAGE_META["owner"],
@@ -882,9 +886,9 @@ def main() -> None:
             print(f"[warn] PDF 生成失败, 网页按钮将退化为提示命令: {ex}")
 
     html_text = build_html(stats, draft, meta)
-    with open(args.out, "w", encoding="utf-8") as f:
+    with open(out_abs, "w", encoding="utf-8") as f:
         f.write(html_text)
-    print(f"[ok] 已生成 {args.out} ({len(html_text) / 1024:.1f} KB)  ->  file://{os.path.abspath(args.out)}")
+    print(f"[ok] 已生成 {out_path} ({len(html_text) / 1024:.1f} KB)  ->  file://{out_abs}")
     if meta.get("pdf_path"):
         print(f'[ok] 顶部右侧下载按钮已指向: {meta["pdf_path"]}')
 
