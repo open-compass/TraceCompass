@@ -1,6 +1,6 @@
 # Embodied RUA Analyzers (`embodied_analyzers`)
 
-An optional TraceCompass plugin for diagnosing **embodied robotics agent (RUA)** execution trajectories across both:
+An optional TraceCompass plugin for diagnosing **embodied Robot Use Agent (RUA)** execution trajectories across both:
 
 - **Direct-Action mode** (e.g., PEAR / TurboRUA / Demo2Traj JSON delta pose + gripper commands for single-arm and dual-arm robots, plus compact RL rollout logs)
 - **Code-as-Policy mode** (e.g., RoboDojo / LIBERO-style Python/Bash robotics agent trajectories)
@@ -30,6 +30,18 @@ When analyzing untrusted trajectories, set an operator-controlled allowlist befo
 
 ```bash
 export TRACECOMPASS_TRUSTED_MEDIA_ROOT="/path/to/allowed/media_dir"
+```
+
+## Long-Trajectory Hierarchical Compaction
+
+Long Code-as-Policy trajectories (100–700+ turns) can exceed standard LLM context windows if serialized verbatim. Whenever the serialized trajectory view exceeds `TRACECOMPASS_EMBODIED_MAX_LLM_CHARS` (default: `120000` characters, ~30k tokens; minimum supported budget: `4000` characters—smaller values raise `ValueError`), Layer 2 LLM analyzers automatically apply 3-tier hierarchical compaction:
+
+1. **Macro timeline (`segment_summaries`)**: partitions 100% of turns while preserving genuine harness compaction cliffs (when space permits; under extreme tight budgets, summaries may be omitted and `compaction.macro_coverage_omitted` is set to `true`).
+2. **Prioritized detail steps (`steps`)**: prioritizes head/tail anchors, harness compaction and truncation cliffs, deterministic anomaly steps, code-edit (`Write`/`Edit`) and error turns, plus stratified representative control turns across segments.
+3. **Hard character budget**: scales per-step field budgets and bounds wide serialized containers so dispatched LLM inputs never exceed `TRACECOMPASS_EMBODIED_MAX_LLM_CHARS`, while restricting valid `evidence_steps` strictly to retained detail steps (rejecting omitted or ambiguous step IDs).
+
+```bash
+export TRACECOMPASS_EMBODIED_MAX_LLM_CHARS=120000
 ```
 
 ## Analyzers (14 total)

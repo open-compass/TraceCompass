@@ -1053,3 +1053,329 @@ def test_second_pass_audit_regressions(tmp_path: Path, monkeypatch: pytest.Monke
     rl_m_res = asyncio.run(EmbodiedActionProtocolOrBudgetFailureAnalyzer().analyze(rl_m_att))
     assert rl_m_res.details["detected"] is True
 
+
+def test_hierarchical_long_trajectory_compaction_and_llm_grounding(monkeypatch: pytest.MonkeyPatch) -> None:
+    from embodied_analyzers.llm_specs import _compact_embodied_view
+
+    # 1. Build a 220-turn Code-as-Policy trajectory with compactions, truncation, code edits, errors, and control calls
+    steps: list[dict[str, Any]] = []
+    for i in range(1, 221):
+        if i in (60, 140):
+            calls = [{"id": f"w{i}", "type": "function", "function": {"name": "Write", "arguments": {"file_path": f"/app/ctrl_{i}.py", "content": "x = 1\n" * 200}}}]
+            obs = [{"tool_call_id": f"w{i}", "is_error": False, "content": "written"}]
+        elif i in (80, 120, 175):
+            calls = [{"id": f"e{i}", "type": "function", "function": {"name": "Bash", "arguments": {"command": f"python run_ee_pose_move.py --step {i}"}}}]
+            obs = [{"tool_call_id": f"e{i}", "is_error": True, "content": "Exit code 1\nIK failure " + "z" * 600}]
+        else:
+            calls = [{"id": f"c{i}", "type": "function", "function": {"name": "Bash", "arguments": {"command": f"python sim_client.py move --iter {i} " + "a" * 300}}}]
+            obs = [{"tool_call_id": f"c{i}", "is_error": False, "content": "ok " + "b" * 300}]
+        step: dict[str, Any] = {
+            "step_id": i,
+            "assistant_content": {
+                "content": f"Executing iteration {i}. " + "c" * 200,
+                "reasoning_content": f"Step {i} reasoning about target pose. " + "r" * 900,
+                "tool_calls": calls,
+            },
+            "observation": obs,
+        }
+        if i == 1:
+            step["user_content"] = "Align three blocks into a horizontal row."
+        steps.append(step)
+
+    long_ep = {
+        "task_id": "long_cap_220",
+        "correct": False,
+        "status": "timeout",
+        "meta": {
+            "embodied_mode": "code_as_policy",
+            "reason": "timeout",
+            "control_steps": 180,
+            "compaction_events": [
+                {"step_id": 90, "from_tokens": 220000, "to_tokens": 24000},
+                {"step_id": 170, "from_tokens": 240000, "to_tokens": 26000},
+            ],
+            "length_truncation_steps": [165],
+            "prompt_too_long_steps": [210],
+        },
+        "trajectory": {"schema_version": "ACTF_v1.0", "steps": steps},
+    }
+
+    budget = 26_000
+    view = _compact_embodied_view(long_ep, max_total_chars=budget)
+    serialized = json.dumps(view, ensure_ascii=False)
+    assert len(serialized) <= budget
+    assert view["compaction"]["compacted"] is True
+    assert view["compaction"]["original_steps"] == 220
+    assert view["compaction"]["retained_steps"] == len(view["steps"]) < 220
+
+    # Tier-1 segments cover 100% of steps contiguously from 1..220
+    segs = view["segment_summaries"]
+    assert len(segs) >= 3
+    assert sum(s["step_count"] for s in segs) == 220
+    assert segs[0]["step_range"][0] == 1
+    assert segs[-1]["step_range"][1] == 220
+    for prev_s, cur_s in zip(segs, segs[1:]):
+        assert cur_s["step_range"][0] == prev_s["step_range"][1] + 1
+
+    # Retained steps are strictly chronological and preserve head/tail anchors + critical inflections
+    retained_ids = [s["step_id"] for s in view["steps"]]
+    assert retained_ids == sorted(retained_ids)
+    assert 1 in retained_ids and 220 in retained_ids
+    for critical_sid in (90, 170, 165, 210):
+        assert critical_sid in retained_ids
+
+    # 2. Adversarial worst-case: 400 steps ALL with errors and massive payloads under tight 10,000-char budget
+    adv_steps = [
+        {
+            "step_id": i,
+            "assistant_content": {
+                "content": "err " * 500,
+                "reasoning_content": "think " * 800,
+                "tool_calls": [{"id": f"a{i}", "type": "function", "function": {"name": "Bash", "arguments": {"command": "python move.py " + "x" * 1000}}}],
+            },
+            "observation": [{"tool_call_id": f"a{i}", "is_error": True, "content": "Traceback " + "y" * 1000}],
+        }
+        for i in range(1, 401)
+    ]
+    adv_ep = {
+        "task_id": "adv_400",
+        "correct": False,
+        "meta": {"embodied_mode": "code_as_policy"},
+        "trajectory": {"schema_version": "ACTF_v1.0", "steps": adv_steps},
+    }
+    adv_view = _compact_embodied_view(adv_ep, max_total_chars=10_000)
+    assert len(json.dumps(adv_view, ensure_ascii=False)) <= 10_000
+    adv_ids = [s["step_id"] for s in adv_view["steps"]]
+    assert adv_ids[0] == 1 and adv_ids[-1] == 400
+
+    # 3. EmbodiedLLMAnalyzer honors TRACECOMPASS_EMBODIED_MAX_LLM_CHARS, emits telemetry, and rejects omitted step IDs
+    omitted_sid = next(i for i in range(1, 221) if i not in set(retained_ids))
+
+    class _FakeLLM:
+        def __init__(self, cite_step: int) -> None:
+            self.cite_step = cite_step
+            self.seen_user_len = 0
+
+        async def achat_json(self, *, system: str, user: str) -> dict[str, Any]:
+            self.seen_user_len = len(user)
+            return {
+                "applicability": "applicable",
+                "detected": True,
+                "confidence": 0.9,
+                "severity": "critical_failure",
+                "recovered": False,
+                "evidence_steps": [self.cite_step],
+                "evidence": [f"Defective control loop observed at step {self.cite_step}."],
+                "reason": "Repeated blind control defect.",
+                "missing_evidence": [],
+            }
+
+    monkeypatch.setenv("TRACECOMPASS_EMBODIED_MAX_LLM_CHARS", str(budget))
+    fake_ok = _FakeLLM(cite_step=retained_ids[0])
+    res_ok = asyncio.run(EmbodiedCodeControlDefectAnalyzer(client=fake_ok).analyze(long_ep))
+    assert fake_ok.seen_user_len <= budget
+    assert res_ok.details["detected"] is True
+    assert res_ok.details["trajectory_compaction"]["compacted"] is True
+    assert res_ok.details["trajectory_compaction"]["original_steps"] == 220
+
+    fake_bad = _FakeLLM(cite_step=omitted_sid)
+    with pytest.raises(ValueError, match="omitted or ambiguous|invalid or uninspected"):
+        asyncio.run(EmbodiedCodeControlDefectAnalyzer(client=fake_bad).analyze(long_ep))
+
+    # 4. Empty trajectory returns not_applicable without calling LLM
+    class _FailIfCalled:
+        async def achat_json(self, *, system: str, user: str) -> dict[str, Any]:
+            raise AssertionError("LLM should not be called for empty trajectory")
+
+    empty_ep = {"task_id": "empty_cap", "meta": {"embodied_mode": "code_as_policy"}, "trajectory": {"steps": []}}
+    r_empty = asyncio.run(EmbodiedCodeControlDefectAnalyzer(client=_FailIfCalled()).analyze(empty_ep))
+    assert r_empty.details["applicability"] == "not_applicable"
+    assert r_empty.details["detected"] is False
+
+
+def test_compaction_audit_hard_bounds_compatibility_and_edge_cases(monkeypatch: pytest.MonkeyPatch) -> None:
+    from embodied_analyzers.llm_specs import _compact_embodied_view, _partition_segments
+
+    # 1. P1 #1: Wide containers (tool_calls, observations, user_content, meta.task) & oversized task_id/status stay strictly <= budget
+    wide_cases = [
+        {"task_id": "w_call", "meta": {"embodied_mode": "code_as_policy"}, "trajectory": {"steps": [{"step_id": 1, "assistant_content": {"content": "ok", "tool_calls": [{"id": "c1", "type": "function", "function": {"name": "Bash", "arguments": {"points": [0] * 41000}}}]}, "observation": []}]}},
+        {"task_id": "w_obs", "meta": {"embodied_mode": "code_as_policy"}, "trajectory": {"steps": [{"step_id": 1, "assistant_content": {"content": "ok", "tool_calls": []}, "observation": [{"content": {"points": [0] * 41000}}]}]}},
+        {"task_id": "w_user", "meta": {"embodied_mode": "code_as_policy"}, "trajectory": {"steps": [{"step_id": 1, "user_content": ["item"] * 25000, "assistant_content": {"content": "ok", "tool_calls": []}, "observation": []}]}},
+        {"task_id": "T" * 121000, "meta": {"embodied_mode": "code_as_policy"}, "trajectory": {"steps": [{"step_id": 1, "assistant_content": {"content": "ok", "tool_calls": []}, "observation": []}]}},
+        {"task_id": "w_status", "status": "S" * 121000, "meta": {"embodied_mode": "code_as_policy"}, "trajectory": {"steps": [{"step_id": 1, "assistant_content": {"content": "ok", "tool_calls": []}, "observation": []}]}},
+        {"task_id": "w_meta", "meta": {"embodied_mode": "code_as_policy", "task": [0] * 41000}, "trajectory": {"steps": [{"step_id": 1, "assistant_content": {"content": "ok", "tool_calls": []}, "observation": []}]}},
+    ]
+    for case in wide_cases:
+        v = _compact_embodied_view(case, max_total_chars=120_000)
+        assert len(json.dumps(v, ensure_ascii=False)) <= 120_000
+
+        class _AssertBoundLLM:
+            async def achat_json(self, *, system: str, user: str) -> dict[str, Any]:
+                assert len(user) <= 120_000
+                return {"applicability": "applicable", "detected": False, "confidence": 0.0, "severity": "none", "recovered": None, "evidence_steps": [], "evidence": [], "reason": "ok", "missing_evidence": []}
+
+        asyncio.run(EmbodiedCodeControlDefectAnalyzer(client=_AssertBoundLLM()).analyze(case))
+
+    # 2. P1 #2: Phase A preserves exact HEAD metadata allowlist & call ordering (6 Read + 7th Write or robot_action keeps Read 0..5)
+    calls_7 = [{"id": f"r{j}", "type": "function", "function": {"name": "Read", "arguments": {"file_path": f"f{j}.txt"}}} for j in range(6)]
+    calls_7.append({"id": "w7", "type": "function", "function": {"name": "Write", "arguments": {"file_path": "a.py", "content": "x=1"}}})
+    phase_a_ep = {
+        "task_id": "phase_a_compat",
+        "meta": {"embodied_mode": "code_as_policy", "prompt_token_peak": 99999, "prompt_too_long_hits": 2, "has_end_call": False, "reason": "ok"},
+        "trajectory": {"steps": [{"step_id": 1, "assistant_content": {"content": "ok", "tool_calls": calls_7}, "observation": []}]},
+    }
+    va = _compact_embodied_view(phase_a_ep)
+    assert "compaction" not in va
+    assert set(va["meta"].keys()) == {"reason"}
+    assert [c["function"]["name"] for c in va["steps"][0]["tool_calls"]] == ["Read"] * 6
+
+    calls_7_da = [{"id": f"r{j}", "type": "function", "function": {"name": "Read", "arguments": {"file_path": f"f{j}.txt"}}} for j in range(6)]
+    calls_7_da.append({"id": "ra7", "type": "function", "function": {"name": "robot_action", "arguments": {"arm": {"x": 1}}}})
+    phase_a_da = {**phase_a_ep, "trajectory": {"steps": [{"step_id": 1, "assistant_content": {"content": "ok", "tool_calls": calls_7_da}, "observation": []}]}}
+    va_da = _compact_embodied_view(phase_a_da)
+    assert [c["function"]["name"] for c in va_da["steps"][0]["tool_calls"]] == ["Read"] * 6
+
+    # 3. P1 #3: Omitted aliased step ("step 1" omitted in middle while int 1 retained), mixed-type (1 and "1"), and duplicate step_ids
+    aliased_steps = [
+        {"step_id": i, "assistant_content": {"content": f"s{i}", "reasoning_content": "z" * 1600, "tool_calls": []}, "observation": []}
+        for i in range(1, 45)
+    ]
+    aliased_steps[18]["step_id"] = "step 1"
+    aliased_ep = {"task_id": "alias_test", "meta": {"embodied_mode": "code_as_policy"}, "trajectory": {"steps": aliased_steps}}
+    monkeypatch.setenv("TRACECOMPASS_EMBODIED_MAX_LLM_CHARS", "6000")
+    av = _compact_embodied_view(aliased_ep)
+    av_ids = [s["step_id"] for s in av["steps"]]
+    assert 1 in av_ids and "step 1" not in av_ids
+
+    class _CiteStep:
+        def __init__(self, val: Any) -> None:
+            self.val = val
+
+        async def achat_json(self, *, system: str, user: str) -> dict[str, Any]:
+            return {"applicability": "applicable", "detected": True, "confidence": 0.9, "severity": "critical_failure", "recovered": False, "evidence_steps": [self.val], "evidence": ["ev"], "reason": "r", "missing_evidence": []}
+
+    with pytest.raises(ValueError, match="omitted or ambiguous"):
+        asyncio.run(EmbodiedCodeControlDefectAnalyzer(client=_CiteStep("step 1")).analyze(aliased_ep))
+
+    # Mixed-type retained IDs (int 1 and str "1") preserve exact cited type
+    monkeypatch.delenv("TRACECOMPASS_EMBODIED_MAX_LLM_CHARS", raising=False)
+    mixed_ep = {
+        "task_id": "mixed_types",
+        "meta": {"embodied_mode": "code_as_policy"},
+        "trajectory": {
+            "steps": [
+                {"step_id": 1, "assistant_content": {"content": "a", "tool_calls": []}, "observation": []},
+                {"step_id": "1", "assistant_content": {"content": "b", "tool_calls": []}, "observation": []},
+            ]
+        },
+    }
+    res_int = asyncio.run(EmbodiedCodeControlDefectAnalyzer(client=_CiteStep(1)).analyze(mixed_ep))
+    assert res_int.details["evidence_steps"] == [1] and type(res_int.details["evidence_steps"][0]) is int
+    res_str = asyncio.run(EmbodiedCodeControlDefectAnalyzer(client=_CiteStep("1")).analyze(mixed_ep))
+    assert res_str.details["evidence_steps"] == ["1"] and type(res_str.details["evidence_steps"][0]) is str
+
+    # Ambiguous citations across mixed-type [1, "1"] ("step 1" or citing both [1, "1"]) and duplicate [1, 1] must raise ValueError
+    with pytest.raises(ValueError, match="ambiguous"):
+        asyncio.run(EmbodiedCodeControlDefectAnalyzer(client=_CiteStep("step 1")).analyze(mixed_ep))
+
+    class _CiteBoth:
+        async def achat_json(self, *, system: str, user: str) -> dict[str, Any]:
+            return {"applicability": "applicable", "detected": True, "confidence": 0.9, "severity": "critical_failure", "recovered": False, "evidence_steps": [1, "1"], "evidence": ["e1", "e2"], "reason": "r", "missing_evidence": []}
+
+    with pytest.raises(ValueError, match="colliding mixed-type"):
+        asyncio.run(EmbodiedCodeControlDefectAnalyzer(client=_CiteBoth()).analyze(mixed_ep))
+
+    dup_ep = {
+        "task_id": "dup_ids",
+        "meta": {"embodied_mode": "code_as_policy"},
+        "trajectory": {
+            "steps": [
+                {"step_id": 1, "assistant_content": {"content": "a", "tool_calls": []}, "observation": []},
+                {"step_id": 1, "assistant_content": {"content": "b", "tool_calls": []}, "observation": []},
+            ]
+        },
+    }
+    with pytest.raises(ValueError, match="duplicate step ID"):
+        asyncio.run(EmbodiedCodeControlDefectAnalyzer(client=_CiteStep(1)).analyze(dup_ep))
+
+    # 4. P2 #4: Budgets < 4000 raise explicit ValueError (both override and env var)
+    for bad_budget in (0, -5, 1000, 3999, True):
+        with pytest.raises(ValueError):
+            _compact_embodied_view(phase_a_ep, max_total_chars=bad_budget)  # type: ignore[arg-type]
+    monkeypatch.setenv("TRACECOMPASS_EMBODIED_MAX_LLM_CHARS", "1000")
+    with pytest.raises(ValueError):
+        _compact_embodied_view(phase_a_ep)
+    monkeypatch.delenv("TRACECOMPASS_EMBODIED_MAX_LLM_CHARS", raising=False)
+
+    # 5. P2 #5: Compaction cliff boundary 65 in 220-step trace is NEVER erased by segmentation
+    segs_65 = _partition_segments(220, [65], max_segments=16)
+    assert len(segs_65) <= 16
+    assert any(s == 65 for s, _ in segs_65) and any(e == 65 for _, e in segs_65)
+
+    # 6. P2 #6 & #10: Phase C preserves compaction cliffs 90 & 170 under tight 5,000-char budget and reports macro coverage accurately
+    tight_steps = [
+        {"step_id": i, "assistant_content": {"content": f"step {i}", "reasoning_content": "r" * 400, "tool_calls": [{"id": f"c{i}", "type": "function", "function": {"name": "Bash", "arguments": {"command": f"python sim_client.py step {i}"}}}]}, "observation": [{"content": "ok"}]}
+        for i in range(1, 221)
+    ]
+    tight_ep = {
+        "task_id": "tight_220",
+        "meta": {"embodied_mode": "code_as_policy", "compaction_events": [{"step_id": 90, "from_tokens": 200000, "to_tokens": 20000}, {"step_id": 170, "from_tokens": 200000, "to_tokens": 20000}]},
+        "trajectory": {"steps": tight_steps},
+    }
+    tv = _compact_embodied_view(tight_ep, max_total_chars=5_000)
+    assert len(json.dumps(tv, ensure_ascii=False)) <= 5_000
+    t_ids = [s["step_id"] for s in tv["steps"]]
+    assert 90 in t_ids and 170 in t_ids
+    assert tv["compaction"]["macro_coverage_omitted"] == ("segment_summaries" not in tv)
+
+    # 7. P2 #7: Direct-Action `robot_action` counted as control_steps once per step (not per call)
+    da_long = {
+        "task_id": "da_long_200",
+        "meta": {"embodied_mode": "direct_action"},
+        "trajectory": {
+            "steps": [
+                {
+                    "step_id": i,
+                    "assistant_content": {
+                        "content": "act " * 80,
+                        "reasoning_content": "plan " * 200,
+                        "tool_calls": [
+                            {"id": f"a{i}_1", "type": "function", "function": {"name": "robot_action", "arguments": {"arm": {"x": 1}}}},
+                            {"id": f"a{i}_2", "type": "function", "function": {"name": "robot_action", "arguments": {"arm": {"x": 2}}}},
+                        ],
+                    },
+                    "observation": [{"content": "ok"}],
+                }
+                for i in range(1, 101)
+            ]
+        },
+    }
+    dv = _compact_embodied_view(da_long, max_total_chars=20_000)
+    assert len(json.dumps(dv, ensure_ascii=False)) <= 20_000
+    assert dv["segment_summaries"][0]["control_steps"] == dv["segment_summaries"][0]["step_count"]
+    assert dv["segment_summaries"][0]["tool_counts"]["robot_action"] == dv["segment_summaries"][0]["step_count"] * 2
+
+    # 8. P2 #8: Malformed metadata (unhashable step_id, non-iterable compaction_events, string prompt_too_long_steps) never crashes
+    bad_meta_ep = {
+        "task_id": "bad_meta",
+        "meta": {
+            "embodied_mode": "code_as_policy",
+            "compaction_events": [{"step_id": []}],
+            "prompt_too_long_steps": "55",
+            "length_truncation_steps": 5,
+        },
+        "trajectory": {"steps": tight_steps[:80]},
+    }
+    bv = _compact_embodied_view(bad_meta_ep, max_total_chars=12_000)
+    assert len(json.dumps(bv, ensure_ascii=False)) <= 12_000
+    bad_meta_ep2 = {**bad_meta_ep, "meta": {"embodied_mode": "code_as_policy", "compaction_events": 3}}
+    bv2 = _compact_embodied_view(bad_meta_ep2, max_total_chars=12_000)
+    assert len(json.dumps(bv2, ensure_ascii=False)) <= 12_000
+
+    # 9. P2 #9: Dense 1000-step compaction workload completes rapidly without quadratic blowup
+    dense_segs = _partition_segments(1000, list(range(1, 1000)), max_segments=16)
+    assert len(dense_segs) == 16
+    assert dense_segs[0][0] == 0 and dense_segs[-1][1] == 1000
+
+
+
