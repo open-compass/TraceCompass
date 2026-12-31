@@ -451,8 +451,11 @@ def convert_code_as_policy_messages(
                 fn = raw_call.get("function") if isinstance(raw_call.get("function"), Mapping) else {}
                 args = fn.get("arguments")
                 if isinstance(args, str):
-                    parsed = _strict_parse_single_json(args)
-                    if parsed is not None:
+                    try:
+                        parsed = json.loads(args)
+                    except Exception:
+                        parsed = None
+                    if isinstance(parsed, dict):
                         args = parsed
                 cid = str(raw_call.get("id") or f"call_{len(steps) + 1}_{len(calls) + 1}")
                 cname = str(fn.get("name") or "")

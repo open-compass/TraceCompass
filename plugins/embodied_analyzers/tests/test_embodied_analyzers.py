@@ -210,19 +210,32 @@ def test_converter_code_as_policy_episode_and_sft(tmp_path: Path) -> None:
     assert atts[0]["correct"] is False
     assert atts[0]["trajectory"]["steps"][0]["media"][0]["path"] == str(img.resolve())
 
-    # Code-as-Policy SFT preserves explicit success=False and tool observation is_error/exit_code
+    # Code-as-Policy SFT preserves explicit success=False, tool observation is_error/exit_code,
+    # and parses JSON-string tool_call arguments (including embedded markdown fences and end calls)
     sft_rec = {
         "episode_id": "cap_sft_fail_01",
         "success": False,
-        "tools": [{"type": "function", "function": {"name": "Bash"}}],
+        "tools": [{"type": "function", "function": {"name": "Bash"}}, {"type": "function", "function": {"name": "Write"}}],
         "messages": [
             {"role": "user", "content": "Align blocks."},
             {
                 "role": "assistant",
                 "content": "Running command.",
-                "tool_calls": [{"id": "c1", "type": "function", "function": {"name": "Bash", "arguments": {"command": "python move.py"}}}],
+                "tool_calls": [
+                    {"id": "c1", "type": "function", "function": {"name": "Bash", "arguments": '{"command": "python move.py"}'}},
+                    {"id": "c2", "type": "function", "function": {"name": "Write", "arguments": json.dumps({"file_path": "note.md", "content": "```python\nprint(1)\n```"})}},
+                    {"id": "c3", "type": "function", "function": {"name": "Bash", "arguments": '{"command": "broken' }},
+                ],
             },
             {"role": "tool", "tool_call_id": "c1", "name": "Bash", "is_error": True, "exit_code": 2, "content": "SyntaxError"},
+            {
+                "role": "assistant",
+                "content": "Finalize.",
+                "tool_calls": [
+                    {"id": "c4", "type": "function", "function": {"name": "Bash", "arguments": '{"command": "python robot_cli.py end"}'}},
+                ],
+            },
+            {"role": "tool", "tool_call_id": "c4", "name": "Bash", "is_error": False, "exit_code": 0, "content": "ended"},
         ],
     }
     sft_file = tmp_path / "cap_sft.json"
@@ -230,6 +243,11 @@ def test_converter_code_as_policy_episode_and_sft(tmp_path: Path) -> None:
     sft_att = convert_any(sft_file)[0]
     assert sft_att["meta"]["embodied_mode"] == "code_as_policy"
     assert sft_att["correct"] is False
+    assert sft_att["meta"]["has_end_call"] is True
+    calls0 = sft_att["trajectory"]["steps"][0]["assistant_content"]["tool_calls"]
+    assert calls0[0]["function"]["arguments"] == {"command": "python move.py"}
+    assert calls0[1]["function"]["arguments"]["content"] == "```python\nprint(1)\n```"
+    assert calls0[2]["function"]["arguments"] == '{"command": "broken'
     obs0 = sft_att["trajectory"]["steps"][0]["observation"][0]
     assert obs0["is_error"] is True
     assert obs0["exit_code"] == 2
