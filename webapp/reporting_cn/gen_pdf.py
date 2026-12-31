@@ -33,8 +33,8 @@ import tempfile
 from pathlib import Path
 from string import Template
 
-import webapp.reporting.analysis_core as core
-from webapp.reporting.analysis_core import DIM_ORDER, side_color
+import webapp.reporting_cn.analysis_core as core
+from webapp.reporting_cn.analysis_core import DIM_ORDER, side_color
 
 HERE = Path(__file__).resolve().parent
 
